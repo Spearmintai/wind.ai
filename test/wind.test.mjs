@@ -22,7 +22,7 @@ import { buildArxivQuery, filterArxivRelevance } from '../src/providers/arxiv.mj
 import { canonicalUrl, scoreSignal, rankAndDedupeSignals } from '../src/sweep.mjs';
 import { scoreHnControversy } from '../src/hot.mjs';
 import { handleJsonRpcMessage, MCP_TOOLS } from '../src/mcp.mjs';
-import { createGatewayServer, getOrCreateBridgeToken } from '../gateway/server.mjs';
+import { createGatewayServer, getOrCreateBridgeToken, LruCache, RateLimiter } from '../gateway/server.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -254,11 +254,66 @@ test('gateway HTTP server: hardened CORS, SSRF guard, no local leak, authenticat
     // Attempt SSRF via raw URL query must be rejected (400)
     const ssrfRes = await fetch(`http://127.0.0.1:${port}/api/sweep?q=${encodeURIComponent(`http://127.0.0.1:${port}/health`)}&sources=web`);
     assert.equal(ssrfRes.status, 400);
+
+    // /api/providers lists connectors without `local`
+    const provRes = await fetch(`http://127.0.0.1:${port}/api/providers`);
+    assert.equal(provRes.status, 200);
+    const provJson = await provRes.json();
+    assert.ok(provJson.connectors.some((c) => c.name === 'hn' && c.enabled === true));
+    assert.ok(!provJson.connectors.some((c) => c.name === 'local'));
   } finally {
     await new Promise((resolve) => server.close(resolve));
     if (prevHome === undefined) delete process.env.WIND_HOME;
     else process.env.WIND_HOME = prevHome;
     fs.rmSync(tmpHome, { recursive: true, force: true });
+  }
+});
+
+test('gateway LRU cache & per-IP rate limiting', async () => {
+  // Unit checks for LruCache and RateLimiter
+  const lru = new LruCache({ maxEntries: 2, ttlMs: 10_000 });
+  lru.set('a', 1);
+  lru.set('b', 2);
+  assert.equal(lru.get('a'), 1);
+  lru.set('c', 3); // evicts 'b'
+  assert.equal(lru.get('b'), null);
+  assert.equal(lru.get('a'), 1);
+  assert.equal(lru.get('c'), 3);
+
+  const rl = new RateLimiter({ maxRequests: 2, windowMs: 60_000 });
+  assert.equal(rl.check('1.2.3.4').allowed, true);
+  assert.equal(rl.check('1.2.3.4').allowed, true);
+  assert.equal(rl.check('1.2.3.4').allowed, false);
+
+  // Live HTTP cache hit/miss + 429 enforcement with mocked sweepImpl
+  let calls = 0;
+  const server = createGatewayServer({
+    rateLimitPerMin: 2,
+    cacheTtlMs: 60_000,
+    sweepImpl: async (q) => {
+      calls += 1;
+      return { schema: 'wind.sweep.v1', query: q, items: [] };
+    },
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+
+  try {
+    const r1 = await fetch(`http://127.0.0.1:${port}/api/sweep?q=cachetest&sources=hn`);
+    assert.equal(r1.status, 200);
+    assert.equal(r1.headers.get('x-wind-cache'), 'miss');
+    assert.equal(calls, 1);
+
+    const r2 = await fetch(`http://127.0.0.1:${port}/api/sweep?q=cachetest&sources=hn`);
+    assert.equal(r2.status, 200);
+    assert.equal(r2.headers.get('x-wind-cache'), 'hit');
+    assert.equal(calls, 1, 'Second identical query should serve from LRU cache');
+
+    const r3 = await fetch(`http://127.0.0.1:${port}/api/sweep?q=cachetest&sources=hn`);
+    assert.equal(r3.status, 429, 'Third request within 1 min should trigger 429');
+    assert.ok(Number(r3.headers.get('retry-after')) >= 1);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
   }
 });
 

@@ -1,7 +1,7 @@
 {
   "name": "wind-ai",
   "version": "1.2.0",
-  "description": "Your agent is 6 months behind reality. Give it your live internet speed — federated live sweep, hot controversy radar, deep code palette, stdio MCP server, and Dual-Payload compiler (.wind.md + Dream-vs-Reality Dossier with PNG share cards).",
+  "description": "The First Real-World Super Input Engine for AI Agents — federated live sweep, hot controversy radar, deep code palette, stdio MCP server, and Dual-Payload compiler (.wind.md + Dream-vs-Reality Dossier with PNG share cards).",
   "type": "module",
   "license": "Apache-2.0",
   "homepage": "https://spearmintai.github.io/wind.ai/",

@@ -25,16 +25,16 @@
   <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
 
   <!-- Top Eyebrow -->
-  <rect x="52" y="34" width="320" height="28" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" />
+  <rect x="52" y="34" width="420" height="28" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" />
   <circle cx="70" cy="48" r="5" fill="#ff3b5c" />
-  <text x="86" y="53" fill="#eef1f7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.4">LIVE INTEL + DUAL-PAYLOAD COMPILER</text>
+  <text x="86" y="53" fill="#eef1f7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">THE FIRST REAL-WORLD SUPER INPUT ENGINE FOR AI AGENTS</text>
 
   <!-- Brand Wordmark -->
   <text x="52" y="138" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="76" font-weight="900" letter-spacing="-2.5">Wind.ai</text>
   <rect x="54" y="154" width="248" height="4" rx="2" fill="url(#accent)" />
 
   <!-- Tagline -->
-  <text x="52" y="204" fill="#eef1f7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25" font-weight="700">Your agent is 6 months behind reality. Give it your live internet speed.</text>
+  <text x="52" y="204" fill="#eef1f7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="700">Your agent is 6 months behind reality. Give it your live internet speed.</text>
   <text x="52" y="236" fill="#939bb0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16">HN pushback · GitHub .patch &amp; Issues · ArXiv · Bing/Baidu/Zhihu · Chrome History · X &amp; Xiaohongshu</text>
 
   <!-- Install Pill -->

@@ -1,6 +1,9 @@
 <p align="center">
-  <img alt="Wind.ai — 你的 Agent 比现实世界慢了 6 个月，给它装上和你一样的冲浪吃瓜网速" src="./assets/wind-hero.svg" width="100%">
+  <img alt="Wind.ai — 全球首个面向 AI Agent 的现实世界超级输入引擎" src="./assets/wind-hero.svg" width="100%">
 </p>
+
+<h3 align="center">全球首个面向 AI Agent 的现实世界超级输入引擎 · The First Real-World Super Input Engine for AI Agents</h3>
+<p align="center"><em>你的 Agent 比现实慢了 6 个月，给它装上和你一样的冲浪吃瓜网速。</em></p>
 
 <p align="center">
   <a href="https://spearmintai.github.io/wind.ai/"><strong>在线主页</strong></a>

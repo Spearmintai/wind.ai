@@ -1,6 +1,9 @@
 <p align="center">
-  <img alt="Wind.ai — Your agent is 6 months behind reality. Give it your live internet speed." src="./assets/wind-hero.svg" width="100%">
+  <img alt="Wind.ai — The First Real-World Super Input Engine for AI Agents" src="./assets/wind-hero.svg" width="100%">
 </p>
+
+<h3 align="center">The First Real-World Super Input Engine for AI Agents</h3>
+<p align="center"><em>Your agent is 6 months behind reality. Give it your live internet speed.</em></p>
 
 <p align="center">
   <a href="https://spearmintai.github.io/wind.ai/"><strong>Live Homepage</strong></a>

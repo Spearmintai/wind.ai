@@ -1,0 +1,18 @@
+FROM node:22-alpine
+
+WORKDIR /app
+
+COPY package.json ./
+COPY src ./src
+COPY gateway ./gateway
+
+ENV NODE_ENV=production
+ENV WIND_GATEWAY_HOST=0.0.0.0
+ENV WIND_GATEWAY_PORT=8787
+ENV WIND_TRUST_PROXY=1
+ENV WIND_RATE_LIMIT_PER_MIN=30
+ENV WIND_CACHE_TTL_MS=300000
+
+EXPOSE 8787
+
+CMD ["node", "gateway/server.mjs"]

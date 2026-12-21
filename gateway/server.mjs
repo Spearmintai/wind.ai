@@ -1,15 +1,18 @@
 /**
  * Wind.ai Cloud Sweep Gateway (`api.wind.ai` self-hostable / deployable reference server)
  *
- * Security-hardened reference server:
+ * Launch-ready & security-hardened reference server:
  *   - Never exposes the `local` provider (Chrome History / ~/.wind/recent.jsonl / We2API) over HTTP
  *   - Rejects raw URL queries in `/api/sweep` to prevent server-side SSRF
- *   - No wildcard CORS by default (opt-in via `WIND_CORS_ORIGIN` or chrome-extension:// origin on loopback)
- *   - Requires Bearer / `X-Wind-Token` authentication for `/api/ingest/local` (auto-generated in `~/.wind/bridge-token`)
- *     and optional `WIND_GATEWAY_KEYS` for `/api/sweep` & `/api/whois`
+ *   - Per-IP sliding-window rate limiting (`WIND_RATE_LIMIT_PER_MIN`, default 30/min)
+ *   - In-memory LRU response cache (`WIND_CACHE_TTL_MS`, default 5 min, max 500 entries)
+ *   - No wildcard CORS by default (opt-in via `WIND_CORS_ORIGIN` or loopback `chrome-extension://`)
+ *   - Requires loopback + `X-Wind-Token` for `/api/ingest/local` (`~/.wind/bridge-token`)
+ *   - Optional `WIND_GATEWAY_KEYS` Bearer auth for `/api/sweep` & `/api/whois`
  *
  * Routes:
  *   - GET  /health
+ *   - GET  /api/providers
  *   - GET  /api/sweep?q=...&sources=...&since=...&limit=...
  *   - GET  /api/whois?target=...
  *   - POST /api/ingest/local   (loopback-only passive tab capture with X-Wind-Token)
@@ -20,7 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { runSweep, DEFAULT_SOURCES } from '../src/sweep.mjs';
+import { runSweep, DEFAULT_SOURCES, PROVIDERS } from '../src/sweep.mjs';
 import { runWhois } from '../src/whois.mjs';
 import { appendPassiveFeed } from '../src/providers/local.mjs';
 import { WIND_VERSION, ensureWindHome, getWindHome } from '../src/utils.mjs';
@@ -31,6 +34,78 @@ const ALLOWED_KEYS = process.env.WIND_GATEWAY_KEYS
   ? new Set(process.env.WIND_GATEWAY_KEYS.split(',').map((s) => s.trim()).filter(Boolean))
   : null;
 const SAFE_GATEWAY_SOURCES = DEFAULT_SOURCES.filter((s) => s !== 'local');
+
+/**
+ * Simple zero-dependency in-memory LRU cache with TTL.
+ */
+export class LruCache {
+  constructor({ maxEntries = 500, ttlMs = 300_000 } = {}) {
+    this.maxEntries = maxEntries;
+    this.ttlMs = ttlMs;
+    this.map = new Map();
+  }
+
+  get(key) {
+    const entry = this.map.get(key);
+    if (!entry) return null;
+    if (Date.now() > entry.expiresAt) {
+      this.map.delete(key);
+      return null;
+    }
+    // Refresh recency
+    this.map.delete(key);
+    this.map.set(key, entry);
+    return entry.value;
+  }
+
+  set(key, value) {
+    if (this.map.has(key)) this.map.delete(key);
+    this.map.set(key, { value, expiresAt: Date.now() + this.ttlMs });
+    while (this.map.size > this.maxEntries) {
+      const oldestKey = this.map.keys().next().value;
+      this.map.delete(oldestKey);
+    }
+  }
+
+  get size() {
+    return this.map.size;
+  }
+}
+
+/**
+ * Simple zero-dependency per-IP fixed-window rate limiter.
+ */
+export class RateLimiter {
+  constructor({ maxRequests = 30, windowMs = 60_000 } = {}) {
+    this.maxRequests = maxRequests;
+    this.windowMs = windowMs;
+    this.buckets = new Map();
+  }
+
+  check(ip) {
+    const now = Date.now();
+    let bucket = this.buckets.get(ip);
+    if (!bucket || now >= bucket.resetAt) {
+      bucket = { count: 0, resetAt: now + this.windowMs };
+      this.buckets.set(ip, bucket);
+    }
+    bucket.count += 1;
+    // Periodic bound to prevent unbounded memory growth under IP churn
+    if (this.buckets.size > 5000) {
+      for (const [k, v] of this.buckets.entries()) {
+        if (now >= v.resetAt) this.buckets.delete(k);
+      }
+    }
+    const remaining = Math.max(0, this.maxRequests - bucket.count);
+    const retryAfterSec = Math.max(1, Math.ceil((bucket.resetAt - now) / 1000));
+    return {
+      allowed: bucket.count <= this.maxRequests,
+      remaining,
+      retryAfterSec,
+      limit: this.maxRequests,
+    };
+  }
+}
 
 export function getOrCreateBridgeToken() {
   ensureWindHome();
@@ -52,6 +127,13 @@ function isLoopbackAddress(remoteAddress = '') {
   );
 }
 
+function getClientIp(req) {
+  if (process.env.WIND_TRUST_PROXY === '1' && req.headers['x-forwarded-for']) {
+    return String(req.headers['x-forwarded-for']).split(',')[0].trim();
+  }
+  return req.socket?.remoteAddress || 'unknown';
+}
+
 function resolveCorsHeaders(req) {
   const origin = req.headers.origin || '';
   const configured = process.env.WIND_CORS_ORIGIN || '';
@@ -67,12 +149,13 @@ function resolveCorsHeaders(req) {
   return headers;
 }
 
-function sendJson(req, res, status, data) {
+function sendJson(req, res, status, data, extraHeaders = {}) {
   const body = JSON.stringify(data, null, 2);
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'X-Content-Type-Options': 'nosniff',
     ...resolveCorsHeaders(req),
+    ...extraHeaders,
   });
   res.end(body);
 }
@@ -113,7 +196,26 @@ async function readBody(req, maxBytes = 512_000) {
   });
 }
 
-export function createGatewayServer() {
+function getConnectorStatus() {
+  return SAFE_GATEWAY_SOURCES.map((name) => {
+    const mod = PROVIDERS[name];
+    const configured = typeof mod?.isConfigured === 'function' ? mod.isConfigured() : true;
+    return {
+      name,
+      enabled: configured,
+      requires_auth: Boolean(mod?.requiresAuth),
+    };
+  });
+}
+
+export function createGatewayServer(options = {}) {
+  const rateLimitPerMin = Number(options.rateLimitPerMin ?? process.env.WIND_RATE_LIMIT_PER_MIN ?? 30);
+  const cacheTtlMs = Number(options.cacheTtlMs ?? process.env.WIND_CACHE_TTL_MS ?? 300_000);
+  const cache = new LruCache({ maxEntries: 500, ttlMs: cacheTtlMs });
+  const limiter = new RateLimiter({ maxRequests: rateLimitPerMin, windowMs: 60_000 });
+  const sweepImpl = options.sweepImpl || runSweep;
+  const whoisImpl = options.whoisImpl || runWhois;
+
   return http.createServer(async (req, res) => {
     if (req.method === 'OPTIONS') {
       res.writeHead(204, resolveCorsHeaders(req));
@@ -131,6 +233,17 @@ export function createGatewayServer() {
           version: WIND_VERSION,
           auth_required: Boolean(ALLOWED_KEYS),
           sources: SAFE_GATEWAY_SOURCES,
+          connectors: getConnectorStatus(),
+          cache_entries: cache.size,
+          rate_limit_per_min: rateLimitPerMin,
+        });
+        return;
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/providers') {
+        sendJson(req, res, 200, {
+          ok: true,
+          connectors: getConnectorStatus(),
         });
         return;
       }
@@ -165,15 +278,32 @@ export function createGatewayServer() {
         return;
       }
 
+      // Apply per-IP rate limiting to sweep & whois endpoints
+      const rl = limiter.check(getClientIp(req));
+      const rlHeaders = {
+        'X-RateLimit-Limit': String(rl.limit),
+        'X-RateLimit-Remaining': String(rl.remaining),
+      };
+      if (!rl.allowed) {
+        sendJson(
+          req,
+          res,
+          429,
+          { error: 'Rate limit exceeded. Try again shortly or run Wind locally with your own keys.' },
+          { ...rlHeaders, 'Retry-After': String(rl.retryAfterSec) }
+        );
+        return;
+      }
+
       if (req.method === 'GET' && url.pathname === '/api/sweep') {
         const q = (url.searchParams.get('q') || '').trim();
         if (!q) {
-          sendJson(req, res, 400, { error: 'Missing query parameter: q' });
+          sendJson(req, res, 400, { error: 'Missing query parameter: q' }, rlHeaders);
           return;
         }
         // SSRF guard: reject raw URL queries on server-side sweep
         if (/^[a-z][a-z0-9+.-]*:\/\//i.test(q)) {
-          sendJson(req, res, 400, { error: 'Direct URL queries are disabled on the gateway for SSRF protection' });
+          sendJson(req, res, 400, { error: 'Direct URL queries are disabled on the gateway for SSRF protection' }, rlHeaders);
           return;
         }
         // Never allow reading server-local browser history or ~/.wind/recent.jsonl over HTTP
@@ -182,28 +312,45 @@ export function createGatewayServer() {
           : SAFE_GATEWAY_SOURCES;
 
         if (reqSources.length === 0) {
-          sendJson(req, res, 400, { error: 'The `local` provider cannot be queried over the HTTP gateway' });
+          sendJson(req, res, 400, { error: 'The `local` provider cannot be queried over the HTTP gateway' }, rlHeaders);
           return;
         }
 
-        const bundle = await runSweep(q, {
+        const since = url.searchParams.get('since') || '';
+        const limit = Math.min(Number(url.searchParams.get('limit')) || 8, 15);
+        const cacheKey = `sweep:${q.toLowerCase()}|${reqSources.sort().join(',')}|${since}|${limit}`;
+        const cached = cache.get(cacheKey);
+        if (cached) {
+          sendJson(req, res, 200, cached, { ...rlHeaders, 'X-Wind-Cache': 'hit' });
+          return;
+        }
+
+        const bundle = await sweepImpl(q, {
           sources: reqSources.join(','),
-          since: url.searchParams.get('since') || undefined,
-          limit: Math.min(Number(url.searchParams.get('limit')) || 8, 15),
+          since: since || undefined,
+          limit,
           localOnly: true, // prevent gateway recursion
         });
-        sendJson(req, res, 200, bundle);
+        cache.set(cacheKey, bundle);
+        sendJson(req, res, 200, bundle, { ...rlHeaders, 'X-Wind-Cache': 'miss' });
         return;
       }
 
       if (req.method === 'GET' && url.pathname === '/api/whois') {
         const target = (url.searchParams.get('target') || '').trim();
         if (!target) {
-          sendJson(req, res, 400, { error: 'Missing query parameter: target' });
+          sendJson(req, res, 400, { error: 'Missing query parameter: target' }, rlHeaders);
           return;
         }
-        const data = await runWhois(target);
-        sendJson(req, res, 200, data);
+        const cacheKey = `whois:${target.toLowerCase()}`;
+        const cached = cache.get(cacheKey);
+        if (cached) {
+          sendJson(req, res, 200, cached, { ...rlHeaders, 'X-Wind-Cache': 'hit' });
+          return;
+        }
+        const data = await whoisImpl(target);
+        cache.set(cacheKey, data);
+        sendJson(req, res, 200, data, { ...rlHeaders, 'X-Wind-Cache': 'miss' });
         return;
       }
 
