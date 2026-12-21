@@ -1,0 +1,20 @@
+{
+  "name": "wind",
+  "version": "1.2.0",
+  "description": "Give your AI the same live internet speed as you. Federated live-intel sweep across HackerNews, GitHub, ArXiv, Semantic Scholar, Bing/Baidu/Zhihu, Reddit, optional X & Xiaohongshu, local Chrome recent history & chat exports — compiling Dual Payloads: ultra-dense AI Context Packs (.wind.md) and interactive Dream-vs-Reality Hammer Dossiers (dossier.html).",
+  "author": { "name": "Wind.ai / Spearmint AI" },
+  "homepage": "https://github.com/Spearmintai/wind.ai",
+  "repository": "https://github.com/Spearmintai/wind.ai",
+  "license": "Apache-2.0",
+  "keywords": [
+    "wind",
+    "live-search",
+    "fact-check",
+    "palette",
+    "dossier",
+    "context-pack",
+    "whois",
+    "social-intel",
+    "agent-skills"
+  ]
+}

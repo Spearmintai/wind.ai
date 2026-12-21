@@ -1,0 +1,110 @@
+{
+  "schema": "wind.dossier.v1",
+  "slug": "deepseek-r1-6m-cost-check",
+  "title": "DeepSeek-R1: The \"$6M Frontier Model\" vs. Its Own Paper's Fine Print",
+  "subtitle": "Wind Live Audit · arXiv:2501.12948 + arXiv:2412.19437 + GitHub deepseek-ai/DeepSeek-R1 + HackerNews Pushback",
+  "category": "HYPE VS. RECEIPTS · 成本与技术实锤",
+  "generated_at": "2026-12-19T12:00:00.000Z",
+  "verdict_badge": "MISLEADING FRAMING · 论文自己拆穿了热搜标题",
+  "verdict_tone": "hype",
+  "confidence": "HIGH",
+  "tldr_dream": "Viral headlines and market panic framed DeepSeek-R1 as a frontier reasoning model trained from scratch for ~$6M on 2,048 H800 GPUs using pure reinforcement learning, supposedly proving frontier AI capex was obsolete overnight.",
+  "tldr_reality": "DeepSeek's own technical reports (V3 arXiv:2412.19437 & R1 arXiv:2501.12948) explicitly disprove the simplified viral headline: the $5.576M figure is ONLY the final pre-training GPU-hour rental estimate for DeepSeek-V3 (at $2/GPU-hr), explicitly excluding prior R&D, architecture ablations, data pipelines, and cluster capex — and DeepSeek-R1 itself uses cold-start SFT + multi-stage RL (only R1-Zero was pure RL).",
+  "roast_verdict": "DeepSeek didn't train a frontier model for $6 million; it billed $5.576M for the final lap and wrote 'prior R&D, ablations, and hardware not included' right inside the paper — nobody got lied to by DeepSeek, they just stopped reading after the tweet.",
+  "stats": [
+    { "label": "QUOTED FINAL RUN", "value": "$5.576M", "delta": "2.788M H800 GPU-hrs @ $2/hr (V3 base)" },
+    { "label": "EXCLUDED COSTS", "value": "Not disclosed", "delta": "Prior runs, ablations, data & cluster capex" },
+    { "label": "R1 TRAINING RECIPE", "value": "SFT + RL", "delta": "Only R1-Zero was pure RL" },
+    { "label": "MARKET SHOCK", "value": "~$600B", "delta": "Single-day NVDA market-cap swing (Jan 27, 2025)" }
+  ],
+  "palette": [
+    {
+      "aspect": "The \"$6M Total Training Cost\" Headline",
+      "tag": "MISLEADING",
+      "dream": "\"DeepSeek built and trained R1 from scratch for under $6 million, destroying Big Tech's billion-dollar AI budgets.\"",
+      "dream_ref": "Viral X Threads & Financial Headlines (Jan 2025)",
+      "reality": "Table 1 of DeepSeek-V3 (arXiv:2412.19437) states $5.576M covers ONLY the official final training run of V3 (excluding prior research, architecture/algorithm/data ablations, and cluster acquisition). R1's additional RL compute cost was never itemized in that $5.576M figure.",
+      "reality_ref": "arXiv:2412.19437 §2.2 & Table 1"
+    },
+    {
+      "aspect": "\"Pure Reinforcement Learning\" Narrative",
+      "tag": "OVERCLAIM",
+      "dream": "\"DeepSeek-R1 achieved o1-level reasoning via pure RL with zero supervised fine-tuning.\"",
+      "dream_ref": "Secondary Summaries",
+      "reality": "arXiv:2501.12948 separates R1-Zero (pure RL, suffered readability & language-mixing issues) from flagship DeepSeek-R1, which explicitly introduces thousands of cold-start SFT examples plus two RL stages and two SFT stages.",
+      "reality_ref": "arXiv:2501.12948 §2.2–§2.3"
+    },
+    {
+      "aspect": "Open-Weight Engineering Efficiency",
+      "tag": "VERIFIED",
+      "dream": "DeepSeek shipped MIT-licensed frontier reasoning weights with genuine architectural efficiency (MLA, FP8 training, Multi-Token Prediction).",
+      "dream_ref": "github.com/deepseek-ai/DeepSeek-R1",
+      "reality": "Verified real: MIT license on GitHub, full 671B MoE weights + 6 distilled models on Hugging Face, and reproducible FP8/MLA optimizations confirmed by independent infra teams on HN and GitHub.",
+      "reality_ref": "github.com/deepseek-ai/DeepSeek-R1 (MIT)"
+    }
+  ],
+  "timeline": [
+    {
+      "time": "2024-12-26",
+      "actor": "DeepSeek AI",
+      "source": "ArXiv / GitHub",
+      "event": "Publishes DeepSeek-V3 (arXiv:2412.19437) with the $5.576M final-run GPU-hour table and explicit footnote excluding prior R&D and ablations.",
+      "note": "Origin of the '$6M' number — actually V3, not R1."
+    },
+    {
+      "time": "2025-01-20",
+      "actor": "DeepSeek AI",
+      "source": "ArXiv / GitHub",
+      "event": "Releases DeepSeek-R1 (arXiv:2501.12948) + MIT weights on GitHub; documents R1-Zero (pure RL) vs. R1 (cold-start SFT + multi-stage RL).",
+      "note": "Genuine open-weight milestone."
+    },
+    {
+      "time": "2025-01-27",
+      "actor": "Markets & Social Media",
+      "source": "HN / X / News",
+      "event": "Headline conflates V3's $5.576M final-run estimate with R1's total all-in R&D cost; Nvidia drops ~$600B in a single session.",
+      "note": "Peak Dream-vs-Reality divergence."
+    },
+    {
+      "time": "2025-01-28~31",
+      "actor": "Infra Researchers & SemiAnalysis",
+      "source": "HN / Reports",
+      "event": "Independent engineers & analysts cite the paper's own footnote and estimate total hardware/R&D capex orders of magnitude higher than $6M, while confirming genuine algorithmic efficiency gains.",
+      "note": "Nuance caught immediately by primary-source readers."
+    }
+  ],
+  "whois": [
+    {
+      "name": "DeepSeek AI (deepseek-ai)",
+      "role": "AI Research Lab (backed by High-Flyer Quant)",
+      "handle": "github.com/deepseek-ai",
+      "summary": "Hangzhou-based AI research lab spun out of quantitative hedge fund High-Flyer; shipped MIT-licensed DeepSeek-V3 and DeepSeek-R1 with transparent technical reports.",
+      "signals": ["MIT License", "671B MoE (37B active)", "arXiv:2412.19437 & 2501.12948"]
+    }
+  ],
+  "receipts": [
+    {
+      "source": "arxiv",
+      "title": "DeepSeek-V3 Technical Report (arXiv:2412.19437)",
+      "url": "https://arxiv.org/abs/2412.19437",
+      "quote": "Note that the aforementioned costs include only the official training of DeepSeek-V3, excluding the costs associated with prior research and ablation experiments on architectures, algorithms, or data."
+    },
+    {
+      "source": "arxiv",
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL (arXiv:2501.12948)",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "quote": "To prevent the early unstable cold start phase of RL training from the base model, for DeepSeek-R1 we construct and collect a small amount of long CoT data to fine-tune the model as the initial RL actor."
+    },
+    {
+      "source": "github",
+      "title": "deepseek-ai/DeepSeek-R1 Official Repository",
+      "url": "https://github.com/deepseek-ai/DeepSeek-R1",
+      "quote": "MIT-licensed model weights and distilled checkpoints."
+    }
+  ],
+  "open_unknowns": [
+    "DeepSeek has not publicly audited or disclosed exact total R&D spend, ablation GPU-hours, or full cluster ownership/depreciation costs.",
+    "Additional compute spent specifically on R1's RL post-training stages beyond V3's $5.576M base run is not itemized in arXiv:2501.12948."
+  ],
+  "sources_used": ["arxiv", "github", "hn"]
+}

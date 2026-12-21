@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Wind.ai Code Palette — PearAI vs Continue.dev and DeepSeek $6M Cost Check">
+  <rect width="1200" height="420" rx="18" fill="#090a0f" />
+  <rect x="1" y="1" width="1198" height="418" rx="17" fill="none" stroke="rgba(255,255,255,0.10)" />
+
+  <!-- Card 1: PearAI vs Continue -->
+  <g transform="translate(36, 32)">
+    <rect width="548" height="356" rx="16" fill="#121520" stroke="rgba(255,59,92,0.45)" stroke-width="1.5" />
+    <text x="24" y="36" fill="#ff3b5c" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">CODE PALETTE · 开源鉴抄调色盘</text>
+    <text x="24" y="72" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="24" font-weight="800">PearAI vs. Continue.dev</text>
+    <rect x="24" y="92" width="500" height="84" rx="10" fill="rgba(167,139,250,0.12)" />
+    <text x="38" y="116" fill="#c4b5fd" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">✨ DREAM</text>
+    <text x="38" y="142" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="14">YC-backed "open-source AI code editor" built to rival Cursor</text>
+    <text x="38" y="162" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="14">with a custom restrictive license on the submodule.</text>
+    <rect x="24" y="188" width="500" height="96" rx="10" fill="rgba(255,59,92,0.12)" />
+    <text x="38" y="212" fill="#ff6b81" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">🔨 REALITY RECEIPTS</text>
+    <text x="38" y="238" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="14">Direct fork of continuedev/continue (Apache-2.0) with license</text>
+    <text x="38" y="258" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="14">swapped out; HN backlash forced apology &amp; Apache-2.0 revert.</text>
+    <text x="24" y="324" fill="#f5c542" font-family="ui-monospace, Menlo, monospace" font-size="12">⚡ "git log always outlives the launch tweet."</text>
+  </g>
+
+  <!-- Card 2: DeepSeek $6M Cost Check -->
+  <g transform="translate(616, 32)">
+    <rect width="548" height="356" rx="16" fill="#121520" stroke="rgba(255,138,43,0.45)" stroke-width="1.5" />
+    <text x="24" y="36" fill="#ff8a2b" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">HYPE VS. RECEIPTS · 成本实锤</text>
+    <text x="24" y="72" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="24" font-weight="800">DeepSeek-R1: The "$6M" Myth</text>
+    <rect x="24" y="92" width="500" height="84" rx="10" fill="rgba(167,139,250,0.12)" />
+    <text x="38" y="116" fill="#c4b5fd" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">✨ DREAM</text>
+    <text x="38" y="142" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="14">Trained frontier R1 from scratch for $6M using pure RL,</text>
+    <text x="38" y="162" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="14">wiping ~$600B off Nvidia in a single trading day.</text>
+    <rect x="24" y="188" width="500" height="96" rx="10" fill="rgba(255,138,43,0.12)" />
+    <text x="38" y="212" fill="#ff8a2b" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">🔨 REALITY RECEIPTS</text>
+    <text x="38" y="238" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="14">arXiv:2412.19437 Table 1: $5.576M is V3 final run ONLY</text>
+    <text x="38" y="258" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="14">(excludes R&amp;D, ablations, cluster); R1 uses SFT + RL.</text>
+    <text x="24" y="324" fill="#f5c542" font-family="ui-monospace, Menlo, monospace" font-size="12">⚡ "Nobody got lied to — they just stopped reading after the tweet."</text>
+  </g>
+</svg>

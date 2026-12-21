@@ -1,0 +1,4 @@
+node_modules/
+.wind/
+*.tmp
+.DS_Store

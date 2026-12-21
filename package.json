@@ -1,0 +1,59 @@
+{
+  "name": "wind-ai",
+  "version": "1.2.0",
+  "description": "Your agent is 6 months behind reality. Give it your live internet speed — federated live sweep, hot controversy radar, deep code palette, stdio MCP server, and Dual-Payload compiler (.wind.md + Dream-vs-Reality Dossier with PNG share cards).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "homepage": "https://spearmintai.github.io/wind.ai/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Spearmintai/wind.ai.git"
+  },
+  "bin": {
+    "wind": "./bin/wind.mjs",
+    "wind-ai": "./bin/wind.mjs"
+  },
+  "files": [
+    "assets/",
+    "bin/",
+    "commands/",
+    "src/",
+    "skills/",
+    "extension/",
+    "gateway/",
+    "examples/",
+    ".claude-plugin/",
+    "AGENTS.md",
+    "GEMINI.md",
+    "gemini-extension.json",
+    "README.md",
+    "README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "dependencies": {},
+  "scripts": {
+    "test": "node --test test/wind.test.mjs",
+    "wind": "node ./bin/wind.mjs",
+    "mcp": "node ./bin/wind.mjs mcp",
+    "hot": "node ./bin/wind.mjs hot --pretty",
+    "gateway": "node ./gateway/server.mjs",
+    "examples": "node ./bin/wind.mjs compile examples/junhan-sun-jepa-live-check.json --strict --out-dir examples/compiled && node ./bin/wind.mjs compile examples/deepseek-r1-6m-cost-check.json --strict --out-dir examples/compiled && node ./bin/wind.mjs compile examples/pearai-vs-continue-palette.json --strict --out-dir examples/compiled"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "ai",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "live-search",
+    "fact-check",
+    "dossier",
+    "context-pack",
+    "exa-alternative"
+  ]
+}

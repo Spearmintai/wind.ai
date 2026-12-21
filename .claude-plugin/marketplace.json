@@ -1,0 +1,20 @@
+{
+  "name": "wind-skills",
+  "owner": {
+    "name": "Spearmint AI",
+    "url": "https://github.com/Spearmintai"
+  },
+  "metadata": {
+    "description": "Agent Skills for Wind.ai — give Claude Code, Codex, Cursor, and Gemini CLI your exact live internet speed with federated social/code/academic sweeps and Dual-Payload compilation.",
+    "version": "1.2.0"
+  },
+  "plugins": [
+    {
+      "name": "wind",
+      "source": "./",
+      "description": "Live investigative sweep, Dream-vs-Reality Palette diffing, Whois identity probes, Chrome recent-history bridge, and Dual-Payload compiler (.wind.md Context Pack + interactive dossier.html).",
+      "category": "search",
+      "keywords": ["wind", "live-intel", "fact-check", "palette", "dossier", "whois", "context-pack"]
+    }
+  ]
+}

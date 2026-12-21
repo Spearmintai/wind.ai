@@ -1,0 +1,4 @@
+description = "Live-intel sweep, Dream-vs-Reality Palette, Whois probe, and Dual-Payload compiler"
+prompt = """
+Read skills/wind/SKILL.md and execute the 2-hop Wind investigative workflow for: {{args}}
+"""

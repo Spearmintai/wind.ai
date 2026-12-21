@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Wind.ai — Passive Surf Memory Bridge",
+  "version": "0.1.0",
+  "description": "Passively snapshots the X, Xiaohongshu, Zhihu, GitHub, and ArXiv pages you actually read into ~/.wind/recent.jsonl via localhost — zero scraping, zero logins, zero CAPTCHAs.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "http://127.0.0.1:8787/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://www.xiaohongshu.com/*",
+        "https://www.zhihu.com/*",
+        "https://news.ycombinator.com/*",
+        "https://github.com/*",
+        "https://arxiv.org/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

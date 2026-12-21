@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="reality" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';" />
+<title>WIND DOSSIER · 「彻底解决 JEPA」1200 万浏览 vs. 代码未开源与独立复现拆解</title>
+<style>
+  :root {
+    --bg: #090a0f;
+    --bg-elev: #11131c;
+    --bg-card: #151824;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #eef1f7;
+    --muted: #939bb0;
+    --accent: #ff8a2b;
+    --accent-bg: rgba(255,138,43,0.14);
+    --accent-border: rgba(255,138,43,0.45);
+    --dream: #a78bfa;
+    --dream-bg: rgba(167, 139, 250, 0.13);
+    --reality: #38bdf8;
+    --reality-bg: rgba(56, 189, 248, 0.10);
+    --gold: #f5c542;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  html[data-theme="light"] {
+    --bg: #f6f7fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: rgba(15, 23, 42, 0.10);
+    --text: #0f172a;
+    --muted: #475569;
+    --dream-bg: rgba(124, 58, 237, 0.07);
+    --reality-bg: rgba(2, 132, 199, 0.07);
+  }
+  html[data-lang="zh"] .l-en { display: none; }
+  html[data-lang="en"] .l-zh { display: none; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand strong { color: var(--text); font-weight: 700; }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .mode-btn.active[data-set-mode="dream"] { background: var(--dream); color: #0b0714; }
+  .mode-btn.active[data-set-mode="reality"] { background: var(--accent); color: #0b0a0d; }
+  .mode-btn.active[data-set-mode="split"] { background: var(--text); color: var(--bg); }
+  .action-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .action-btn:hover { border-color: var(--accent); }
+  .action-btn.primary {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .kbd-hint {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+  }
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+  }
+  .hero {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 30px;
+    background: radial-gradient(120% 100% at 100% 0%, var(--accent-bg), transparent 55%), var(--bg-elev);
+    margin-bottom: 24px;
+    transition: background 0.3s ease;
+  }
+  html[data-mode="dream"] .hero {
+    background: radial-gradient(120% 100% at 0% 0%, rgba(167,139,250,0.22), transparent 60%), var(--bg-elev);
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .cat-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .subtitle { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+  .lens-box {
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  html[data-mode="dream"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="dream"] .lens-reality { display: none; }
+  html[data-mode="reality"] .lens-dream { display: none; }
+  html[data-mode="reality"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  html[data-mode="split"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="split"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  .lens-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-card {
+    border-left: 4px solid var(--gold);
+    background: linear-gradient(90deg, rgba(245,197,66,0.12), transparent 72%);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 14px;
+  }
+  html[data-mode="dream"] .roast-card { opacity: 0.3; filter: blur(3px); }
+  .roast-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-text { font-size: 16px; font-weight: 600; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 20px 0 34px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-value { font-size: 24px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+  .stat-delta { font-size: 12px; color: var(--accent); margin-top: 4px; font-family: var(--mono); }
+  section { margin-bottom: 38px; }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .sec-title h2 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+  .sec-title span { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .palette-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .palette-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .palette-aspect { font-weight: 700; font-size: 14px; }
+  .palette-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .palette-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .palette-grid { grid-template-columns: 1fr; } }
+  .palette-col { padding: 15px 18px; transition: opacity 0.2s ease, filter 0.2s ease; }
+  .dream-col { background: var(--dream-bg); border-right: 1px solid var(--border); }
+  .reality-col { background: var(--reality-bg); }
+  html[data-mode="dream"] .reality-col { opacity: 0.22; filter: blur(1.5px); }
+  html[data-mode="reality"] .dream-col { opacity: 0.6; }
+  .col-eyebrow { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+  .col-body { font-size: 14px; }
+  .col-ref { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .timeline { position: relative; padding-left: 16px; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 115px 18px 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .tl-item { grid-template-columns: 1fr; } .tl-dot { display: none; } }
+  .tl-time { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 12px; text-align: right; }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin: 16px auto 0;
+    box-shadow: 0 0 0 4px var(--accent-bg);
+  }
+  .tl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+  .tl-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+  .tl-actor { font-weight: 700; font-size: 13px; }
+  .tl-src { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-event { font-size: 14px; }
+  .tl-note { font-size: 12px; color: var(--gold); margin-top: 6px; }
+  .whois-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .whois-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .whois-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; margin-bottom: 8px; }
+  .whois-name { font-weight: 800; font-size: 16px; }
+  .whois-role { font-size: 12px; color: var(--muted); }
+  .whois-handle { font-family: var(--mono); font-size: 11px; color: var(--reality); }
+  .whois-summary { font-size: 13px; margin-bottom: 10px; }
+  .whois-signals { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sig-chip { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+  .receipt-item { display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+  .receipt-src { font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); flex-shrink: 0; }
+  .receipt-link { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .receipt-link:hover { color: var(--accent); text-decoration: underline; }
+  .receipt-quote { font-size: 13px; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .unknowns { padding-left: 20px; color: var(--muted); font-size: 14px; }
+  footer {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; }
+  @media print {
+    .topbar, .toast { display: none !important; }
+    body { background: #fff !important; color: #111 !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <strong>WIND.AI</strong>
+        <span>// junhan-sun-jepa-live-check</span>
+        <span class="kbd-hint" title="Press D to flip Dream vs. Reality">D</span>
+      </div>
+      <div class="controls">
+        <div class="mode-switch" role="group" aria-label="Reality lens toggle">
+          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">梦境</span><span class="l-en">Dream</span></button>
+          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">现实</span><span class="l-en">Reality</span></button>
+          <button class="mode-btn" data-set-mode="split"><span class="l-zh">对照</span><span class="l-en">Split</span></button>
+        </div>
+        <button class="action-btn primary" id="png-x-btn" title="1200×630 Landscape Share Card for X & GitHub"><span class="l-zh">存横图 PNG</span><span class="l-en">PNG 1200×630</span></button>
+        <button class="action-btn primary" id="png-poster-btn" title="900×1400 Vertical Long Poster for WeChat & Xiaohongshu"><span class="l-zh">存长图海报</span><span class="l-en">Poster PNG</span></button>
+        <button class="action-btn" id="copy-social-btn"><span class="l-zh">复制发群/X</span><span class="l-en">Copy for X</span></button>
+        <button class="action-btn" id="copy-pack-btn"><span class="l-zh">复制 AI 包</span><span class="l-en">Copy .wind.md</span></button>
+        <button class="action-btn" id="lang-btn">EN/中</button>
+        <button class="action-btn" id="theme-btn">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-eyebrow">
+        <span class="badge">REAL WORK, OVERHYPED CLAIM · 有真货但营销严重透支</span>
+        <span class="cat-pill">ACADEMIC CHECK · 实时学术鉴瓜</span>
+        <span class="cat-pill">CONFIDENCE: HIGH</span>
+        <span class="cat-pill">2026-12-19 11:30 UTC</span>
+      </div>
+      <h1>「彻底解决 JEPA」1200 万浏览 vs. 代码未开源与独立复现拆解</h1>
+      <p class="subtitle">Wind Live Check · 2026-12-19 · GitHub (.patch + Issues) + ArXiv + HN + Independent Replication</p>
+
+      <div class="lens-box lens-dream">
+        <div class="lens-label"><span class="l-zh">✨ 梦境模式 — 他们希望你相信的</span><span class="l-en">✨ DREAM MODE — WHAT THEY CLAIMED</span></div>
+        <div>浙大计算机直博生孙俊涵（@DavidSunok47）于 12 月 13 日发推宣称「I&#39;ve completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it」，并称「LLMs really are the wrong path」，推文接近 1200 万浏览；微信群与二手媒体疯传 18M 纯视觉小模型 10-20 条仿真示范即可零样本真机迁移、双臂交接与语音调速，且获 LeCun 亲自认可。</div>
+      </div>
+
+      <div class="lens-box lens-reality">
+        <div class="lens-label"><span class="l-zh">🔨 现实模式 — 一手实锤证明的</span><span class="l-en">🔨 REALITY MODE — WHAT THE RECEIPTS SHOW</span></div>
+        <div>截至 12 月 19 日，12 月 13 日预告的新论文、代码与模型权重全部尚未发布；LeCun 在回复 👀 后明确降温称「JEPA 四年已有 4400 篇论文，We&#39;ll see the results」。但孙俊涵并非纯民科：其此前公开的 INTACT (arXiv:2607.26056) 与 SADL (arXiv:2611.21596) 确有扎实工程价值（推理仅 9.5ms、弱基线防坍塌有效），但独立复现（Spirtxiaoqi7/Sun-JEPA-Reappear）与官方仓库最新 Issue #16 显示：强基线上 SADL 无额外增益、未见过商品真机成功率 50%（低于 π0.5 的 80%），且干净训练路径存在复现缺口。</div>
+      </div>
+
+      
+      <div class="roast-card">
+        <div class="roast-label"><span class="l-zh">⚡ WIND 毒舌判词 // EVIDENCE-LOCKED ROAST</span><span class="l-en">⚡ WIND SAVAGE VERDICT // EVIDENCE-LOCKED</span></div>
+        <div class="roast-text">手握两篇正经的 18M 机器人 JEPA 预印本，却用「彻底解决 JEPA + LLM 是错路」的 1200 万浏览大字报提前透支了六天——截至 12 月 19 日，新代码一行没放，LeCun 亲自端水降温，倒是把「解决了 JEPA」和「解决了具身智能」混为一谈的二手自媒体先高潮完了。</div>
+      </div>
+      
+    </div>
+
+    <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">X POST REACH</div>
+      <div class="stat-value">~12M views</div>
+      <div class="stat-delta">Dec 13 announcement</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">DEC 13 CODE / WEIGHTS</div>
+      <div class="stat-value">0 released</div>
+      <div class="stat-delta">As of Dec 19, 2026</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">INTACT INFERENCE</div>
+      <div class="stat-value">9.5 ms</div>
+      <div class="stat-delta">vs. 68.6 ms for π0.5 (real speed edge)</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">UNSEEN OBJECTS REAL</div>
+      <div class="stat-value">50% (20/40)</div>
+      <div class="stat-delta">vs. 80% (32/40) for π0.5 in InSpatio report</div>
+    </div>
+  </div>
+
+    
+    <section id="palette">
+      <div class="sec-title">
+        <h2><span class="l-zh">调色盘 · 宣称 vs. 实锤</span><span class="l-en">Palette · Claim vs. Reality</span></h2>
+        <span>4 aligned contradictions</span>
+      </div>
+      
+    <div class="palette-row" data-idx="0">
+      <div class="palette-head">
+        <span class="palette-aspect">核心宣称 (12/13 爆火推文)</span>
+        <span class="palette-tag">OVERCLAIM</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">梦境 · 宣称</span><span class="l-en">DREAM · CLAIMED</span></div>
+          <div class="col-body">「I&#39;ve completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it.」「LLMs really are the wrong path.」</div>
+          <div class="col-ref">@DavidSunok47 on X (2026-12-13)</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">现实 · 实锤</span><span class="l-en">REALITY · RECEIPTS</span></div>
+          <div class="col-body">截至 12 月 19 日，与该条多模态预告对应的新论文、代码、权重与公开 Demo 均未上线；GitHub 上出现的 open_solved_jepa 等仓库均为第三方基于旧作的社区猜测复现。</div>
+          <div class="col-ref">GitHub DavidSunok + Sun-JEPA-Reappear (2026-12-17~19)</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="1">
+      <div class="palette-head">
+        <span class="palette-aspect">Yann LeCun 态度</span>
+        <span class="palette-tag">OVERCLAIM</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">梦境 · 宣称</span><span class="l-en">DREAM · CLAIMED</span></div>
+          <div class="col-body">二手传播口径渲染「图灵奖得主 LeCun 亲自点赞背书，JEPA 圣杯已被彻底打通」。</div>
+          <div class="col-ref">Viral Screenshots / Media</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">现实 · 实锤</span><span class="l-en">REALITY · RECEIPTS</span></div>
+          <div class="col-body">LeCun 先回了一个 👀，随后在追问中明确降温：JEPA 四年已有约 4,400 篇论文，「He contributes to them. We&#39;ll see the results」，并强调学术想法变成技术革命需要数年。</div>
+          <div class="col-ref">X Thread &amp; Search Receipts (2026-12-14~19)</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="2">
+      <div class="palette-head">
+        <span class="palette-aspect">SADL 防坍塌增益 (arXiv:2611.21596)</span>
+        <span class="palette-tag">MIXED / CONTEXT</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">梦境 · 宣称</span><span class="l-en">DREAM · CLAIMED</span></div>
+          <div class="col-body">彻底解决 JEPA 表征坍塌，单 epoch 内将坍塌率从 50% 降到 0%。</div>
+          <div class="col-ref">SADL Preprint (2026-11-16)</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">现实 · 实锤</span><span class="l-en">REALITY · RECEIPTS</span></div>
+          <div class="col-body">独立复现仓库 Sun-JEPA-Reappear 证实：在弱训练配置两室仿真中，加 SADL 成功率从 3/300 飙升至 227/300；但换到数据更足的强配置时，不加 SADL 已达 296/300，加上后为 292/300（无额外提升）。</div>
+          <div class="col-ref">github.com/Spirtxiaoqi7/Sun-JEPA-Reappear</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="3">
+      <div class="palette-head">
+        <span class="palette-aspect">真机八成成功率 &amp; 复现性</span>
+        <span class="palette-tag">BENCHMARK GAP</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">梦境 · 宣称</span><span class="l-en">DREAM · CLAIMED</span></div>
+          <div class="col-body">网传 18M 小模型仅靠 10-20 条仿真示范即可零样本真机 80% 成功率，全面吊打 VLA。</div>
+          <div class="col-ref">WeChat Group Rumors</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">现实 · 实锤</span><span class="l-en">REALITY · RECEIPTS</span></div>
+          <div class="col-body">影溯原始报告（arXiv:2612.21930v1）显示：80%（71/88）是「见过同款商品」成绩；未见过商品为 50%（20/40），低于同场 π0.5 的 80%（32/40），但 INTACT 胜在 9.5ms 极速推理。此外 zju3dv/INTACT-JEPA#16（12/19）指出干净训练路径尚未复现标题 Direct 成功率。</div>
+          <div class="col-ref">arXiv:2612.21930v1 &amp; zju3dv/INTACT-JEPA#16</div>
+        </div>
+      </div>
+    </div>
+  
+    </section>
+    
+
+    
+    <section id="timeline">
+      <div class="sec-title">
+        <h2><span class="l-zh">编年史 · 发酵时间线</span><span class="l-en">Timeline · Escalation</span></h2>
+        <span>5 key beats</span>
+      </div>
+      <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">2026-07 / 08</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Junhan Sun (zju3dv)</span>
+          <span class="tl-src">ArXiv / GitHub</span>
+        </div>
+        <div class="tl-event">发布 INTACT (arXiv:2607.26056) 并开源 zju3dv/INTACT-JEPA，去掉在线轨迹搜索，将规划延迟从 1.48s 压至毫秒级。</div>
+        <div class="tl-note">扎实的前期工作底座。</div>
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2026-11-16</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Junhan Sun et al.</span>
+          <span class="tl-src">ArXiv</span>
+        </div>
+        <div class="tl-event">发布 SADL 预印本 (arXiv:2611.21596)，在编码器端加入 Supply Regularizer 抑制 JEPA 表征坍塌，LeCun 曾简短回复 &quot;Nice&quot;。</div>
+        <div class="tl-note">未同行评审预印本，12 月 17 日更新 v2。</div>
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2026-12-13</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">@DavidSunok47</span>
+          <span class="tl-src">X</span>
+        </div>
+        <div class="tl-event">发布「I&#39;ve completely solved JEPA...」及「LLMs really are the wrong path」推文，迅速破千万浏览，引爆国内外 AI 圈与创投圈。</div>
+        <div class="tl-note">情绪与传播全面跑在代码前面。</div>
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2026-12-14~15</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Yann LeCun / HN</span>
+          <span class="tl-src">X / HN</span>
+        </div>
+        <div class="tl-event">LeCun 呼吁冷静「We&#39;ll see the results」；HN 讨论区质疑「all very trust-me-bro until weights drop」。</div>
+        <div class="tl-note">海外技术社区迅速转入等实锤状态。</div>
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2026-12-17~19</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Independent Replicators</span>
+          <span class="tl-src">GitHub</span>
+        </div>
+        <div class="tl-event">Spirtxiaoqi7/Sun-JEPA-Reappear 发布独立仿真复测数据；12 月 19 日 zju3dv/INTACT-JEPA#16 提出干净训练路径复现问题；12/13 预告的新权重仍未发布。</div>
+        <div class="tl-note">Wind 实时抓回的一手 GitHub 实锤。</div>
+      </div>
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="whois">
+      <div class="sec-title">
+        <h2><span class="l-zh">实体档案 · 公开履历</span><span class="l-en">Whois · Public Track Record</span></h2>
+        <span>1 entities</span>
+      </div>
+      <div class="whois-grid">
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">Junhan Sun (孙俊涵)</div>
+          <div class="whois-role">Ph.D. Student, Zhejiang University (CAD&amp;CG)</div>
+        </div>
+        <span class="whois-handle">@DavidSunok47 / github.com/DavidSunok</span>
+      </div>
+      <div class="whois-summary">浙大计算机系一年级直博生，师从章国锋教授，与清华 AIR 赵昊团队合作。方向聚焦 World Models、JEPA 与具身智能，GitHub 1,003 followers，已公开 CLEAR-LeWM、INTACT、SADL 等项目。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">GitHub: 11 repos / 1003 followers</span><span class="sig-chip">Lab: ZJU State Key Lab of CAD&amp;CG</span><span class="sig-chip">Repos: zju3dv/INTACT-JEPA, zju3dv/SADL, DavidSunok/CLEAR-LeWM</span>
+        </div>
+      
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="receipts">
+      <div class="sec-title">
+        <h2><span class="l-zh">一手实锤 · 原始信源</span><span class="l-en">Receipts · Primary Anchors</span></h2>
+        <span>4 anchored sources</span>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        
+    <div class="receipt-item">
+      <span class="receipt-src">github</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear" target="_blank" rel="noopener noreferrer">Spirtxiaoqi7/Sun-JEPA-Reappear — Independent INTACT &amp; SADL Replication</a>
+        <div class="receipt-quote">“至于 12 月 13 日他说的那套，手里没有能和那条预告对应起来的权重，我也就没办法说已经复现成功了。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">github</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://github.com/zju3dv/INTACT-JEPA/issues/16" target="_blank" rel="noopener noreferrer">zju3dv/INTACT-JEPA Issue #16 — Clean INTACT training path reproducibility</a>
+        <div class="receipt-quote">“The repository does not provide a self-contained path to reproduce its headline Direct results.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">hn</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://news.ycombinator.com/item?id=50897552" target="_blank" rel="noopener noreferrer">HN Discussion: Has Junhan Sun cracked JEPA?</a>
+        <div class="receipt-quote">“A PhD student at Zhejiang University named Junhan Sun claims he&#39;s completely solved JEPA and plans to open source it. Is there any real evidence backing this up?”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">github</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://github.com/DavidSunok/DavidSunok" target="_blank" rel="noopener noreferrer">DavidSunok Profile &amp; .patch Commit Metadata</a>
+        <div class="receipt-quote">“Ph.D. student at Zhejiang University. Selected work: INTACT, SADL, CLEAR-LeWM.”</div>
+      </div>
+    </div>
+  
+      </div>
+    </section>
+    
+
+    
+    <section id="unknowns">
+      <div class="sec-title">
+        <h2><span class="l-zh">未证实边界 · Open Unknowns</span><span class="l-en">Open Unknowns · Epistemic Boundary</span></h2>
+        <span>verify everything yourself</span>
+      </div>
+      <ul class="unknowns"><li>12 月 13 日预告的多模态新模型具体架构、代码与权重尚未公开，无法做最终代码级验证。</li><li>网传双臂交接（@HaoZhang623）与语音调速演示是否对应 12 月 13 日宣称的同一套模型，目前无公开权重可核对。</li><li>本次本地 Sweep 未配置 SOCIALDATA_API_KEY / TIKHUB_API_KEY，X 原帖评论区与小红书同门讨论未做直连抓取。</li></ul>
+    </section>
+    
+
+    <footer>
+      <div>Compiled by <strong>Wind.ai</strong> · Your agent is 6 months behind reality. Give it your live internet speed.</div>
+      <div><code>npx skills add Spearmintai/wind.ai -g</code></div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Done</div>
+
+<script type="application/json" id="wind-data">{"dossier":{"schema":"wind.dossier.v1","slug":"junhan-sun-jepa-live-check","title":"「彻底解决 JEPA」1200 万浏览 vs. 代码未开源与独立复现拆解","subtitle":"Wind Live Check · 2026-12-19 · GitHub (.patch + Issues) + ArXiv + HN + Independent Replication","category":"ACADEMIC CHECK · 实时学术鉴瓜","generated_at":"2026-12-19T11:30:00.000Z","verdict_badge":"REAL WORK, OVERHYPED CLAIM · 有真货但营销严重透支","verdict_tone":"hype","confidence":"HIGH","roast_verdict":"手握两篇正经的 18M 机器人 JEPA 预印本，却用「彻底解决 JEPA + LLM 是错路」的 1200 万浏览大字报提前透支了六天——截至 12 月 19 日，新代码一行没放，LeCun 亲自端水降温，倒是把「解决了 JEPA」和「解决了具身智能」混为一谈的二手自媒体先高潮完了。","tldr_dream":"浙大计算机直博生孙俊涵（@DavidSunok47）于 12 月 13 日发推宣称「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it」，并称「LLMs really are the wrong path」，推文接近 1200 万浏览；微信群与二手媒体疯传 18M 纯视觉小模型 10-20 条仿真示范即可零样本真机迁移、双臂交接与语音调速，且获 LeCun 亲自认可。","tldr_reality":"截至 12 月 19 日，12 月 13 日预告的新论文、代码与模型权重全部尚未发布；LeCun 在回复 👀 后明确降温称「JEPA 四年已有 4400 篇论文，We'll see the results」。但孙俊涵并非纯民科：其此前公开的 INTACT (arXiv:2607.26056) 与 SADL (arXiv:2611.21596) 确有扎实工程价值（推理仅 9.5ms、弱基线防坍塌有效），但独立复现（Spirtxiaoqi7/Sun-JEPA-Reappear）与官方仓库最新 Issue #16 显示：强基线上 SADL 无额外增益、未见过商品真机成功率 50%（低于 π0.5 的 80%），且干净训练路径存在复现缺口。","stats":[{"label":"X POST REACH","value":"~12M views","delta":"Dec 13 announcement"},{"label":"DEC 13 CODE / WEIGHTS","value":"0 released","delta":"As of Dec 19, 2026"},{"label":"INTACT INFERENCE","value":"9.5 ms","delta":"vs. 68.6 ms for π0.5 (real speed edge)"},{"label":"UNSEEN OBJECTS REAL","value":"50% (20/40)","delta":"vs. 80% (32/40) for π0.5 in InSpatio report"}],"palette":[{"aspect":"核心宣称 (12/13 爆火推文)","tag":"OVERCLAIM","dream":"「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it.」「LLMs really are the wrong path.」","dream_ref":"@DavidSunok47 on X (2026-12-13)","reality":"截至 12 月 19 日，与该条多模态预告对应的新论文、代码、权重与公开 Demo 均未上线；GitHub 上出现的 open_solved_jepa 等仓库均为第三方基于旧作的社区猜测复现。","reality_ref":"GitHub DavidSunok + Sun-JEPA-Reappear (2026-12-17~19)"},{"aspect":"Yann LeCun 态度","tag":"OVERCLAIM","dream":"二手传播口径渲染「图灵奖得主 LeCun 亲自点赞背书，JEPA 圣杯已被彻底打通」。","dream_ref":"Viral Screenshots / Media","reality":"LeCun 先回了一个 👀，随后在追问中明确降温：JEPA 四年已有约 4,400 篇论文，「He contributes to them. We'll see the results」，并强调学术想法变成技术革命需要数年。","reality_ref":"X Thread \u0026 Search Receipts (2026-12-14~19)"},{"aspect":"SADL 防坍塌增益 (arXiv:2611.21596)","tag":"MIXED / CONTEXT","dream":"彻底解决 JEPA 表征坍塌，单 epoch 内将坍塌率从 50% 降到 0%。","dream_ref":"SADL Preprint (2026-11-16)","reality":"独立复现仓库 Sun-JEPA-Reappear 证实：在弱训练配置两室仿真中，加 SADL 成功率从 3/300 飙升至 227/300；但换到数据更足的强配置时，不加 SADL 已达 296/300，加上后为 292/300（无额外提升）。","reality_ref":"github.com/Spirtxiaoqi7/Sun-JEPA-Reappear"},{"aspect":"真机八成成功率 \u0026 复现性","tag":"BENCHMARK GAP","dream":"网传 18M 小模型仅靠 10-20 条仿真示范即可零样本真机 80% 成功率，全面吊打 VLA。","dream_ref":"WeChat Group Rumors","reality":"影溯原始报告（arXiv:2612.21930v1）显示：80%（71/88）是「见过同款商品」成绩；未见过商品为 50%（20/40），低于同场 π0.5 的 80%（32/40），但 INTACT 胜在 9.5ms 极速推理。此外 zju3dv/INTACT-JEPA#16（12/19）指出干净训练路径尚未复现标题 Direct 成功率。","reality_ref":"arXiv:2612.21930v1 \u0026 zju3dv/INTACT-JEPA#16"}],"timeline":[{"time":"2026-07 / 08","actor":"Junhan Sun (zju3dv)","source":"ArXiv / GitHub","event":"发布 INTACT (arXiv:2607.26056) 并开源 zju3dv/INTACT-JEPA，去掉在线轨迹搜索，将规划延迟从 1.48s 压至毫秒级。","note":"扎实的前期工作底座。"},{"time":"2026-11-16","actor":"Junhan Sun et al.","source":"ArXiv","event":"发布 SADL 预印本 (arXiv:2611.21596)，在编码器端加入 Supply Regularizer 抑制 JEPA 表征坍塌，LeCun 曾简短回复 \"Nice\"。","note":"未同行评审预印本，12 月 17 日更新 v2。"},{"time":"2026-12-13","actor":"@DavidSunok47","source":"X","event":"发布「I've completely solved JEPA...」及「LLMs really are the wrong path」推文，迅速破千万浏览，引爆国内外 AI 圈与创投圈。","note":"情绪与传播全面跑在代码前面。"},{"time":"2026-12-14~15","actor":"Yann LeCun / HN","source":"X / HN","event":"LeCun 呼吁冷静「We'll see the results」；HN 讨论区质疑「all very trust-me-bro until weights drop」。","note":"海外技术社区迅速转入等实锤状态。"},{"time":"2026-12-17~19","actor":"Independent Replicators","source":"GitHub","event":"Spirtxiaoqi7/Sun-JEPA-Reappear 发布独立仿真复测数据；12 月 19 日 zju3dv/INTACT-JEPA#16 提出干净训练路径复现问题；12/13 预告的新权重仍未发布。","note":"Wind 实时抓回的一手 GitHub 实锤。"}],"whois":[{"name":"Junhan Sun (孙俊涵)","role":"Ph.D. Student, Zhejiang University (CAD\u0026CG)","handle":"@DavidSunok47 / github.com/DavidSunok","summary":"浙大计算机系一年级直博生，师从章国锋教授，与清华 AIR 赵昊团队合作。方向聚焦 World Models、JEPA 与具身智能，GitHub 1,003 followers，已公开 CLEAR-LeWM、INTACT、SADL 等项目。","signals":["GitHub: 11 repos / 1003 followers","Lab: ZJU State Key Lab of CAD\u0026CG","Repos: zju3dv/INTACT-JEPA, zju3dv/SADL, DavidSunok/CLEAR-LeWM"]}],"receipts":[{"source":"github","title":"Spirtxiaoqi7/Sun-JEPA-Reappear — Independent INTACT \u0026 SADL Replication","url":"https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear","quote":"至于 12 月 13 日他说的那套，手里没有能和那条预告对应起来的权重，我也就没办法说已经复现成功了。"},{"source":"github","title":"zju3dv/INTACT-JEPA Issue #16 — Clean INTACT training path reproducibility","url":"https://github.com/zju3dv/INTACT-JEPA/issues/16","quote":"The repository does not provide a self-contained path to reproduce its headline Direct results."},{"source":"hn","title":"HN Discussion: Has Junhan Sun cracked JEPA?","url":"https://news.ycombinator.com/item?id=50897552","quote":"A PhD student at Zhejiang University named Junhan Sun claims he's completely solved JEPA and plans to open source it. Is there any real evidence backing this up?"},{"source":"github","title":"DavidSunok Profile \u0026 .patch Commit Metadata","url":"https://github.com/DavidSunok/DavidSunok","quote":"Ph.D. student at Zhejiang University. Selected work: INTACT, SADL, CLEAR-LeWM."}],"open_unknowns":["12 月 13 日预告的多模态新模型具体架构、代码与权重尚未公开，无法做最终代码级验证。","网传双臂交接（@HaoZhang623）与语音调速演示是否对应 12 月 13 日宣称的同一套模型，目前无公开权重可核对。","本次本地 Sweep 未配置 SOCIALDATA_API_KEY / TIKHUB_API_KEY，X 原帖评论区与小红书同门讨论未做直连抓取。"],"sources_used":["github","hn","arxiv","web"]},"accent":"#ff8a2b","packMarkdown":"---\nschema: wind.context-pack.v1\nslug: junhan-sun-jepa-live-check\ngenerated_at: 2026-12-19T11:30:00.000Z\nverdict: REAL WORK, OVERHYPED CLAIM · 有真货但营销严重透支\nconfidence: HIGH\nsources: [github, hn, arxiv, web]\n---\n\n# WIND CONTEXT PACK :: 「彻底解决 JEPA」1200 万浏览 vs. 代码未开源与独立复现拆解\n\u003e Wind Live Check · 2026-12-19 · GitHub (.patch + Issues) + ArXiv + HN + Independent Replication\n\n## 1. VERDICT DELTA (CLAIM vs. REALITY)\n- **DREAM (Subject Claim):** 浙大计算机直博生孙俊涵（@DavidSunok47）于 12 月 13 日发推宣称「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it」，并称「LLMs really are the wrong path」，推文接近 1200 万浏览；微信群与二手媒体疯传 18M 纯视觉小模型 10-20 条仿真示范即可零样本真机迁移、双臂交接与语音调速，且获 LeCun 亲自认可。\n- **REALITY (Verified Ground Truth):** 截至 12 月 19 日，12 月 13 日预告的新论文、代码与模型权重全部尚未发布；LeCun 在回复 👀 后明确降温称「JEPA 四年已有 4400 篇论文，We'll see the results」。但孙俊涵并非纯民科：其此前公开的 INTACT (arXiv:2607.26056) 与 SADL (arXiv:2611.21596) 确有扎实工程价值（推理仅 9.5ms、弱基线防坍塌有效），但独立复现（Spirtxiaoqi7/Sun-JEPA-Reappear）与官方仓库最新 Issue #16 显示：强基线上 SADL 无额外增益、未见过商品真机成功率 50%（低于 π0.5 的 80%），且干净训练路径存在复现缺口。\n- **BOTTOM LINE:** 手握两篇正经的 18M 机器人 JEPA 预印本，却用「彻底解决 JEPA + LLM 是错路」的 1200 万浏览大字报提前透支了六天——截至 12 月 19 日，新代码一行没放，LeCun 亲自端水降温，倒是把「解决了 JEPA」和「解决了具身智能」混为一谈的二手自媒体先高潮完了。\n\n## 2. KEY METRICS\n- **X POST REACH:** ~12M views (Dec 13 announcement)\n- **DEC 13 CODE / WEIGHTS:** 0 released (As of Dec 19, 2026)\n- **INTACT INFERENCE:** 9.5 ms (vs. 68.6 ms for π0.5 (real speed edge))\n- **UNSEEN OBJECTS REAL:** 50% (20/40) (vs. 80% (32/40) for π0.5 in InSpatio report)\n\n## 3. CONTRADICTION PALETTE (CLAIM \u003c-\u003e RECEIPT)\n| Aspect | Claim (Dream) | Receipt / Prior Art (Reality) | Verdict |\n| --- | --- | --- | --- |\n| 核心宣称 (12/13 爆火推文) | 「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it.」「LLMs really are the wrong path.」 | 截至 12 月 19 日，与该条多模态预告对应的新论文、代码、权重与公开 Demo 均未上线；GitHub 上出现的 open_solved_jepa 等仓库均为第三方基于旧作的社区猜测复现。 | OVERCLAIM |\n| Yann LeCun 态度 | 二手传播口径渲染「图灵奖得主 LeCun 亲自点赞背书，JEPA 圣杯已被彻底打通」。 | LeCun 先回了一个 👀，随后在追问中明确降温：JEPA 四年已有约 4,400 篇论文，「He contributes to them. We'll see the results」，并强调学术想法变成技术革命需要数年。 | OVERCLAIM |\n| SADL 防坍塌增益 (arXiv:2611.21596) | 彻底解决 JEPA 表征坍塌，单 epoch 内将坍塌率从 50% 降到 0%。 | 独立复现仓库 Sun-JEPA-Reappear 证实：在弱训练配置两室仿真中，加 SADL 成功率从 3/300 飙升至 227/300；但换到数据更足的强配置时，不加 SADL 已达 296/300，加上后为 292/300（无额外提升）。 | MIXED / CONTEXT |\n| 真机八成成功率 \u0026 复现性 | 网传 18M 小模型仅靠 10-20 条仿真示范即可零样本真机 80% 成功率，全面吊打 VLA。 | 影溯原始报告（arXiv:2612.21930v1）显示：80%（71/88）是「见过同款商品」成绩；未见过商品为 50%（20/40），低于同场 π0.5 的 80%（32/40），但 INTACT 胜在 9.5ms 极速推理。此外 zju3dv/INTACT-JEPA#16（12/19）指出干净训练路径尚未复现标题 Direct 成功率。 | BENCHMARK GAP |\n\n## 4. VERIFIED TIMELINE\n- `2026-07 / 08` [ArXiv / GitHub] **Junhan Sun (zju3dv)**: 发布 INTACT (arXiv:2607.26056) 并开源 zju3dv/INTACT-JEPA，去掉在线轨迹搜索，将规划延迟从 1.48s 压至毫秒级。 — _扎实的前期工作底座。_\n- `2026-11-16` [ArXiv] **Junhan Sun et al.**: 发布 SADL 预印本 (arXiv:2611.21596)，在编码器端加入 Supply Regularizer 抑制 JEPA 表征坍塌，LeCun 曾简短回复 \"Nice\"。 — _未同行评审预印本，12 月 17 日更新 v2。_\n- `2026-12-13` [X] **@DavidSunok47**: 发布「I've completely solved JEPA...」及「LLMs really are the wrong path」推文，迅速破千万浏览，引爆国内外 AI 圈与创投圈。 — _情绪与传播全面跑在代码前面。_\n- `2026-12-14~15` [X / HN] **Yann LeCun / HN**: LeCun 呼吁冷静「We'll see the results」；HN 讨论区质疑「all very trust-me-bro until weights drop」。 — _海外技术社区迅速转入等实锤状态。_\n- `2026-12-17~19` [GitHub] **Independent Replicators**: Spirtxiaoqi7/Sun-JEPA-Reappear 发布独立仿真复测数据；12 月 19 日 zju3dv/INTACT-JEPA#16 提出干净训练路径复现问题；12/13 预告的新权重仍未发布。 — _Wind 实时抓回的一手 GitHub 实锤。_\n\n## 5. ENTITY GRAPH (WHOIS)\n- **Junhan Sun (孙俊涵)** (Ph.D. Student, Zhejiang University (CAD\u0026CG)): 浙大计算机系一年级直博生，师从章国锋教授，与清华 AIR 赵昊团队合作。方向聚焦 World Models、JEPA 与具身智能，GitHub 1,003 followers，已公开 CLEAR-LeWM、INTACT、SADL 等项目。\n  - Signals: GitHub: 11 repos / 1003 followers | Lab: ZJU State Key Lab of CAD\u0026CG | Repos: zju3dv/INTACT-JEPA, zju3dv/SADL, DavidSunok/CLEAR-LeWM\n\n## 6. HARD RECEIPTS (PRIMARY ANCHORS)\n- **[github]** [Spirtxiaoqi7/Sun-JEPA-Reappear — Independent INTACT \u0026 SADL Replication](https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear) — \"至于 12 月 13 日他说的那套，手里没有能和那条预告对应起来的权重，我也就没办法说已经复现成功了。\"\n- **[github]** [zju3dv/INTACT-JEPA Issue #16 — Clean INTACT training path reproducibility](https://github.com/zju3dv/INTACT-JEPA/issues/16) — \"The repository does not provide a self-contained path to reproduce its headline Direct results.\"\n- **[hn]** [HN Discussion: Has Junhan Sun cracked JEPA?](https://news.ycombinator.com/item?id=50897552) — \"A PhD student at Zhejiang University named Junhan Sun claims he's completely solved JEPA and plans to open source it. Is there any real evidence backing this up?\"\n- **[github]** [DavidSunok Profile \u0026 .patch Commit Metadata](https://github.com/DavidSunok/DavidSunok) — \"Ph.D. student at Zhejiang University. Selected work: INTACT, SADL, CLEAR-LeWM.\"\n\n## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)\n- 12 月 13 日预告的多模态新模型具体架构、代码与权重尚未公开，无法做最终代码级验证。\n- 网传双臂交接（@HaoZhang623）与语音调速演示是否对应 12 月 13 日宣称的同一套模型，目前无公开权重可核对。\n- 本次本地 Sweep 未配置 SOCIALDATA_API_KEY / TIKHUB_API_KEY，X 原帖评论区与小红书同门讨论未做直连抓取。\n\n\u003c!-- Mounted via Wind.ai (https://wind.ai) · Bridge the cutoff gap. --\u003e"}</script>
+<script>
+(() => {
+  const payload = JSON.parse(document.getElementById('wind-data').textContent);
+  const D = payload.dossier;
+  const ACCENT = payload.accent || '#ff8a2b';
+  const AI_PACK_MD = payload.packMarkdown || '';
+  const root = document.documentElement;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  function setMode(mode) {
+    root.setAttribute('data-mode', mode);
+    document.querySelectorAll('[data-set-mode]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-set-mode') === mode);
+    });
+  }
+
+  document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.getAttribute('data-set-mode')));
+  });
+
+  // Keyboard shortcut: press D to flip Dream <-> Reality
+  document.addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'd' || e.key === 'D') {
+      const cur = root.getAttribute('data-mode');
+      setMode(cur === 'dream' ? 'reality' : 'dream');
+      showToast(cur === 'dream' ? 'Switched to REALITY mode' : 'Switched to DREAM mode');
+    }
+  });
+
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  document.getElementById('lang-btn').addEventListener('click', () => {
+    const next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', next);
+    showToast(next === 'zh' ? '界面已切至中文' : 'UI switched to English');
+  });
+
+  document.getElementById('copy-pack-btn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(AI_PACK_MD);
+      showToast('Copied AI Context Pack (.wind.md)');
+    } catch {
+      prompt('Copy AI Context Pack (.wind.md):', AI_PACK_MD);
+    }
+  });
+
+  document.getElementById('copy-social-btn').addEventListener('click', async () => {
+    const topReceipt = D.receipts && D.receipts[0] && D.receipts[0].url ? D.receipts[0].url : '';
+    const text = [
+      '⚡ [' + D.verdict_badge + '] ' + D.title,
+      '',
+      '🔨 ' + (D.roast_verdict || D.tldr_reality),
+      topReceipt ? ('📎 Receipt: ' + topReceipt) : '',
+      '#WindAI — npx skills add Spearmintai/wind.ai -g',
+    ].filter(Boolean).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied share summary for X / WeChat');
+    } catch {
+      prompt('Copy share summary:', text);
+    }
+  });
+
+  // --- Client-side Zero-Dep Canvas Share Card Generator ---
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const chars = Array.from(String(text || ''));
+    const lines = [];
+    let line = '';
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (ch === '\n') {
+        lines.push(line);
+        line = '';
+        continue;
+      }
+      const test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+        lines.push(line);
+        line = ch;
+        if (lines.length >= maxLines) {
+          lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+          return lines;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function downloadCanvas(canvas, filename) {
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('Saved ' + filename);
+  }
+
+  // 1) Landscape 1200x630 Card for X / GitHub
+  function renderLandscapePng() {
+    const W = 1200, H = 630;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle accent glow top right
+    const g = ctx.createRadialGradient(W, 0, 40, W, 0, 620);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.22)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // HAMMER DOSSIER', 48, 48);
+
+    // Verdict pill
+    const badgeText = String(D.verdict_badge || '').slice(0, 44);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    const bw = Math.min(ctx.measureText(badgeText).width + 28, 520);
+    roundRect(ctx, W - bw - 48, 26, bw, 32, 16);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(badgeText, W - bw - 34, 47);
+
+    // Title
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 34px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const titleLines = wrapCanvasText(ctx, D.title, W - 96, 2);
+    titleLines.forEach((ln, i) => ctx.fillText(ln, 48, 104 + i * 44));
+
+    // Split Dream vs Reality panels
+    const panelY = 186, panelH = 228, panelW = (W - 116) / 2;
+    // Dream (left)
+    roundRect(ctx, 48, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(167, 139, 250, 0.14)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+    ctx.stroke();
+    ctx.fillStyle = '#c4b5fd';
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('✨ DREAM · WHAT THEY CLAIMED', 68, panelY + 32);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const dreamLines = wrapCanvasText(ctx, D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
+    dreamLines.forEach((ln, i) => ctx.fillText(ln, 68, panelY + 66 + i * 26));
+
+    // Reality (right)
+    const rx = 48 + panelW + 20;
+    roundRect(ctx, rx, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(255, 59, 92, 0.13)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🔨 REALITY · WHAT RECEIPTS PROVE', rx + 20, panelY + 32);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const realLines = wrapCanvasText(ctx, D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
+    realLines.forEach((ln, i) => ctx.fillText(ln, rx + 20, panelY + 66 + i * 26));
+
+    // Roast Verdict box
+    const roastY = 434;
+    roundRect(ctx, 48, roastY, W - 96, 122, 14);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.10)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, roastY, 6, 122);
+    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ SAVAGE VERDICT // 毒舌判词', 70, roastY + 28);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 19px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || '', W - 140, 3);
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 70, roastY + 58 + i * 26));
+
+    // Footer watermark
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('wind.ai · npx skills add Spearmintai/wind.ai -g', 48, H - 26);
+    ctx.fillText((D.generated_at || '').slice(0, 10) + ' · ' + D.slug, W - 340, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-card-1200x630.png');
+  }
+
+  // 2) Vertical Poster 900x1400 for WeChat Groups & Xiaohongshu
+  function renderPosterPng() {
+    const W = 900, H = 1400;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    const g = ctx.createRadialGradient(W / 2, 0, 40, W / 2, 0, 720);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.24)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    let y = 58;
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 18px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // 锤锤包 HAMMER POSTER', 48, y);
+
+    y += 28;
+    roundRect(ctx, 48, y, W - 96, 40, 20);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(String(D.verdict_badge || ''), 68, y + 26);
+
+    y += 88;
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 38px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const tLines = wrapCanvasText(ctx, D.title, W - 96, 3);
+    tLines.forEach((ln) => { ctx.fillText(ln, 48, y); y += 50; });
+
+    // Roast card first on poster (highest screenshot punch!)
+    y += 8;
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || D.tldr_reality, W - 140, 5);
+    const roastH = 54 + roastLines.length * 30;
+    roundRect(ctx, 48, y, W - 96, roastH, 16);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.12)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, y, 7, roastH);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ 毒舌判词 // SAVAGE VERDICT', 72, y + 30);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 21px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 72, y + 64 + i * 30));
+    y += roastH + 26;
+
+    // Top 3 Palette Rows
+    ctx.fillStyle = '#939bb0';
+    ctx.font = 'bold 15px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🎨 调色盘 // DREAM vs. REALITY PALETTE', 48, y);
+    y += 20;
+
+    const rows = (D.palette || []).slice(0, 3);
+    for (const row of rows) {
+      if (y > H - 180) break;
+      const dLines = wrapCanvasText(ctx, '✨ 宣称: ' + (row.dream || ''), W - 136, 3);
+      const rLines = wrapCanvasText(ctx, '🔨 实锤: ' + (row.reality || ''), W - 136, 4);
+      const boxH = 58 + (dLines.length + rLines.length) * 26 + 16;
+      roundRect(ctx, 48, y, W - 96, boxH, 14);
+      ctx.fillStyle = '#151824';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#eef1f7';
+      ctx.font = 'bold 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(String(row.aspect || '').slice(0, 36), 68, y + 32);
+
+      if (row.tag) {
+        ctx.fillStyle = ACCENT;
+        ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+        ctx.fillText('[' + row.tag + ']', W - 210, y + 32);
+      }
+
+      let cy = y + 64;
+      ctx.fillStyle = '#c4b5fd';
+      ctx.font = '17px "PingFang SC", "Microsoft YaHei", sans-serif';
+      dLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+      cy += 6;
+      ctx.fillStyle = '#f1f5f9';
+      rLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+
+      y += boxH + 16;
+    }
+
+    // Footer bar
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath();
+    ctx.moveTo(48, H - 84);
+    ctx.lineTo(W - 48, H - 84);
+    ctx.stroke();
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('WIND.AI — Give your AI your live internet speed.', 48, H - 52);
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('npx skills add Spearmintai/wind.ai -g  ·  ' + (D.generated_at || '').slice(0, 10), 48, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-poster-900x1400.png');
+  }
+
+  document.getElementById('png-x-btn').addEventListener('click', renderLandscapePng);
+  document.getElementById('png-poster-btn').addEventListener('click', renderPosterPng);
+})();
+</script>
+</body>
+</html>

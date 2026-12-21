@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Wind.ai Showcase Card — Junhan Sun Solved JEPA Audit">
+  <defs>
+    <radialGradient id="g" cx="100%" cy="0%" r="60%">
+      <stop offset="0%" stop-color="#ff8a2b" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#090a0f" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" rx="18" fill="#090a0f" />
+  <rect width="1200" height="630" rx="18" fill="url(#g)" />
+  <rect x="1" y="1" width="1198" height="628" rx="17" fill="none" stroke="rgba(255,255,255,0.11)" />
+
+  <!-- Top Bar -->
+  <text x="48" y="48" fill="#ff8a2b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700" letter-spacing="1.2">⚡ WIND.AI // HAMMER DOSSIER · LIVE 5-SECOND AUDIT (0 API KEYS)</text>
+  <rect x="756" y="24" width="396" height="34" rx="17" fill="rgba(255,138,43,0.16)" stroke="#ff8a2b" stroke-width="1.5" />
+  <text x="776" y="46" fill="#ff8a2b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700">REAL WORK, OVERHYPED CLAIM · 有真货但透支</text>
+
+  <!-- Headline -->
+  <text x="48" y="106" fill="#eef1f7" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="33" font-weight="800">"I've Completely Solved JEPA" (~12M Views) vs. Live GitHub &amp; Paper Receipts</text>
+  <text x="48" y="138" fill="#939bb0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14">Sources swept in 1.7s: GitHub (Issues + .patch emails) · ArXiv · HackerNews · Zhihu</text>
+
+  <!-- Dream Panel (Left) -->
+  <rect x="48" y="168" width="540" height="260" rx="16" fill="rgba(167,139,250,0.13)" stroke="rgba(167,139,250,0.48)" stroke-width="1.5" />
+  <text x="72" y="202" fill="#c4b5fd" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700">✨ DREAM MODE · WHAT THE VIRAL THREADS CLAIMED</text>
+  <text x="72" y="238" fill="#f1f5f9" font-family="-apple-system, sans-serif" font-size="17" font-weight="700">• "I've completely solved JEPA. Multimodal era is coming."</text>
+  <text x="72" y="272" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="16">• "LLMs really are the wrong path" (~12M views on X)</text>
+  <text x="72" y="306" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="16">• Rumored 18M model beats VLA with 80% real-robot success</text>
+  <text x="72" y="340" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="16">• Media spun LeCun's 👀 reply as a full endorsement</text>
+  <text x="72" y="396" fill="#a78bfa" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">SOURCE: @DavidSunok47 (Dec 13) + Secondary Tech Blogs</text>
+
+  <!-- Reality Panel (Right) -->
+  <rect x="612" y="168" width="540" height="260" rx="16" fill="rgba(255,59,92,0.12)" stroke="rgba(255,59,92,0.52)" stroke-width="1.5" />
+  <text x="636" y="202" fill="#ff6b81" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700">🔨 REALITY MODE · WHAT WIND PULLED FROM RECEIPTS</text>
+  <text x="636" y="238" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="17" font-weight="700">• 0 new code / 0 weights released 6 days after Dec 13</text>
+  <text x="636" y="272" fill="#f1f5f9" font-family="-apple-system, sans-serif" font-size="16">• Independent replication (Sun-JEPA-Reappear): strong</text>
+  <text x="650" y="294" fill="#f1f5f9" font-family="-apple-system, sans-serif" font-size="16">baseline 296/300 w/o SADL vs. 292/300 with SADL</text>
+  <text x="636" y="328" fill="#f1f5f9" font-family="-apple-system, sans-serif" font-size="16">• Unseen real objects: 50% (20/40) vs. 80% for π₀.₅</text>
+  <text x="636" y="360" fill="#f1f5f9" font-family="-apple-system, sans-serif" font-size="16">• Real edge: 9.5ms vs. 68.6ms · zju3dv/INTACT-JEPA#16 open</text>
+  <text x="636" y="396" fill="#ff8a2b" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">RECEIPTS: Spirtxiaoqi7/Sun-JEPA-Reappear · arXiv:2612.21930v1</text>
+
+  <!-- Savage Verdict Box -->
+  <rect x="48" y="450" width="1104" height="114" rx="14" fill="rgba(245,197,66,0.11)" stroke="rgba(245,197,66,0.35)" />
+  <rect x="48" y="450" width="6" height="114" rx="3" fill="#f5c542" />
+  <text x="72" y="480" fill="#f5c542" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700">⚡ SAVAGE VERDICT // 毒舌判词 (EVIDENCE-LOCKED)</text>
+  <text x="72" y="514" fill="#fefce8" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700">Two solid robotics preprints (9.5ms inference), oversold by a 12M-view "Solved JEPA" manifesto</text>
+  <text x="72" y="544" fill="#fefce8" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700">with zero new weights after 6 days — LeCun cooled it down, while clickbait blogs already declared LLMs dead.</text>
+
+  <!-- Footer -->
+  <text x="48" y="602" fill="#939bb0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">wind.ai · npx skills add Spearmintai/wind.ai -g · Also exports 900×1400 WeChat/XHS vertical poster PNG</text>
+  <text x="975" y="602" fill="#939bb0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">junhan-sun-jepa-live-check</text>
+</svg>
