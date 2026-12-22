@@ -27,6 +27,8 @@ export function normalizeDossier(raw = {}) {
     const d = new Date(raw.generated_at < 1e12 ? raw.generated_at * 1000 : raw.generated_at);
     if (!Number.isNaN(d.getTime())) generatedAt = d.toISOString();
   }
+  const tldrNarrative = raw.tldr_narrative || raw.tldr_dream || '';
+  const tldrFacts = raw.tldr_facts || raw.tldr_reality || '';
   return {
     schema: raw.schema || 'wind.dossier.v1',
     slug: raw.slug || 'untitled-case',
@@ -38,8 +40,10 @@ export function normalizeDossier(raw = {}) {
     verdict_tone: raw.verdict_tone || 'caution', // 'fraud' | 'hype' | 'caution' | 'legit'
     confidence: raw.confidence || 'HIGH',
     roast_verdict: raw.roast_verdict || '',
-    tldr_dream: raw.tldr_dream || '',
-    tldr_reality: raw.tldr_reality || '',
+    tldr_narrative: tldrNarrative,
+    tldr_facts: tldrFacts,
+    tldr_dream: tldrNarrative,
+    tldr_reality: tldrFacts,
     stats: Array.isArray(raw.stats) ? raw.stats : [],
     palette: Array.isArray(raw.palette) ? raw.palette : [],
     timeline: Array.isArray(raw.timeline) ? raw.timeline : [],
@@ -60,8 +64,11 @@ export function validateDossier(dossierInput, { strict = false } = {}) {
   const warnings = [];
 
   if (!d.title || d.title === 'Untitled Wind Dossier') errors.push('Missing title');
-  if (!d.tldr_dream) warnings.push('Missing tldr_dream (steelman claim)');
-  if (!d.tldr_reality) errors.push('Missing tldr_reality (verified reality)');
+  if (!d.tldr_narrative) warnings.push('Missing tldr_narrative (media/public sentiment view)');
+  if (!d.tldr_facts) errors.push('Missing tldr_facts (verified factual ground truth)');
+  if (d.timeline.length === 0) {
+    (strict ? errors : warnings).push('Chronicle required: timeline[] must contain chronological beats');
+  }
   if (d.palette.length === 0 && d.timeline.length === 0) {
     errors.push('Dossier needs at least one palette row or timeline beat');
   }
@@ -113,16 +120,26 @@ export function compileContextPackMarkdown(dossierInput) {
   if (d.subtitle) lines.push(`> ${d.subtitle}`);
   lines.push(``);
 
-  lines.push(`## 1. VERDICT DELTA (CLAIM vs. REALITY)`);
-  lines.push(`- **DREAM (Subject Claim):** ${d.tldr_dream || 'N/A'}`);
-  lines.push(`- **REALITY (Verified Ground Truth):** ${d.tldr_reality || 'N/A'}`);
+  lines.push(`## 1. FACTUAL REALITY vs. PUBLIC NARRATIVE (事实像 vs. 风向/媒体向)`);
+  lines.push(`- **FACTS (事实像 — What Actually Happened):** ${d.tldr_facts || 'N/A'}`);
+  lines.push(`- **NARRATIVE / SENTIMENT (风向/媒体向 — Mainstream Framing & Mood):** ${d.tldr_narrative || 'N/A'}`);
   if (d.roast_verdict) {
     lines.push(`- **BOTTOM LINE:** ${d.roast_verdict}`);
   }
   lines.push(``);
 
+  if (d.timeline.length > 0) {
+    lines.push(`## 2. VERIFIED CHRONICLE (编年史时间线)`);
+    for (const ev of d.timeline) {
+      const src = ev.source ? ` [${ev.source}]` : '';
+      const act = ev.actor ? ` **${ev.actor}**:` : '';
+      lines.push(`- \`${ev.time || '?'}\`${src}${act} ${ev.event || ''}${ev.note ? ` — _${ev.note}_` : ''}`);
+    }
+    lines.push(``);
+  }
+
   if (d.stats.length > 0) {
-    lines.push(`## 2. KEY METRICS`);
+    lines.push(`## 3. KEY METRICS`);
     for (const s of d.stats) {
       lines.push(`- **${s.label}:** ${s.value}${s.delta ? ` (${s.delta})` : ''}`);
     }
@@ -130,22 +147,12 @@ export function compileContextPackMarkdown(dossierInput) {
   }
 
   if (d.palette.length > 0) {
-    lines.push(`## 3. CONTRADICTION PALETTE (CLAIM <-> RECEIPT)`);
-    lines.push(`| Aspect | Claim (Dream) | Receipt / Prior Art (Reality) | Verdict |`);
+    lines.push(`## 4. CONTRADICTION PALETTE (风向/宣称 <-> 事实/实锤)`);
+    lines.push(`| Aspect | Narrative / Media (风向/媒体向) | Facts / Receipts (事实像) | Verdict |`);
     lines.push(`| --- | --- | --- | --- |`);
     for (const row of d.palette) {
       const esc = (v) => String(v || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
-      lines.push(`| ${esc(row.aspect)} | ${esc(row.dream)} | ${esc(row.reality)} | ${esc(row.tag || '')} |`);
-    }
-    lines.push(``);
-  }
-
-  if (d.timeline.length > 0) {
-    lines.push(`## 4. VERIFIED TIMELINE`);
-    for (const ev of d.timeline) {
-      const src = ev.source ? ` [${ev.source}]` : '';
-      const act = ev.actor ? ` **${ev.actor}**:` : '';
-      lines.push(`- \`${ev.time || '?'}\`${src}${act} ${ev.event || ''}${ev.note ? ` — _${ev.note}_` : ''}`);
+      lines.push(`| ${esc(row.aspect)} | ${esc(row.narrative || row.dream)} | ${esc(row.facts || row.reality)} | ${esc(row.tag || '')} |`);
     }
     lines.push(``);
   }
@@ -229,14 +236,14 @@ export function compileDossierHtml(dossierInput) {
       </div>
       <div class="palette-grid">
         <div class="palette-col dream-col">
-          <div class="col-eyebrow"><span class="l-zh">梦境 · 宣称</span><span class="l-en">DREAM · CLAIMED</span></div>
-          <div class="col-body">${escapeHtml(row.dream)}</div>
-          ${row.dream_ref ? `<div class="col-ref">${escapeHtml(row.dream_ref)}</div>` : ''}
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">${escapeHtml(row.narrative || row.dream)}</div>
+          ${row.dream_ref || row.narrative_ref ? `<div class="col-ref">${escapeHtml(row.narrative_ref || row.dream_ref)}</div>` : ''}
         </div>
         <div class="palette-col reality-col">
-          <div class="col-eyebrow"><span class="l-zh">现实 · 实锤</span><span class="l-en">REALITY · RECEIPTS</span></div>
-          <div class="col-body">${escapeHtml(row.reality)}</div>
-          ${row.reality_ref ? `<div class="col-ref">${escapeHtml(row.reality_ref)}</div>` : ''}
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">${escapeHtml(row.facts || row.reality)}</div>
+          ${row.reality_ref || row.facts_ref ? `<div class="col-ref">${escapeHtml(row.facts_ref || row.reality_ref)}</div>` : ''}
         </div>
       </div>
     </div>
@@ -660,10 +667,10 @@ export function compileDossierHtml(dossierInput) {
         <span class="kbd-hint" title="Press D to flip Dream vs. Reality">D</span>
       </div>
       <div class="controls">
-        <div class="mode-switch" role="group" aria-label="Reality lens toggle">
-          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">梦境</span><span class="l-en">Dream</span></button>
-          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">现实</span><span class="l-en">Reality</span></button>
-          <button class="mode-btn" data-set-mode="split"><span class="l-zh">对照</span><span class="l-en">Split</span></button>
+        <div class="mode-switch" role="group" aria-label="Facts vs Narrative lens toggle">
+          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">风向/媒体向</span><span class="l-en">Narrative</span></button>
+          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">事实像</span><span class="l-en">Facts</span></button>
+          <button class="mode-btn" data-set-mode="split"><span class="l-zh">双镜对照</span><span class="l-en">Split</span></button>
         </div>
         <button class="action-btn primary" id="png-x-btn" title="1200×630 Landscape Share Card for X & GitHub"><span class="l-zh">存横图 PNG</span><span class="l-en">PNG 1200×630</span></button>
         <button class="action-btn primary" id="png-poster-btn" title="900×1400 Vertical Long Poster for WeChat & Xiaohongshu"><span class="l-zh">存长图海报</span><span class="l-en">Poster PNG</span></button>
@@ -687,18 +694,18 @@ export function compileDossierHtml(dossierInput) {
       ${d.subtitle ? `<p class="subtitle">${escapeHtml(d.subtitle)}</p>` : ''}
 
       <div class="lens-box lens-dream">
-        <div class="lens-label"><span class="l-zh">✨ 梦境模式 — 他们希望你相信的</span><span class="l-en">✨ DREAM MODE — WHAT THEY CLAIMED</span></div>
-        <div>${escapeHtml(d.tldr_dream || 'No claim summary provided.')}</div>
+        <div class="lens-label"><span class="l-zh">🌊 风向 / 媒体向 — 主流舆论怎么看、情绪往哪走</span><span class="l-en">🌊 NARRATIVE / SENTIMENT — HOW THE CROWD &amp; MEDIA FRAME IT</span></div>
+        <div>${escapeHtml(d.tldr_narrative || 'No narrative summary provided.')}</div>
       </div>
 
       <div class="lens-box lens-reality">
-        <div class="lens-label"><span class="l-zh">🔨 现实模式 — 一手实锤证明的</span><span class="l-en">🔨 REALITY MODE — WHAT THE RECEIPTS SHOW</span></div>
-        <div>${escapeHtml(d.tldr_reality || 'No reality summary provided.')}</div>
+        <div class="lens-label"><span class="l-zh">📌 事实像 — 纯粹发生了什么（去情绪化实锤）</span><span class="l-en">📌 FACTUAL GROUND TRUTH — WHAT ACTUALLY HAPPENED</span></div>
+        <div>${escapeHtml(d.tldr_facts || 'No factual summary provided.')}</div>
       </div>
 
       ${d.roast_verdict ? `
       <div class="roast-card">
-        <div class="roast-label"><span class="l-zh">⚡ WIND 毒舌判词 // EVIDENCE-LOCKED ROAST</span><span class="l-en">⚡ WIND SAVAGE VERDICT // EVIDENCE-LOCKED</span></div>
+        <div class="roast-label"><span class="l-zh">⚡ WIND 一针见血 // EVIDENCE-LOCKED VERDICT</span><span class="l-en">⚡ WIND VERDICT // EVIDENCE-LOCKED</span></div>
         <div class="roast-text">${escapeHtml(d.roast_verdict)}</div>
       </div>
       ` : ''}
@@ -706,23 +713,23 @@ export function compileDossierHtml(dossierInput) {
 
     ${d.stats.length ? `<div class="stats-grid">${statsHtml}</div>` : ''}
 
-    ${d.palette.length ? `
-    <section id="palette">
-      <div class="sec-title">
-        <h2><span class="l-zh">调色盘 · 宣称 vs. 实锤</span><span class="l-en">Palette · Claim vs. Reality</span></h2>
-        <span>${d.palette.length} aligned contradictions</span>
-      </div>
-      ${paletteHtml}
-    </section>
-    ` : ''}
-
     ${d.timeline.length ? `
     <section id="timeline">
       <div class="sec-title">
-        <h2><span class="l-zh">编年史 · 发酵时间线</span><span class="l-en">Timeline · Escalation</span></h2>
-        <span>${d.timeline.length} key beats</span>
+        <h2><span class="l-zh">编年史 · 事件时间线（核心主干）</span><span class="l-en">Chronicle · Verified Timeline</span></h2>
+        <span>${d.timeline.length} chronological beats</span>
       </div>
       <div class="timeline">${timelineHtml}</div>
+    </section>
+    ` : ''}
+
+    ${d.palette.length ? `
+    <section id="palette">
+      <div class="sec-title">
+        <h2><span class="l-zh">调色盘 · 风向/宣称 vs. 事实像</span><span class="l-en">Palette · Narrative vs. Facts</span></h2>
+        <span>${d.palette.length} aligned contrasts</span>
+      </div>
+      ${paletteHtml}
     </section>
     ` : ''}
 
@@ -943,13 +950,13 @@ export function compileDossierHtml(dossierInput) {
     ctx.stroke();
     ctx.fillStyle = '#c4b5fd';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('✨ DREAM · WHAT THEY CLAIMED', 68, panelY + 32);
+    ctx.fillText('🌊 NARRATIVE · 风向 / 媒体向', 68, panelY + 32);
     ctx.fillStyle = '#e2e8f0';
     ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
-    const dreamLines = wrapCanvasText(ctx, D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
+    const dreamLines = wrapCanvasText(ctx, D.tldr_narrative || D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
     dreamLines.forEach((ln, i) => ctx.fillText(ln, 68, panelY + 66 + i * 26));
 
-    // Reality (right)
+    // Facts (right)
     const rx = 48 + panelW + 20;
     roundRect(ctx, rx, panelY, panelW, panelH, 16);
     ctx.fillStyle = 'rgba(255, 59, 92, 0.13)';
@@ -958,10 +965,10 @@ export function compileDossierHtml(dossierInput) {
     ctx.stroke();
     ctx.fillStyle = ACCENT;
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('🔨 REALITY · WHAT RECEIPTS PROVE', rx + 20, panelY + 32);
+    ctx.fillText('📌 FACTS · 事实像（实际发生了什么）', rx + 20, panelY + 32);
     ctx.fillStyle = '#f8fafc';
     ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
-    const realLines = wrapCanvasText(ctx, D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
+    const realLines = wrapCanvasText(ctx, D.tldr_facts || D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
     realLines.forEach((ln, i) => ctx.fillText(ln, rx + 20, panelY + 66 + i * 26));
 
     // Roast Verdict box
@@ -1044,14 +1051,14 @@ export function compileDossierHtml(dossierInput) {
     // Top 3 Palette Rows
     ctx.fillStyle = '#939bb0';
     ctx.font = 'bold 15px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('🎨 调色盘 // DREAM vs. REALITY PALETTE', 48, y);
+    ctx.fillText('🎨 调色盘 // 风向/媒体向 vs. 事实像', 48, y);
     y += 20;
 
     const rows = (D.palette || []).slice(0, 3);
     for (const row of rows) {
       if (y > H - 180) break;
-      const dLines = wrapCanvasText(ctx, '✨ 宣称: ' + (row.dream || ''), W - 136, 3);
-      const rLines = wrapCanvasText(ctx, '🔨 实锤: ' + (row.reality || ''), W - 136, 4);
+      const dLines = wrapCanvasText(ctx, '🌊 风向: ' + (row.narrative || row.dream || ''), W - 136, 3);
+      const rLines = wrapCanvasText(ctx, '📌 事实: ' + (row.facts || row.reality || ''), W - 136, 4);
       const boxH = 58 + (dLines.length + rLines.length) * 26 + 16;
       roundRect(ctx, 48, y, W - 96, boxH, 14);
       ctx.fillStyle = '#151824';

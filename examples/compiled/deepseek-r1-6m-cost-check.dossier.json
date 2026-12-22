@@ -9,6 +9,8 @@
   "verdict_tone": "hype",
   "confidence": "HIGH",
   "roast_verdict": "DeepSeek didn't train a frontier model for $6 million; it billed $5.576M for the final lap and wrote 'prior R&D, ablations, and hardware not included' right inside the paper — nobody got lied to by DeepSeek, they just stopped reading after the tweet.",
+  "tldr_narrative": "Viral headlines and market panic framed DeepSeek-R1 as a frontier reasoning model trained from scratch for ~$6M on 2,048 H800 GPUs using pure reinforcement learning, supposedly proving frontier AI capex was obsolete overnight.",
+  "tldr_facts": "DeepSeek's own technical reports (V3 arXiv:2412.19437 & R1 arXiv:2501.12948) explicitly disprove the simplified viral headline: the $5.576M figure is ONLY the final pre-training GPU-hour rental estimate for DeepSeek-V3 (at $2/GPU-hr), explicitly excluding prior R&D, architecture ablations, data pipelines, and cluster capex — and DeepSeek-R1 itself uses cold-start SFT + multi-stage RL (only R1-Zero was pure RL).",
   "tldr_dream": "Viral headlines and market panic framed DeepSeek-R1 as a frontier reasoning model trained from scratch for ~$6M on 2,048 H800 GPUs using pure reinforcement learning, supposedly proving frontier AI capex was obsolete overnight.",
   "tldr_reality": "DeepSeek's own technical reports (V3 arXiv:2412.19437 & R1 arXiv:2501.12948) explicitly disprove the simplified viral headline: the $5.576M figure is ONLY the final pre-training GPU-hour rental estimate for DeepSeek-V3 (at $2/GPU-hr), explicitly excluding prior R&D, architecture ablations, data pipelines, and cluster capex — and DeepSeek-R1 itself uses cold-start SFT + multi-stage RL (only R1-Zero was pure RL).",
   "stats": [

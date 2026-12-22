@@ -336,11 +336,18 @@ test('validateDossier: evidence-lock and anti-slop enforcement', () => {
   const clean = {
     ...sloppy,
     roast_verdict: '宣称自研引擎，git log 里还留着上游作者的 TODO。',
+    timeline: [{ time: '2026-12-20', actor: 'Repo', source: 'GitHub', event: 'Initial commit' }],
     receipts: [{ source: 'github', title: 'Commit', url: 'https://github.com/a/b', quote: 'TODO' }],
     open_unknowns: ['Private branch not audited'],
   };
   const okRes = validateDossier(clean, { strict: true });
   assert.equal(okRes.ok, true);
+
+  // Strict mode must enforce Chronicle timeline[]
+  const noTimeline = { ...clean, timeline: [] };
+  const tlRes = validateDossier(noTimeline, { strict: true });
+  assert.equal(tlRes.ok, false);
+  assert.ok(tlRes.errors.some((e) => e.includes('Chronicle required')));
 });
 
 test('web provider parsers: Bing RSS/HTML, Baidu HTML, Chinese pubDate, relevance, direct HTML extract', () => {

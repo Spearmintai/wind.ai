@@ -7,9 +7,19 @@ description: 'Give your AI the same live internet speed as you: federated real-t
 
 Every LLM is frozen at its knowledge cutoff. The highest-alpha reality — the last 72 hours to 6 months of viral launches, academic scoops, open-source copycat drama, VC rumors, and comment-section pushback — lives outside static SEO web pages.
 
-Your job when this skill fires is to **bridge that cutoff gap in 15–30 seconds** using the `wind` CLI, cross-examine **Claim (Dream)** against **Receipts & Pushback (Reality)**, and compile **Dual Payloads**:
-1. **Payload A — AI Context Pack (`.wind/packs/<slug>.wind.md`)**: Ultra-dense, zero-fluff machine context written for *your own downstream reasoning* so subsequent turns never hallucinate or lose track of dates, handles, SHAs, or open unknowns.
-2. **Payload B — Human Hammer Dossier (`.wind/packs/<slug>.dossier.html`)**: A single-file, dark-editorial interactive webpage with a **Dream vs. Reality toggle**, **Side-by-side Palette (调色盘)**, **Escalation Timeline**, **Whois Entity Cards**, and a razor-sharp, evidence-locked **Roast Verdict (毒舌判词)**.
+Your job when this skill fires is to **bridge that cutoff gap in 15–30 seconds** using the `wind` CLI, separate **Facts (事实像 — what strictly happened, in chronological order)** from **Narrative / Public Sentiment (风向/媒体向 — how the mainstream crowd, media, and communities actually feel & react)**, and compile **Dual Payloads**:
+1. **Payload A — AI Context Pack (`.wind/packs/<slug>.wind.md`)**: Ultra-dense, zero-fluff machine context written for *your own downstream reasoning* — always led by a **Verified Chronicle (编年史时间线)**, Factual Ground Truth vs. Public Sentiment, Contradiction Palette, Hard Receipts, and Open Unknowns.
+2. **Payload B — Human Shareable Dossier (`.wind/packs/<slug>.dossier.html`)**: A single-file, dark-editorial interactive webpage with a **Facts vs. Narrative/Sentiment Toggle (事实像 / 风向·媒体向 / 双镜对照)**, **Chronicle Timeline (编年史主干)**, **Side-by-side Palette (调色盘)**, **Whois Entity Cards**, and an evidence-locked **Verdict (一针见血判词)**.
+
+---
+
+## Core Output Contract (Mandatory)
+
+1. **Chronicle First (编年史是必选项):** Every Wind investigation MUST output a strictly ordered **Chronicle (`timeline[]`)** tracing how the event started, escalated, and turned — never an unstructured blob of prose. `--strict` rejects dossiers without `timeline[]`.
+2. **Two Lenses — Facts vs. Narrative/Sentiment (事实像 vs. 风向/媒体向):**
+   - **事实像 (`tldr_facts` / right column):** Pure, stripped-down chronology of what actually happened, backed by primary artifacts (papers, commits, filings, verbatim quotes, recordings/statements).
+   - **风向 / 媒体向 (`tldr_narrative` / left column):** How the mainstream public, tech/industry community, and media are *reacting emotionally and framing it right now* — **you MUST proactively read the room from comments/HN/Zhihu/Weibo** (e.g., if people are terrified, depressed, furious, or split into two camps, surface that exact dominant emotion without waiting for the user to hint at it!).
+3. **CLI Self-Containment Check:** Try `wind`, then `npx -y wind-ai`, or `node <skill-dir>/scripts/wind.mjs` / `node <repo>/bin/wind.mjs`.
 
 ---
 

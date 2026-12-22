@@ -9,6 +9,8 @@
   "verdict_tone": "hype",
   "confidence": "HIGH",
   "roast_verdict": "手握两篇正经的 18M 机器人 JEPA 预印本，却用「彻底解决 JEPA + LLM 是错路」的 1200 万浏览大字报提前透支了六天——截至 12 月 19 日，新代码一行没放，LeCun 亲自端水降温，倒是把「解决了 JEPA」和「解决了具身智能」混为一谈的二手自媒体先高潮完了。",
+  "tldr_narrative": "浙大计算机直博生孙俊涵（@DavidSunok47）于 12 月 13 日发推宣称「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it」，并称「LLMs really are the wrong path」，推文接近 1200 万浏览；微信群与二手媒体疯传 18M 纯视觉小模型 10-20 条仿真示范即可零样本真机迁移、双臂交接与语音调速，且获 LeCun 亲自认可。",
+  "tldr_facts": "截至 12 月 19 日，12 月 13 日预告的新论文、代码与模型权重全部尚未发布；LeCun 在回复 👀 后明确降温称「JEPA 四年已有 4400 篇论文，We'll see the results」。但孙俊涵并非纯民科：其此前公开的 INTACT (arXiv:2607.26056) 与 SADL (arXiv:2611.21596) 确有扎实工程价值（推理仅 9.5ms、弱基线防坍塌有效），但独立复现（Spirtxiaoqi7/Sun-JEPA-Reappear）与官方仓库最新 Issue #16 显示：强基线上 SADL 无额外增益、未见过商品真机成功率 50%（低于 π0.5 的 80%），且干净训练路径存在复现缺口。",
   "tldr_dream": "浙大计算机直博生孙俊涵（@DavidSunok47）于 12 月 13 日发推宣称「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it」，并称「LLMs really are the wrong path」，推文接近 1200 万浏览；微信群与二手媒体疯传 18M 纯视觉小模型 10-20 条仿真示范即可零样本真机迁移、双臂交接与语音调速，且获 LeCun 亲自认可。",
   "tldr_reality": "截至 12 月 19 日，12 月 13 日预告的新论文、代码与模型权重全部尚未发布；LeCun 在回复 👀 后明确降温称「JEPA 四年已有 4400 篇论文，We'll see the results」。但孙俊涵并非纯民科：其此前公开的 INTACT (arXiv:2607.26056) 与 SADL (arXiv:2611.21596) 确有扎实工程价值（推理仅 9.5ms、弱基线防坍塌有效），但独立复现（Spirtxiaoqi7/Sun-JEPA-Reappear）与官方仓库最新 Issue #16 显示：强基线上 SADL 无额外增益、未见过商品真机成功率 50%（低于 π0.5 的 80%），且干净训练路径存在复现缺口。",
   "stats": [

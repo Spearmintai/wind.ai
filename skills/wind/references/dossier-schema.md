@@ -9,31 +9,31 @@ Pass a JSON file matching this structure to `wind compile <file.json>` (or pipe 
   "title": "Sharp Editorial Headline (Contrast Claim vs. Reality)",
   "subtitle": "1-sentence factual scope: sources swept + timeframe",
   "category": "ACADEMIC CHECK | CODE PALETTE | VC / STARTUP | LIVE DRAMA",
-  "verdict_badge": "SHORT PUNCHY BADGE (e.g. 90% HYPE WRAPPER / VERIFIED CRACKED / MIXED RECEIPTS)",
+  "verdict_badge": "SHORT PUNCHY BADGE (e.g. TWO-TIER AI FEAR / UNPROVEN RASHOMON / VERIFIED CRACKED)",
   "verdict_tone": "fraud | hype | caution | legit",
   "confidence": "HIGH | MEDIUM | EARLY",
-  "tldr_dream": "2-3 sentences summarizing the subject's best-case PR / claim.",
-  "tldr_reality": "2-3 sentences summarizing what primary receipts, comments, and code/papers actually prove.",
+  "tldr_facts": "2-3 sentences of pure factual ground truth: what strictly happened (stripped of hype/emotion).",
+  "tldr_narrative": "2-3 sentences capturing mainstream media framing AND dominant community mood/emotion (fear, despair, mockery, polarization — read straight from comments!).",
   "roast_verdict": "1-3 punchy, evidence-locked sentences. Cold irony > insults. Zero RLHF hedging.",
   "stats": [
     { "label": "METRIC NAME", "value": "3.2M views", "delta": "vs. 0 reproducible benchmarks" }
   ],
   "palette": [
     {
-      "aspect": "Core Claim / Module / Equation",
-      "tag": "OVERCLAIM | WRAPPER | PRIOR ART | VERIFIED",
-      "dream": "Exact claim made by the subject.",
-      "dream_ref": "Source label or timestamp",
-      "reality": "Exact counter-receipt, prior paper, commit, or comment pushback.",
-      "reality_ref": "URL / SHA / paper citation"
+      "aspect": "Core Tension / Controversy",
+      "tag": "SENTIMENT | OVERCLAIM | PRIOR ART | UNPROVEN | VERIFIED",
+      "narrative": "How mainstream media, fans, or the subject frames it (alias: `dream`).",
+      "narrative_ref": "Source label or timestamp",
+      "facts": "Verified factual receipts, primary numbers, or exact quotes (alias: `reality`).",
+      "facts_ref": "URL / SHA / paper citation"
     }
   ],
   "timeline": [
     {
-      "time": "2026-12-16 14:20",
-      "actor": "Subject / Critic / Reviewer",
-      "source": "X | HN | GitHub | ArXiv | XHS | WeChat",
-      "event": "What happened at this beat.",
+      "time": "2026-12-21 14:00",
+      "actor": "Subject / Critic / Media",
+      "source": "X | HN | GitHub | ArXiv | Zhihu | Weibo",
+      "event": "Chronological beat (MANDATORY in --strict mode).",
       "note": "Optional sharp editorial annotation"
     }
   ],

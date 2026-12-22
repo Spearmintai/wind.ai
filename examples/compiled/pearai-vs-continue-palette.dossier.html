@@ -362,10 +362,10 @@
         <span class="kbd-hint" title="Press D to flip Dream vs. Reality">D</span>
       </div>
       <div class="controls">
-        <div class="mode-switch" role="group" aria-label="Reality lens toggle">
-          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">梦境</span><span class="l-en">Dream</span></button>
-          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">现实</span><span class="l-en">Reality</span></button>
-          <button class="mode-btn" data-set-mode="split"><span class="l-zh">对照</span><span class="l-en">Split</span></button>
+        <div class="mode-switch" role="group" aria-label="Facts vs Narrative lens toggle">
+          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">风向/媒体向</span><span class="l-en">Narrative</span></button>
+          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">事实像</span><span class="l-en">Facts</span></button>
+          <button class="mode-btn" data-set-mode="split"><span class="l-zh">双镜对照</span><span class="l-en">Split</span></button>
         </div>
         <button class="action-btn primary" id="png-x-btn" title="1200×630 Landscape Share Card for X & GitHub"><span class="l-zh">存横图 PNG</span><span class="l-en">PNG 1200×630</span></button>
         <button class="action-btn primary" id="png-poster-btn" title="900×1400 Vertical Long Poster for WeChat & Xiaohongshu"><span class="l-zh">存长图海报</span><span class="l-en">Poster PNG</span></button>
@@ -389,18 +389,18 @@
       <p class="subtitle">Wind Code Palette · GitHub Repos + License Audit + YC Launch Pushback on HackerNews &amp; X</p>
 
       <div class="lens-box lens-dream">
-        <div class="lens-label"><span class="l-zh">✨ 梦境模式 — 他们希望你相信的</span><span class="l-en">✨ DREAM MODE — WHAT THEY CLAIMED</span></div>
+        <div class="lens-label"><span class="l-zh">🌊 风向 / 媒体向 — 主流舆论怎么看、情绪往哪走</span><span class="l-en">🌊 NARRATIVE / SENTIMENT — HOW THE CROWD &amp; MEDIA FRAME IT</span></div>
         <div>YC-backed PearAI launched as an open-source AI code editor built to rival Cursor, rapidly gaining viral attention, stars, and funding buzz as a fresh community-driven alternative.</div>
       </div>
 
       <div class="lens-box lens-reality">
-        <div class="lens-label"><span class="l-zh">🔨 现实模式 — 一手实锤证明的</span><span class="l-en">🔨 REALITY MODE — WHAT THE RECEIPTS SHOW</span></div>
+        <div class="lens-label"><span class="l-zh">📌 事实像 — 纯粹发生了什么（去情绪化实锤）</span><span class="l-en">📌 FACTUAL GROUND TRUTH — WHAT ACTUALLY HAPPENED</span></div>
         <div>Developers inspecting PearAI&#39;s public `pearai-submodule` repository found it was a direct fork of Continue.dev (`continuedev/continue`, Apache-2.0) whose license file had been swapped to a custom restrictive license while removing/obscuring upstream Apache-2.0 attribution — triggering immediate HN/X backlash and a public apology + license restoration.</div>
       </div>
 
       
       <div class="roast-card">
-        <div class="roast-label"><span class="l-zh">⚡ WIND 毒舌判词 // EVIDENCE-LOCKED ROAST</span><span class="l-en">⚡ WIND SAVAGE VERDICT // EVIDENCE-LOCKED</span></div>
+        <div class="roast-label"><span class="l-zh">⚡ WIND 一针见血 // EVIDENCE-LOCKED VERDICT</span><span class="l-en">⚡ WIND VERDICT // EVIDENCE-LOCKED</span></div>
         <div class="roast-text">Launched as the open-source Cursor killer; took HackerNews less than one afternoon to notice the engine was Continue.dev with the Apache-2.0 license swapped out — proving once again that `git log` always outlives the launch tweet.</div>
       </div>
       
@@ -433,77 +433,10 @@
   </div>
 
     
-    <section id="palette">
-      <div class="sec-title">
-        <h2><span class="l-zh">调色盘 · 宣称 vs. 实锤</span><span class="l-en">Palette · Claim vs. Reality</span></h2>
-        <span>3 aligned contradictions</span>
-      </div>
-      
-    <div class="palette-row" data-idx="0">
-      <div class="palette-head">
-        <span class="palette-aspect">Core AI Sidebar &amp; Indexing Submodule</span>
-        <span class="palette-tag">FORK / WRAPPER</span>
-      </div>
-      <div class="palette-grid">
-        <div class="palette-col dream-col">
-          <div class="col-eyebrow"><span class="l-zh">梦境 · 宣称</span><span class="l-en">DREAM · CLAIMED</span></div>
-          <div class="col-body">Marketed during YC launch as PearAI&#39;s own open-source AI code editor experience.</div>
-          <div class="col-ref">Launch Posts &amp; Product Positioning (Sept 2024)</div>
-        </div>
-        <div class="palette-col reality-col">
-          <div class="col-eyebrow"><span class="l-zh">现实 · 实锤</span><span class="l-en">REALITY · RECEIPTS</span></div>
-          <div class="col-body">`trypear/pearai-submodule` was directly forked from `continuedev/continue`, retaining Continue&#39;s core extension architecture, context providers, and GUI scaffolding.</div>
-          <div class="col-ref">github.com/continuedev/continue vs trypear/pearai-submodule</div>
-        </div>
-      </div>
-    </div>
-  
-    <div class="palette-row" data-idx="1">
-      <div class="palette-head">
-        <span class="palette-aspect">Open-Source License Compliance</span>
-        <span class="palette-tag">LICENSE CONTROVERSY</span>
-      </div>
-      <div class="palette-grid">
-        <div class="palette-col dream-col">
-          <div class="col-eyebrow"><span class="l-zh">梦境 · 宣称</span><span class="l-en">DREAM · CLAIMED</span></div>
-          <div class="col-body">Presented as open-source while adding a custom restrictive license preventing competitors from copying PearAI.</div>
-          <div class="col-ref">Initial PearAI Submodule LICENSE Commit</div>
-        </div>
-        <div class="palette-col reality-col">
-          <div class="col-eyebrow"><span class="l-zh">现实 · 实锤</span><span class="l-en">REALITY · RECEIPTS</span></div>
-          <div class="col-body">Apache-2.0 requires preserving upstream copyright notices and license terms on derived files; replacing LICENSE on a direct fork without clear attribution violated community norms and Apache-2.0 obligations.</div>
-          <div class="col-ref">Continue.dev &amp; HN Thread Analysis (Sept 2024)</div>
-        </div>
-      </div>
-    </div>
-  
-    <div class="palette-row" data-idx="2">
-      <div class="palette-head">
-        <span class="palette-aspect">Public Response &amp; Remediation</span>
-        <span class="palette-tag">CORRECTION</span>
-      </div>
-      <div class="palette-grid">
-        <div class="palette-col dream-col">
-          <div class="col-eyebrow"><span class="l-zh">梦境 · 宣称</span><span class="l-en">DREAM · CLAIMED</span></div>
-          <div class="col-body">Initially defended as standard forking practice while building additional integrations.</div>
-          <div class="col-ref">Early Replies</div>
-        </div>
-        <div class="palette-col reality-col">
-          <div class="col-eyebrow"><span class="l-zh">现实 · 实锤</span><span class="l-en">REALITY · RECEIPTS</span></div>
-          <div class="col-body">After Continue&#39;s founders and HN/X engineers posted direct commit diffs, PearAI&#39;s founders issued a public apology, restored Apache-2.0 licensing on the forked submodule, and added explicit attribution to Continue.</div>
-          <div class="col-ref">PearAI Public Apology &amp; Repo Commits</div>
-        </div>
-      </div>
-    </div>
-  
-    </section>
-    
-
-    
     <section id="timeline">
       <div class="sec-title">
-        <h2><span class="l-zh">编年史 · 发酵时间线</span><span class="l-en">Timeline · Escalation</span></h2>
-        <span>3 key beats</span>
+        <h2><span class="l-zh">编年史 · 事件时间线（核心主干）</span><span class="l-en">Chronicle · Verified Timeline</span></h2>
+        <span>3 chronological beats</span>
       </div>
       <div class="timeline">
     <div class="tl-item">
@@ -545,6 +478,73 @@
       </div>
     </div>
   </div>
+    </section>
+    
+
+    
+    <section id="palette">
+      <div class="sec-title">
+        <h2><span class="l-zh">调色盘 · 风向/宣称 vs. 事实像</span><span class="l-en">Palette · Narrative vs. Facts</span></h2>
+        <span>3 aligned contrasts</span>
+      </div>
+      
+    <div class="palette-row" data-idx="0">
+      <div class="palette-head">
+        <span class="palette-aspect">Core AI Sidebar &amp; Indexing Submodule</span>
+        <span class="palette-tag">FORK / WRAPPER</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">Marketed during YC launch as PearAI&#39;s own open-source AI code editor experience.</div>
+          <div class="col-ref">Launch Posts &amp; Product Positioning (Sept 2024)</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">`trypear/pearai-submodule` was directly forked from `continuedev/continue`, retaining Continue&#39;s core extension architecture, context providers, and GUI scaffolding.</div>
+          <div class="col-ref">github.com/continuedev/continue vs trypear/pearai-submodule</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="1">
+      <div class="palette-head">
+        <span class="palette-aspect">Open-Source License Compliance</span>
+        <span class="palette-tag">LICENSE CONTROVERSY</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">Presented as open-source while adding a custom restrictive license preventing competitors from copying PearAI.</div>
+          <div class="col-ref">Initial PearAI Submodule LICENSE Commit</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">Apache-2.0 requires preserving upstream copyright notices and license terms on derived files; replacing LICENSE on a direct fork without clear attribution violated community norms and Apache-2.0 obligations.</div>
+          <div class="col-ref">Continue.dev &amp; HN Thread Analysis (Sept 2024)</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="2">
+      <div class="palette-head">
+        <span class="palette-aspect">Public Response &amp; Remediation</span>
+        <span class="palette-tag">CORRECTION</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">Initially defended as standard forking practice while building additional integrations.</div>
+          <div class="col-ref">Early Replies</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">After Continue&#39;s founders and HN/X engineers posted direct commit diffs, PearAI&#39;s founders issued a public apology, restored Apache-2.0 licensing on the forked submodule, and added explicit attribution to Continue.</div>
+          <div class="col-ref">PearAI Public Apology &amp; Repo Commits</div>
+        </div>
+      </div>
+    </div>
+  
     </section>
     
 
@@ -636,7 +636,7 @@
 
   <div class="toast" id="toast">Done</div>
 
-<script type="application/json" id="wind-data">{"dossier":{"schema":"wind.dossier.v1","slug":"pearai-vs-continue-palette","title":"PearAI vs. Continue.dev: \"Open-Source AI Editor\" vs. Apache-2.0 License Fork Receipts","subtitle":"Wind Code Palette · GitHub Repos + License Audit + YC Launch Pushback on HackerNews \u0026 X","category":"CODE PALETTE · 开源鉴抄调色盘","generated_at":"2026-12-19T12:05:00.000Z","verdict_badge":"UPSTREAM FORK \u0026 LICENSE CONTROVERSY · 开源合规争议","verdict_tone":"hype","confidence":"HIGH","roast_verdict":"Launched as the open-source Cursor killer; took HackerNews less than one afternoon to notice the engine was Continue.dev with the Apache-2.0 license swapped out — proving once again that `git log` always outlives the launch tweet.","tldr_dream":"YC-backed PearAI launched as an open-source AI code editor built to rival Cursor, rapidly gaining viral attention, stars, and funding buzz as a fresh community-driven alternative.","tldr_reality":"Developers inspecting PearAI's public `pearai-submodule` repository found it was a direct fork of Continue.dev (`continuedev/continue`, Apache-2.0) whose license file had been swapped to a custom restrictive license while removing/obscuring upstream Apache-2.0 attribution — triggering immediate HN/X backlash and a public apology + license restoration.","stats":[{"label":"UPSTREAM BASE","value":"Continue.dev","delta":"Apache-2.0 licensed open-source extension"},{"label":"LICENSE SWAP","value":"Apache-2.0 → Custom","delta":"Reverted after community outcry (Sept 2024)"},{"label":"BACKLASH SPEED","value":"\u003c 24 hours","delta":"Top of HackerNews \u0026 X dev timeline"},{"label":"RESOLUTION","value":"Apology + Revert","delta":"Restored Apache-2.0 \u0026 explicit attribution"}],"palette":[{"aspect":"Core AI Sidebar \u0026 Indexing Submodule","tag":"FORK / WRAPPER","dream":"Marketed during YC launch as PearAI's own open-source AI code editor experience.","dream_ref":"Launch Posts \u0026 Product Positioning (Sept 2024)","reality":"`trypear/pearai-submodule` was directly forked from `continuedev/continue`, retaining Continue's core extension architecture, context providers, and GUI scaffolding.","reality_ref":"github.com/continuedev/continue vs trypear/pearai-submodule"},{"aspect":"Open-Source License Compliance","tag":"LICENSE CONTROVERSY","dream":"Presented as open-source while adding a custom restrictive license preventing competitors from copying PearAI.","dream_ref":"Initial PearAI Submodule LICENSE Commit","reality":"Apache-2.0 requires preserving upstream copyright notices and license terms on derived files; replacing LICENSE on a direct fork without clear attribution violated community norms and Apache-2.0 obligations.","reality_ref":"Continue.dev \u0026 HN Thread Analysis (Sept 2024)"},{"aspect":"Public Response \u0026 Remediation","tag":"CORRECTION","dream":"Initially defended as standard forking practice while building additional integrations.","dream_ref":"Early Replies","reality":"After Continue's founders and HN/X engineers posted direct commit diffs, PearAI's founders issued a public apology, restored Apache-2.0 licensing on the forked submodule, and added explicit attribution to Continue.","reality_ref":"PearAI Public Apology \u0026 Repo Commits"}],"timeline":[{"time":"2023-06","actor":"Continue.dev","source":"GitHub","event":"Ships `continuedev/continue` under Apache-2.0 — open-source AI code assistant for VS Code and JetBrains.","note":"Established upstream prior art."},{"time":"2024-09","actor":"PearAI (YC F24)","source":"X / HN / GitHub","event":"Launches PearAI; developers inspect `pearai-submodule` and discover direct fork of Continue.dev with swapped custom license.","note":"Instant firestorm across HackerNews and X."},{"time":"2024-09 (+24h)","actor":"PearAI Founders","source":"X / GitHub","event":"Acknowledges mistake publicly, reverts the submodule license back to Apache-2.0, and credits Continue.dev prominently.","note":"Textbook demonstration of why code-level Palette checks matter."}],"whois":[{"name":"Continue (`continuedev/continue`)","role":"Upstream Apache-2.0 AI Code Assistant","handle":"github.com/continuedev/continue","summary":"Leading open-source VS Code \u0026 JetBrains AI assistant whose core extension architecture powered downstream forks.","signals":["Apache-2.0","Upstream Prior Art","Open-Source Ecosystem"]},{"name":"PearAI (`trypear`)","role":"YC F24 AI Code Editor","handle":"github.com/trypear","summary":"Open-source VS Code fork bundling AI tools; faced September 2024 fork/license backlash and subsequently restored Apache-2.0 compliance.","signals":["YC F24","Restored Apache-2.0","Reproducible via `wind palette`"]}],"receipts":[{"source":"github","title":"continuedev/continue — Upstream Apache-2.0 Repository","url":"https://github.com/continuedev/continue","quote":"Leading open-source AI code assistant licensed under Apache-2.0."},{"source":"github","title":"trypear/pearai-app — PearAI Organization Repositories","url":"https://github.com/trypear/pearai-app","quote":"Publicly auditable via `wind palette trypear/pearai-submodule continuedev/continue`."}],"open_unknowns":["PearAI has continued iterating its editor and integrations since September 2024; this Palette documents the well-established September 2024 fork \u0026 license compliance episode."],"sources_used":["github","hn"]},"accent":"#ff8a2b","packMarkdown":"---\nschema: wind.context-pack.v1\nslug: pearai-vs-continue-palette\ngenerated_at: 2026-12-19T12:05:00.000Z\nverdict: UPSTREAM FORK \u0026 LICENSE CONTROVERSY · 开源合规争议\nconfidence: HIGH\nsources: [github, hn]\n---\n\n# WIND CONTEXT PACK :: PearAI vs. Continue.dev: \"Open-Source AI Editor\" vs. Apache-2.0 License Fork Receipts\n\u003e Wind Code Palette · GitHub Repos + License Audit + YC Launch Pushback on HackerNews \u0026 X\n\n## 1. VERDICT DELTA (CLAIM vs. REALITY)\n- **DREAM (Subject Claim):** YC-backed PearAI launched as an open-source AI code editor built to rival Cursor, rapidly gaining viral attention, stars, and funding buzz as a fresh community-driven alternative.\n- **REALITY (Verified Ground Truth):** Developers inspecting PearAI's public `pearai-submodule` repository found it was a direct fork of Continue.dev (`continuedev/continue`, Apache-2.0) whose license file had been swapped to a custom restrictive license while removing/obscuring upstream Apache-2.0 attribution — triggering immediate HN/X backlash and a public apology + license restoration.\n- **BOTTOM LINE:** Launched as the open-source Cursor killer; took HackerNews less than one afternoon to notice the engine was Continue.dev with the Apache-2.0 license swapped out — proving once again that `git log` always outlives the launch tweet.\n\n## 2. KEY METRICS\n- **UPSTREAM BASE:** Continue.dev (Apache-2.0 licensed open-source extension)\n- **LICENSE SWAP:** Apache-2.0 → Custom (Reverted after community outcry (Sept 2024))\n- **BACKLASH SPEED:** \u003c 24 hours (Top of HackerNews \u0026 X dev timeline)\n- **RESOLUTION:** Apology + Revert (Restored Apache-2.0 \u0026 explicit attribution)\n\n## 3. CONTRADICTION PALETTE (CLAIM \u003c-\u003e RECEIPT)\n| Aspect | Claim (Dream) | Receipt / Prior Art (Reality) | Verdict |\n| --- | --- | --- | --- |\n| Core AI Sidebar \u0026 Indexing Submodule | Marketed during YC launch as PearAI's own open-source AI code editor experience. | `trypear/pearai-submodule` was directly forked from `continuedev/continue`, retaining Continue's core extension architecture, context providers, and GUI scaffolding. | FORK / WRAPPER |\n| Open-Source License Compliance | Presented as open-source while adding a custom restrictive license preventing competitors from copying PearAI. | Apache-2.0 requires preserving upstream copyright notices and license terms on derived files; replacing LICENSE on a direct fork without clear attribution violated community norms and Apache-2.0 obligations. | LICENSE CONTROVERSY |\n| Public Response \u0026 Remediation | Initially defended as standard forking practice while building additional integrations. | After Continue's founders and HN/X engineers posted direct commit diffs, PearAI's founders issued a public apology, restored Apache-2.0 licensing on the forked submodule, and added explicit attribution to Continue. | CORRECTION |\n\n## 4. VERIFIED TIMELINE\n- `2023-06` [GitHub] **Continue.dev**: Ships `continuedev/continue` under Apache-2.0 — open-source AI code assistant for VS Code and JetBrains. — _Established upstream prior art._\n- `2024-09` [X / HN / GitHub] **PearAI (YC F24)**: Launches PearAI; developers inspect `pearai-submodule` and discover direct fork of Continue.dev with swapped custom license. — _Instant firestorm across HackerNews and X._\n- `2024-09 (+24h)` [X / GitHub] **PearAI Founders**: Acknowledges mistake publicly, reverts the submodule license back to Apache-2.0, and credits Continue.dev prominently. — _Textbook demonstration of why code-level Palette checks matter._\n\n## 5. ENTITY GRAPH (WHOIS)\n- **Continue (`continuedev/continue`)** (Upstream Apache-2.0 AI Code Assistant): Leading open-source VS Code \u0026 JetBrains AI assistant whose core extension architecture powered downstream forks.\n  - Signals: Apache-2.0 | Upstream Prior Art | Open-Source Ecosystem\n- **PearAI (`trypear`)** (YC F24 AI Code Editor): Open-source VS Code fork bundling AI tools; faced September 2024 fork/license backlash and subsequently restored Apache-2.0 compliance.\n  - Signals: YC F24 | Restored Apache-2.0 | Reproducible via `wind palette`\n\n## 6. HARD RECEIPTS (PRIMARY ANCHORS)\n- **[github]** [continuedev/continue — Upstream Apache-2.0 Repository](https://github.com/continuedev/continue) — \"Leading open-source AI code assistant licensed under Apache-2.0.\"\n- **[github]** [trypear/pearai-app — PearAI Organization Repositories](https://github.com/trypear/pearai-app) — \"Publicly auditable via `wind palette trypear/pearai-submodule continuedev/continue`.\"\n\n## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)\n- PearAI has continued iterating its editor and integrations since September 2024; this Palette documents the well-established September 2024 fork \u0026 license compliance episode.\n\n\u003c!-- Mounted via Wind.ai (https://wind.ai) · Bridge the cutoff gap. --\u003e"}</script>
+<script type="application/json" id="wind-data">{"dossier":{"schema":"wind.dossier.v1","slug":"pearai-vs-continue-palette","title":"PearAI vs. Continue.dev: \"Open-Source AI Editor\" vs. Apache-2.0 License Fork Receipts","subtitle":"Wind Code Palette · GitHub Repos + License Audit + YC Launch Pushback on HackerNews \u0026 X","category":"CODE PALETTE · 开源鉴抄调色盘","generated_at":"2026-12-19T12:05:00.000Z","verdict_badge":"UPSTREAM FORK \u0026 LICENSE CONTROVERSY · 开源合规争议","verdict_tone":"hype","confidence":"HIGH","roast_verdict":"Launched as the open-source Cursor killer; took HackerNews less than one afternoon to notice the engine was Continue.dev with the Apache-2.0 license swapped out — proving once again that `git log` always outlives the launch tweet.","tldr_narrative":"YC-backed PearAI launched as an open-source AI code editor built to rival Cursor, rapidly gaining viral attention, stars, and funding buzz as a fresh community-driven alternative.","tldr_facts":"Developers inspecting PearAI's public `pearai-submodule` repository found it was a direct fork of Continue.dev (`continuedev/continue`, Apache-2.0) whose license file had been swapped to a custom restrictive license while removing/obscuring upstream Apache-2.0 attribution — triggering immediate HN/X backlash and a public apology + license restoration.","tldr_dream":"YC-backed PearAI launched as an open-source AI code editor built to rival Cursor, rapidly gaining viral attention, stars, and funding buzz as a fresh community-driven alternative.","tldr_reality":"Developers inspecting PearAI's public `pearai-submodule` repository found it was a direct fork of Continue.dev (`continuedev/continue`, Apache-2.0) whose license file had been swapped to a custom restrictive license while removing/obscuring upstream Apache-2.0 attribution — triggering immediate HN/X backlash and a public apology + license restoration.","stats":[{"label":"UPSTREAM BASE","value":"Continue.dev","delta":"Apache-2.0 licensed open-source extension"},{"label":"LICENSE SWAP","value":"Apache-2.0 → Custom","delta":"Reverted after community outcry (Sept 2024)"},{"label":"BACKLASH SPEED","value":"\u003c 24 hours","delta":"Top of HackerNews \u0026 X dev timeline"},{"label":"RESOLUTION","value":"Apology + Revert","delta":"Restored Apache-2.0 \u0026 explicit attribution"}],"palette":[{"aspect":"Core AI Sidebar \u0026 Indexing Submodule","tag":"FORK / WRAPPER","dream":"Marketed during YC launch as PearAI's own open-source AI code editor experience.","dream_ref":"Launch Posts \u0026 Product Positioning (Sept 2024)","reality":"`trypear/pearai-submodule` was directly forked from `continuedev/continue`, retaining Continue's core extension architecture, context providers, and GUI scaffolding.","reality_ref":"github.com/continuedev/continue vs trypear/pearai-submodule"},{"aspect":"Open-Source License Compliance","tag":"LICENSE CONTROVERSY","dream":"Presented as open-source while adding a custom restrictive license preventing competitors from copying PearAI.","dream_ref":"Initial PearAI Submodule LICENSE Commit","reality":"Apache-2.0 requires preserving upstream copyright notices and license terms on derived files; replacing LICENSE on a direct fork without clear attribution violated community norms and Apache-2.0 obligations.","reality_ref":"Continue.dev \u0026 HN Thread Analysis (Sept 2024)"},{"aspect":"Public Response \u0026 Remediation","tag":"CORRECTION","dream":"Initially defended as standard forking practice while building additional integrations.","dream_ref":"Early Replies","reality":"After Continue's founders and HN/X engineers posted direct commit diffs, PearAI's founders issued a public apology, restored Apache-2.0 licensing on the forked submodule, and added explicit attribution to Continue.","reality_ref":"PearAI Public Apology \u0026 Repo Commits"}],"timeline":[{"time":"2023-06","actor":"Continue.dev","source":"GitHub","event":"Ships `continuedev/continue` under Apache-2.0 — open-source AI code assistant for VS Code and JetBrains.","note":"Established upstream prior art."},{"time":"2024-09","actor":"PearAI (YC F24)","source":"X / HN / GitHub","event":"Launches PearAI; developers inspect `pearai-submodule` and discover direct fork of Continue.dev with swapped custom license.","note":"Instant firestorm across HackerNews and X."},{"time":"2024-09 (+24h)","actor":"PearAI Founders","source":"X / GitHub","event":"Acknowledges mistake publicly, reverts the submodule license back to Apache-2.0, and credits Continue.dev prominently.","note":"Textbook demonstration of why code-level Palette checks matter."}],"whois":[{"name":"Continue (`continuedev/continue`)","role":"Upstream Apache-2.0 AI Code Assistant","handle":"github.com/continuedev/continue","summary":"Leading open-source VS Code \u0026 JetBrains AI assistant whose core extension architecture powered downstream forks.","signals":["Apache-2.0","Upstream Prior Art","Open-Source Ecosystem"]},{"name":"PearAI (`trypear`)","role":"YC F24 AI Code Editor","handle":"github.com/trypear","summary":"Open-source VS Code fork bundling AI tools; faced September 2024 fork/license backlash and subsequently restored Apache-2.0 compliance.","signals":["YC F24","Restored Apache-2.0","Reproducible via `wind palette`"]}],"receipts":[{"source":"github","title":"continuedev/continue — Upstream Apache-2.0 Repository","url":"https://github.com/continuedev/continue","quote":"Leading open-source AI code assistant licensed under Apache-2.0."},{"source":"github","title":"trypear/pearai-app — PearAI Organization Repositories","url":"https://github.com/trypear/pearai-app","quote":"Publicly auditable via `wind palette trypear/pearai-submodule continuedev/continue`."}],"open_unknowns":["PearAI has continued iterating its editor and integrations since September 2024; this Palette documents the well-established September 2024 fork \u0026 license compliance episode."],"sources_used":["github","hn"]},"accent":"#ff8a2b","packMarkdown":"---\nschema: wind.context-pack.v1\nslug: pearai-vs-continue-palette\ngenerated_at: 2026-12-19T12:05:00.000Z\nverdict: UPSTREAM FORK \u0026 LICENSE CONTROVERSY · 开源合规争议\nconfidence: HIGH\nsources: [github, hn]\n---\n\n# WIND CONTEXT PACK :: PearAI vs. Continue.dev: \"Open-Source AI Editor\" vs. Apache-2.0 License Fork Receipts\n\u003e Wind Code Palette · GitHub Repos + License Audit + YC Launch Pushback on HackerNews \u0026 X\n\n## 1. FACTUAL REALITY vs. PUBLIC NARRATIVE (事实像 vs. 风向/媒体向)\n- **FACTS (事实像 — What Actually Happened):** Developers inspecting PearAI's public `pearai-submodule` repository found it was a direct fork of Continue.dev (`continuedev/continue`, Apache-2.0) whose license file had been swapped to a custom restrictive license while removing/obscuring upstream Apache-2.0 attribution — triggering immediate HN/X backlash and a public apology + license restoration.\n- **NARRATIVE / SENTIMENT (风向/媒体向 — Mainstream Framing \u0026 Mood):** YC-backed PearAI launched as an open-source AI code editor built to rival Cursor, rapidly gaining viral attention, stars, and funding buzz as a fresh community-driven alternative.\n- **BOTTOM LINE:** Launched as the open-source Cursor killer; took HackerNews less than one afternoon to notice the engine was Continue.dev with the Apache-2.0 license swapped out — proving once again that `git log` always outlives the launch tweet.\n\n## 2. VERIFIED CHRONICLE (编年史时间线)\n- `2023-06` [GitHub] **Continue.dev**: Ships `continuedev/continue` under Apache-2.0 — open-source AI code assistant for VS Code and JetBrains. — _Established upstream prior art._\n- `2024-09` [X / HN / GitHub] **PearAI (YC F24)**: Launches PearAI; developers inspect `pearai-submodule` and discover direct fork of Continue.dev with swapped custom license. — _Instant firestorm across HackerNews and X._\n- `2024-09 (+24h)` [X / GitHub] **PearAI Founders**: Acknowledges mistake publicly, reverts the submodule license back to Apache-2.0, and credits Continue.dev prominently. — _Textbook demonstration of why code-level Palette checks matter._\n\n## 3. KEY METRICS\n- **UPSTREAM BASE:** Continue.dev (Apache-2.0 licensed open-source extension)\n- **LICENSE SWAP:** Apache-2.0 → Custom (Reverted after community outcry (Sept 2024))\n- **BACKLASH SPEED:** \u003c 24 hours (Top of HackerNews \u0026 X dev timeline)\n- **RESOLUTION:** Apology + Revert (Restored Apache-2.0 \u0026 explicit attribution)\n\n## 4. CONTRADICTION PALETTE (风向/宣称 \u003c-\u003e 事实/实锤)\n| Aspect | Narrative / Media (风向/媒体向) | Facts / Receipts (事实像) | Verdict |\n| --- | --- | --- | --- |\n| Core AI Sidebar \u0026 Indexing Submodule | Marketed during YC launch as PearAI's own open-source AI code editor experience. | `trypear/pearai-submodule` was directly forked from `continuedev/continue`, retaining Continue's core extension architecture, context providers, and GUI scaffolding. | FORK / WRAPPER |\n| Open-Source License Compliance | Presented as open-source while adding a custom restrictive license preventing competitors from copying PearAI. | Apache-2.0 requires preserving upstream copyright notices and license terms on derived files; replacing LICENSE on a direct fork without clear attribution violated community norms and Apache-2.0 obligations. | LICENSE CONTROVERSY |\n| Public Response \u0026 Remediation | Initially defended as standard forking practice while building additional integrations. | After Continue's founders and HN/X engineers posted direct commit diffs, PearAI's founders issued a public apology, restored Apache-2.0 licensing on the forked submodule, and added explicit attribution to Continue. | CORRECTION |\n\n## 5. ENTITY GRAPH (WHOIS)\n- **Continue (`continuedev/continue`)** (Upstream Apache-2.0 AI Code Assistant): Leading open-source VS Code \u0026 JetBrains AI assistant whose core extension architecture powered downstream forks.\n  - Signals: Apache-2.0 | Upstream Prior Art | Open-Source Ecosystem\n- **PearAI (`trypear`)** (YC F24 AI Code Editor): Open-source VS Code fork bundling AI tools; faced September 2024 fork/license backlash and subsequently restored Apache-2.0 compliance.\n  - Signals: YC F24 | Restored Apache-2.0 | Reproducible via `wind palette`\n\n## 6. HARD RECEIPTS (PRIMARY ANCHORS)\n- **[github]** [continuedev/continue — Upstream Apache-2.0 Repository](https://github.com/continuedev/continue) — \"Leading open-source AI code assistant licensed under Apache-2.0.\"\n- **[github]** [trypear/pearai-app — PearAI Organization Repositories](https://github.com/trypear/pearai-app) — \"Publicly auditable via `wind palette trypear/pearai-submodule continuedev/continue`.\"\n\n## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)\n- PearAI has continued iterating its editor and integrations since September 2024; this Palette documents the well-established September 2024 fork \u0026 license compliance episode.\n\n\u003c!-- Mounted via Wind.ai (https://wind.ai) · Bridge the cutoff gap. --\u003e"}</script>
 <script>
 (() => {
   const payload = JSON.parse(document.getElementById('wind-data').textContent);
@@ -813,13 +813,13 @@
     ctx.stroke();
     ctx.fillStyle = '#c4b5fd';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('✨ DREAM · WHAT THEY CLAIMED', 68, panelY + 32);
+    ctx.fillText('🌊 NARRATIVE · 风向 / 媒体向', 68, panelY + 32);
     ctx.fillStyle = '#e2e8f0';
     ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
-    const dreamLines = wrapCanvasText(ctx, D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
+    const dreamLines = wrapCanvasText(ctx, D.tldr_narrative || D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
     dreamLines.forEach((ln, i) => ctx.fillText(ln, 68, panelY + 66 + i * 26));
 
-    // Reality (right)
+    // Facts (right)
     const rx = 48 + panelW + 20;
     roundRect(ctx, rx, panelY, panelW, panelH, 16);
     ctx.fillStyle = 'rgba(255, 59, 92, 0.13)';
@@ -828,10 +828,10 @@
     ctx.stroke();
     ctx.fillStyle = ACCENT;
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('🔨 REALITY · WHAT RECEIPTS PROVE', rx + 20, panelY + 32);
+    ctx.fillText('📌 FACTS · 事实像（实际发生了什么）', rx + 20, panelY + 32);
     ctx.fillStyle = '#f8fafc';
     ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
-    const realLines = wrapCanvasText(ctx, D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
+    const realLines = wrapCanvasText(ctx, D.tldr_facts || D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
     realLines.forEach((ln, i) => ctx.fillText(ln, rx + 20, panelY + 66 + i * 26));
 
     // Roast Verdict box
@@ -914,14 +914,14 @@
     // Top 3 Palette Rows
     ctx.fillStyle = '#939bb0';
     ctx.font = 'bold 15px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('🎨 调色盘 // DREAM vs. REALITY PALETTE', 48, y);
+    ctx.fillText('🎨 调色盘 // 风向/媒体向 vs. 事实像', 48, y);
     y += 20;
 
     const rows = (D.palette || []).slice(0, 3);
     for (const row of rows) {
       if (y > H - 180) break;
-      const dLines = wrapCanvasText(ctx, '✨ 宣称: ' + (row.dream || ''), W - 136, 3);
-      const rLines = wrapCanvasText(ctx, '🔨 实锤: ' + (row.reality || ''), W - 136, 4);
+      const dLines = wrapCanvasText(ctx, '🌊 风向: ' + (row.narrative || row.dream || ''), W - 136, 3);
+      const rLines = wrapCanvasText(ctx, '📌 事实: ' + (row.facts || row.reality || ''), W - 136, 4);
       const boxH = 58 + (dLines.length + rLines.length) * 26 + 16;
       roundRect(ctx, 48, y, W - 96, boxH, 14);
       ctx.fillStyle = '#151824';

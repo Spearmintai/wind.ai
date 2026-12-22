@@ -362,10 +362,10 @@
         <span class="kbd-hint" title="Press D to flip Dream vs. Reality">D</span>
       </div>
       <div class="controls">
-        <div class="mode-switch" role="group" aria-label="Reality lens toggle">
-          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">梦境</span><span class="l-en">Dream</span></button>
-          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">现实</span><span class="l-en">Reality</span></button>
-          <button class="mode-btn" data-set-mode="split"><span class="l-zh">对照</span><span class="l-en">Split</span></button>
+        <div class="mode-switch" role="group" aria-label="Facts vs Narrative lens toggle">
+          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">风向/媒体向</span><span class="l-en">Narrative</span></button>
+          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">事实像</span><span class="l-en">Facts</span></button>
+          <button class="mode-btn" data-set-mode="split"><span class="l-zh">双镜对照</span><span class="l-en">Split</span></button>
         </div>
         <button class="action-btn primary" id="png-x-btn" title="1200×630 Landscape Share Card for X & GitHub"><span class="l-zh">存横图 PNG</span><span class="l-en">PNG 1200×630</span></button>
         <button class="action-btn primary" id="png-poster-btn" title="900×1400 Vertical Long Poster for WeChat & Xiaohongshu"><span class="l-zh">存长图海报</span><span class="l-en">Poster PNG</span></button>
@@ -389,18 +389,18 @@
       <p class="subtitle">Wind Live Check · 2026-12-19 · GitHub (.patch + Issues) + ArXiv + HN + Independent Replication</p>
 
       <div class="lens-box lens-dream">
-        <div class="lens-label"><span class="l-zh">✨ 梦境模式 — 他们希望你相信的</span><span class="l-en">✨ DREAM MODE — WHAT THEY CLAIMED</span></div>
+        <div class="lens-label"><span class="l-zh">🌊 风向 / 媒体向 — 主流舆论怎么看、情绪往哪走</span><span class="l-en">🌊 NARRATIVE / SENTIMENT — HOW THE CROWD &amp; MEDIA FRAME IT</span></div>
         <div>浙大计算机直博生孙俊涵（@DavidSunok47）于 12 月 13 日发推宣称「I&#39;ve completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it」，并称「LLMs really are the wrong path」，推文接近 1200 万浏览；微信群与二手媒体疯传 18M 纯视觉小模型 10-20 条仿真示范即可零样本真机迁移、双臂交接与语音调速，且获 LeCun 亲自认可。</div>
       </div>
 
       <div class="lens-box lens-reality">
-        <div class="lens-label"><span class="l-zh">🔨 现实模式 — 一手实锤证明的</span><span class="l-en">🔨 REALITY MODE — WHAT THE RECEIPTS SHOW</span></div>
+        <div class="lens-label"><span class="l-zh">📌 事实像 — 纯粹发生了什么（去情绪化实锤）</span><span class="l-en">📌 FACTUAL GROUND TRUTH — WHAT ACTUALLY HAPPENED</span></div>
         <div>截至 12 月 19 日，12 月 13 日预告的新论文、代码与模型权重全部尚未发布；LeCun 在回复 👀 后明确降温称「JEPA 四年已有 4400 篇论文，We&#39;ll see the results」。但孙俊涵并非纯民科：其此前公开的 INTACT (arXiv:2607.26056) 与 SADL (arXiv:2611.21596) 确有扎实工程价值（推理仅 9.5ms、弱基线防坍塌有效），但独立复现（Spirtxiaoqi7/Sun-JEPA-Reappear）与官方仓库最新 Issue #16 显示：强基线上 SADL 无额外增益、未见过商品真机成功率 50%（低于 π0.5 的 80%），且干净训练路径存在复现缺口。</div>
       </div>
 
       
       <div class="roast-card">
-        <div class="roast-label"><span class="l-zh">⚡ WIND 毒舌判词 // EVIDENCE-LOCKED ROAST</span><span class="l-en">⚡ WIND SAVAGE VERDICT // EVIDENCE-LOCKED</span></div>
+        <div class="roast-label"><span class="l-zh">⚡ WIND 一针见血 // EVIDENCE-LOCKED VERDICT</span><span class="l-en">⚡ WIND VERDICT // EVIDENCE-LOCKED</span></div>
         <div class="roast-text">手握两篇正经的 18M 机器人 JEPA 预印本，却用「彻底解决 JEPA + LLM 是错路」的 1200 万浏览大字报提前透支了六天——截至 12 月 19 日，新代码一行没放，LeCun 亲自端水降温，倒是把「解决了 JEPA」和「解决了具身智能」混为一谈的二手自媒体先高潮完了。</div>
       </div>
       
@@ -433,96 +433,10 @@
   </div>
 
     
-    <section id="palette">
-      <div class="sec-title">
-        <h2><span class="l-zh">调色盘 · 宣称 vs. 实锤</span><span class="l-en">Palette · Claim vs. Reality</span></h2>
-        <span>4 aligned contradictions</span>
-      </div>
-      
-    <div class="palette-row" data-idx="0">
-      <div class="palette-head">
-        <span class="palette-aspect">核心宣称 (12/13 爆火推文)</span>
-        <span class="palette-tag">OVERCLAIM</span>
-      </div>
-      <div class="palette-grid">
-        <div class="palette-col dream-col">
-          <div class="col-eyebrow"><span class="l-zh">梦境 · 宣称</span><span class="l-en">DREAM · CLAIMED</span></div>
-          <div class="col-body">「I&#39;ve completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it.」「LLMs really are the wrong path.」</div>
-          <div class="col-ref">@DavidSunok47 on X (2026-12-13)</div>
-        </div>
-        <div class="palette-col reality-col">
-          <div class="col-eyebrow"><span class="l-zh">现实 · 实锤</span><span class="l-en">REALITY · RECEIPTS</span></div>
-          <div class="col-body">截至 12 月 19 日，与该条多模态预告对应的新论文、代码、权重与公开 Demo 均未上线；GitHub 上出现的 open_solved_jepa 等仓库均为第三方基于旧作的社区猜测复现。</div>
-          <div class="col-ref">GitHub DavidSunok + Sun-JEPA-Reappear (2026-12-17~19)</div>
-        </div>
-      </div>
-    </div>
-  
-    <div class="palette-row" data-idx="1">
-      <div class="palette-head">
-        <span class="palette-aspect">Yann LeCun 态度</span>
-        <span class="palette-tag">OVERCLAIM</span>
-      </div>
-      <div class="palette-grid">
-        <div class="palette-col dream-col">
-          <div class="col-eyebrow"><span class="l-zh">梦境 · 宣称</span><span class="l-en">DREAM · CLAIMED</span></div>
-          <div class="col-body">二手传播口径渲染「图灵奖得主 LeCun 亲自点赞背书，JEPA 圣杯已被彻底打通」。</div>
-          <div class="col-ref">Viral Screenshots / Media</div>
-        </div>
-        <div class="palette-col reality-col">
-          <div class="col-eyebrow"><span class="l-zh">现实 · 实锤</span><span class="l-en">REALITY · RECEIPTS</span></div>
-          <div class="col-body">LeCun 先回了一个 👀，随后在追问中明确降温：JEPA 四年已有约 4,400 篇论文，「He contributes to them. We&#39;ll see the results」，并强调学术想法变成技术革命需要数年。</div>
-          <div class="col-ref">X Thread &amp; Search Receipts (2026-12-14~19)</div>
-        </div>
-      </div>
-    </div>
-  
-    <div class="palette-row" data-idx="2">
-      <div class="palette-head">
-        <span class="palette-aspect">SADL 防坍塌增益 (arXiv:2611.21596)</span>
-        <span class="palette-tag">MIXED / CONTEXT</span>
-      </div>
-      <div class="palette-grid">
-        <div class="palette-col dream-col">
-          <div class="col-eyebrow"><span class="l-zh">梦境 · 宣称</span><span class="l-en">DREAM · CLAIMED</span></div>
-          <div class="col-body">彻底解决 JEPA 表征坍塌，单 epoch 内将坍塌率从 50% 降到 0%。</div>
-          <div class="col-ref">SADL Preprint (2026-11-16)</div>
-        </div>
-        <div class="palette-col reality-col">
-          <div class="col-eyebrow"><span class="l-zh">现实 · 实锤</span><span class="l-en">REALITY · RECEIPTS</span></div>
-          <div class="col-body">独立复现仓库 Sun-JEPA-Reappear 证实：在弱训练配置两室仿真中，加 SADL 成功率从 3/300 飙升至 227/300；但换到数据更足的强配置时，不加 SADL 已达 296/300，加上后为 292/300（无额外提升）。</div>
-          <div class="col-ref">github.com/Spirtxiaoqi7/Sun-JEPA-Reappear</div>
-        </div>
-      </div>
-    </div>
-  
-    <div class="palette-row" data-idx="3">
-      <div class="palette-head">
-        <span class="palette-aspect">真机八成成功率 &amp; 复现性</span>
-        <span class="palette-tag">BENCHMARK GAP</span>
-      </div>
-      <div class="palette-grid">
-        <div class="palette-col dream-col">
-          <div class="col-eyebrow"><span class="l-zh">梦境 · 宣称</span><span class="l-en">DREAM · CLAIMED</span></div>
-          <div class="col-body">网传 18M 小模型仅靠 10-20 条仿真示范即可零样本真机 80% 成功率，全面吊打 VLA。</div>
-          <div class="col-ref">WeChat Group Rumors</div>
-        </div>
-        <div class="palette-col reality-col">
-          <div class="col-eyebrow"><span class="l-zh">现实 · 实锤</span><span class="l-en">REALITY · RECEIPTS</span></div>
-          <div class="col-body">影溯原始报告（arXiv:2612.21930v1）显示：80%（71/88）是「见过同款商品」成绩；未见过商品为 50%（20/40），低于同场 π0.5 的 80%（32/40），但 INTACT 胜在 9.5ms 极速推理。此外 zju3dv/INTACT-JEPA#16（12/19）指出干净训练路径尚未复现标题 Direct 成功率。</div>
-          <div class="col-ref">arXiv:2612.21930v1 &amp; zju3dv/INTACT-JEPA#16</div>
-        </div>
-      </div>
-    </div>
-  
-    </section>
-    
-
-    
     <section id="timeline">
       <div class="sec-title">
-        <h2><span class="l-zh">编年史 · 发酵时间线</span><span class="l-en">Timeline · Escalation</span></h2>
-        <span>5 key beats</span>
+        <h2><span class="l-zh">编年史 · 事件时间线（核心主干）</span><span class="l-en">Chronicle · Verified Timeline</span></h2>
+        <span>5 chronological beats</span>
       </div>
       <div class="timeline">
     <div class="tl-item">
@@ -590,6 +504,92 @@
       </div>
     </div>
   </div>
+    </section>
+    
+
+    
+    <section id="palette">
+      <div class="sec-title">
+        <h2><span class="l-zh">调色盘 · 风向/宣称 vs. 事实像</span><span class="l-en">Palette · Narrative vs. Facts</span></h2>
+        <span>4 aligned contrasts</span>
+      </div>
+      
+    <div class="palette-row" data-idx="0">
+      <div class="palette-head">
+        <span class="palette-aspect">核心宣称 (12/13 爆火推文)</span>
+        <span class="palette-tag">OVERCLAIM</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">「I&#39;ve completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it.」「LLMs really are the wrong path.」</div>
+          <div class="col-ref">@DavidSunok47 on X (2026-12-13)</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">截至 12 月 19 日，与该条多模态预告对应的新论文、代码、权重与公开 Demo 均未上线；GitHub 上出现的 open_solved_jepa 等仓库均为第三方基于旧作的社区猜测复现。</div>
+          <div class="col-ref">GitHub DavidSunok + Sun-JEPA-Reappear (2026-12-17~19)</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="1">
+      <div class="palette-head">
+        <span class="palette-aspect">Yann LeCun 态度</span>
+        <span class="palette-tag">OVERCLAIM</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">二手传播口径渲染「图灵奖得主 LeCun 亲自点赞背书，JEPA 圣杯已被彻底打通」。</div>
+          <div class="col-ref">Viral Screenshots / Media</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">LeCun 先回了一个 👀，随后在追问中明确降温：JEPA 四年已有约 4,400 篇论文，「He contributes to them. We&#39;ll see the results」，并强调学术想法变成技术革命需要数年。</div>
+          <div class="col-ref">X Thread &amp; Search Receipts (2026-12-14~19)</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="2">
+      <div class="palette-head">
+        <span class="palette-aspect">SADL 防坍塌增益 (arXiv:2611.21596)</span>
+        <span class="palette-tag">MIXED / CONTEXT</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">彻底解决 JEPA 表征坍塌，单 epoch 内将坍塌率从 50% 降到 0%。</div>
+          <div class="col-ref">SADL Preprint (2026-11-16)</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">独立复现仓库 Sun-JEPA-Reappear 证实：在弱训练配置两室仿真中，加 SADL 成功率从 3/300 飙升至 227/300；但换到数据更足的强配置时，不加 SADL 已达 296/300，加上后为 292/300（无额外提升）。</div>
+          <div class="col-ref">github.com/Spirtxiaoqi7/Sun-JEPA-Reappear</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="3">
+      <div class="palette-head">
+        <span class="palette-aspect">真机八成成功率 &amp; 复现性</span>
+        <span class="palette-tag">BENCHMARK GAP</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">网传 18M 小模型仅靠 10-20 条仿真示范即可零样本真机 80% 成功率，全面吊打 VLA。</div>
+          <div class="col-ref">WeChat Group Rumors</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">影溯原始报告（arXiv:2612.21930v1）显示：80%（71/88）是「见过同款商品」成绩；未见过商品为 50%（20/40），低于同场 π0.5 的 80%（32/40），但 INTACT 胜在 9.5ms 极速推理。此外 zju3dv/INTACT-JEPA#16（12/19）指出干净训练路径尚未复现标题 Direct 成功率。</div>
+          <div class="col-ref">arXiv:2612.21930v1 &amp; zju3dv/INTACT-JEPA#16</div>
+        </div>
+      </div>
+    </div>
+  
     </section>
     
 
@@ -681,7 +681,7 @@
 
   <div class="toast" id="toast">Done</div>
 
-<script type="application/json" id="wind-data">{"dossier":{"schema":"wind.dossier.v1","slug":"junhan-sun-jepa-live-check","title":"「彻底解决 JEPA」1200 万浏览 vs. 代码未开源与独立复现拆解","subtitle":"Wind Live Check · 2026-12-19 · GitHub (.patch + Issues) + ArXiv + HN + Independent Replication","category":"ACADEMIC CHECK · 实时学术鉴瓜","generated_at":"2026-12-19T11:30:00.000Z","verdict_badge":"REAL WORK, OVERHYPED CLAIM · 有真货但营销严重透支","verdict_tone":"hype","confidence":"HIGH","roast_verdict":"手握两篇正经的 18M 机器人 JEPA 预印本，却用「彻底解决 JEPA + LLM 是错路」的 1200 万浏览大字报提前透支了六天——截至 12 月 19 日，新代码一行没放，LeCun 亲自端水降温，倒是把「解决了 JEPA」和「解决了具身智能」混为一谈的二手自媒体先高潮完了。","tldr_dream":"浙大计算机直博生孙俊涵（@DavidSunok47）于 12 月 13 日发推宣称「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it」，并称「LLMs really are the wrong path」，推文接近 1200 万浏览；微信群与二手媒体疯传 18M 纯视觉小模型 10-20 条仿真示范即可零样本真机迁移、双臂交接与语音调速，且获 LeCun 亲自认可。","tldr_reality":"截至 12 月 19 日，12 月 13 日预告的新论文、代码与模型权重全部尚未发布；LeCun 在回复 👀 后明确降温称「JEPA 四年已有 4400 篇论文，We'll see the results」。但孙俊涵并非纯民科：其此前公开的 INTACT (arXiv:2607.26056) 与 SADL (arXiv:2611.21596) 确有扎实工程价值（推理仅 9.5ms、弱基线防坍塌有效），但独立复现（Spirtxiaoqi7/Sun-JEPA-Reappear）与官方仓库最新 Issue #16 显示：强基线上 SADL 无额外增益、未见过商品真机成功率 50%（低于 π0.5 的 80%），且干净训练路径存在复现缺口。","stats":[{"label":"X POST REACH","value":"~12M views","delta":"Dec 13 announcement"},{"label":"DEC 13 CODE / WEIGHTS","value":"0 released","delta":"As of Dec 19, 2026"},{"label":"INTACT INFERENCE","value":"9.5 ms","delta":"vs. 68.6 ms for π0.5 (real speed edge)"},{"label":"UNSEEN OBJECTS REAL","value":"50% (20/40)","delta":"vs. 80% (32/40) for π0.5 in InSpatio report"}],"palette":[{"aspect":"核心宣称 (12/13 爆火推文)","tag":"OVERCLAIM","dream":"「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it.」「LLMs really are the wrong path.」","dream_ref":"@DavidSunok47 on X (2026-12-13)","reality":"截至 12 月 19 日，与该条多模态预告对应的新论文、代码、权重与公开 Demo 均未上线；GitHub 上出现的 open_solved_jepa 等仓库均为第三方基于旧作的社区猜测复现。","reality_ref":"GitHub DavidSunok + Sun-JEPA-Reappear (2026-12-17~19)"},{"aspect":"Yann LeCun 态度","tag":"OVERCLAIM","dream":"二手传播口径渲染「图灵奖得主 LeCun 亲自点赞背书，JEPA 圣杯已被彻底打通」。","dream_ref":"Viral Screenshots / Media","reality":"LeCun 先回了一个 👀，随后在追问中明确降温：JEPA 四年已有约 4,400 篇论文，「He contributes to them. We'll see the results」，并强调学术想法变成技术革命需要数年。","reality_ref":"X Thread \u0026 Search Receipts (2026-12-14~19)"},{"aspect":"SADL 防坍塌增益 (arXiv:2611.21596)","tag":"MIXED / CONTEXT","dream":"彻底解决 JEPA 表征坍塌，单 epoch 内将坍塌率从 50% 降到 0%。","dream_ref":"SADL Preprint (2026-11-16)","reality":"独立复现仓库 Sun-JEPA-Reappear 证实：在弱训练配置两室仿真中，加 SADL 成功率从 3/300 飙升至 227/300；但换到数据更足的强配置时，不加 SADL 已达 296/300，加上后为 292/300（无额外提升）。","reality_ref":"github.com/Spirtxiaoqi7/Sun-JEPA-Reappear"},{"aspect":"真机八成成功率 \u0026 复现性","tag":"BENCHMARK GAP","dream":"网传 18M 小模型仅靠 10-20 条仿真示范即可零样本真机 80% 成功率，全面吊打 VLA。","dream_ref":"WeChat Group Rumors","reality":"影溯原始报告（arXiv:2612.21930v1）显示：80%（71/88）是「见过同款商品」成绩；未见过商品为 50%（20/40），低于同场 π0.5 的 80%（32/40），但 INTACT 胜在 9.5ms 极速推理。此外 zju3dv/INTACT-JEPA#16（12/19）指出干净训练路径尚未复现标题 Direct 成功率。","reality_ref":"arXiv:2612.21930v1 \u0026 zju3dv/INTACT-JEPA#16"}],"timeline":[{"time":"2026-07 / 08","actor":"Junhan Sun (zju3dv)","source":"ArXiv / GitHub","event":"发布 INTACT (arXiv:2607.26056) 并开源 zju3dv/INTACT-JEPA，去掉在线轨迹搜索，将规划延迟从 1.48s 压至毫秒级。","note":"扎实的前期工作底座。"},{"time":"2026-11-16","actor":"Junhan Sun et al.","source":"ArXiv","event":"发布 SADL 预印本 (arXiv:2611.21596)，在编码器端加入 Supply Regularizer 抑制 JEPA 表征坍塌，LeCun 曾简短回复 \"Nice\"。","note":"未同行评审预印本，12 月 17 日更新 v2。"},{"time":"2026-12-13","actor":"@DavidSunok47","source":"X","event":"发布「I've completely solved JEPA...」及「LLMs really are the wrong path」推文，迅速破千万浏览，引爆国内外 AI 圈与创投圈。","note":"情绪与传播全面跑在代码前面。"},{"time":"2026-12-14~15","actor":"Yann LeCun / HN","source":"X / HN","event":"LeCun 呼吁冷静「We'll see the results」；HN 讨论区质疑「all very trust-me-bro until weights drop」。","note":"海外技术社区迅速转入等实锤状态。"},{"time":"2026-12-17~19","actor":"Independent Replicators","source":"GitHub","event":"Spirtxiaoqi7/Sun-JEPA-Reappear 发布独立仿真复测数据；12 月 19 日 zju3dv/INTACT-JEPA#16 提出干净训练路径复现问题；12/13 预告的新权重仍未发布。","note":"Wind 实时抓回的一手 GitHub 实锤。"}],"whois":[{"name":"Junhan Sun (孙俊涵)","role":"Ph.D. Student, Zhejiang University (CAD\u0026CG)","handle":"@DavidSunok47 / github.com/DavidSunok","summary":"浙大计算机系一年级直博生，师从章国锋教授，与清华 AIR 赵昊团队合作。方向聚焦 World Models、JEPA 与具身智能，GitHub 1,003 followers，已公开 CLEAR-LeWM、INTACT、SADL 等项目。","signals":["GitHub: 11 repos / 1003 followers","Lab: ZJU State Key Lab of CAD\u0026CG","Repos: zju3dv/INTACT-JEPA, zju3dv/SADL, DavidSunok/CLEAR-LeWM"]}],"receipts":[{"source":"github","title":"Spirtxiaoqi7/Sun-JEPA-Reappear — Independent INTACT \u0026 SADL Replication","url":"https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear","quote":"至于 12 月 13 日他说的那套，手里没有能和那条预告对应起来的权重，我也就没办法说已经复现成功了。"},{"source":"github","title":"zju3dv/INTACT-JEPA Issue #16 — Clean INTACT training path reproducibility","url":"https://github.com/zju3dv/INTACT-JEPA/issues/16","quote":"The repository does not provide a self-contained path to reproduce its headline Direct results."},{"source":"hn","title":"HN Discussion: Has Junhan Sun cracked JEPA?","url":"https://news.ycombinator.com/item?id=50897552","quote":"A PhD student at Zhejiang University named Junhan Sun claims he's completely solved JEPA and plans to open source it. Is there any real evidence backing this up?"},{"source":"github","title":"DavidSunok Profile \u0026 .patch Commit Metadata","url":"https://github.com/DavidSunok/DavidSunok","quote":"Ph.D. student at Zhejiang University. Selected work: INTACT, SADL, CLEAR-LeWM."}],"open_unknowns":["12 月 13 日预告的多模态新模型具体架构、代码与权重尚未公开，无法做最终代码级验证。","网传双臂交接（@HaoZhang623）与语音调速演示是否对应 12 月 13 日宣称的同一套模型，目前无公开权重可核对。","本次本地 Sweep 未配置 SOCIALDATA_API_KEY / TIKHUB_API_KEY，X 原帖评论区与小红书同门讨论未做直连抓取。"],"sources_used":["github","hn","arxiv","web"]},"accent":"#ff8a2b","packMarkdown":"---\nschema: wind.context-pack.v1\nslug: junhan-sun-jepa-live-check\ngenerated_at: 2026-12-19T11:30:00.000Z\nverdict: REAL WORK, OVERHYPED CLAIM · 有真货但营销严重透支\nconfidence: HIGH\nsources: [github, hn, arxiv, web]\n---\n\n# WIND CONTEXT PACK :: 「彻底解决 JEPA」1200 万浏览 vs. 代码未开源与独立复现拆解\n\u003e Wind Live Check · 2026-12-19 · GitHub (.patch + Issues) + ArXiv + HN + Independent Replication\n\n## 1. VERDICT DELTA (CLAIM vs. REALITY)\n- **DREAM (Subject Claim):** 浙大计算机直博生孙俊涵（@DavidSunok47）于 12 月 13 日发推宣称「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it」，并称「LLMs really are the wrong path」，推文接近 1200 万浏览；微信群与二手媒体疯传 18M 纯视觉小模型 10-20 条仿真示范即可零样本真机迁移、双臂交接与语音调速，且获 LeCun 亲自认可。\n- **REALITY (Verified Ground Truth):** 截至 12 月 19 日，12 月 13 日预告的新论文、代码与模型权重全部尚未发布；LeCun 在回复 👀 后明确降温称「JEPA 四年已有 4400 篇论文，We'll see the results」。但孙俊涵并非纯民科：其此前公开的 INTACT (arXiv:2607.26056) 与 SADL (arXiv:2611.21596) 确有扎实工程价值（推理仅 9.5ms、弱基线防坍塌有效），但独立复现（Spirtxiaoqi7/Sun-JEPA-Reappear）与官方仓库最新 Issue #16 显示：强基线上 SADL 无额外增益、未见过商品真机成功率 50%（低于 π0.5 的 80%），且干净训练路径存在复现缺口。\n- **BOTTOM LINE:** 手握两篇正经的 18M 机器人 JEPA 预印本，却用「彻底解决 JEPA + LLM 是错路」的 1200 万浏览大字报提前透支了六天——截至 12 月 19 日，新代码一行没放，LeCun 亲自端水降温，倒是把「解决了 JEPA」和「解决了具身智能」混为一谈的二手自媒体先高潮完了。\n\n## 2. KEY METRICS\n- **X POST REACH:** ~12M views (Dec 13 announcement)\n- **DEC 13 CODE / WEIGHTS:** 0 released (As of Dec 19, 2026)\n- **INTACT INFERENCE:** 9.5 ms (vs. 68.6 ms for π0.5 (real speed edge))\n- **UNSEEN OBJECTS REAL:** 50% (20/40) (vs. 80% (32/40) for π0.5 in InSpatio report)\n\n## 3. CONTRADICTION PALETTE (CLAIM \u003c-\u003e RECEIPT)\n| Aspect | Claim (Dream) | Receipt / Prior Art (Reality) | Verdict |\n| --- | --- | --- | --- |\n| 核心宣称 (12/13 爆火推文) | 「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it.」「LLMs really are the wrong path.」 | 截至 12 月 19 日，与该条多模态预告对应的新论文、代码、权重与公开 Demo 均未上线；GitHub 上出现的 open_solved_jepa 等仓库均为第三方基于旧作的社区猜测复现。 | OVERCLAIM |\n| Yann LeCun 态度 | 二手传播口径渲染「图灵奖得主 LeCun 亲自点赞背书，JEPA 圣杯已被彻底打通」。 | LeCun 先回了一个 👀，随后在追问中明确降温：JEPA 四年已有约 4,400 篇论文，「He contributes to them. We'll see the results」，并强调学术想法变成技术革命需要数年。 | OVERCLAIM |\n| SADL 防坍塌增益 (arXiv:2611.21596) | 彻底解决 JEPA 表征坍塌，单 epoch 内将坍塌率从 50% 降到 0%。 | 独立复现仓库 Sun-JEPA-Reappear 证实：在弱训练配置两室仿真中，加 SADL 成功率从 3/300 飙升至 227/300；但换到数据更足的强配置时，不加 SADL 已达 296/300，加上后为 292/300（无额外提升）。 | MIXED / CONTEXT |\n| 真机八成成功率 \u0026 复现性 | 网传 18M 小模型仅靠 10-20 条仿真示范即可零样本真机 80% 成功率，全面吊打 VLA。 | 影溯原始报告（arXiv:2612.21930v1）显示：80%（71/88）是「见过同款商品」成绩；未见过商品为 50%（20/40），低于同场 π0.5 的 80%（32/40），但 INTACT 胜在 9.5ms 极速推理。此外 zju3dv/INTACT-JEPA#16（12/19）指出干净训练路径尚未复现标题 Direct 成功率。 | BENCHMARK GAP |\n\n## 4. VERIFIED TIMELINE\n- `2026-07 / 08` [ArXiv / GitHub] **Junhan Sun (zju3dv)**: 发布 INTACT (arXiv:2607.26056) 并开源 zju3dv/INTACT-JEPA，去掉在线轨迹搜索，将规划延迟从 1.48s 压至毫秒级。 — _扎实的前期工作底座。_\n- `2026-11-16` [ArXiv] **Junhan Sun et al.**: 发布 SADL 预印本 (arXiv:2611.21596)，在编码器端加入 Supply Regularizer 抑制 JEPA 表征坍塌，LeCun 曾简短回复 \"Nice\"。 — _未同行评审预印本，12 月 17 日更新 v2。_\n- `2026-12-13` [X] **@DavidSunok47**: 发布「I've completely solved JEPA...」及「LLMs really are the wrong path」推文，迅速破千万浏览，引爆国内外 AI 圈与创投圈。 — _情绪与传播全面跑在代码前面。_\n- `2026-12-14~15` [X / HN] **Yann LeCun / HN**: LeCun 呼吁冷静「We'll see the results」；HN 讨论区质疑「all very trust-me-bro until weights drop」。 — _海外技术社区迅速转入等实锤状态。_\n- `2026-12-17~19` [GitHub] **Independent Replicators**: Spirtxiaoqi7/Sun-JEPA-Reappear 发布独立仿真复测数据；12 月 19 日 zju3dv/INTACT-JEPA#16 提出干净训练路径复现问题；12/13 预告的新权重仍未发布。 — _Wind 实时抓回的一手 GitHub 实锤。_\n\n## 5. ENTITY GRAPH (WHOIS)\n- **Junhan Sun (孙俊涵)** (Ph.D. Student, Zhejiang University (CAD\u0026CG)): 浙大计算机系一年级直博生，师从章国锋教授，与清华 AIR 赵昊团队合作。方向聚焦 World Models、JEPA 与具身智能，GitHub 1,003 followers，已公开 CLEAR-LeWM、INTACT、SADL 等项目。\n  - Signals: GitHub: 11 repos / 1003 followers | Lab: ZJU State Key Lab of CAD\u0026CG | Repos: zju3dv/INTACT-JEPA, zju3dv/SADL, DavidSunok/CLEAR-LeWM\n\n## 6. HARD RECEIPTS (PRIMARY ANCHORS)\n- **[github]** [Spirtxiaoqi7/Sun-JEPA-Reappear — Independent INTACT \u0026 SADL Replication](https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear) — \"至于 12 月 13 日他说的那套，手里没有能和那条预告对应起来的权重，我也就没办法说已经复现成功了。\"\n- **[github]** [zju3dv/INTACT-JEPA Issue #16 — Clean INTACT training path reproducibility](https://github.com/zju3dv/INTACT-JEPA/issues/16) — \"The repository does not provide a self-contained path to reproduce its headline Direct results.\"\n- **[hn]** [HN Discussion: Has Junhan Sun cracked JEPA?](https://news.ycombinator.com/item?id=50897552) — \"A PhD student at Zhejiang University named Junhan Sun claims he's completely solved JEPA and plans to open source it. Is there any real evidence backing this up?\"\n- **[github]** [DavidSunok Profile \u0026 .patch Commit Metadata](https://github.com/DavidSunok/DavidSunok) — \"Ph.D. student at Zhejiang University. Selected work: INTACT, SADL, CLEAR-LeWM.\"\n\n## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)\n- 12 月 13 日预告的多模态新模型具体架构、代码与权重尚未公开，无法做最终代码级验证。\n- 网传双臂交接（@HaoZhang623）与语音调速演示是否对应 12 月 13 日宣称的同一套模型，目前无公开权重可核对。\n- 本次本地 Sweep 未配置 SOCIALDATA_API_KEY / TIKHUB_API_KEY，X 原帖评论区与小红书同门讨论未做直连抓取。\n\n\u003c!-- Mounted via Wind.ai (https://wind.ai) · Bridge the cutoff gap. --\u003e"}</script>
+<script type="application/json" id="wind-data">{"dossier":{"schema":"wind.dossier.v1","slug":"junhan-sun-jepa-live-check","title":"「彻底解决 JEPA」1200 万浏览 vs. 代码未开源与独立复现拆解","subtitle":"Wind Live Check · 2026-12-19 · GitHub (.patch + Issues) + ArXiv + HN + Independent Replication","category":"ACADEMIC CHECK · 实时学术鉴瓜","generated_at":"2026-12-19T11:30:00.000Z","verdict_badge":"REAL WORK, OVERHYPED CLAIM · 有真货但营销严重透支","verdict_tone":"hype","confidence":"HIGH","roast_verdict":"手握两篇正经的 18M 机器人 JEPA 预印本，却用「彻底解决 JEPA + LLM 是错路」的 1200 万浏览大字报提前透支了六天——截至 12 月 19 日，新代码一行没放，LeCun 亲自端水降温，倒是把「解决了 JEPA」和「解决了具身智能」混为一谈的二手自媒体先高潮完了。","tldr_narrative":"浙大计算机直博生孙俊涵（@DavidSunok47）于 12 月 13 日发推宣称「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it」，并称「LLMs really are the wrong path」，推文接近 1200 万浏览；微信群与二手媒体疯传 18M 纯视觉小模型 10-20 条仿真示范即可零样本真机迁移、双臂交接与语音调速，且获 LeCun 亲自认可。","tldr_facts":"截至 12 月 19 日，12 月 13 日预告的新论文、代码与模型权重全部尚未发布；LeCun 在回复 👀 后明确降温称「JEPA 四年已有 4400 篇论文，We'll see the results」。但孙俊涵并非纯民科：其此前公开的 INTACT (arXiv:2607.26056) 与 SADL (arXiv:2611.21596) 确有扎实工程价值（推理仅 9.5ms、弱基线防坍塌有效），但独立复现（Spirtxiaoqi7/Sun-JEPA-Reappear）与官方仓库最新 Issue #16 显示：强基线上 SADL 无额外增益、未见过商品真机成功率 50%（低于 π0.5 的 80%），且干净训练路径存在复现缺口。","tldr_dream":"浙大计算机直博生孙俊涵（@DavidSunok47）于 12 月 13 日发推宣称「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it」，并称「LLMs really are the wrong path」，推文接近 1200 万浏览；微信群与二手媒体疯传 18M 纯视觉小模型 10-20 条仿真示范即可零样本真机迁移、双臂交接与语音调速，且获 LeCun 亲自认可。","tldr_reality":"截至 12 月 19 日，12 月 13 日预告的新论文、代码与模型权重全部尚未发布；LeCun 在回复 👀 后明确降温称「JEPA 四年已有 4400 篇论文，We'll see the results」。但孙俊涵并非纯民科：其此前公开的 INTACT (arXiv:2607.26056) 与 SADL (arXiv:2611.21596) 确有扎实工程价值（推理仅 9.5ms、弱基线防坍塌有效），但独立复现（Spirtxiaoqi7/Sun-JEPA-Reappear）与官方仓库最新 Issue #16 显示：强基线上 SADL 无额外增益、未见过商品真机成功率 50%（低于 π0.5 的 80%），且干净训练路径存在复现缺口。","stats":[{"label":"X POST REACH","value":"~12M views","delta":"Dec 13 announcement"},{"label":"DEC 13 CODE / WEIGHTS","value":"0 released","delta":"As of Dec 19, 2026"},{"label":"INTACT INFERENCE","value":"9.5 ms","delta":"vs. 68.6 ms for π0.5 (real speed edge)"},{"label":"UNSEEN OBJECTS REAL","value":"50% (20/40)","delta":"vs. 80% (32/40) for π0.5 in InSpatio report"}],"palette":[{"aspect":"核心宣称 (12/13 爆火推文)","tag":"OVERCLAIM","dream":"「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it.」「LLMs really are the wrong path.」","dream_ref":"@DavidSunok47 on X (2026-12-13)","reality":"截至 12 月 19 日，与该条多模态预告对应的新论文、代码、权重与公开 Demo 均未上线；GitHub 上出现的 open_solved_jepa 等仓库均为第三方基于旧作的社区猜测复现。","reality_ref":"GitHub DavidSunok + Sun-JEPA-Reappear (2026-12-17~19)"},{"aspect":"Yann LeCun 态度","tag":"OVERCLAIM","dream":"二手传播口径渲染「图灵奖得主 LeCun 亲自点赞背书，JEPA 圣杯已被彻底打通」。","dream_ref":"Viral Screenshots / Media","reality":"LeCun 先回了一个 👀，随后在追问中明确降温：JEPA 四年已有约 4,400 篇论文，「He contributes to them. We'll see the results」，并强调学术想法变成技术革命需要数年。","reality_ref":"X Thread \u0026 Search Receipts (2026-12-14~19)"},{"aspect":"SADL 防坍塌增益 (arXiv:2611.21596)","tag":"MIXED / CONTEXT","dream":"彻底解决 JEPA 表征坍塌，单 epoch 内将坍塌率从 50% 降到 0%。","dream_ref":"SADL Preprint (2026-11-16)","reality":"独立复现仓库 Sun-JEPA-Reappear 证实：在弱训练配置两室仿真中，加 SADL 成功率从 3/300 飙升至 227/300；但换到数据更足的强配置时，不加 SADL 已达 296/300，加上后为 292/300（无额外提升）。","reality_ref":"github.com/Spirtxiaoqi7/Sun-JEPA-Reappear"},{"aspect":"真机八成成功率 \u0026 复现性","tag":"BENCHMARK GAP","dream":"网传 18M 小模型仅靠 10-20 条仿真示范即可零样本真机 80% 成功率，全面吊打 VLA。","dream_ref":"WeChat Group Rumors","reality":"影溯原始报告（arXiv:2612.21930v1）显示：80%（71/88）是「见过同款商品」成绩；未见过商品为 50%（20/40），低于同场 π0.5 的 80%（32/40），但 INTACT 胜在 9.5ms 极速推理。此外 zju3dv/INTACT-JEPA#16（12/19）指出干净训练路径尚未复现标题 Direct 成功率。","reality_ref":"arXiv:2612.21930v1 \u0026 zju3dv/INTACT-JEPA#16"}],"timeline":[{"time":"2026-07 / 08","actor":"Junhan Sun (zju3dv)","source":"ArXiv / GitHub","event":"发布 INTACT (arXiv:2607.26056) 并开源 zju3dv/INTACT-JEPA，去掉在线轨迹搜索，将规划延迟从 1.48s 压至毫秒级。","note":"扎实的前期工作底座。"},{"time":"2026-11-16","actor":"Junhan Sun et al.","source":"ArXiv","event":"发布 SADL 预印本 (arXiv:2611.21596)，在编码器端加入 Supply Regularizer 抑制 JEPA 表征坍塌，LeCun 曾简短回复 \"Nice\"。","note":"未同行评审预印本，12 月 17 日更新 v2。"},{"time":"2026-12-13","actor":"@DavidSunok47","source":"X","event":"发布「I've completely solved JEPA...」及「LLMs really are the wrong path」推文，迅速破千万浏览，引爆国内外 AI 圈与创投圈。","note":"情绪与传播全面跑在代码前面。"},{"time":"2026-12-14~15","actor":"Yann LeCun / HN","source":"X / HN","event":"LeCun 呼吁冷静「We'll see the results」；HN 讨论区质疑「all very trust-me-bro until weights drop」。","note":"海外技术社区迅速转入等实锤状态。"},{"time":"2026-12-17~19","actor":"Independent Replicators","source":"GitHub","event":"Spirtxiaoqi7/Sun-JEPA-Reappear 发布独立仿真复测数据；12 月 19 日 zju3dv/INTACT-JEPA#16 提出干净训练路径复现问题；12/13 预告的新权重仍未发布。","note":"Wind 实时抓回的一手 GitHub 实锤。"}],"whois":[{"name":"Junhan Sun (孙俊涵)","role":"Ph.D. Student, Zhejiang University (CAD\u0026CG)","handle":"@DavidSunok47 / github.com/DavidSunok","summary":"浙大计算机系一年级直博生，师从章国锋教授，与清华 AIR 赵昊团队合作。方向聚焦 World Models、JEPA 与具身智能，GitHub 1,003 followers，已公开 CLEAR-LeWM、INTACT、SADL 等项目。","signals":["GitHub: 11 repos / 1003 followers","Lab: ZJU State Key Lab of CAD\u0026CG","Repos: zju3dv/INTACT-JEPA, zju3dv/SADL, DavidSunok/CLEAR-LeWM"]}],"receipts":[{"source":"github","title":"Spirtxiaoqi7/Sun-JEPA-Reappear — Independent INTACT \u0026 SADL Replication","url":"https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear","quote":"至于 12 月 13 日他说的那套，手里没有能和那条预告对应起来的权重，我也就没办法说已经复现成功了。"},{"source":"github","title":"zju3dv/INTACT-JEPA Issue #16 — Clean INTACT training path reproducibility","url":"https://github.com/zju3dv/INTACT-JEPA/issues/16","quote":"The repository does not provide a self-contained path to reproduce its headline Direct results."},{"source":"hn","title":"HN Discussion: Has Junhan Sun cracked JEPA?","url":"https://news.ycombinator.com/item?id=50897552","quote":"A PhD student at Zhejiang University named Junhan Sun claims he's completely solved JEPA and plans to open source it. Is there any real evidence backing this up?"},{"source":"github","title":"DavidSunok Profile \u0026 .patch Commit Metadata","url":"https://github.com/DavidSunok/DavidSunok","quote":"Ph.D. student at Zhejiang University. Selected work: INTACT, SADL, CLEAR-LeWM."}],"open_unknowns":["12 月 13 日预告的多模态新模型具体架构、代码与权重尚未公开，无法做最终代码级验证。","网传双臂交接（@HaoZhang623）与语音调速演示是否对应 12 月 13 日宣称的同一套模型，目前无公开权重可核对。","本次本地 Sweep 未配置 SOCIALDATA_API_KEY / TIKHUB_API_KEY，X 原帖评论区与小红书同门讨论未做直连抓取。"],"sources_used":["github","hn","arxiv","web"]},"accent":"#ff8a2b","packMarkdown":"---\nschema: wind.context-pack.v1\nslug: junhan-sun-jepa-live-check\ngenerated_at: 2026-12-19T11:30:00.000Z\nverdict: REAL WORK, OVERHYPED CLAIM · 有真货但营销严重透支\nconfidence: HIGH\nsources: [github, hn, arxiv, web]\n---\n\n# WIND CONTEXT PACK :: 「彻底解决 JEPA」1200 万浏览 vs. 代码未开源与独立复现拆解\n\u003e Wind Live Check · 2026-12-19 · GitHub (.patch + Issues) + ArXiv + HN + Independent Replication\n\n## 1. FACTUAL REALITY vs. PUBLIC NARRATIVE (事实像 vs. 风向/媒体向)\n- **FACTS (事实像 — What Actually Happened):** 截至 12 月 19 日，12 月 13 日预告的新论文、代码与模型权重全部尚未发布；LeCun 在回复 👀 后明确降温称「JEPA 四年已有 4400 篇论文，We'll see the results」。但孙俊涵并非纯民科：其此前公开的 INTACT (arXiv:2607.26056) 与 SADL (arXiv:2611.21596) 确有扎实工程价值（推理仅 9.5ms、弱基线防坍塌有效），但独立复现（Spirtxiaoqi7/Sun-JEPA-Reappear）与官方仓库最新 Issue #16 显示：强基线上 SADL 无额外增益、未见过商品真机成功率 50%（低于 π0.5 的 80%），且干净训练路径存在复现缺口。\n- **NARRATIVE / SENTIMENT (风向/媒体向 — Mainstream Framing \u0026 Mood):** 浙大计算机直博生孙俊涵（@DavidSunok47）于 12 月 13 日发推宣称「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it」，并称「LLMs really are the wrong path」，推文接近 1200 万浏览；微信群与二手媒体疯传 18M 纯视觉小模型 10-20 条仿真示范即可零样本真机迁移、双臂交接与语音调速，且获 LeCun 亲自认可。\n- **BOTTOM LINE:** 手握两篇正经的 18M 机器人 JEPA 预印本，却用「彻底解决 JEPA + LLM 是错路」的 1200 万浏览大字报提前透支了六天——截至 12 月 19 日，新代码一行没放，LeCun 亲自端水降温，倒是把「解决了 JEPA」和「解决了具身智能」混为一谈的二手自媒体先高潮完了。\n\n## 2. VERIFIED CHRONICLE (编年史时间线)\n- `2026-07 / 08` [ArXiv / GitHub] **Junhan Sun (zju3dv)**: 发布 INTACT (arXiv:2607.26056) 并开源 zju3dv/INTACT-JEPA，去掉在线轨迹搜索，将规划延迟从 1.48s 压至毫秒级。 — _扎实的前期工作底座。_\n- `2026-11-16` [ArXiv] **Junhan Sun et al.**: 发布 SADL 预印本 (arXiv:2611.21596)，在编码器端加入 Supply Regularizer 抑制 JEPA 表征坍塌，LeCun 曾简短回复 \"Nice\"。 — _未同行评审预印本，12 月 17 日更新 v2。_\n- `2026-12-13` [X] **@DavidSunok47**: 发布「I've completely solved JEPA...」及「LLMs really are the wrong path」推文，迅速破千万浏览，引爆国内外 AI 圈与创投圈。 — _情绪与传播全面跑在代码前面。_\n- `2026-12-14~15` [X / HN] **Yann LeCun / HN**: LeCun 呼吁冷静「We'll see the results」；HN 讨论区质疑「all very trust-me-bro until weights drop」。 — _海外技术社区迅速转入等实锤状态。_\n- `2026-12-17~19` [GitHub] **Independent Replicators**: Spirtxiaoqi7/Sun-JEPA-Reappear 发布独立仿真复测数据；12 月 19 日 zju3dv/INTACT-JEPA#16 提出干净训练路径复现问题；12/13 预告的新权重仍未发布。 — _Wind 实时抓回的一手 GitHub 实锤。_\n\n## 3. KEY METRICS\n- **X POST REACH:** ~12M views (Dec 13 announcement)\n- **DEC 13 CODE / WEIGHTS:** 0 released (As of Dec 19, 2026)\n- **INTACT INFERENCE:** 9.5 ms (vs. 68.6 ms for π0.5 (real speed edge))\n- **UNSEEN OBJECTS REAL:** 50% (20/40) (vs. 80% (32/40) for π0.5 in InSpatio report)\n\n## 4. CONTRADICTION PALETTE (风向/宣称 \u003c-\u003e 事实/实锤)\n| Aspect | Narrative / Media (风向/媒体向) | Facts / Receipts (事实像) | Verdict |\n| --- | --- | --- | --- |\n| 核心宣称 (12/13 爆火推文) | 「I've completely solved JEPA. A new era—the multimodal era—is coming. I will open-source it.」「LLMs really are the wrong path.」 | 截至 12 月 19 日，与该条多模态预告对应的新论文、代码、权重与公开 Demo 均未上线；GitHub 上出现的 open_solved_jepa 等仓库均为第三方基于旧作的社区猜测复现。 | OVERCLAIM |\n| Yann LeCun 态度 | 二手传播口径渲染「图灵奖得主 LeCun 亲自点赞背书，JEPA 圣杯已被彻底打通」。 | LeCun 先回了一个 👀，随后在追问中明确降温：JEPA 四年已有约 4,400 篇论文，「He contributes to them. We'll see the results」，并强调学术想法变成技术革命需要数年。 | OVERCLAIM |\n| SADL 防坍塌增益 (arXiv:2611.21596) | 彻底解决 JEPA 表征坍塌，单 epoch 内将坍塌率从 50% 降到 0%。 | 独立复现仓库 Sun-JEPA-Reappear 证实：在弱训练配置两室仿真中，加 SADL 成功率从 3/300 飙升至 227/300；但换到数据更足的强配置时，不加 SADL 已达 296/300，加上后为 292/300（无额外提升）。 | MIXED / CONTEXT |\n| 真机八成成功率 \u0026 复现性 | 网传 18M 小模型仅靠 10-20 条仿真示范即可零样本真机 80% 成功率，全面吊打 VLA。 | 影溯原始报告（arXiv:2612.21930v1）显示：80%（71/88）是「见过同款商品」成绩；未见过商品为 50%（20/40），低于同场 π0.5 的 80%（32/40），但 INTACT 胜在 9.5ms 极速推理。此外 zju3dv/INTACT-JEPA#16（12/19）指出干净训练路径尚未复现标题 Direct 成功率。 | BENCHMARK GAP |\n\n## 5. ENTITY GRAPH (WHOIS)\n- **Junhan Sun (孙俊涵)** (Ph.D. Student, Zhejiang University (CAD\u0026CG)): 浙大计算机系一年级直博生，师从章国锋教授，与清华 AIR 赵昊团队合作。方向聚焦 World Models、JEPA 与具身智能，GitHub 1,003 followers，已公开 CLEAR-LeWM、INTACT、SADL 等项目。\n  - Signals: GitHub: 11 repos / 1003 followers | Lab: ZJU State Key Lab of CAD\u0026CG | Repos: zju3dv/INTACT-JEPA, zju3dv/SADL, DavidSunok/CLEAR-LeWM\n\n## 6. HARD RECEIPTS (PRIMARY ANCHORS)\n- **[github]** [Spirtxiaoqi7/Sun-JEPA-Reappear — Independent INTACT \u0026 SADL Replication](https://github.com/Spirtxiaoqi7/Sun-JEPA-Reappear) — \"至于 12 月 13 日他说的那套，手里没有能和那条预告对应起来的权重，我也就没办法说已经复现成功了。\"\n- **[github]** [zju3dv/INTACT-JEPA Issue #16 — Clean INTACT training path reproducibility](https://github.com/zju3dv/INTACT-JEPA/issues/16) — \"The repository does not provide a self-contained path to reproduce its headline Direct results.\"\n- **[hn]** [HN Discussion: Has Junhan Sun cracked JEPA?](https://news.ycombinator.com/item?id=50897552) — \"A PhD student at Zhejiang University named Junhan Sun claims he's completely solved JEPA and plans to open source it. Is there any real evidence backing this up?\"\n- **[github]** [DavidSunok Profile \u0026 .patch Commit Metadata](https://github.com/DavidSunok/DavidSunok) — \"Ph.D. student at Zhejiang University. Selected work: INTACT, SADL, CLEAR-LeWM.\"\n\n## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)\n- 12 月 13 日预告的多模态新模型具体架构、代码与权重尚未公开，无法做最终代码级验证。\n- 网传双臂交接（@HaoZhang623）与语音调速演示是否对应 12 月 13 日宣称的同一套模型，目前无公开权重可核对。\n- 本次本地 Sweep 未配置 SOCIALDATA_API_KEY / TIKHUB_API_KEY，X 原帖评论区与小红书同门讨论未做直连抓取。\n\n\u003c!-- Mounted via Wind.ai (https://wind.ai) · Bridge the cutoff gap. --\u003e"}</script>
 <script>
 (() => {
   const payload = JSON.parse(document.getElementById('wind-data').textContent);
@@ -858,13 +858,13 @@
     ctx.stroke();
     ctx.fillStyle = '#c4b5fd';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('✨ DREAM · WHAT THEY CLAIMED', 68, panelY + 32);
+    ctx.fillText('🌊 NARRATIVE · 风向 / 媒体向', 68, panelY + 32);
     ctx.fillStyle = '#e2e8f0';
     ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
-    const dreamLines = wrapCanvasText(ctx, D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
+    const dreamLines = wrapCanvasText(ctx, D.tldr_narrative || D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
     dreamLines.forEach((ln, i) => ctx.fillText(ln, 68, panelY + 66 + i * 26));
 
-    // Reality (right)
+    // Facts (right)
     const rx = 48 + panelW + 20;
     roundRect(ctx, rx, panelY, panelW, panelH, 16);
     ctx.fillStyle = 'rgba(255, 59, 92, 0.13)';
@@ -873,10 +873,10 @@
     ctx.stroke();
     ctx.fillStyle = ACCENT;
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('🔨 REALITY · WHAT RECEIPTS PROVE', rx + 20, panelY + 32);
+    ctx.fillText('📌 FACTS · 事实像（实际发生了什么）', rx + 20, panelY + 32);
     ctx.fillStyle = '#f8fafc';
     ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
-    const realLines = wrapCanvasText(ctx, D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
+    const realLines = wrapCanvasText(ctx, D.tldr_facts || D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
     realLines.forEach((ln, i) => ctx.fillText(ln, rx + 20, panelY + 66 + i * 26));
 
     // Roast Verdict box
@@ -959,14 +959,14 @@
     // Top 3 Palette Rows
     ctx.fillStyle = '#939bb0';
     ctx.font = 'bold 15px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('🎨 调色盘 // DREAM vs. REALITY PALETTE', 48, y);
+    ctx.fillText('🎨 调色盘 // 风向/媒体向 vs. 事实像', 48, y);
     y += 20;
 
     const rows = (D.palette || []).slice(0, 3);
     for (const row of rows) {
       if (y > H - 180) break;
-      const dLines = wrapCanvasText(ctx, '✨ 宣称: ' + (row.dream || ''), W - 136, 3);
-      const rLines = wrapCanvasText(ctx, '🔨 实锤: ' + (row.reality || ''), W - 136, 4);
+      const dLines = wrapCanvasText(ctx, '🌊 风向: ' + (row.narrative || row.dream || ''), W - 136, 3);
+      const rLines = wrapCanvasText(ctx, '📌 事实: ' + (row.facts || row.reality || ''), W - 136, 4);
       const boxH = 58 + (dLines.length + rLines.length) * 26 + 16;
       roundRect(ctx, 48, y, W - 96, boxH, 14);
       ctx.fillStyle = '#151824';

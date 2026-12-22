@@ -9,6 +9,8 @@
   "verdict_tone": "hype",
   "confidence": "HIGH",
   "roast_verdict": "Launched as the open-source Cursor killer; took HackerNews less than one afternoon to notice the engine was Continue.dev with the Apache-2.0 license swapped out — proving once again that `git log` always outlives the launch tweet.",
+  "tldr_narrative": "YC-backed PearAI launched as an open-source AI code editor built to rival Cursor, rapidly gaining viral attention, stars, and funding buzz as a fresh community-driven alternative.",
+  "tldr_facts": "Developers inspecting PearAI's public `pearai-submodule` repository found it was a direct fork of Continue.dev (`continuedev/continue`, Apache-2.0) whose license file had been swapped to a custom restrictive license while removing/obscuring upstream Apache-2.0 attribution — triggering immediate HN/X backlash and a public apology + license restoration.",
   "tldr_dream": "YC-backed PearAI launched as an open-source AI code editor built to rival Cursor, rapidly gaining viral attention, stars, and funding buzz as a fresh community-driven alternative.",
   "tldr_reality": "Developers inspecting PearAI's public `pearai-submodule` repository found it was a direct fork of Continue.dev (`continuedev/continue`, Apache-2.0) whose license file had been swapped to a custom restrictive license while removing/obscuring upstream Apache-2.0 attribution — triggering immediate HN/X backlash and a public apology + license restoration.",
   "stats": [
