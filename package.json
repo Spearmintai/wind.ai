@@ -1,7 +1,7 @@
 {
   "name": "wind-ai",
-  "version": "1.2.0",
-  "description": "The First Real-World Super Input Engine for AI Agents — federated live sweep, hot controversy radar, deep code palette, stdio MCP server, and Dual-Payload compiler (.wind.md + Dream-vs-Reality Dossier with PNG share cards).",
+  "version": "2.0.0",
+  "description": "The First Real-World Super Input Engine for AI Agents — ByteDance-style personalized news feed, 7x24 watch clock & multi-channel push, SQLite FTS5 World Ledger, AST code clone palette, OpenReview/HN/GitHub/X/XHS deep threads, Wind Studio web workbench, 12 MCP tools, and Dual-Payload compiler.",
   "type": "module",
   "license": "Apache-2.0",
   "homepage": "https://spearmintai.github.io/wind.ai/",
@@ -37,6 +37,9 @@
     "wind": "node ./bin/wind.mjs",
     "mcp": "node ./bin/wind.mjs mcp",
     "hot": "node ./bin/wind.mjs hot --pretty",
+    "feed": "node ./bin/wind.mjs feed --pretty",
+    "watch": "node ./bin/wind.mjs watch --interval 15 --daily 09:00,21:00 --desktop",
+    "studio": "node ./bin/wind.mjs studio --open",
     "gateway": "node ./gateway/server.mjs",
     "sync-skill": "node ./scripts/sync-skill-runtime.mjs",
     "examples": "node ./bin/wind.mjs compile examples/junhan-sun-jepa-live-check.json --strict --out-dir examples/compiled && node ./bin/wind.mjs compile examples/deepseek-r1-6m-cost-check.json --strict --out-dir examples/compiled && node ./bin/wind.mjs compile examples/pearai-vs-continue-palette.json --strict --out-dir examples/compiled"

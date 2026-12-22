@@ -1,18 +1,28 @@
 #!/usr/bin/env node
 /**
- * Wind.ai CLI (`wind`) — Give your AI the same live internet speed as you.
+ * Wind.ai CLI v2.0 (`wind`) — The First Real-World Super Input Engine for AI Agents.
  *
  * Commands:
- *   wind sweep <query> [--sources hn,github,arxiv,reddit,local,x,xhs,web] [--since 72h] [--limit 8] [--save] [--json]
- *   wind palette <targetA> [targetB] [--json]
- *   wind whois <handle-or-repo-or-name> [--json]
- *   wind recent [--query <q>] [--hours 72] [--limit 30] [--json]
- *   wind ingest <file-or-url> [--source chat|note|web] [--title <title>]
- *   wind compile <dossier.json> [--out-dir <dir>] [--global] [--open]
- *   wind render <dossier.json> [--out <file.html>] [--open]
+ *   wind feed [topics...] [--hours 24] [--limit 12] [--save-brief] [--pretty]
+ *   wind feed like <topic> | mute <topic> | remove <topic> | profile
+ *   wind watch [--interval 15] [--daily "09:00,21:00"] [--desktop] [--once] [--force-brief] [--dry-run]
+ *   wind hot [--hours 24] [--top 5] [--pretty]
+ *   wind sweep <query> [--deep] [--sources ...] [--since 72h] [--limit 8] [--save] [--pretty]
+ *   wind thread <url-or-hn-id> [--limit 20] [--pretty]
+ *   wind read <url>
+ *   wind palette <targetA> [targetB] [--deep]
+ *   wind diff <url-or-owner/repo>
+ *   wind ledger [search <q> | graph | stats]
+ *   wind whois <handle-or-repo-or-name>
+ *   wind recent [--query <q>] [--hours 72] [--limit 30] [--pretty]
+ *   wind ingest <file-or-url> [--source wechat|slack|discord|telegram|chat] [--title <title>]
+ *   wind studio [--port 3399] [--open]
+ *   wind compile <dossier.json> [--strict] [--out-dir <dir>] [--global] [--open]
+ *   wind render <dossier.json> [--out <file.html>] [--md] [--open]
  *   wind packs [list | show <slug>] [--global]
+ *   wind mcp
  *   wind doctor
- *   wind config set <key> <value>
+ *   wind config [set <key> <value>]
  */
 
 import fs from 'node:fs';
@@ -30,10 +40,19 @@ import {
   slugify,
 } from '../src/utils.mjs';
 import { runHot } from '../src/hot.mjs';
+import { runFeed, saveDailyBriefing } from '../src/feed.mjs';
+import { addTopic, muteTopic, removeTopic, loadInterestProfile } from '../src/recommender.mjs';
+import { runWatchTick, startWatchDaemon } from '../src/watch.mjs';
+import { listConfiguredChannels } from '../src/notifier.mjs';
 import { runSweep, PROVIDERS } from '../src/sweep.mjs';
+import { fetchThread } from '../src/thread.mjs';
 import { runPalette } from '../src/palette.mjs';
+import { snapshotAndDiff } from '../src/snapshot.mjs';
+import { openLedger } from '../src/ledger.mjs';
 import { runWhois } from '../src/whois.mjs';
 import { startMcpServer } from '../src/mcp.mjs';
+import { startStudioServer } from '../src/studio/server.mjs';
+import { parseChatExport } from '../src/chat-parser.mjs';
 import { compileDossierHtml, compileContextPackMarkdown, validateDossier } from '../src/compile.mjs';
 import { saveCompiledPack, listPacks, readPackMarkdown } from '../src/packs.mjs';
 import {
@@ -57,91 +76,71 @@ function openInBrowser(filePath) {
 
 function printHelp() {
   console.log(`
-wind v${WIND_VERSION} — Give your AI the same live internet speed as you.
+wind v${WIND_VERSION} — The First Real-World Super Input Engine for AI Agents.
 
 USAGE
   wind <command> [args] [flags]
 
-COMMANDS
-  hot                         Live Drama & Controversy Radar — Top N hottest tech topics right now
-    --hours <n>               Lookback window in hours (default: 24)
-    --top <n>                 Number of topics to surface (default: 5)
-    --pretty                  Human-readable radar board (default: JSON)
+PROACTIVE DISCOVERY & WATCH CLOCK (ByteDance-style Feed + 7x24 Push)
+  feed [topics...]            Personalized "For You" feed with Cross-Source Resonance & interest learning
+    --hours <n>               Lookback window (default: 24)
+    --limit <n>               Max items (default: 12)
+    --save-brief              Also write a Markdown briefing to ~/.wind/briefings/
+    --pretty                  Human-readable terminal stream
+  feed like <topic>           Boost a topic weight in ~/.wind/interests.json
+  feed mute <topic>           Mute/block a topic from your feed & watch alerts
+  feed remove <topic>         Remove a topic weight
+  feed profile                Show your current interest profile & learned browsing weights
 
-  sweep <query>               Federated live sweep (HN + GitHub + ArXiv + Reddit + Local + Web + optional X/XHS)
-    --sources <list>          Comma-separated sources (default: all available)
+  watch                       7x24 Watch Clock & Breaking Resonance Sentinel (开挂钟自动推送)
+    --interval <min>          Poll interval in minutes (default: 15)
+    --daily "09:00,21:00"     Local clock times for scheduled daily briefings
+    --desktop                 Send native OS desktop notifications
+    --once                    Run a single sentinel tick and exit (cron / CI friendly)
+    --force-brief             Force generating & pushing a briefing on this tick
+    --dry-run                 Test matching & formatting without POSTing webhooks
+
+  hot                         Live Drama & Controversy Radar — Top N hottest topics right now
+    --hours <n> --top <n> --pretty
+
+DEEP INVESTIGATION & FORENSICS
+  sweep <query>               Federated live sweep (+ automatic Sentiment Pulse & World Ledger storage)
+    --deep                    Auto-drill into top HN/GitHub/OpenReview comment trees & full articles!
+    --sources <list>          Comma-separated sources (hn,github,arxiv,openreview,reddit,local,x,xhs,web)
     --since <window>          Recency filter, e.g. 1h, 24h, 72h, 7d
     --limit <n>               Max items per source (default: 8)
-    --save                    Persist raw sweep bundle to ~/.wind/sweeps/<slug>.json
-    --json                    Output raw JSON (default for agent consumption)
-    --pretty                  Output human-readable terminal summary
+    --save --pretty
 
-  palette <targetA> [targetB] Deep side-by-side "调色盘" probe (recursive file tree, deps, license, commits)
-  whois <target>              GitHub (.patch emails) + Academic (Semantic Scholar/ArXiv) + HN probe
-  recent                      Read your local Chrome/Edge/Brave recent history + ~/.wind/recent.jsonl
-    --query <q>               Filter recent items by keyword
-    --hours <n>               Lookback window in hours (default: 72)
-    --limit <n>               Max items (default: 25)
+  thread <url-or-hn-id>       Deep comment tree + Sentiment Pulse (HN, GitHub Issue/PR, OpenReview, X, XHS)
+  read <url>                  Direct HTML / Jina clean article text extractor
+  palette <A> [B] [--deep]    Side-by-side Palette (with --deep AST variable-agnostic clone detection!)
+  diff <url-or-owner/repo>    Snapshot & diff any URL or GitHub repo in World Ledger to catch stealth edits
+  ledger [search <q>|graph|stats]  Query persistent SQLite FTS5 World Ledger & Entity Co-mention Graph
+  whois <target>              GitHub (masked provenance) + Academic (Semantic Scholar/ArXiv) + HN probe
 
-  ingest <file-or-url>        Ingest a WeChat/Slack chat export, markdown note, or URL into ~/.wind/recent.jsonl
-    --source <name>           Tag source (default: chat_drop or web)
-    --title <title>           Custom title
+LOCAL MEMORY & WORKBENCH
+  recent [--query <q>]        Read local Chrome/Edge/Brave recent history + ~/.wind/recent.jsonl
+  ingest <file-or-url>        Parse WeChat/Slack/Discord/Telegram/ChatGPT/Claude chat exports or URLs into local memory
+  studio [--port 3399 --open] Launch Wind Studio local interactive Web Workbench (Bloomberg-style dark UI)
 
-  compile <dossier.json>      Compile Dual Payload: .wind.md (AI Pack) + .dossier.html (Hammer Pack + PNG Cards)
-    --strict                  Enforce strict evidence-lock & anti-RLHF-slop validation
-    --out-dir <dir>           Output directory (default: ./.wind/packs)
-    --global                  Write to ~/.wind/packs instead of ./.wind/packs
-    --open                    Open generated dossier.html in default browser
-
-  render <dossier.json>       Render standalone dossier.html (or .wind.md with --md)
-    --out <file>              Output path
-    --md                      Render AI Context Pack markdown instead of HTML
-    --open                    Open in browser
-
-  packs [list | show <slug>]  List compiled Wind Packs or print a pack's .wind.md to stdout
-  mcp                         Start zero-dependency stdio MCP server (Claude Code / Cursor / Codex / Claude Desktop)
-  doctor                      Check runtime, detected browsers, configured API keys & gateway
-  config set <key> <value>    Save setting to ~/.wind/config.json (e.g. windApiUrl, socialDataApiKey)
+DUAL-PAYLOAD COMPILER & AGENT INTEGRATION
+  compile <dossier.json>      Compile Dual Payload: .wind.md (AI Pack) + dossier.html (Facts vs Narrative + PNG Cards)
+    --strict                  Enforce Chronicle timeline[] + evidence-lock + anti-RLHF-slop validation
+    --out-dir <dir> --global --open
+  render <dossier.json>       Render standalone dossier.html (or --md for .wind.md)
+  packs [list | show <slug>]  List compiled Wind Packs or print a pack's .wind.md
+  mcp                         Start zero-dependency stdio MCP server (12 native tools)
+  doctor                      Check runtime, browsers, World Ledger, push channels & API keys
+  config [set <key> <value>]  Manage ~/.wind/config.json (tikhubApiKey, twitterApiIoKey, githubToken, feishuWebhook...)
 
 EXAMPLES
-  wind hot --pretty
-  wind sweep "Junhan Sun JEPA" --since 7d --pretty
-  wind palette trypear/pearai-submodule continuedev/continue
-  wind whois DavidSunok
-  wind recent --hours 24 --pretty
-  wind compile examples/junhan-sun-jepa-live-check.json --strict --open
-  wind mcp
+  wind feed --pretty
+  wind watch --interval 15 --daily "09:00,21:00" --desktop
+  wind sweep "GPT-Ada" --deep --pretty
+  wind thread 50990681 --pretty
+  wind palette trypear/pearai-submodule continuedev/continue --deep
+  wind studio --open
 `);
-}
-
-function printSweepPretty(bundle) {
-  console.log(`\n⚡ WIND SWEEP :: "${bundle.query}" (${bundle.total_items} signals in ${bundle.duration_ms}ms)\n`);
-  const srcParts = Object.entries(bundle.sources).map(([k, v]) => {
-    if (v.status === 'ok') return `${k}:${v.count}`;
-    if (v.status === 'unconfigured') return `${k}:off`;
-    return `${k}:err`;
-  });
-  console.log(`  Sources : ${srcParts.join(' · ')}`);
-  console.log(
-    `  Signals : primary=${bundle.signal_breakdown.primary_or_launch} | pushback=${bundle.signal_breakdown.comment_pushback} | local_memory=${bundle.signal_breakdown.user_browsing_memory}\n`
-  );
-
-  for (const item of bundle.items.slice(0, 20)) {
-    const ts = item.published_at ? item.published_at.slice(0, 16).replace('T', ' ') : 'no-date         ';
-    console.log(`  [${item.source.toUpperCase()}/${item.kind}] ${ts} · ${item.title}`);
-    if (item.url) console.log(`    ↳ ${item.url}`);
-    if (item.snippet) console.log(`    ${item.snippet.slice(0, 180)}`);
-    console.log('');
-  }
-
-  const seeds = bundle.hop2_seeds;
-  if (seeds.github_repos.length || seeds.arxiv_ids.length || seeds.handles.length) {
-    console.log('  Hop-2 Seeds detected:');
-    if (seeds.github_repos.length) console.log(`    Repos  : ${seeds.github_repos.join(', ')}`);
-    if (seeds.arxiv_ids.length) console.log(`    ArXiv  : ${seeds.arxiv_ids.join(', ')}`);
-    if (seeds.handles.length) console.log(`    Handles: ${seeds.handles.join(', ')}`);
-    console.log('');
-  }
 }
 
 function printHotPretty(report) {
@@ -156,6 +155,68 @@ function printHotPretty(report) {
     console.log(`     Heat : ${item.why_hot}`);
     console.log(`     URL  : ${item.url}`);
     console.log(`     Next : ${item.next_command}\n`);
+  }
+}
+
+function printFeedPretty(report) {
+  console.log(`\n⚡ WIND FOR YOU FEED :: ${report.items.length} ranked from ${report.candidate_count} live candidates (${report.duration_ms}ms)\n`);
+  console.log(`  Active Topics : ${(report.active_topics || []).join(', ') || '(auto)'}`);
+  if (report.resonant_clusters?.length) {
+    console.log(`  🔥 Resonance  : ${report.resonant_clusters.map((c) => `${c.cluster_key} (${c.sources.join('+')})`).join(' · ')}`);
+  }
+  console.log('');
+  for (const item of report.items) {
+    const badge = item.resonance?.count >= 2
+      ? `🔥[${item.resonance.sources.join('+')}]`
+      : `[${String(item.source || 'web').toUpperCase()}]`;
+    console.log(`  #${item.rank} ${badge} ${item.title}  (score ${item.for_you_score})`);
+    if (item.why_hot || item.snippet) console.log(`     ${String(item.why_hot || item.snippet).slice(0, 150)}`);
+    if (item.match_reasons?.length) console.log(`     Why : ${item.match_reasons.join(' | ')}`);
+    if (item.url) console.log(`     URL : ${item.url}`);
+    console.log('');
+  }
+}
+
+function printSweepPretty(bundle) {
+  console.log(`\n⚡ WIND SWEEP${bundle.deep ? ' [DEEP]' : ''} :: "${bundle.query}" (${bundle.total_items} signals in ${bundle.duration_ms}ms)\n`);
+  const srcParts = Object.entries(bundle.sources).map(([k, v]) => {
+    if (v.status === 'ok') return `${k}:${v.count}`;
+    if (v.status === 'unconfigured') return `${k}:off`;
+    return `${k}:err`;
+  });
+  console.log(`  Sources : ${srcParts.join(' · ')}`);
+  console.log(
+    `  Signals : primary=${bundle.signal_breakdown.primary_or_launch} | pushback=${bundle.signal_breakdown.comment_pushback} | local_memory=${bundle.signal_breakdown.user_browsing_memory}`
+  );
+  if (bundle.sentiment_pulse) {
+    console.log(`  🌊 Pulse : ${bundle.sentiment_pulse.summary_zh}`);
+  }
+  console.log('');
+
+  for (const item of bundle.items.slice(0, 22)) {
+    const ts = item.published_at ? item.published_at.slice(0, 16).replace('T', ' ') : 'no-date         ';
+    console.log(`  [${item.source.toUpperCase()}/${item.kind}] ${ts} · ${item.title}`);
+    if (item.url) console.log(`    ↳ ${item.url}`);
+    if (item.snippet) console.log(`    ${item.snippet.slice(0, 180)}`);
+    console.log('');
+  }
+
+  if (bundle.deep_threads?.length) {
+    console.log(`  💬 Deep Threads Extracted (${bundle.deep_threads.length}):`);
+    for (const dt of bundle.deep_threads) {
+      console.log(`    - [${dt.source}] ${dt.title} (${dt.total_comments} comments) — ${dt.sentiment_pulse?.dominant_label_zh || ''}`);
+    }
+    console.log('');
+  }
+}
+
+function printThreadPretty(t) {
+  console.log(`\n💬 WIND THREAD [${String(t.source).toUpperCase()}] :: ${t.title || t.url}`);
+  if (t.points !== undefined) console.log(`   Points: ${t.points} · Comments extracted: ${t.total_comments}`);
+  if (t.sentiment_pulse) console.log(`   🌊 Room Mood: ${t.sentiment_pulse.summary_zh}\n`);
+  for (const c of (t.comments || []).slice(0, 18)) {
+    console.log(`  @${c.author || 'anon'} [${c.kind}]:`);
+    console.log(`    ${String(c.snippet || '').slice(0, 300)}\n`);
   }
 }
 
@@ -177,15 +238,83 @@ async function main() {
     return;
   }
 
+  if (cmd === 'studio') {
+    startStudioServer({
+      port: Number(flags.port) || 3399,
+      host: flags.host || '127.0.0.1',
+      open: Boolean(flags.open),
+    });
+    return;
+  }
+
   if (cmd === 'hot') {
     const hours = Number(flags.hours) || 24;
     const top = Number(flags.top) || 5;
     const report = await runHot({ hours, top });
+    if (flags.pretty) printHotPretty(report);
+    else console.log(JSON.stringify(report, null, 2));
+    return;
+  }
+
+  if (cmd === 'feed') {
+    const sub = positionals[1];
+    if (sub === 'like' && positionals[2]) {
+      const p = addTopic(positionals.slice(2).join(' '), Number(flags.weight) || 2.0);
+      console.log(JSON.stringify({ ok: true, action: 'like', topics: p.topics }, null, 2));
+      return;
+    }
+    if (sub === 'mute' && positionals[2]) {
+      const p = muteTopic(positionals.slice(2).join(' '));
+      console.log(JSON.stringify({ ok: true, action: 'mute', muted: p.muted }, null, 2));
+      return;
+    }
+    if (sub === 'remove' && positionals[2]) {
+      const p = removeTopic(positionals.slice(2).join(' '));
+      console.log(JSON.stringify({ ok: true, action: 'remove', topics: p.topics }, null, 2));
+      return;
+    }
+    if (sub === 'profile') {
+      console.log(JSON.stringify(loadInterestProfile(), null, 2));
+      return;
+    }
+    const topics = positionals.slice(1).join(',');
+    const report = await runFeed({
+      hours: Number(flags.hours) || 24,
+      limit: Number(flags.limit) || 12,
+      topics: flags.topics || topics,
+      learnHistory: !flags['no-learn'],
+    });
+    if (flags['save-brief']) {
+      const saved = saveDailyBriefing(report, { lang: flags.lang || 'zh' });
+      report.briefing_path = saved.path;
+    }
     if (flags.pretty) {
-      printHotPretty(report);
+      printFeedPretty(report);
+      if (report.briefing_path) console.log(`  📝 Saved briefing: ${report.briefing_path}\n`);
     } else {
       console.log(JSON.stringify(report, null, 2));
     }
+    return;
+  }
+
+  if (cmd === 'watch') {
+    const opts = {
+      interval: Number(flags.interval) || 15,
+      daily: flags.daily || '09:00,21:00',
+      hours: Number(flags.hours) || 24,
+      minScore: flags['min-score'] !== undefined ? Number(flags['min-score']) : 2.2,
+      topics: flags.topics,
+      desktop: Boolean(flags.desktop),
+      forceBriefing: Boolean(flags['force-brief']),
+      dryRun: Boolean(flags['dry-run']),
+      lang: flags.lang || 'zh',
+    };
+    if (flags.once) {
+      const res = await runWatchTick(opts);
+      console.log(JSON.stringify(res, null, 2));
+      return;
+    }
+    await startWatchDaemon(opts);
     return;
   }
 
@@ -202,6 +331,7 @@ async function main() {
       hours: flags.hours,
       gateway: flags.gateway,
       localOnly: Boolean(flags['local-only']),
+      deep: Boolean(flags.deep),
     });
     if (flags.save) {
       const home = ensureWindHome();
@@ -209,11 +339,31 @@ async function main() {
       fs.writeFileSync(outPath, JSON.stringify(bundle, null, 2) + '\n', 'utf8');
       bundle.saved_to = outPath;
     }
-    if (flags.pretty) {
-      printSweepPretty(bundle);
-    } else {
-      console.log(JSON.stringify(bundle, null, 2));
+    if (flags.pretty) printSweepPretty(bundle);
+    else console.log(JSON.stringify(bundle, null, 2));
+    return;
+  }
+
+  if (cmd === 'thread') {
+    const target = positionals[1];
+    if (!target) {
+      console.error('Error: `wind thread <url-or-hn-id>` requires a target.');
+      process.exit(1);
     }
+    const data = await fetchThread(target, { limit: Number(flags.limit) || 20 });
+    if (flags.pretty) printThreadPretty(data);
+    else console.log(JSON.stringify(data, null, 2));
+    return;
+  }
+
+  if (cmd === 'read') {
+    const url = positionals[1];
+    if (!url) {
+      console.error('Error: `wind read <url>` requires a URL.');
+      process.exit(1);
+    }
+    const page = await readUrl(url);
+    console.log(JSON.stringify(page, null, 2));
     return;
   }
 
@@ -224,8 +374,45 @@ async function main() {
       console.error('Error: `wind palette <targetA> [targetB]` requires at least one target.');
       process.exit(1);
     }
-    const res = await runPalette(targetA, targetB);
+    const res = await runPalette(targetA, targetB, { deep: Boolean(flags.deep) });
     console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+
+  if (cmd === 'diff') {
+    const target = positionals[1];
+    if (!target) {
+      console.error('Error: `wind diff <url-or-owner/repo>` requires a target.');
+      process.exit(1);
+    }
+    const res = await snapshotAndDiff(target);
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+
+  if (cmd === 'ledger') {
+    const sub = positionals[1] || 'stats';
+    const ledger = await openLedger();
+    if (!ledger) {
+      console.error('Error: node:sqlite unavailable on this Node version (upgrade to Node 22.13+).');
+      process.exit(1);
+    }
+    try {
+      if (sub === 'stats') {
+        console.log(JSON.stringify(ledger.getStats(), null, 2));
+      } else if (sub === 'graph') {
+        console.log(JSON.stringify(ledger.getEntityGraph({ limit: Number(flags.limit) || 40 }), null, 2));
+      } else if (sub === 'search') {
+        const q = positionals.slice(2).join(' ');
+        const rows = ledger.searchSignals(q, { limit: Number(flags.limit) || 25, source: flags.source || null });
+        console.log(JSON.stringify({ query: q, count: rows.length, signals: rows }, null, 2));
+      } else {
+        const rows = ledger.searchSignals(positionals.slice(1).join(' '), { limit: Number(flags.limit) || 25 });
+        console.log(JSON.stringify({ query: positionals.slice(1).join(' '), count: rows.length, signals: rows }, null, 2));
+      }
+    } finally {
+      ledger.close();
+    }
     return;
   }
 
@@ -277,10 +464,9 @@ async function main() {
       console.error('Error: `wind ingest <file-or-url>` requires a path or URL.');
       process.exit(1);
     }
-    let rec;
     if (/^https?:\/\//i.test(target)) {
       const page = await readUrl(target);
-      rec = appendPassiveFeed({
+      const rec = appendPassiveFeed({
         source: flags.source || 'web_ingest',
         kind: 'captured_page',
         title: flags.title || page.title,
@@ -288,23 +474,48 @@ async function main() {
         text: page.full_text || page.snippet,
         signal_role: 'user_browsing_memory',
       });
-    } else {
-      const abs = path.resolve(target);
-      if (!fs.existsSync(abs)) {
-        console.error(`Error: file not found: ${abs}`);
-        process.exit(1);
-      }
-      const raw = fs.readFileSync(abs, 'utf8').replace(/^\uFEFF/, '');
-      rec = appendPassiveFeed({
-        source: flags.source || 'chat_drop',
-        kind: 'ingested_file',
-        title: flags.title || path.basename(abs),
-        url: `file://${abs}`,
-        text: raw,
-        signal_role: 'private_group_intel',
+      console.log(JSON.stringify({ ok: true, ingested: { id: rec.id, title: rec.title, chars: rec.text.length } }, null, 2));
+      return;
+    }
+
+    const abs = path.resolve(target);
+    if (!fs.existsSync(abs)) {
+      console.error(`Error: file not found: ${abs}`);
+      process.exit(1);
+    }
+    const raw = fs.readFileSync(abs, 'utf8').replace(/^\uFEFF/, '');
+    const parsed = parseChatExport(raw, { filename: path.basename(abs), sourceHint: flags.source || null });
+    for (const sig of parsed.signals) {
+      appendPassiveFeed({
+        id: sig.id,
+        source: sig.source,
+        kind: sig.kind,
+        title: flags.title ? `${flags.title} · ${sig.title}` : sig.title,
+        author: sig.author,
+        url: sig.url,
+        text: sig.full_text || sig.snippet,
+        captured_at: sig.published_at,
+        signal_role: sig.signal_role,
       });
     }
-    console.log(JSON.stringify({ ok: true, ingested: { id: rec.id, title: rec.title, chars: rec.text.length, feed: path.join(getWindHome(), 'recent.jsonl') } }, null, 2));
+    // Also index parsed chat signals in World Ledger
+    try {
+      const ledger = await openLedger();
+      if (ledger) {
+        ledger.upsertSignals(parsed.signals);
+        ledger.close();
+      }
+    } catch {}
+    console.log(JSON.stringify({
+      ok: true,
+      format: parsed.format,
+      messages_parsed: parsed.message_count,
+      chunks_indexed: parsed.signals.length,
+      participants: parsed.participants.slice(0, 10),
+      time_range: parsed.time_range,
+      extracted_urls: parsed.extracted_urls.length,
+      feed: path.join(getWindHome(), 'recent.jsonl'),
+    }, null, 2));
     return;
   }
 
@@ -358,9 +569,7 @@ async function main() {
       return;
     }
     const html = compileDossierHtml(data);
-    const outPath = flags.out
-      ? path.resolve(flags.out)
-      : absIn.replace(/\.json$/i, '.html');
+    const outPath = flags.out ? path.resolve(flags.out) : absIn.replace(/\.json$/i, '.html');
     fs.writeFileSync(outPath, html, 'utf8');
     if (flags.open) openInBrowser(outPath);
     console.log(JSON.stringify({ ok: true, out: outPath }));
@@ -389,14 +598,14 @@ async function main() {
     if (sub === 'set' && positionals[2] && positionals[3] !== undefined) {
       const updated = saveConfig({ [positionals[2]]: positionals[3] });
       const masked = Object.fromEntries(
-        Object.entries(updated).map(([k, v]) => [k, /key|token/i.test(k) ? `${String(v).slice(0, 4)}••••` : v])
+        Object.entries(updated).map(([k, v]) => [k, /key|token|webhook/i.test(k) ? `${String(v).slice(0, 6)}••••` : v])
       );
       console.log(JSON.stringify({ ok: true, config: masked }, null, 2));
       return;
     }
     const cfg = loadConfig();
     const masked = Object.fromEntries(
-      Object.entries(cfg).map(([k, v]) => [k, /key|token/i.test(k) ? `${String(v).slice(0, 4)}••••` : v])
+      Object.entries(cfg).map(([k, v]) => [k, /key|token|webhook/i.test(k) ? `${String(v).slice(0, 6)}••••` : v])
     );
     console.log(JSON.stringify({ path: path.join(getWindHome(), 'config.json'), config: masked }, null, 2));
     return;
@@ -404,9 +613,15 @@ async function main() {
 
   if (cmd === 'doctor') {
     let sqliteAvailable = false;
+    let ledgerStats = null;
     try {
       await import('node:sqlite');
       sqliteAvailable = true;
+      const ledger = await openLedger();
+      if (ledger) {
+        ledgerStats = ledger.getStats();
+        ledger.close();
+      }
     } catch {}
     const browsers = detectBrowserHistoryPaths();
     const feedPath = path.join(getWindHome(), 'recent.jsonl');
@@ -416,16 +631,19 @@ async function main() {
       platform: process.platform,
       node_sqlite_builtin: sqliteAvailable,
       wind_home: getWindHome(),
+      world_ledger: ledgerStats,
       passive_feed_exists: fs.existsSync(feedPath),
       browsers_detected: browsers.map((b) => ({ browser: b.browser, path: b.file })),
+      push_channels: listConfiguredChannels(),
       providers: {
-        hn: 'ready (zero-auth)',
-        github: getSetting('GITHUB_TOKEN', 'githubToken') ? 'ready (authenticated)' : 'ready (public unauthenticated)',
+        hn: 'ready (zero-auth · stories + comment trees)',
+        github: getSetting('GITHUB_TOKEN', 'githubToken') ? 'ready (authenticated · 5,000 req/hr)' : 'ready (public unauthenticated · 60 req/hr)',
         arxiv_semantic_scholar: 'ready (zero-auth)',
-        reddit: 'best-effort (public JSON; may be rate-limited without proxy)',
-        web_jina: getSetting('TAVILY_API_KEY', 'tavilyApiKey') ? 'ready (Tavily + Bing + Baidu + Direct HTML)' : 'ready (Bing RSS + Baidu + Direct HTML + Jina)',
-        x: PROVIDERS.x.isConfigured() ? 'ready (SocialData/TwitterAPI.io)' : 'unconfigured (optional: set SOCIALDATA_API_KEY or WIND_API_URL)',
-        xhs: PROVIDERS.xhs.isConfigured() ? 'ready (TikHub)' : 'unconfigured (optional: set TIKHUB_API_KEY or WIND_API_URL)',
+        openreview: 'ready (zero-auth · API v2 peer reviews)',
+        reddit: 'best-effort (public JSON)',
+        web: getSetting('TAVILY_API_KEY', 'tavilyApiKey') ? 'ready (Tavily + Bing + Baidu + Direct HTML)' : 'ready (Bing RSS + Baidu + Direct HTML + Jina)',
+        x: PROVIDERS.x.isConfigured() ? 'ready (TwitterAPI.io / SocialData)' : 'unconfigured (set TWITTERAPI_IO_KEY or SOCIALDATA_API_KEY)',
+        xhs_weibo: PROVIDERS.xhs.isConfigured() ? 'ready (TikHub · XHS notes+comments + Weibo)' : 'unconfigured (set TIKHUB_API_KEY)',
         we2api: getSetting('WE2API_URL', 'we2apiUrl') ? 'ready' : 'unconfigured (optional: set WE2API_URL)',
         cloud_gateway: getSetting('WIND_API_URL', 'windApiUrl') || 'local-only (zero-config)',
       },

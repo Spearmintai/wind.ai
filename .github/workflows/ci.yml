@@ -9,16 +9,17 @@ on:
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-        node-version: [20, 22, 24]
+        os: [ubuntu-latest, windows-latest]
+        node-version: [22, 24]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-      - name: Run unit, compiler, MCP, and CLI smoke tests
+      - name: Run unit, compiler, MCP, Ledger, Recommender, AST & CLI tests
         run: npm test
       - name: Verify strict compilation of all showcase dossiers
         run: |

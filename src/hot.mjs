@@ -14,6 +14,7 @@
 import { fetchJson, toIsoTime, clipText, getSetting } from './utils.mjs';
 import { fetchRecentAiPapers } from './providers/arxiv.mjs';
 import * as web from './providers/web.mjs';
+import * as xhs from './providers/xhs.mjs';
 
 function ghHeaders() {
   const token = getSetting('GITHUB_TOKEN', 'githubToken');
@@ -132,11 +133,12 @@ async function fetchArxivFresh(limit = 4) {
  */
 export async function runHot({ hours = 24, top = 5 } = {}) {
   const startedAt = Date.now();
-  const [hnRes, ghRes, zhRes, axRes] = await Promise.allSettled([
+  const [hnRes, ghRes, zhRes, axRes, wbRes] = await Promise.allSettled([
     fetchHnHot(hours, 12),
     fetchGithubRising(hours, 6),
     fetchZhihuHotTech(4),
     fetchArxivFresh(4),
+    xhs.isConfigured() ? xhs.fetchWeiboHot({ limit: 6 }) : Promise.resolve([]),
   ]);
 
   const buckets = {
@@ -144,6 +146,7 @@ export async function runHot({ hours = 24, top = 5 } = {}) {
     github: ghRes.status === 'fulfilled' ? ghRes.value : [],
     zh: zhRes.status === 'fulfilled' ? zhRes.value : [],
     arxiv: axRes.status === 'fulfilled' ? axRes.value : [],
+    weibo: wbRes.status === 'fulfilled' ? wbRes.value : [],
   };
 
   const statuses = {
@@ -151,15 +154,15 @@ export async function runHot({ hours = 24, top = 5 } = {}) {
     github: ghRes.status === 'fulfilled' ? { status: 'ok', count: buckets.github.length } : { status: 'error', error: ghRes.reason?.message },
     zh: zhRes.status === 'fulfilled' ? { status: 'ok', count: buckets.zh.length } : { status: 'error', error: zhRes.reason?.message },
     arxiv: axRes.status === 'fulfilled' ? { status: 'ok', count: buckets.arxiv.length } : { status: 'error', error: axRes.reason?.message },
+    weibo: xhs.isConfigured()
+      ? (wbRes.status === 'fulfilled' ? { status: 'ok', count: buckets.weibo.length } : { status: 'error', error: wbRes.reason?.message })
+      : { status: 'unconfigured', count: 0 },
   };
 
-  // Sort each bucket by heat_score
   for (const list of Object.values(buckets)) {
     list.sort((a, b) => b.heat_score - a.heat_score);
   }
 
-  // Pick a balanced Top N: top 2 HN controversies, top 1 GitHub surge, top 1 ZH tech pulse, top 1 ArXiv fresh,
-  // then backfill from remaining highest-heat items.
   const picked = [];
   const seenUrls = new Set();
   const take = (arr, n) => {
@@ -175,10 +178,11 @@ export async function runHot({ hours = 24, top = 5 } = {}) {
 
   take(buckets.hn, 2);
   take(buckets.github, 1);
+  if (buckets.weibo.length > 0) take(buckets.weibo, 1);
   take(buckets.zh, 1);
   take(buckets.arxiv, 1);
 
-  const rest = [...buckets.hn, ...buckets.github, ...buckets.zh, ...buckets.arxiv]
+  const rest = [...buckets.hn, ...buckets.github, ...buckets.weibo, ...buckets.zh, ...buckets.arxiv]
     .filter((i) => !seenUrls.has(i.url))
     .sort((a, b) => b.heat_score - a.heat_score);
 
@@ -189,7 +193,7 @@ export async function runHot({ hours = 24, top = 5 } = {}) {
   const ranked = picked.slice(0, top).map((item, idx) => ({
     rank: idx + 1,
     ...item,
-    next_command: `wind sweep "${item.suggested_query.replace(/"/g, '')}" --pretty`,
+    next_command: `wind sweep "${item.suggested_query.replace(/"/g, '')}" --deep --pretty`,
   }));
 
   return {

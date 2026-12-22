@@ -1,87 +1,187 @@
 /**
- * X (Twitter) live provider — supports SocialData.tools or TwitterAPI.io when configured,
- * OR falls back to configured Wind Cloud Gateway (WIND_API_URL).
- * Zero-crash: if no API key is present, returns gracefully with setup hint.
+ * X (Twitter) live provider — first-class support for TwitterAPI.io & SocialData.tools.
+ * Supports:
+ *   - search(query, opts) — Latest / Top tweets + Quote Tweets
+ *   - fetchTweetThread(tweetId, opts) — Replies + Quote-tweet pushback
+ *   - fetchUserTimeline(username, opts) — Latest tweets from a key researcher/founder
  */
 
 import { fetchJson, toIsoTime, clipText, getSetting } from '../utils.mjs';
 
 export const name = 'x';
-export const label = 'X / Twitter (Latest + Quote Pushback)';
+export const label = 'X / Twitter (Latest, Replies & Quote Pushback)';
 export const requiresAuth = true;
 
 export function isConfigured() {
   return Boolean(
-    getSetting('SOCIALDATA_API_KEY', 'socialDataApiKey') ||
-    getSetting('TWITTERAPI_IO_KEY', 'twitterApiIoKey')
+    getSetting('TWITTERAPI_IO_KEY', 'twitterApiIoKey') ||
+    getSetting('SOCIALDATA_API_KEY', 'socialDataApiKey')
   );
+}
+
+function normalizeTwitterApiIoTweet(t, roleOverride = null) {
+  const handle = t.author?.userName || t.user?.screen_name || 'unknown';
+  const id = t.id || t.id_str;
+  const text = t.text || t.full_text || '';
+  const isQuote = Boolean(t.quoted_tweet || t.quoted_status);
+  return {
+    source: 'x',
+    kind: roleOverride === 'reply' ? 'comment' : isQuote ? 'quote_tweet' : 'tweet',
+    id: `x-${id}`,
+    title: `@${handle}: ${clipText(text, 95)}`,
+    author: `@${handle}`,
+    published_at: toIsoTime(t.createdAt || t.created_at),
+    url: t.url || `https://x.com/${handle}/status/${id}`,
+    snippet: clipText(text, 650),
+    metrics: {
+      likes: t.likeCount ?? t.favorite_count ?? 0,
+      retweets: t.retweetCount ?? t.retweet_count ?? 0,
+      quotes: t.quoteCount ?? t.quote_count ?? 0,
+      replies: t.replyCount ?? t.reply_count ?? 0,
+      views: t.viewCount ?? t.views_count ?? null,
+      followers: t.author?.followers ?? t.user?.followers_count ?? null,
+    },
+    signal_role: (roleOverride === 'reply' || isQuote) ? 'comment_pushback' : 'primary_or_launch',
+  };
+}
+
+function normalizeSocialDataTweet(t, roleOverride = null) {
+  const handle = t.user?.screen_name || 'unknown';
+  const id = t.id_str || t.id;
+  const text = t.full_text || t.text || '';
+  const isQuote = Boolean(t.quoted_status);
+  return {
+    source: 'x',
+    kind: roleOverride === 'reply' ? 'comment' : isQuote ? 'quote_tweet' : 'tweet',
+    id: `x-${id}`,
+    title: `@${handle}: ${clipText(text, 95)}`,
+    author: `@${handle}` + (t.user?.name ? ` (${t.user.name})` : ''),
+    published_at: toIsoTime(t.tweet_created_at || t.created_at),
+    url: `https://x.com/${handle}/status/${id}`,
+    snippet: clipText(text, 650),
+    metrics: {
+      likes: t.favorite_count ?? 0,
+      retweets: t.retweet_count ?? 0,
+      quotes: t.quote_count ?? 0,
+      replies: t.reply_count ?? 0,
+      views: t.views_count ?? null,
+      followers: t.user?.followers_count ?? null,
+    },
+    signal_role: (roleOverride === 'reply' || isQuote) ? 'comment_pushback' : 'primary_or_launch',
+  };
 }
 
 export async function search(query, opts = {}) {
   const limit = Math.min(Number(opts.limit) || 12, 25);
-  const socialDataKey = getSetting('SOCIALDATA_API_KEY', 'socialDataApiKey');
   const twitterApiIoKey = getSetting('TWITTERAPI_IO_KEY', 'twitterApiIoKey');
+  const socialDataKey = getSetting('SOCIALDATA_API_KEY', 'socialDataApiKey');
+
+  if (twitterApiIoKey) {
+    const queryType = opts.mode === 'top' ? 'Top' : 'Latest';
+    const data = await fetchJson(
+      `https://api.twitterapi.io/twitter/tweet/advanced_search?query=${encodeURIComponent(query)}&queryType=${queryType}`,
+      { headers: { 'X-API-Key': twitterApiIoKey }, timeoutMs: 10_000 }
+    );
+    const tweets = Array.isArray(data?.tweets) ? data.tweets : [];
+    return tweets.slice(0, limit).map((t) => normalizeTwitterApiIoTweet(t));
+  }
 
   if (socialDataKey) {
     const type = opts.mode === 'top' ? 'Top' : 'Latest';
     const data = await fetchJson(
       `https://api.socialdata.tools/twitter/search?query=${encodeURIComponent(query)}&type=${type}`,
-      {
-        headers: {
-          Authorization: `Bearer ${socialDataKey}`,
-          Accept: 'application/json',
-        },
-      }
+      { headers: { Authorization: `Bearer ${socialDataKey}`, Accept: 'application/json' }, timeoutMs: 10_000 }
     );
     const tweets = Array.isArray(data?.tweets) ? data.tweets : [];
-    return tweets.slice(0, limit).map((t) => ({
+    return tweets.slice(0, limit).map((t) => normalizeSocialDataTweet(t));
+  }
+
+  return [];
+}
+
+/**
+ * Fetch replies + quote tweets for a specific X status ID.
+ */
+export async function fetchTweetThread(tweetId, { limit = 20 } = {}) {
+  const id = String(tweetId || '').match(/(\d{10,25})/)?.[1] || String(tweetId || '').trim();
+  const twitterApiIoKey = getSetting('TWITTERAPI_IO_KEY', 'twitterApiIoKey');
+  const socialDataKey = getSetting('SOCIALDATA_API_KEY', 'socialDataApiKey');
+
+  if (!twitterApiIoKey && !socialDataKey) {
+    return {
       source: 'x',
-      kind: t.quoted_status ? 'quote_tweet' : 'tweet',
-      id: `x-${t.id_str || t.id}`,
-      title: `@${t.user?.screen_name || 'unknown'}: ${clipText(t.full_text || t.text || '', 90)}`,
-      author: `@${t.user?.screen_name || 'unknown'}` + (t.user?.name ? ` (${t.user.name})` : ''),
-      published_at: toIsoTime(t.tweet_created_at || t.created_at),
-      url: `https://x.com/${t.user?.screen_name || 'i'}/status/${t.id_str || t.id}`,
-      snippet: clipText(t.full_text || t.text || '', 600),
-      metrics: {
-        likes: t.favorite_count ?? 0,
-        retweets: t.retweet_count ?? 0,
-        quotes: t.quote_count ?? 0,
-        replies: t.reply_count ?? 0,
-        views: t.views_count ?? null,
-        followers: t.user?.followers_count ?? null,
-      },
-      signal_role: t.quoted_status ? 'comment_pushback' : 'primary_or_launch',
-    }));
+      tweet_id: id,
+      url: `https://x.com/i/status/${id}`,
+      unconfigured: true,
+      hint: 'Set TWITTERAPI_IO_KEY or SOCIALDATA_API_KEY to fetch live X replies & quote-tweets.',
+      comments: [],
+    };
   }
 
   if (twitterApiIoKey) {
-    const data = await fetchJson(
-      `https://api.twitterapi.io/twitter/tweet/advanced_search?query=${encodeURIComponent(query)}&queryType=Latest`,
-      {
-        headers: { 'X-API-Key': twitterApiIoKey },
-      }
-    );
-    const tweets = Array.isArray(data?.tweets) ? data.tweets : [];
-    return tweets.slice(0, limit).map((t) => ({
+    const headers = { 'X-API-Key': twitterApiIoKey };
+    const [repliesRes, quotesRes] = await Promise.allSettled([
+      fetchJson(`https://api.twitterapi.io/twitter/tweet/replies?tweetId=${encodeURIComponent(id)}`, { headers, timeoutMs: 10_000 }),
+      fetchJson(`https://api.twitterapi.io/twitter/tweet/quotes?tweetId=${encodeURIComponent(id)}`, { headers, timeoutMs: 10_000 }),
+    ]);
+    const comments = [];
+    if (repliesRes.status === 'fulfilled') {
+      const list = repliesRes.value?.tweets || repliesRes.value?.replies || [];
+      for (const t of list) comments.push(normalizeTwitterApiIoTweet(t, 'reply'));
+    }
+    if (quotesRes.status === 'fulfilled') {
+      const list = quotesRes.value?.tweets || quotesRes.value?.quotes || [];
+      for (const t of list) comments.push(normalizeTwitterApiIoTweet(t, 'quote'));
+    }
+    return {
       source: 'x',
-      kind: t.quoted_tweet ? 'quote_tweet' : 'tweet',
-      id: `x-${t.id}`,
-      title: `@${t.author?.userName || 'unknown'}: ${clipText(t.text || '', 90)}`,
-      author: `@${t.author?.userName || 'unknown'}`,
-      published_at: toIsoTime(t.createdAt),
-      url: t.url || `https://x.com/${t.author?.userName || 'i'}/status/${t.id}`,
-      snippet: clipText(t.text || '', 600),
-      metrics: {
-        likes: t.likeCount ?? 0,
-        retweets: t.retweetCount ?? 0,
-        quotes: t.quoteCount ?? 0,
-        replies: t.replyCount ?? 0,
-        views: t.viewCount ?? null,
-      },
-      signal_role: t.quoted_tweet ? 'comment_pushback' : 'primary_or_launch',
-    }));
+      tweet_id: id,
+      url: `https://x.com/i/status/${id}`,
+      total_comments: comments.length,
+      comments: comments.slice(0, limit),
+    };
   }
 
+  // SocialData fallback via conversation_id + quoted_tweet_id
+  const headers = { Authorization: `Bearer ${socialDataKey}`, Accept: 'application/json' };
+  const [convRes, quoteRes] = await Promise.allSettled([
+    fetchJson(`https://api.socialdata.tools/twitter/search?query=${encodeURIComponent(`conversation_id:${id}`)}&type=Top`, { headers, timeoutMs: 10_000 }),
+    fetchJson(`https://api.socialdata.tools/twitter/search?query=${encodeURIComponent(`quoted_tweet_id:${id}`)}&type=Top`, { headers, timeoutMs: 10_000 }),
+  ]);
+  const comments = [];
+  if (convRes.status === 'fulfilled' && Array.isArray(convRes.value?.tweets)) {
+    for (const t of convRes.value.tweets) comments.push(normalizeSocialDataTweet(t, 'reply'));
+  }
+  if (quoteRes.status === 'fulfilled' && Array.isArray(quoteRes.value?.tweets)) {
+    for (const t of quoteRes.value.tweets) comments.push(normalizeSocialDataTweet(t, 'quote'));
+  }
+  return {
+    source: 'x',
+    tweet_id: id,
+    url: `https://x.com/i/status/${id}`,
+    total_comments: comments.length,
+    comments: comments.slice(0, limit),
+  };
+}
+
+/**
+ * Fetch latest tweets from a specific X username (for `wind watch` / `wind whois`).
+ */
+export async function fetchUserTimeline(username, { limit = 10 } = {}) {
+  const handle = String(username || '').replace(/^@/, '').trim();
+  const twitterApiIoKey = getSetting('TWITTERAPI_IO_KEY', 'twitterApiIoKey');
+  const socialDataKey = getSetting('SOCIALDATA_API_KEY', 'socialDataApiKey');
+
+  if (twitterApiIoKey) {
+    const data = await fetchJson(
+      `https://api.twitterapi.io/twitter/user/last_tweets?userName=${encodeURIComponent(handle)}`,
+      { headers: { 'X-API-Key': twitterApiIoKey }, timeoutMs: 10_000 }
+    );
+    const tweets = data?.data?.tweets || data?.tweets || [];
+    return tweets.slice(0, limit).map((t) => normalizeTwitterApiIoTweet(t));
+  }
+  if (socialDataKey) {
+    return search(`from:${handle}`, { limit });
+  }
   return [];
 }

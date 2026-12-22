@@ -1,23 +1,36 @@
 /**
- * Federated Sweep Orchestrator — runs parallel live probes across public APIs,
- * optional social APIs (X, Xiaohongshu), local human browsing memory, and optional
- * Wind Cloud Gateway (WIND_API_URL), returning a ranked, deduplicated Evidence Bundle.
+ * Federated Sweep Orchestrator (`src/sweep.mjs`) — Wind v2.0
+ *
+ * Runs parallel live probes across public APIs (HN, GitHub, ArXiv, OpenReview, Reddit, Web),
+ * optional social APIs (X, Xiaohongshu & Weibo via TikHub), local browsing memory, and optional
+ * Wind Cloud Gateway (`WIND_API_URL`).
+ *
+ * v2.0 Superpowers:
+ *   - `--deep` mode automatically drills into top HN discussion trees, top GitHub Issues,
+ *     and top 2 high-signal web articles (via `src/thread.mjs` & `src/providers/web.mjs`)
+ *   - Automatically computes `sentiment_pulse` (bilingual mood/fear/skepticism/polarization engine)
+ *   - Persists every sweep automatically into the local SQLite FTS5 World Ledger (`src/ledger.mjs`)
  */
 
 import * as hn from './providers/hn.mjs';
 import * as github from './providers/github.mjs';
 import * as arxiv from './providers/arxiv.mjs';
+import * as openreview from './providers/openreview.mjs';
 import * as reddit from './providers/reddit.mjs';
 import * as x from './providers/x.mjs';
 import * as xhs from './providers/xhs.mjs';
 import * as web from './providers/web.mjs';
 import * as local from './providers/local.mjs';
+import { fetchThread } from './thread.mjs';
+import { analyzeSentimentPulse } from './sentiment.mjs';
+import { openLedger } from './ledger.mjs';
 import { fetchJson, getSetting, slugify } from './utils.mjs';
 
 export const PROVIDERS = {
   hn,
   github,
   arxiv,
+  openreview,
   reddit,
   x,
   xhs,
@@ -25,7 +38,7 @@ export const PROVIDERS = {
   local,
 };
 
-export const DEFAULT_SOURCES = ['hn', 'github', 'arxiv', 'reddit', 'local', 'x', 'xhs', 'web'];
+export const DEFAULT_SOURCES = ['hn', 'github', 'arxiv', 'openreview', 'reddit', 'local', 'x', 'xhs', 'web'];
 
 /**
  * Normalize URLs for cross-provider deduplication (strip utm_*, trailing slash, twitter->x).
@@ -77,7 +90,6 @@ export function scoreSignal(item, query, nowMs = Date.now()) {
   let recency = 0.35;
   if (item.published_at) {
     const ageHours = Math.max(0, (nowMs - Date.parse(item.published_at)) / 3_600_000);
-    // Half-life ~7 days (168h) — last 72h scores ~0.75-1.0, older decays smoothly
     recency = Math.exp(-ageHours / 240);
   }
 
@@ -166,7 +178,6 @@ export async function runSweep(query, opts = {}) {
   const sourceStatus = {};
   const allItems = [];
 
-  // Optional cloud gateway fan-out (for zero-login X / XHS when user points to api.wind.ai)
   let gatewayPromise = null;
   if (gatewayUrl && !opts.localOnly) {
     const gwHeaders = { Accept: 'application/json' };
@@ -189,9 +200,9 @@ export async function runSweep(query, opts = {}) {
         status: 'unconfigured',
         count: 0,
         hint: srcName === 'x'
-          ? 'Set SOCIALDATA_API_KEY, TWITTERAPI_IO_KEY, or WIND_API_URL for live X search'
+          ? 'Set TWITTERAPI_IO_KEY, SOCIALDATA_API_KEY, or WIND_API_URL for live X search'
           : srcName === 'xhs'
-            ? 'Set TIKHUB_API_KEY or WIND_API_URL for live Xiaohongshu search'
+            ? 'Set TIKHUB_API_KEY or WIND_API_URL for live Xiaohongshu & Weibo search'
             : 'API key required',
       };
       return;
@@ -202,7 +213,13 @@ export async function runSweep(query, opts = {}) {
         limit: limitPerSource,
         since: opts.since,
         hours: opts.hours,
+        withComments: Boolean(opts.deep),
       });
+      // When xhs/TikHub is enabled & deep mode is on, also sweep Weibo in parallel!
+      if (srcName === 'xhs' && opts.deep && typeof mod.searchWeibo === 'function') {
+        const wb = await mod.searchWeibo(query, { limit: 4 }).catch(() => []);
+        items.push(...wb);
+      }
       sourceStatus[srcName] = {
         status: 'ok',
         count: items.length,
@@ -232,23 +249,95 @@ export async function runSweep(query, opts = {}) {
     }
   }
 
-  const ranked = rankAndDedupeSignals(allItems, query, { maxPerSource: Math.max(limitPerSource, 8) });
+  let ranked = rankAndDedupeSignals(allItems, query, { maxPerSource: Math.max(limitPerSource, 8) });
+
+  // Deep mode: automatically drill into top HN threads, GitHub issues, OpenReview forums, and web articles!
+  const deepThreads = [];
+  const deepPages = [];
+  if (opts.deep && ranked.length > 0) {
+    const threadTargets = [];
+    for (const item of ranked) {
+      if (threadTargets.length >= 3) break;
+      if (item.source === 'hn' && item.discussion_url && !threadTargets.includes(item.discussion_url)) {
+        threadTargets.push(item.discussion_url);
+      } else if (item.source === 'github' && (item.kind === 'issue' || item.kind === 'pr') && item.url && !threadTargets.includes(item.url)) {
+        threadTargets.push(item.url);
+      } else if (item.source === 'openreview' && item.url && !threadTargets.includes(item.url)) {
+        threadTargets.push(item.url);
+      }
+    }
+
+    const webTargets = ranked
+      .filter((i) => (i.source === 'web' || i.source === 'zhihu') && i.url && /^https?:\/\//i.test(i.url) && !i.url.includes('baidu.com/link'))
+      .slice(0, 2)
+      .map((i) => i.url);
+
+    const [threadRes, pageRes] = await Promise.all([
+      Promise.allSettled(threadTargets.map((u) => fetchThread(u, { limit: 12 }))),
+      Promise.allSettled(webTargets.map((u) => web.readUrl(u))),
+    ]);
+
+    for (const r of threadRes) {
+      if (r.status === 'fulfilled' && r.value) {
+        deepThreads.push({
+          source: r.value.source,
+          title: r.value.title,
+          url: r.value.url,
+          total_comments: r.value.total_comments,
+          sentiment_pulse: r.value.sentiment_pulse,
+          top_comments: (r.value.comments || []).slice(0, 8),
+        });
+        for (const c of (r.value.comments || []).slice(0, 10)) {
+          allItems.push(c);
+        }
+      }
+    }
+    for (const r of pageRes) {
+      if (r.status === 'fulfilled' && r.value && r.value.kind === 'page_read') {
+        deepPages.push({
+          title: r.value.title,
+          url: r.value.url,
+          chars: r.value.metrics?.chars || 0,
+          excerpt: (r.value.full_text || r.value.snippet || '').slice(0, 2200),
+        });
+      }
+    }
+
+    ranked = rankAndDedupeSignals(allItems, query, { maxPerSource: Math.max(limitPerSource + 4, 12) });
+  }
+
+  const sentimentPulse = analyzeSentimentPulse(ranked);
   const hop2Seeds = extractSecondHopSeeds(ranked, query);
 
+  // Persist into World Ledger (non-fatal)
+  if (!opts.noLedger) {
+    try {
+      const ledger = await openLedger();
+      if (ledger) {
+        ledger.upsertSignals(ranked.slice(0, 40));
+        ledger.close();
+      }
+    } catch {}
+  }
+
   return {
-    schema: 'wind.sweep.v1',
+    schema: 'wind.sweep.v2',
     query,
     slug: slugify(query),
+    deep: Boolean(opts.deep),
     swept_at: new Date().toISOString(),
     duration_ms: Date.now() - startedAt,
     total_items: ranked.length,
     sources: sourceStatus,
+    sentiment_pulse: sentimentPulse,
     signal_breakdown: {
       primary_or_launch: ranked.filter((i) => i.signal_role === 'primary_or_launch' || i.signal_role === 'code_artifact' || i.signal_role === 'academic_primary').length,
       comment_pushback: ranked.filter((i) => i.signal_role === 'comment_pushback').length,
       user_browsing_memory: ranked.filter((i) => i.signal_role === 'user_browsing_memory' || i.signal_role === 'private_group_intel').length,
     },
     hop2_seeds: hop2Seeds,
+    deep_threads: deepThreads,
+    deep_pages: deepPages,
     items: ranked,
   };
 }

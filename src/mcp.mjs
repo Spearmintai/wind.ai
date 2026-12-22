@@ -1,32 +1,43 @@
 /**
- * Wind.ai Zero-Dependency Stdio MCP Server (`wind mcp`)
+ * Wind.ai Zero-Dependency Stdio MCP Server (`wind mcp`) — v2.0 (12 Native Agent Tools)
  *
  * Implements JSON-RPC 2.0 Model Context Protocol over stdin/stdout (supports both
- * LSP Content-Length framing and newline-delimited JSON-RPC used by modern MCP hosts).
- * Works natively in Claude Code, Cursor, Codex, Windsurf, and Claude Desktop with 0 deps.
+ * LSP Content-Length framing and newline-delimited JSON-RPC).
  *
- * Exposed tools:
- *   - wind_hot      : Live Drama & Controversy Radar (Top N hottest tech topics right now)
- *   - wind_sweep    : Federated live sweep (HN, GitHub, ArXiv, Bing/Baidu/Zhihu, Local, X/XHS)
- *   - wind_palette  : Side-by-side repo / URL / prior-art "调色盘" diff collector
- *   - wind_whois    : GitHub (.patch emails) + Semantic Scholar + ArXiv + HN identity probe
- *   - wind_recent   : Read local Chrome/Edge/Brave browsing history + ~/.wind/recent.jsonl
- *   - wind_compile  : Compile wind.dossier.v1 JSON into Dual Payloads (.wind.md + dossier.html)
+ * Exposed 12 tools:
+ *   - wind_hot        : Live Drama & Controversy Radar (Top N hottest tech topics right now)
+ *   - wind_feed       : ByteDance-style Personalized "For You" Feed with Cross-Source Resonance
+ *   - wind_sweep      : Federated live sweep (+ deep comment-tree & article crawl + Sentiment Pulse)
+ *   - wind_thread     : Full comment-tree extractor (HN, GitHub Issue/PR, OpenReview, X, XHS)
+ *   - wind_read       : Direct HTML / Jina clean article reader
+ *   - wind_palette    : Side-by-side repo / URL / prior-art Palette (+ --deep AST renamed-clone audit)
+ *   - wind_diff       : Snapshot & Diff any URL or GitHub repo in World Ledger to catch stealth edits
+ *   - wind_ledger     : Search persistent SQLite FTS5 World Ledger & Entity Graph across sessions
+ *   - wind_whois      : GitHub (masked commit metadata) + Semantic Scholar + ArXiv + HN identity probe
+ *   - wind_recent     : Read local Chrome/Edge/Brave browsing history + ~/.wind/recent.jsonl
+ *   - wind_watch_once : Run one 7x24 Sentinel tick (check breaking resonance + optional daily briefing)
+ *   - wind_compile    : Validate (--strict Chronicle + Facts vs Narrative) and compile Dual Payloads
  */
 
 import { WIND_VERSION } from './utils.mjs';
 import { runHot } from './hot.mjs';
+import { runFeed } from './feed.mjs';
 import { runSweep } from './sweep.mjs';
+import { fetchThread } from './thread.mjs';
+import { readUrl } from './providers/web.mjs';
 import { runPalette } from './palette.mjs';
+import { snapshotAndDiff } from './snapshot.mjs';
+import { openLedger } from './ledger.mjs';
 import { runWhois } from './whois.mjs';
 import { readBrowserHistory, readPassiveFeed } from './providers/local.mjs';
+import { runWatchTick } from './watch.mjs';
 import { validateDossier } from './compile.mjs';
 import { saveCompiledPack } from './packs.mjs';
 
 export const MCP_TOOLS = [
   {
     name: 'wind_hot',
-    description: 'Scan HackerNews controversies, fast-rising GitHub repos, fresh ArXiv AI papers, and Zhihu/CN tech discussions to return the Top N hottest tech topics happening right now.',
+    description: 'Scan HackerNews controversies, fast-rising GitHub repos, fresh ArXiv AI papers, Zhihu hot tech, and Weibo Hot (if configured) to return the Top N hottest topics right now.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -36,34 +47,94 @@ export const MCP_TOOLS = [
     },
   },
   {
+    name: 'wind_feed',
+    description: 'Run the ByteDance-style personalized "For You" discovery feed with Cross-Source Resonance detection, browsing-history interest learning, and diversity ranking.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        hours: { type: 'number', description: 'Lookback window in hours (default: 24)' },
+        limit: { type: 'number', description: 'Max ranked items (default: 12)' },
+        topics: { type: 'string', description: 'Optional comma-separated boost topics' },
+      },
+    },
+  },
+  {
     name: 'wind_sweep',
-    description: 'Run a fast parallel federated live sweep across HackerNews (stories + pushback comments), GitHub (repos + issues), ArXiv/Semantic Scholar, Bing/Baidu/Zhihu, local browser memory, and optional X/Xiaohongshu.',
+    description: 'Run a fast parallel federated live sweep across HN, GitHub, ArXiv, OpenReview, Bing/Baidu/Zhihu, local browser memory, and optional X/Xiaohongshu/Weibo — with automatic Sentiment Pulse and optional deep comment-tree crawling.',
     inputSchema: {
       type: 'object',
       properties: {
         query: { type: 'string', description: 'Search query (entity, claim, repo, paper, or drama topic)' },
-        sources: { type: 'string', description: 'Optional comma-separated sources (hn,github,arxiv,reddit,local,web,x,xhs)' },
+        sources: { type: 'string', description: 'Optional comma-separated sources' },
         since: { type: 'string', description: 'Optional recency filter like 24h, 72h, 7d' },
         limit: { type: 'number', description: 'Max signals per source (default: 8)' },
+        deep: { type: 'boolean', description: 'Automatically drill into top HN/GitHub/OpenReview comment trees & full articles' },
       },
       required: ['query'],
     },
   },
   {
+    name: 'wind_thread',
+    description: 'Extract the full comment tree + automatic Sentiment Pulse from a HackerNews item, GitHub Issue/PR, OpenReview forum, X status, or Xiaohongshu note.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        target: { type: 'string', description: 'Thread URL or HN numeric item ID' },
+        limit: { type: 'number', description: 'Max comments to extract (default: 20)' },
+      },
+      required: ['target'],
+    },
+  },
+  {
+    name: 'wind_read',
+    description: 'Fetch and extract clean readable text from any public URL (direct HTML extractor first, Jina Reader fallback).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        url: { type: 'string', description: 'Target HTTP(S) URL' },
+      },
+      required: ['url'],
+    },
+  },
+  {
     name: 'wind_palette',
-    description: 'Build side-by-side "Palette" (调色盘) comparison evidence between two GitHub repos, URLs, or a target and live prior art (recursive file tree overlap, dependencies, license mismatch, commit history).',
+    description: 'Build side-by-side "Palette" (调色盘) comparison evidence between two GitHub repos, URLs, or a target and prior art — with optional `deep: true` AST structural clone detection.',
     inputSchema: {
       type: 'object',
       properties: {
         target_a: { type: 'string', description: 'Primary target (owner/repo, URL, or topic)' },
         target_b: { type: 'string', description: 'Optional comparison target (prior art repo or URL)' },
+        deep: { type: 'boolean', description: 'Fetch source code files & run variable-agnostic structural AST clone detection' },
       },
       required: ['target_a'],
     },
   },
   {
+    name: 'wind_diff',
+    description: 'Snapshot any URL or GitHub owner/repo into the persistent World Ledger and diff against the previous snapshot to detect stealth edits, removed claims, or license swaps.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        target: { type: 'string', description: 'URL or GitHub owner/repo' },
+      },
+      required: ['target'],
+    },
+  },
+  {
+    name: 'wind_ledger',
+    description: 'Query Wind’s persistent local SQLite FTS5 World Ledger (search past collected signals or inspect the Entity Co-mention Graph).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action: { type: 'string', enum: ['search', 'graph', 'stats'], description: 'Ledger action (default: search)' },
+        query: { type: 'string', description: 'Search terms (for action=search)' },
+        limit: { type: 'number', description: 'Max items (default: 20)' },
+      },
+    },
+  },
+  {
     name: 'wind_whois',
-    description: 'Probe identity & hard receipts for a GitHub handle, owner/repo, or researcher: profile metadata, repos, commit .patch real emails, Semantic Scholar/ArXiv publications, and HN mentions.',
+    description: 'Probe public track-record receipts for a GitHub handle, owner/repo, or researcher: profile metadata, repos, masked commit provenance, Semantic Scholar/ArXiv publications, and HN mentions.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -85,13 +156,25 @@ export const MCP_TOOLS = [
     },
   },
   {
+    name: 'wind_watch_once',
+    description: 'Run a single Watch Sentinel tick to detect unseen cross-source breaking alerts and optionally write a Daily Briefing.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        hours: { type: 'number', description: 'Lookback window in hours (default: 24)' },
+        force_briefing: { type: 'boolean', description: 'Force writing a daily Markdown briefing file' },
+        dry_run: { type: 'boolean', description: 'Do not actually POST webhooks (default: false)' },
+      },
+    },
+  },
+  {
     name: 'wind_compile',
-    description: 'Validate (with strict evidence-lock & anti-RLHF-slop checks) and compile a wind.dossier.v1 JSON object into Dual Payloads: .wind.md (AI Context Pack) + interactive dossier.html (with 1-click PNG Share Card).',
+    description: 'Validate (strict Chronicle timeline + Facts vs Narrative evidence-lock + anti-RLHF-slop checks) and compile a wind.dossier.v1 JSON object into Dual Payloads (.wind.md + interactive dossier.html with PNG share cards).',
     inputSchema: {
       type: 'object',
       properties: {
         dossier: { type: 'object', description: 'wind.dossier.v1 JSON object' },
-        strict: { type: 'boolean', description: 'Enforce strict evidence-lock & anti-slop rules (default: true)' },
+        strict: { type: 'boolean', description: 'Enforce strict Chronicle & evidence-lock rules (default: true)' },
         global: { type: 'boolean', description: 'Save to ~/.wind/packs instead of ./.wind/packs' },
       },
       required: ['dossier'],
@@ -103,16 +186,44 @@ export async function executeMcpTool(toolName, args = {}) {
   switch (toolName) {
     case 'wind_hot':
       return runHot({ hours: Number(args.hours) || 24, top: Number(args.top) || 5 });
+    case 'wind_feed':
+      return runFeed({
+        hours: Number(args.hours) || 24,
+        limit: Number(args.limit) || 12,
+        topics: args.topics,
+      });
     case 'wind_sweep':
       if (!args.query) throw new Error('query is required');
       return runSweep(args.query, {
         sources: args.sources,
         since: args.since,
         limit: Number(args.limit) || 8,
+        deep: Boolean(args.deep),
       });
+    case 'wind_thread':
+      if (!args.target) throw new Error('target is required');
+      return fetchThread(args.target, { limit: Number(args.limit) || 20 });
+    case 'wind_read':
+      if (!args.url) throw new Error('url is required');
+      return readUrl(args.url);
     case 'wind_palette':
       if (!args.target_a) throw new Error('target_a is required');
-      return runPalette(args.target_a, args.target_b || null);
+      return runPalette(args.target_a, args.target_b || null, { deep: Boolean(args.deep) });
+    case 'wind_diff':
+      if (!args.target) throw new Error('target is required');
+      return snapshotAndDiff(args.target);
+    case 'wind_ledger': {
+      const ledger = await openLedger();
+      if (!ledger) return { ok: false, error: 'node:sqlite unavailable on this Node version' };
+      try {
+        const action = args.action || 'search';
+        if (action === 'stats') return { ok: true, stats: ledger.getStats() };
+        if (action === 'graph') return { ok: true, ...ledger.getEntityGraph({ limit: Number(args.limit) || 40 }) };
+        return { ok: true, signals: ledger.searchSignals(args.query || '', { limit: Number(args.limit) || 20 }) };
+      } finally {
+        ledger.close();
+      }
+    }
     case 'wind_whois':
       if (!args.target) throw new Error('target is required');
       return runWhois(args.target);
@@ -131,6 +242,12 @@ export async function executeMcpTool(toolName, args = {}) {
         items: [...feed, ...hist].slice(0, limit),
       };
     }
+    case 'wind_watch_once':
+      return runWatchTick({
+        hours: Number(args.hours) || 24,
+        forceBriefing: Boolean(args.force_briefing),
+        dryRun: Boolean(args.dry_run),
+      });
     case 'wind_compile': {
       if (!args.dossier || typeof args.dossier !== 'object') {
         throw new Error('dossier object is required');
@@ -159,7 +276,6 @@ export async function handleJsonRpcMessage(msg) {
   if (!msg || typeof msg !== 'object') return null;
   const { id, method, params } = msg;
 
-  // Notifications have no id and expect no response
   if (method === 'notifications/initialized' || id === undefined) {
     return null;
   }
@@ -170,7 +286,7 @@ export async function handleJsonRpcMessage(msg) {
         jsonrpc: '2.0',
         id,
         result: {
-          protocolVersion: params?.protocolVersion || '2024-11-05',
+          protocolVersion: '2024-11-05',
           capabilities: { tools: {} },
           serverInfo: { name: 'wind-ai', version: WIND_VERSION },
         },
@@ -194,7 +310,7 @@ export async function handleJsonRpcMessage(msg) {
         id,
         result: {
           content: [{ type: 'text', text: JSON.stringify(data, null, 2) }],
-          isError: data && data.ok === false ? true : false,
+          isError: Boolean(data && data.ok === false),
         },
       };
     }
@@ -213,9 +329,6 @@ export async function handleJsonRpcMessage(msg) {
   }
 }
 
-/**
- * Start the stdio JSON-RPC loop (auto-detects newline-delimited JSON vs Content-Length framing).
- */
 export function startMcpServer() {
   let buffer = Buffer.alloc(0);
   let useContentLength = false;

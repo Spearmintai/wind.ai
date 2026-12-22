@@ -668,10 +668,11 @@
 
         <div class="hero-badges">
           <span><strong>0</strong> npm runtime deps</span>
-          <span><strong>~1.5s</strong> federated sweep</span>
-          <span><strong>6</strong> MCP tools built-in</span>
-          <span><strong>1200×630 &amp; 900×1400</strong> PNG share cards</span>
-          <span><strong>Apache-2.0</strong> open source</span>
+          <span><strong>7</strong> real-world subsystems</span>
+          <span><strong>12</strong> MCP tools built-in</span>
+          <span><strong>7×24</strong> Watch Clock + Push</span>
+          <span><strong>SQLite FTS5</strong> World Ledger</span>
+          <span><strong>AST</strong> Code Clone Palette</span>
         </div>
 
         <!-- INTERACTIVE DREAM VS REALITY DEMO -->
@@ -751,27 +752,27 @@
 
         <div class="vs-grid">
           <div class="feat-card">
-            <div class="feat-icon">🔥</div>
-            <h3><span class="en">Live Drama Radar (<code>wind hot</code>)</span><span class="zh">实时热瓜雷达（<code>wind hot</code>）</span></h3>
+            <div class="feat-icon">⚡</div>
+            <h3><span class="en">ByteDance-Style Feed &amp; 7×24 Watch Clock</span><span class="zh">字节式推荐流 + 7×24 挂钟自动推送</span></h3>
             <p>
-              <span class="en">Scans HN controversial threads (comment-to-point ratio), GitHub ★/hr surges, fresh ArXiv AI papers, and Zhihu hot tech debates to hand you the Top 5 stories happening right now.</span>
-              <span class="zh">并发扫描 HN 高争议引战帖、GitHub 小时级飙升新库、ArXiv 最新 AI 预印本与知乎热议，直接吐出当下最热 Top 5 靶子。</span>
+              <span class="en">Learns interests from your browser history + 👍/👎 feedback, detects Cross-Source Resonance across 2+ platforms, and pushes breaking alerts &amp; daily briefings to Feishu, WeCom, DingTalk, Telegram, Discord, Slack &amp; Desktop.</span>
+              <span class="zh">自动学习本机浏览兴趣 + 点赞屏蔽反馈，实时捕捉跨平台共振异动，通过飞书/企微/钉钉/Telegram/Discord/桌面弹窗第一时间推送吃瓜与定时播报。</span>
             </p>
           </div>
           <div class="feat-card">
-            <div class="feat-icon">🎨</div>
-            <h3><span class="en">Deep Code Palette (<code>wind palette</code>)</span><span class="zh">深度代码调色盘（<code>wind palette</code>）</span></h3>
+            <div class="feat-icon">🧬</div>
+            <h3><span class="en">AST Code Clone Palette &amp; Stealth Diff</span><span class="zh">AST 变量无关鉴抄调色盘 &amp; 偷改监控</span></h3>
             <p>
-              <span class="en">Inspects recursive git file trees (up to 400 paths), dependency manifests, LICENSE headers, and commit timelines — exposing forks and wrappers beyond README marketing.</span>
-              <span class="zh">穿透 README 话术，自动比对两个仓库的递归文件树、依赖清单、开源协议头与提交历史，一秒拉出实锤调色盘。</span>
+              <span class="en">Strips comments &amp; renames identifiers to compare control-flow k-gram fingerprints (<code>wind palette --deep</code>) + tracks URL/README edits over time in the SQLite FTS5 World Ledger (<code>wind diff</code>).</span>
+              <span class="zh">剥离变量名比对底层控制流指纹抓套壳改名抄袭（<code>wind palette --deep</code>），配合世界账本快照 Diff（<code>wind diff</code>）当场抓现行偷改与删库。</span>
             </p>
           </div>
           <div class="feat-card">
-            <div class="feat-icon">🧭</div>
-            <h3><span class="en">Your Own Browsing Eyes (<code>wind recent</code>)</span><span class="zh">共享你的冲浪记忆（<code>wind recent</code>）</span></h3>
+            <div class="feat-icon">🖥️</div>
+            <h3><span class="en">Deep Threads, Sentiment Pulse &amp; Wind Studio</span><span class="zh">深抓评论树 · 情绪脉冲 · Wind Studio</span></h3>
             <p>
-              <span class="en">Reads your local Chrome/Edge/Brave History safely (read-only temp copy) + optional zero-CAPTCHA Chrome passive bridge into <code>~/.wind/recent.jsonl</code>. Local only, never leaked over HTTP.</span>
-              <span class="zh">安全只读本机 Chrome/Edge 浏览历史 + 可选零风控被动采集插件写入 <code>~/.wind/recent.jsonl</code>，让 AI 共享你刚刚亲眼刷过的网页。</span>
+              <span class="en">Drills into HN, GitHub Issues, OpenReview peer reviews, X quotes &amp; XHS comments, reads room emotion proactively, and gives you a local Bloomberg-style web workbench (<code>wind studio --open</code>).</span>
+              <span class="zh">一键钻进 HN/GitHub/OpenReview/X/小红书评论楼自动计算恐惧/质疑/撕裂风向，并附带本地暗黑彭博风控制台 <code>wind studio</code>。</span>
             </p>
           </div>
         </div>
@@ -897,21 +898,21 @@
 
         <div class="bento">
           <div class="payload-card">
-            <h3 style="margin:0 0 14px;font-size:18px;">Core CLI Commands</h3>
+            <h3 style="margin:0 0 14px;font-size:18px;">Core CLI Commands (v2.0)</h3>
             <div class="cmd-list">
-              <div class="cmd-row"><code>wind hot --hours 24 --pretty</code><span>Top 5 live controversies &amp; repo surges</span></div>
-              <div class="cmd-row"><code>wind sweep "DeepSeek R1" --pretty</code><span>Ranked federated sweep (0 API keys)</span></div>
-              <div class="cmd-row"><code>wind palette &lt;repoA&gt; &lt;repoB&gt;</code><span>Recursive tree, deps &amp; license diff</span></div>
-              <div class="cmd-row"><code>wind whois &lt;handle|repo&gt;</code><span>GitHub + Semantic Scholar + HN record</span></div>
-              <div class="cmd-row"><code>wind recent --hours 24</code><span>Read-only local Chrome/Edge history</span></div>
-              <div class="cmd-row"><code>wind compile &lt;file.json&gt; --strict</code><span>Dual Payload + PNG share cards</span></div>
+              <div class="cmd-row"><code>wind feed --pretty --save-brief</code><span>ByteDance-style personalized feed + resonance</span></div>
+              <div class="cmd-row"><code>wind watch --daily "09:00,21:00" --desktop</code><span>7×24 Watch Clock &amp; multi-channel push</span></div>
+              <div class="cmd-row"><code>wind sweep "GPT-Ada" --deep --pretty</code><span>Deep comment trees + auto Sentiment Pulse</span></div>
+              <div class="cmd-row"><code>wind palette &lt;repoA&gt; &lt;repoB&gt; --deep</code><span>AST renamed-clone + tree/deps/license diff</span></div>
+              <div class="cmd-row"><code>wind diff &lt;url-or-repo&gt; &amp;&amp; wind ledger</code><span>Stealth-edit diff &amp; SQLite FTS5 World Ledger</span></div>
+              <div class="cmd-row"><code>wind studio --open</code><span>Local Bloomberg-style interactive Web App</span></div>
             </div>
           </div>
 
           <div class="payload-card">
-            <h3 style="margin:0 0 8px;font-size:18px;">MCP Config (<code>wind mcp</code>)</h3>
+            <h3 style="margin:0 0 8px;font-size:18px;">MCP Config (12 Native Tools · <code>wind mcp</code>)</h3>
             <p style="margin:0;color:var(--muted);font-size:13.5px;">
-              Exposes <code>wind_hot</code>, <code>wind_sweep</code>, <code>wind_palette</code>, <code>wind_whois</code>, <code>wind_recent</code>, and <code>wind_compile</code> over stdio JSON-RPC 2.0.
+              Exposes <code>wind_hot</code>, <code>wind_feed</code>, <code>wind_sweep</code>, <code>wind_thread</code>, <code>wind_read</code>, <code>wind_palette</code>, <code>wind_diff</code>, <code>wind_ledger</code>, <code>wind_whois</code>, <code>wind_recent</code>, <code>wind_watch_once</code>, and <code>wind_compile</code>.
             </p>
             <div class="code-snippet">{
   <span class="c-key">"mcpServers"</span>: {

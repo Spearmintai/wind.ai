@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-export const WIND_VERSION = '1.2.0';
+export const WIND_VERSION = '2.0.0';
 export const DEFAULT_TIMEOUT_MS = 12_000;
 export const USER_AGENT = `wind-ai/${WIND_VERSION} (+https://wind.ai; federated-live-intel)`;
 
