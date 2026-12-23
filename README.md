@@ -172,6 +172,7 @@ wind catchup "AI agents" --since 90d --pretty   # -> ~/.wind/catchups/ai-agents-
 ```
 
 Add optional keys in `~/.wind/config.json` (`wind config set <key> <value>`) to unlock full social firehose:
+- **`sorsaApiKey`** or **`WIND_SORSA_API_KEY`** opts into Sorsa for X reads and takes precedence over the other X keys. Each search or timeline sends one query or handle. Threads send the post ID twice (replies and quotes). Requests may be billable. Each endpoint reads only the first page.
 - **`twitterApiIoKey`** (`twitterapi.io`) or **`socialDataApiKey`** (`socialdata.tools`) — X Latest, Replies, Quote Tweets & User Timelines
 - **`tikhubApiKey`** (`tikhub.io`) — Xiaohongshu notes + top comments, Weibo search + Weibo Hot Search board
 - **`githubToken`** (`github.com/settings/tokens`, free) — raises GitHub rate limit from 60 → 5,000 req/hr
