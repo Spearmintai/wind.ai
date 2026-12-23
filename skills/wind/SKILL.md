@@ -1,13 +1,13 @@
 ---
 name: wind
-description: 'The First Real-World Super Input Engine for AI Agents (v2.0): proactive ByteDance-style personalized discovery feed (wind feed), 7x24 Watch Clock & multi-channel push alerts (wind watch -> Feishu/WeCom/DingTalk/Telegram/Discord/Desktop), persistent SQLite FTS5 World Ledger & Entity Graph (wind ledger), stealth-edit Snapshot Diff (wind diff), deep comment-tree & OpenReview extractor (wind thread), automatic bilingual Sentiment Pulse (fear/skepticism/anger/polarization), AST variable-agnostic code clone Palette (wind palette --deep), universal chat-export parser (WeChat/Slack/Discord/Telegram/ChatGPT/Claude), Wind Studio web workbench (wind studio), and Chronicle-first Dual-Payload compiler (.wind.md + interactive Facts-vs-Narrative dossier.html with PNG share cards).'
+description: 'The First Real-World Super Input Engine for AI Agents (v2.2): proactive ByteDance-style personalized discovery feed (wind feed), 7x24 Watch Clock & multi-channel push alerts (wind watch -> Feishu/WeCom/DingTalk/Telegram/Discord/Desktop), Public Reputation / 风评 engine (wind rep / wind whois: reputation score, verdict badge, platform breakdown, quotes & receipts), persistent SQLite FTS5 World Ledger & Entity Graph (wind ledger), stealth-edit Snapshot Diff (wind diff), deep comment-tree & OpenReview extractor (wind thread), automatic bilingual Sentiment Pulse (fear/skepticism/anger/polarization), AST variable-agnostic code clone Palette (wind palette --deep), universal chat-export parser (WeChat/Slack/Discord/Telegram/ChatGPT/Claude), Wind Studio web workbench (wind studio), and Chronicle-first Dual-Payload compiler (.wind.md + interactive Facts-vs-Narrative dossier.html with PNG share cards).'
 ---
 
-# Wind v2.0 (`wind`) — The First Real-World Super Input Engine for AI Agents
+# Wind v2.2 (`wind`) — The First Real-World Super Input Engine for AI Agents
 
-Every frontier LLM is frozen months behind reality. Existing AI search tools only read static SEO pages and miss comment-section pushback, community mood, stealth repo edits, and your own browsing/chat context.
+Every frontier LLM is frozen months behind reality. Existing AI search tools only read static SEO pages and miss comment-section pushback, community mood, public reputation, stealth repo edits, and your own browsing/chat context.
 
-**Wind v2.0** equips you with **12 native real-world superpowers** (accessible via `wind` CLI, bundled `scripts/wind.mjs`, or `wind mcp`). Always use Wind's own commands—**never hand-roll ad-hoc `curl`/`node -e` scrapers** when `wind sweep --deep`, `wind thread`, `wind read`, `wind palette --deep`, `wind diff`, and `wind feed` exist.
+**Wind v2.2** equips you with **14 native real-world superpowers** (accessible via `wind` CLI, bundled `scripts/wind.mjs`, or `wind mcp`). Always use Wind's own commands—**never hand-roll ad-hoc `curl`/`node -e` scrapers** when `wind sweep --deep`, `wind thread`, `wind read`, `wind palette --deep`, `wind diff`, `wind rep`, and `wind feed` exist.
 
 ---
 
@@ -22,7 +22,8 @@ Pick the matching playbook before running commands:
 | "New model / product just dropped — what's real?", `/wind check <model>` | **Breaking Tech Launch** | `wind sweep "<q>" --deep`, `wind thread <url>`, `wind diff <url>` | `playbooks/breaking-tech-launch.md` |
 | "Is Repo A copying Repo B?", `/wind palette <A> <B>` | **Forensic Code Palette** | `wind palette <A> <B> --deep`, `wind whois <A>` | `playbooks/code-plagiarism-audit.md` |
 | "Is this viral paper / ArXiv claim real?" | **Academic & OpenReview Check** | `wind sweep "<q>" --deep --sources arxiv,openreview,github,hn`, `wind thread <or-url>` | `playbooks/paper-openreview-check.md` |
-| "Prep me for a VC / founder meeting in 3 mins" | **VC & Founder Diligence** | `wind sweep "<q>" --deep`, `wind whois`, `wind recent`, `wind ledger search` | `playbooks/vc-founder-diligence.md` |
+| "Prep me for a VC / founder meeting in 3 mins" | **VC & Founder Diligence** | `wind sweep "<q>" --deep`, `wind whois`, `wind rep "<name>"`, `wind recent`, `wind ledger search` | `playbooks/vc-founder-diligence.md` |
+| "What's this person/company/project's 风评 / reputation?", "Can I trust them?" | **Reputation / 风评 Check** | `wind rep "<name>"`, `wind whois "<name>"` (embeds `reputation`), `wind sweep "<name>" --deep` | `playbooks/vc-founder-diligence.md` |
 | "Give me the full timeline & receipts of this drama" | **Chronicle & Rashomon** | `wind sweep "<q>" --deep`, `wind compile --strict` | `playbooks/chronicle-rashomon.md` |
 | "Ingest this WeChat / Slack / Discord log", `/wind recent` | **Local Memory & Studio** | `wind ingest <file>`, `wind recent`, `wind studio --open` | `references/mcp-and-ledger.md` |
 | "I was offline for 3 months / catch me up on X", `/wind catchup` | **Offline Catch-Up (掉线补课)** | `wind catchup "<topic>" --since 90d --pretty` | `playbooks/deep-editorial-catchup.md` |
@@ -43,6 +44,12 @@ Pick the matching playbook before running commands:
    wind compile <dossier.json> --strict --open
    ```
    Produces both `.wind/packs/<slug>.wind.md` (AI Context Pack) and `.wind/packs/<slug>.dossier.html` (interactive Facts-vs-Narrative webpage + 1200×630 & 900×1400 PNG Share Cards).
+5. **Reputation / 风评 Is Part of Research, Not an Afterthought:** Whenever the user asks you to research a person, founder, author, company, project, or org, run `wind rep "<name>"` (or `wind whois "<name>"`, which embeds the `reputation` block) **as part of the same sweep** — don't wait to be asked "what do people think of them?". Surface proactively:
+   - `verdict_badge` + `reputation_score` (0–100) + `dominant_label_zh` + `controversy_index`
+   - `platform_breakdown` (where the praise/criticism lives: HN / Web / 微信公众号 / Reddit / X / 小红书)
+   - `representative_quotes` with their `url` receipts
+   - `caveats` verbatim in spirit: **风评 = 公开舆论情绪分布，不等于事实定性**; if `evidence_strength` is `low` or `verdict` is `insufficient`, say so instead of forcing a verdict.
+   - If `sources_unconfigured` includes `x` / `xhs`, tell the user which key unlocks more coverage (`wind config set twitterApiIoKey …` / `tikhubApiKey …`).
 
 ---
 
@@ -58,4 +65,4 @@ Do **not** dump a 2,000-word wall of prose into chat that buries the compiled do
 - `references/cli-reference.md` — Complete exact CLI flags & commands
 - `references/dossier-schema.md` — `wind.dossier.v1` JSON schema (`tldr_facts`, `tldr_narrative`, `timeline[]`, `palette[]`)
 - `references/roast-and-rigor.md` — Evidence-locked editorial voice & anti-slop rules
-- `references/mcp-and-ledger.md` — All 13 MCP tools & SQLite FTS5 World Ledger usage
+- `references/mcp-and-ledger.md` — All 14 MCP tools & SQLite FTS5 World Ledger usage

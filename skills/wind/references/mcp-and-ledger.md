@@ -1,4 +1,4 @@
-# Wind v2.1 — 13 Native MCP Tools & Persistent World Ledger
+# Wind v2.2 — 14 Native MCP Tools & Persistent World Ledger
 
 Mount Wind as a zero-dependency stdio MCP server (`wind mcp`) in Claude Code, Cursor, Codex, or Claude Desktop:
 
@@ -13,7 +13,7 @@ Mount Wind as a zero-dependency stdio MCP server (`wind mcp`) in Claude Code, Cu
 }
 ```
 
-## Exposed Tools (13)
+## Exposed Tools (14)
 
 | Tool | Purpose |
 |---|---|
@@ -25,7 +25,8 @@ Mount Wind as a zero-dependency stdio MCP server (`wind mcp`) in Claude Code, Cu
 | `wind_palette` | Side-by-side repo/URL comparison (+ `deep: true` AST variable-agnostic clone detector) |
 | `wind_diff` | Snapshot & line-diff any URL or GitHub repo in World Ledger to catch stealth edits |
 | `wind_ledger` | Search persistent SQLite FTS5 World Ledger (`search` / `graph` / `stats`) |
-| `wind_whois` | Public track-record probe (GitHub repos/masked provenance, Semantic Scholar, ArXiv, HN) |
+| `wind_whois` | Public track-record probe (GitHub repos/masked provenance, Semantic Scholar, ArXiv, HN) + embedded `reputation` (风评) block |
+| `wind_rep` | Public Reputation (风评) engine: score 0–100, verdict badge, dominant mood, platform breakdown, representative quotes, receipts & caveats |
 | `wind_recent` | Read local Chrome/Edge/Brave recent history + `~/.wind/recent.jsonl` |
 | `wind_watch_once` | Run one 7×24 Sentinel tick + optional daily briefing dispatch |
 | `wind_catchup` | Offline Catch-Up Engine: 90-day chronological world-delta pack (`catchup.wind.md`) |

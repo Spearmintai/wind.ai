@@ -13,7 +13,8 @@
  *   wind palette <targetA> [targetB] [--deep]
  *   wind diff <url-or-owner/repo>
  *   wind ledger [search <q> | graph | stats]
- *   wind whois <handle-or-repo-or-name>
+ *   wind whois <handle-or-repo-or-name> [--no-rep]
+ *   wind rep <name-or-handle-or-org> [--limit 8]   (public reputation / 风评 with receipts)
  *   wind recent [--query <q>] [--hours 72] [--limit 30] [--pretty]
  *   wind ingest <file-or-url> [--source wechat|slack|discord|telegram|chat] [--title <title>]
  *   wind studio [--port 3399] [--open]
@@ -52,6 +53,7 @@ import { runPalette } from '../src/palette.mjs';
 import { snapshotAndDiff } from '../src/snapshot.mjs';
 import { openLedger } from '../src/ledger.mjs';
 import { runWhois } from '../src/whois.mjs';
+import { runReputation } from '../src/reputation.mjs';
 import { startMcpServer } from '../src/mcp.mjs';
 import { startStudioServer } from '../src/studio/server.mjs';
 import { parseChatExport } from '../src/chat-parser.mjs';
@@ -125,7 +127,12 @@ DEEP INVESTIGATION & FORENSICS
   palette <A> [B] [--deep]    Side-by-side Palette (with --deep AST variable-agnostic clone detection!)
   diff <url-or-owner/repo>    Snapshot & diff any URL or GitHub repo in World Ledger to catch stealth edits
   ledger [search <q>|graph|stats]  Query persistent SQLite FTS5 World Ledger & Entity Co-mention Graph
-  whois <target>              GitHub (masked provenance) + Academic (Semantic Scholar/ArXiv) + HN probe
+  whois <target>              GitHub (masked provenance) + Academic + HN + Public Reputation (风评) probe
+    --no-rep                  Skip the reputation / 风评 sweep for a faster identity-only probe
+  rep <name-or-handle-or-org> Public Reputation (风评) engine: 口碑分 + verdict badge + platform breakdown
+    --limit <n>               Max signals per source (default 8)
+                              Gathers HN, Web (CN+EN), 微信公众号, Reddit (+ X / 小红书 / 微博 when keys set)
+                              and returns evidence-locked quotes + clickable receipts + caveats
 
 LOCAL MEMORY & WORKBENCH
   recent [--query <q>]        Read local Chrome/Edge/Brave recent history + ~/.wind/recent.jsonl
@@ -138,7 +145,7 @@ DUAL-PAYLOAD COMPILER & AGENT INTEGRATION
     --out-dir <dir> --global --open
   render <dossier.json>       Render standalone dossier.html (or --md for .wind.md)
   packs [list | show <slug>]  List compiled Wind Packs or print a pack's .wind.md
-  mcp                         Start zero-dependency stdio MCP server (12 native tools)
+  mcp                         Start zero-dependency stdio MCP server (14 native tools)
   doctor                      Check runtime, browsers, World Ledger, push channels & API keys
   config [set <key> <value>]  Manage ~/.wind/config.json (tikhubApiKey, twitterApiIoKey, githubToken, feishuWebhook...)
 
@@ -508,7 +515,18 @@ async function main() {
       console.error('Error: `wind whois <handle|repo|name>` requires a target.');
       process.exit(1);
     }
-    const res = await runWhois(target);
+    const res = await runWhois(target, { reputation: !flags['no-rep'] });
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+
+  if (cmd === 'rep') {
+    const target = positionals.slice(1).join(' ').trim();
+    if (!target) {
+      console.error('Error: `wind rep <name|handle|org>` requires a target.');
+      process.exit(1);
+    }
+    const res = await runReputation(target, { limit: flags.limit ? Number(flags.limit) : undefined });
     console.log(JSON.stringify(res, null, 2));
     return;
   }

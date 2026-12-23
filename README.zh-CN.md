@@ -2,40 +2,45 @@
   <img alt="Wind.ai — 全球首个面向 AI Agent 的现实世界超级输入引擎" src="./assets/wind-hero.svg" width="100%">
 </p>
 
-<h3 align="center">全球首个面向 AI Agent 的现实世界超级输入引擎 · Wind v2.0</h3>
-<p align="center"><em>字节跳动式个性推荐情报流 · 7×24 挂钟自动推送 · SQLite FTS5 持久化世界账本 · AST 代码鉴抄调色盘 · 评论树与 OpenReview 深抓 · 微信公众号全文与 RSS 订阅 · 90 天掉线补课 · 本地 Wind Studio 控制台 · 13 个原生 MCP 工具。</em></p>
+<h3 align="center">全球首个面向 AI Agent 的现实世界超级输入引擎 · Wind v2.2</h3>
+<p align="center"><em>字节跳动式个性推荐情报流 · 7×24 挂钟自动推送 · 公开风评引擎（`wind rep`）· SQLite FTS5 持久化世界账本 · AST 代码鉴抄调色盘 · 评论树与 OpenReview 深抓 · 微信公众号全文与 RSS 订阅 · 90 天掉线补课 · 本地 Wind Studio 控制台 · 14 个原生 MCP 工具 · 云托管账号与额度网关。</em></p>
 
 <p align="center">
   <a href="https://spearmintai.github.io/wind.ai/"><strong>在线主页</strong></a>
   &nbsp;&bull;&nbsp;
   <a href="#一键安装"><strong>一键安装</strong></a>
   &nbsp;&bull;&nbsp;
-  <a href="#wind-v20-七大硬核子系统"><strong>七大子系统</strong></a>
+  <a href="#wind-v22-八大硬核子系统"><strong>八大子系统</strong></a>
   &nbsp;&bull;&nbsp;
   <a href="#字节式推荐流与-724-挂钟推送"><strong>推荐流与挂钟</strong></a>
   &nbsp;&bull;&nbsp;
-  <a href="#12-个原生-mcp-工具"><strong>MCP 接入</strong></a>
+  <a href="#公开风评引擎风评--wind-rep"><strong>风评引擎</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#14-个原生-mcp-工具"><strong>MCP 接入</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#云托管网关账号--额度"><strong>云托管与计费</strong></a>
   &nbsp;&bull;&nbsp;
   <a href="./README.md"><strong>English</strong></a>
 </p>
 
 ---
 
-## 为什么是 Wind v2.0？
+## 为什么是 Wind v2.2？
 
 **你不需要再换一个 Agent，你的 Agent 缺的是接入现实世界的超级输入操作系统。**
 
 裸 Agent 与传统静态 AI 搜索（Exa / Perplexity）永远抓不到：
 - **20 分钟前刚在 3 个平台同时引爆的突发大瓜**（你甚至还不知道该搜什么关键词！）
 - **评论区里的真实情绪风向**（恐惧、绝望、群嘲、撕裂、OpenReview 审稿人差评）
+- **一个人 / 创始人 / 项目在公开舆论里的真实风评**——带可点击实锤，而不是空口感觉
 - **偷改 README / 删帖 / 改变量名套壳抄袭的底层代码实锤**
 - **你刚刷过的 Chrome 标签页与微信/Slack/Discord 私域群聊记录**
 
-**Wind v2.0** 零外部依赖、0 Key 开箱即用，一次性给 **Claude Code、Codex、Cursor、Gemini CLI 与 Claude Desktop** 装上 **7 大现实世界子系统**：
+**Wind v2.2** 零外部依赖、0 Key 开箱即用，一次性给 **Claude Code、Codex、Cursor、Gemini CLI 与 Claude Desktop** 装上 **8 大现实世界子系统**：
 
 ---
 
-## Wind v2.0 七大硬核子系统
+## Wind v2.2 八大硬核子系统
 
 1. **⚡ 字节跳动式个性推荐流 + 7×24 挂钟自动推送（`wind feed` / `wind watch`）**
    - 自动从本机 Chrome/Edge 最近浏览标题学习兴趣权重，支持 `wind feed like/mute` 点赞/屏蔽实时训练；
@@ -55,6 +60,28 @@
 7. **🔨 编年史主干 + 事实像/风向双镜编译器 + 6 大专项 Playbooks（`wind compile --strict`）**
    - `--strict` 强制要求 **编年史时间线（`timeline[]`）** + **事实像 vs. 风向/媒体向** + 反端水校验，同步输出 `.wind.md` AI 状态包与离线 `dossier.html`（一键导出 1200×630 X 横卡 + 900×1400 微信/小红书竖版海报）。
    - `wind ingest` 原生解析 **微信合并转发/导出文本、Slack、Discord、Telegram、ChatGPT、Claude** 聊天记录。
+8. **🧭 公开风评引擎 + 云托管账号额度网关（`wind rep` / `npm run gateway`）**
+   - 调研任何人/项目时，直接给出 **公开风评**：口碑分 0–100、结论徽章（🟢 口碑良好 / 🟡 褒贬不一 / 🟠 争议巨大·两极分化 / 🔴 风评受损 / ⚪ 样本不足）、各平台情绪分布（HN / Web / 微信公众号 / Reddit / X / 小红书·微博）、代表性原话与可点击回执、证据强度与免责声明。
+   - `wind whois` 已内嵌 `reputation` 风评块（`--no-rep` 可跳过）；MCP 新增 `wind_rep`。
+   - 网关自带云托管账号层：`POST /api/signup` 发放 `wind_live_…` Key + 免费额度 → 每次调用按量扣额度（`X-Wind-Credits-Remaining`）→ 额度耗尽返回 **HTTP 402 + 充值链接**；支持兑换码与 HMAC 签名的支付回调。
+
+---
+
+## 公开风评引擎（风评 / `wind rep`）
+
+```bash
+wind rep "karpathy"
+wind whois "Junhan Sun"          # whois 输出自动内嵌完整 reputation 风评块（--no-rep 可跳过）
+```
+
+返回 `wind.reputation.v1`：
+- `reputation_score`（0–100）+ `verdict`（`positive` / `mixed` / `polarized` / `negative` / `neutral` / `insufficient`）+ `verdict_badge`
+- `dominant_label_zh` / `controversy_index` / `evidence_strength`（`low` / `medium` / `high`）
+- `platform_breakdown`：正面与负面评价分别来自哪里（Hacker News · Web/Bing/Baidu · 微信公众号 · Reddit · X · 小红书/微博）
+- `representative_quotes`：最有代表性的好评与差评原话，每条带 `url`
+- `receipts[]`、`caveats[]`、`summary_zh` / `summary_en`
+
+**说人话的边界：** 风评是**公开信号的情绪分布，不等于事实定性**——每个结论都附可点击回执与免责声明；未配置 `twitterApiIoKey` / `tikhubApiKey` 时，X 与小红书/微博样本会缺失（列在 `sources_unconfigured`）；样本太少会返回 `insufficient`，不硬下结论。
 
 ---
 
@@ -101,9 +128,9 @@ wind doctor
 
 ---
 
-## 13 个原生 MCP 工具
+## 14 个原生 MCP 工具
 
-通过 `wind mcp` 暴露 `wind_hot`、`wind_feed`、`wind_sweep`、`wind_thread`、`wind_read`、`wind_palette`、`wind_diff`、`wind_ledger`、`wind_whois`、`wind_recent`、`wind_watch_once`、`wind_catchup`、`wind_compile`：
+通过 `wind mcp` 暴露 `wind_hot`、`wind_feed`、`wind_sweep`、`wind_thread`、`wind_read`、`wind_palette`、`wind_diff`、`wind_ledger`、`wind_whois`、`wind_rep`、`wind_recent`、`wind_watch_once`、`wind_catchup`、`wind_compile`：
 
 ```json
 {
@@ -123,6 +150,27 @@ wind config set twitterApiIoKey "<TwitterAPI.io Key>"   # X 实时流 + 回复�
 wind config set tikhubApiKey "<TikHub Key>"             # 小红书笔记+热评 + 微博搜索+热搜榜
 wind config set githubToken "<GitHub Token>"            # GitHub 限额 60 -> 5000 次/小时
 ```
+
+## 云托管网关（账号 + 额度）
+
+```bash
+npm run gateway   # 自托管加固网关：LRU 缓存 + 每 IP 限流 + Dockerfile + 账号/额度系统
+```
+
+| 接口 | 消耗额度 | 说明 |
+|---|---|---|
+| `POST /api/signup` `{ email, name? }` | 免费 | 发放 `wind_live_…` Key（服务端只存 SHA-256 哈希）+ **免费额度**（`WIND_FREE_CREDITS`，默认 200） |
+| `GET /api/sweep?q=…` | 1 | 联邦扫瓜；**命中缓存免费** |
+| `GET /api/whois?target=…` | 2 | 身份实锤 + 内嵌风评 `reputation` |
+| `GET /api/rep?target=…` | 2 | 公开风评报告 |
+| `GET /api/me` | 免费 | 账号信息、余额、近期用量账本 |
+| `POST /api/redeem` `{ code }` | 免费 | 兑换手动充值码（`WIND_REDEEM_CODES="CODE:CREDITS,…"`） |
+| `POST /api/topup` | 支付回调 | Stripe / LemonSqueezy / 爱发电 / 微信支付回调（HMAC-SHA256 `X-Wind-Signature`，按 `external_id` 幂等） |
+| `GET /api/pricing` | 免费 | 免费额度、各接口单价、充值链接 |
+
+- 响应头带 `X-Wind-Credits-Remaining` / `X-Wind-Credits-Charged`；额度耗尽返回 **HTTP 402** 与 `{ code: "insufficient_credits", topup_url }`。
+- `WIND_REQUIRE_ACCOUNT=1` 可关闭匿名访问；`WIND_GATEWAY_KEYS` 静态 Key 仍供站长无限额度使用。
+- **自带 Key（BYOK）永久免费**——CLI 与 Skill 在本地用用户自己的 Key 跑；云托管只是「省事」的付费层。
 
 ## 许可协议
 

@@ -1,4 +1,4 @@
-# Wind v2.1 — Complete CLI Reference
+# Wind v2.2 — Complete CLI Reference
 
 Quick exact command/flag reference for agents (so you never guess flags).
 
@@ -17,7 +17,8 @@ Quick exact command/flag reference for agents (so you never guess flags).
 - `wind palette <targetA> [targetB] [--deep]`
 - `wind diff <url-or-owner/repo>`
 - `wind ledger [search <q> | graph | stats] [--limit 25] [--source hn]`
-- `wind whois <handle-or-repo-or-name>`
+- `wind whois <handle-or-repo-or-name> [--no-rep]` — GitHub + Academic + HN + embedded `reputation` (风评) block
+- `wind rep <name-or-handle-or-org> [--limit 8]` — Public Reputation (风评): `reputation_score` 0–100, `verdict` (`positive|mixed|polarized|negative|neutral|insufficient`), `verdict_badge`, `dominant_label_zh`, `controversy_index`, `evidence_strength`, `platform_breakdown`, `representative_quotes`, `receipts`, `caveats`, `summary_zh/en`. Sources: HN, Web (CN+EN), 微信公众号, Reddit (+ X / 小红书 / 微博 when keys configured).
 
 ## Feeds & Local Memory
 - `wind feeds [list | add <name> <rss-url> [tags] | remove <name> | fetch <name-or-url>]`

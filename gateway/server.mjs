@@ -4,18 +4,28 @@
  * Launch-ready & security-hardened reference server:
  *   - Never exposes the `local` provider (Chrome History / ~/.wind/recent.jsonl / We2API) over HTTP
  *   - Rejects raw URL queries in `/api/sweep` to prevent server-side SSRF
- *   - Per-IP sliding-window rate limiting (`WIND_RATE_LIMIT_PER_MIN`, default 30/min)
+ *   - Per-IP fixed-window rate limiting (`WIND_RATE_LIMIT_PER_MIN`, default 30/min)
  *   - In-memory LRU response cache (`WIND_CACHE_TTL_MS`, default 5 min, max 500 entries)
  *   - No wildcard CORS by default (opt-in via `WIND_CORS_ORIGIN` or loopback `chrome-extension://`)
  *   - Requires loopback + `X-Wind-Token` for `/api/ingest/local` (`~/.wind/bridge-token`)
- *   - Optional `WIND_GATEWAY_KEYS` Bearer auth for `/api/sweep` & `/api/whois`
+ *   - Optional `WIND_GATEWAY_KEYS` static Bearer keys (operator/admin, unlimited credits)
+ *   - Hosted accounts & credits (`gateway/accounts.mjs`): `POST /api/signup` issues a `wind_live_…`
+ *     key + free credits; paid endpoints deduct credits and return `X-Wind-Credits-Remaining`;
+ *     exhausted accounts get HTTP 402 + `topup_url`; cache hits are free.
+ *     Set `WIND_REQUIRE_ACCOUNT=1` to close the gateway to anonymous callers.
  *
  * Routes:
  *   - GET  /health
  *   - GET  /api/providers
- *   - GET  /api/sweep?q=...&sources=...&since=...&limit=...
- *   - GET  /api/whois?target=...
- *   - POST /api/ingest/local   (loopback-only passive tab capture with X-Wind-Token)
+ *   - GET  /api/pricing
+ *   - POST /api/signup          { email, name? } → { api_key, user, credits }
+ *   - POST /api/topup           payment-provider webhook (HMAC-SHA256 `X-Wind-Signature`)
+ *   - GET  /api/me              (account key) profile + credits + recent usage
+ *   - POST /api/redeem          (account key) { code } → credits
+ *   - GET  /api/sweep?q=...&sources=...&since=...&limit=...   (costs credits.sweep)
+ *   - GET  /api/whois?target=...                              (costs credits.whois)
+ *   - GET  /api/rep?target=...                                (costs credits.rep)
+ *   - POST /api/ingest/local    (loopback-only passive tab capture with X-Wind-Token)
  */
 
 import http from 'node:http';
@@ -25,8 +35,15 @@ import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { runSweep, DEFAULT_SOURCES, PROVIDERS } from '../src/sweep.mjs';
 import { runWhois } from '../src/whois.mjs';
+import { runReputation } from '../src/reputation.mjs';
 import { appendPassiveFeed } from '../src/providers/local.mjs';
 import { WIND_VERSION, ensureWindHome, getWindHome } from '../src/utils.mjs';
+import {
+  AccountStore,
+  DEFAULT_CREDIT_COSTS,
+  DEFAULT_FREE_CREDITS,
+  parseRedeemCodes,
+} from './accounts.mjs';
 
 const PORT = Number(process.env.WIND_GATEWAY_PORT || process.env.PORT || 8787);
 const HOST = process.env.WIND_GATEWAY_HOST || '127.0.0.1';
@@ -140,6 +157,8 @@ function resolveCorsHeaders(req) {
   const headers = {
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Wind-Token',
+    'Access-Control-Expose-Headers':
+      'X-Wind-Credits-Remaining, X-Wind-Credits-Charged, X-Wind-Cache, X-RateLimit-Limit, X-RateLimit-Remaining, Retry-After',
   };
   if (configured) {
     headers['Access-Control-Allow-Origin'] = configured;
@@ -196,6 +215,24 @@ async function readBody(req, maxBytes = 512_000) {
   });
 }
 
+function safeJsonParse(raw) {
+  try {
+    return { ok: true, value: JSON.parse(raw) };
+  } catch {
+    return { ok: false, value: null };
+  }
+}
+
+function verifyHmacSha256(rawBody, secret, signatureHeader) {
+  const provided = String(signatureHeader || '').trim().replace(/^sha256=/i, '');
+  if (!provided || !secret) return false;
+  const expected = crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
+  const a = Buffer.from(provided, 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
 function getConnectorStatus() {
   return SAFE_GATEWAY_SOURCES.map((name) => {
     const mod = PROVIDERS[name];
@@ -208,6 +245,12 @@ function getConnectorStatus() {
   });
 }
 
+function toNonNegInt(value, fallback) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < 0) return fallback;
+  return Math.floor(n);
+}
+
 export function createGatewayServer(options = {}) {
   const rateLimitPerMin = Number(options.rateLimitPerMin ?? process.env.WIND_RATE_LIMIT_PER_MIN ?? 30);
   const cacheTtlMs = Number(options.cacheTtlMs ?? process.env.WIND_CACHE_TTL_MS ?? 300_000);
@@ -215,6 +258,91 @@ export function createGatewayServer(options = {}) {
   const limiter = new RateLimiter({ maxRequests: rateLimitPerMin, windowMs: 60_000 });
   const sweepImpl = options.sweepImpl || runSweep;
   const whoisImpl = options.whoisImpl || runWhois;
+  const repImpl = options.repImpl || runReputation;
+
+  // ---- Hosted accounts & credits layer ----
+  const freeCredits = toNonNegInt(
+    options.freeCredits ?? process.env.WIND_FREE_CREDITS ?? DEFAULT_FREE_CREDITS,
+    DEFAULT_FREE_CREDITS
+  );
+  const costs = {
+    ...DEFAULT_CREDIT_COSTS,
+    ...(process.env.WIND_CREDIT_COST_SWEEP !== undefined ? { sweep: toNonNegInt(process.env.WIND_CREDIT_COST_SWEEP, DEFAULT_CREDIT_COSTS.sweep) } : {}),
+    ...(process.env.WIND_CREDIT_COST_WHOIS !== undefined ? { whois: toNonNegInt(process.env.WIND_CREDIT_COST_WHOIS, DEFAULT_CREDIT_COSTS.whois) } : {}),
+    ...(process.env.WIND_CREDIT_COST_REP !== undefined ? { rep: toNonNegInt(process.env.WIND_CREDIT_COST_REP, DEFAULT_CREDIT_COSTS.rep) } : {}),
+    ...(options.costs || {}),
+  };
+  const store =
+    options.accountsStore ||
+    new AccountStore({
+      filePath: options.accountsPath || process.env.WIND_ACCOUNTS_PATH || undefined,
+      freeCredits,
+      costs,
+    });
+  const requireAccount = Boolean(options.requireAccount ?? (process.env.WIND_REQUIRE_ACCOUNT === '1'));
+  const signupDisabled = Boolean(options.signupDisabled ?? (process.env.WIND_SIGNUP_DISABLED === '1'));
+  const topupUrl = options.topupUrl ?? process.env.WIND_TOPUP_URL ?? 'https://github.com/Spearmintai/wind.ai#cloud';
+  const paymentWebhookSecret = options.paymentWebhookSecret ?? process.env.WIND_PAYMENT_WEBHOOK_SECRET ?? '';
+  const redeemCodes =
+    options.redeemCodes instanceof Map
+      ? options.redeemCodes
+      : parseRedeemCodes(options.redeemCodes ?? process.env.WIND_REDEEM_CODES ?? '');
+  const signupPerHour = Number(options.signupPerHour ?? process.env.WIND_SIGNUP_PER_HOUR ?? 10);
+  const signupLimiter = new RateLimiter({ maxRequests: signupPerHour, windowMs: 3_600_000 });
+
+  function authenticate(req) {
+    const auth = req.headers.authorization || '';
+    const token = auth.replace(/^Bearer\s+/i, '').trim();
+    if (token && ALLOWED_KEYS && ALLOWED_KEYS.has(token)) {
+      return { ok: true, mode: 'static', user: null };
+    }
+    if (token) {
+      const user = store.authenticate(token);
+      if (user) return { ok: true, mode: 'account', user };
+      return { ok: false, error: 'Invalid API key' };
+    }
+    if (ALLOWED_KEYS || requireAccount) {
+      return { ok: false, error: 'Missing Bearer token' };
+    }
+    return { ok: true, mode: 'open', user: null };
+  }
+
+  function creditHeaders(remaining, charged) {
+    return {
+      'X-Wind-Credits-Remaining': String(Math.max(0, remaining)),
+      'X-Wind-Credits-Charged': String(Math.max(0, charged)),
+    };
+  }
+
+  function sendInsufficientCredits(req, res, { required, remaining, rlHeaders }) {
+    sendJson(
+      req,
+      res,
+      402,
+      {
+        error: 'Insufficient credits',
+        code: 'insufficient_credits',
+        required_credits: required,
+        credits_remaining: remaining,
+        topup_url: topupUrl,
+        hint: 'Top up via the topup_url, redeem a code with POST /api/redeem, or run Wind locally with your own keys.',
+      },
+      { ...rlHeaders, 'X-Wind-Credits-Remaining': String(Math.max(0, remaining)) }
+    );
+  }
+
+  function pricingPayload() {
+    return {
+      ok: true,
+      currency: 'credits',
+      free_credits: store.freeCredits,
+      costs: store.costs,
+      cache_hits: 'free',
+      topup_url: topupUrl,
+      payment_provider_configured: Boolean(paymentWebhookSecret),
+      redeem_enabled: redeemCodes.size > 0,
+    };
+  }
 
   return http.createServer(async (req, res) => {
     if (req.method === 'OPTIONS') {
@@ -231,11 +359,19 @@ export function createGatewayServer(options = {}) {
           ok: true,
           service: 'wind-gateway',
           version: WIND_VERSION,
-          auth_required: Boolean(ALLOWED_KEYS),
+          auth_required: Boolean(ALLOWED_KEYS) || requireAccount,
           sources: SAFE_GATEWAY_SOURCES,
           connectors: getConnectorStatus(),
           cache_entries: cache.size,
           rate_limit_per_min: rateLimitPerMin,
+          accounts: {
+            free_credits: store.freeCredits,
+            costs: store.costs,
+            require_account: requireAccount,
+            signup_enabled: !signupDisabled,
+            payment_webhook_configured: Boolean(paymentWebhookSecret),
+            redeem_enabled: redeemCodes.size > 0,
+          },
         });
         return;
       }
@@ -244,6 +380,115 @@ export function createGatewayServer(options = {}) {
         sendJson(req, res, 200, {
           ok: true,
           connectors: getConnectorStatus(),
+        });
+        return;
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/pricing') {
+        sendJson(req, res, 200, pricingPayload());
+        return;
+      }
+
+      // ---- Hosted account signup: issues a wind_live_… key + free credits ----
+      if (req.method === 'POST' && url.pathname === '/api/signup') {
+        if (signupDisabled) {
+          sendJson(req, res, 403, { error: 'Signup is currently disabled on this gateway' });
+          return;
+        }
+        const srl = signupLimiter.check(getClientIp(req));
+        if (!srl.allowed) {
+          sendJson(
+            req,
+            res,
+            429,
+            { error: 'Too many signups from this IP. Try again later.' },
+            { 'Retry-After': String(srl.retryAfterSec) }
+          );
+          return;
+        }
+        const raw = await readBody(req, 16_000);
+        const parsed = safeJsonParse(raw);
+        if (!parsed.ok || !parsed.value || typeof parsed.value !== 'object') {
+          sendJson(req, res, 400, { error: 'Expected a JSON body: { "email": "...", "name": "..." }' });
+          return;
+        }
+        try {
+          const created = store.signup({ email: parsed.value.email, name: parsed.value.name });
+          sendJson(req, res, 201, {
+            ok: true,
+            user: created.user,
+            api_key: created.api_key,
+            credits: created.user.credits,
+            free_credits: store.freeCredits,
+            topup_url: topupUrl,
+            note: 'Store this api_key now — only its hash is kept on the server.',
+          });
+        } catch (err) {
+          if (err.code === 'email_invalid') {
+            sendJson(req, res, 400, { error: err.message, code: err.code });
+            return;
+          }
+          if (err.code === 'email_exists') {
+            sendJson(req, res, 409, { error: err.message, code: err.code });
+            return;
+          }
+          throw err;
+        }
+        return;
+      }
+
+      // ---- Payment-provider webhook: credits a user's account (HMAC-SHA256 signed) ----
+      if (req.method === 'POST' && url.pathname === '/api/topup') {
+        if (!paymentWebhookSecret) {
+          sendJson(req, res, 503, {
+            error: 'Payment webhook not configured. Set WIND_PAYMENT_WEBHOOK_SECRET to enable POST /api/topup.',
+          });
+          return;
+        }
+        const raw = await readBody(req, 64_000);
+        if (!verifyHmacSha256(raw, paymentWebhookSecret, req.headers['x-wind-signature'])) {
+          sendJson(req, res, 401, { error: 'Invalid X-Wind-Signature' });
+          return;
+        }
+        const parsed = safeJsonParse(raw);
+        const payload = parsed.ok ? parsed.value : null;
+        if (!payload || typeof payload !== 'object') {
+          sendJson(req, res, 400, { error: 'Expected JSON body' });
+          return;
+        }
+        const credits = Math.floor(Number(payload.credits));
+        if (!Number.isFinite(credits) || credits <= 0) {
+          sendJson(req, res, 400, { error: 'credits must be a positive integer' });
+          return;
+        }
+        if (!payload.external_id) {
+          sendJson(req, res, 400, { error: 'external_id is required for idempotency' });
+          return;
+        }
+        let user = null;
+        if (payload.user_id) user = store.getUser(payload.user_id);
+        else if (payload.email) user = store.findUserByEmail(payload.email);
+        else if (payload.api_key_prefix) user = store.findUserByPrefix(payload.api_key_prefix);
+        if (!user) {
+          sendJson(req, res, 404, { error: 'No matching account for user_id / email / api_key_prefix' });
+          return;
+        }
+        const result = store.addCredits(user.id, credits, {
+          type: 'topup',
+          provider: String(payload.provider || 'webhook'),
+          amount_cents: payload.amount_cents ?? null,
+          external_id: String(payload.external_id),
+        });
+        if (!result.ok) {
+          sendJson(req, res, 400, { error: `Top-up rejected: ${result.reason}` });
+          return;
+        }
+        sendJson(req, res, 200, {
+          ok: true,
+          idempotent: result.idempotent,
+          user_id: user.id,
+          credits_added: result.credits_added,
+          credits_remaining: result.remaining,
         });
         return;
       }
@@ -273,12 +518,14 @@ export function createGatewayServer(options = {}) {
         return;
       }
 
-      if (!checkApiAuth(req)) {
-        sendJson(req, res, 401, { error: 'Invalid or missing Bearer token' });
+      // ---- API auth (static operator keys OR hosted account keys; open mode if none configured) ----
+      const auth = authenticate(req);
+      if (!auth.ok) {
+        sendJson(req, res, 401, { error: auth.error || 'Invalid or missing Bearer token' });
         return;
       }
 
-      // Apply per-IP rate limiting to sweep & whois endpoints
+      // Apply per-IP rate limiting to API endpoints
       const rl = limiter.check(getClientIp(req));
       const rlHeaders = {
         'X-RateLimit-Limit': String(rl.limit),
@@ -291,6 +538,60 @@ export function createGatewayServer(options = {}) {
           429,
           { error: 'Rate limit exceeded. Try again shortly or run Wind locally with your own keys.' },
           { ...rlHeaders, 'Retry-After': String(rl.retryAfterSec) }
+        );
+        return;
+      }
+
+      // ---- Account self-service ----
+      if (req.method === 'GET' && url.pathname === '/api/me') {
+        if (auth.mode !== 'account') {
+          sendJson(
+            req,
+            res,
+            400,
+            { error: 'This endpoint requires a Wind account API key. Create one with POST /api/signup.' },
+            rlHeaders
+          );
+          return;
+        }
+        sendJson(
+          req,
+          res,
+          200,
+          {
+            ok: true,
+            user: store.publicUser(auth.user),
+            usage: store.getUsage(auth.user.id, 20),
+            pricing: pricingPayload(),
+          },
+          { ...rlHeaders, 'X-Wind-Credits-Remaining': String(auth.user.credits) }
+        );
+        return;
+      }
+
+      if (req.method === 'POST' && url.pathname === '/api/redeem') {
+        if (auth.mode !== 'account') {
+          sendJson(req, res, 400, { error: 'This endpoint requires a Wind account API key.' }, rlHeaders);
+          return;
+        }
+        const raw = await readBody(req, 16_000);
+        const parsed = safeJsonParse(raw);
+        if (!parsed.ok || !parsed.value || typeof parsed.value !== 'object') {
+          sendJson(req, res, 400, { error: 'Expected a JSON body: { "code": "..." }' }, rlHeaders);
+          return;
+        }
+        const result = store.redeem(auth.user.id, parsed.value.code, redeemCodes);
+        if (!result.ok) {
+          const status = result.reason === 'already_redeemed' ? 409 : result.reason === 'invalid_code' ? 404 : 400;
+          sendJson(req, res, status, { error: `Redeem failed: ${result.reason}`, code: result.reason }, rlHeaders);
+          return;
+        }
+        sendJson(
+          req,
+          res,
+          200,
+          { ok: true, credits_added: result.credits_added, credits_remaining: result.remaining },
+          { ...rlHeaders, ...creditHeaders(result.remaining, -result.credits_added) }
         );
         return;
       }
@@ -321,7 +622,20 @@ export function createGatewayServer(options = {}) {
         const cacheKey = `sweep:${q.toLowerCase()}|${reqSources.sort().join(',')}|${since}|${limit}`;
         const cached = cache.get(cacheKey);
         if (cached) {
-          sendJson(req, res, 200, cached, { ...rlHeaders, 'X-Wind-Cache': 'hit' });
+          if (auth.mode === 'account') {
+            store.charge(auth.user.id, { endpoint: 'sweep', query: q, credits: 0, cached: true });
+          }
+          sendJson(req, res, 200, cached, {
+            ...rlHeaders,
+            'X-Wind-Cache': 'hit',
+            ...(auth.mode === 'account' ? creditHeaders(auth.user.credits, 0) : {}),
+          });
+          return;
+        }
+
+        const cost = store.costs.sweep;
+        if (auth.mode === 'account' && auth.user.credits < cost) {
+          sendInsufficientCredits(req, res, { required: cost, remaining: auth.user.credits, rlHeaders });
           return;
         }
 
@@ -332,6 +646,19 @@ export function createGatewayServer(options = {}) {
           localOnly: true, // prevent gateway recursion
         });
         cache.set(cacheKey, bundle);
+        if (auth.mode === 'account') {
+          const charged = store.charge(auth.user.id, { endpoint: 'sweep', query: q, credits: cost });
+          if (!charged.ok) {
+            sendInsufficientCredits(req, res, { required: cost, remaining: charged.remaining, rlHeaders });
+            return;
+          }
+          sendJson(req, res, 200, bundle, {
+            ...rlHeaders,
+            'X-Wind-Cache': 'miss',
+            ...creditHeaders(charged.remaining, charged.charged),
+          });
+          return;
+        }
         sendJson(req, res, 200, bundle, { ...rlHeaders, 'X-Wind-Cache': 'miss' });
         return;
       }
@@ -345,18 +672,91 @@ export function createGatewayServer(options = {}) {
         const cacheKey = `whois:${target.toLowerCase()}`;
         const cached = cache.get(cacheKey);
         if (cached) {
-          sendJson(req, res, 200, cached, { ...rlHeaders, 'X-Wind-Cache': 'hit' });
+          if (auth.mode === 'account') {
+            store.charge(auth.user.id, { endpoint: 'whois', query: target, credits: 0, cached: true });
+          }
+          sendJson(req, res, 200, cached, {
+            ...rlHeaders,
+            'X-Wind-Cache': 'hit',
+            ...(auth.mode === 'account' ? creditHeaders(auth.user.credits, 0) : {}),
+          });
           return;
         }
+
+        const cost = store.costs.whois;
+        if (auth.mode === 'account' && auth.user.credits < cost) {
+          sendInsufficientCredits(req, res, { required: cost, remaining: auth.user.credits, rlHeaders });
+          return;
+        }
+
         const data = await whoisImpl(target);
         cache.set(cacheKey, data);
+        if (auth.mode === 'account') {
+          const charged = store.charge(auth.user.id, { endpoint: 'whois', query: target, credits: cost });
+          if (!charged.ok) {
+            sendInsufficientCredits(req, res, { required: cost, remaining: charged.remaining, rlHeaders });
+            return;
+          }
+          sendJson(req, res, 200, data, {
+            ...rlHeaders,
+            'X-Wind-Cache': 'miss',
+            ...creditHeaders(charged.remaining, charged.charged),
+          });
+          return;
+        }
+        sendJson(req, res, 200, data, { ...rlHeaders, 'X-Wind-Cache': 'miss' });
+        return;
+      }
+
+      if (req.method === 'GET' && url.pathname === '/api/rep') {
+        const target = (url.searchParams.get('target') || '').trim();
+        if (!target) {
+          sendJson(req, res, 400, { error: 'Missing query parameter: target' }, rlHeaders);
+          return;
+        }
+        const cacheKey = `rep:${target.toLowerCase()}`;
+        const cached = cache.get(cacheKey);
+        if (cached) {
+          if (auth.mode === 'account') {
+            store.charge(auth.user.id, { endpoint: 'rep', query: target, credits: 0, cached: true });
+          }
+          sendJson(req, res, 200, cached, {
+            ...rlHeaders,
+            'X-Wind-Cache': 'hit',
+            ...(auth.mode === 'account' ? creditHeaders(auth.user.credits, 0) : {}),
+          });
+          return;
+        }
+
+        const cost = store.costs.rep;
+        if (auth.mode === 'account' && auth.user.credits < cost) {
+          sendInsufficientCredits(req, res, { required: cost, remaining: auth.user.credits, rlHeaders });
+          return;
+        }
+
+        const data = await repImpl(target);
+        cache.set(cacheKey, data);
+        if (auth.mode === 'account') {
+          const charged = store.charge(auth.user.id, { endpoint: 'rep', query: target, credits: cost });
+          if (!charged.ok) {
+            sendInsufficientCredits(req, res, { required: cost, remaining: charged.remaining, rlHeaders });
+            return;
+          }
+          sendJson(req, res, 200, data, {
+            ...rlHeaders,
+            'X-Wind-Cache': 'miss',
+            ...creditHeaders(charged.remaining, charged.charged),
+          });
+          return;
+        }
         sendJson(req, res, 200, data, { ...rlHeaders, 'X-Wind-Cache': 'miss' });
         return;
       }
 
       sendJson(req, res, 404, { error: 'Not found' });
     } catch (err) {
-      sendJson(req, res, 500, { error: err.message });
+      const status = err.message === 'Payload too large' ? 413 : 500;
+      sendJson(req, res, status, { error: err.message });
     }
   });
 }

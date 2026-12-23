@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -23,6 +24,8 @@ import { canonicalUrl, scoreSignal, rankAndDedupeSignals } from '../src/sweep.mj
 import { scoreHnControversy } from '../src/hot.mjs';
 import { handleJsonRpcMessage, MCP_TOOLS } from '../src/mcp.mjs';
 import { createGatewayServer, getOrCreateBridgeToken, LruCache, RateLimiter } from '../gateway/server.mjs';
+import { AccountStore, parseRedeemCodes } from '../gateway/accounts.mjs';
+import { runReputation, summarizeReputation } from '../src/reputation.mjs';
 import { openLedger } from '../src/ledger.mjs';
 import { analyzeSentimentPulse, classifyMood } from '../src/sentiment.mjs';
 import { computeLineDiff, snapshotAndDiff } from '../src/snapshot.mjs';
@@ -574,14 +577,14 @@ test('web provider parsers: Bing RSS/HTML, Baidu HTML, Chinese pubDate, relevanc
   assert.ok(!extracted.text.includes('bad()'));
 });
 
-test('MCP JSON-RPC handler (13 tools) & live stdio handshake', async () => {
+test('MCP JSON-RPC handler (14 tools) & live stdio handshake', async () => {
   const initRes = await handleJsonRpcMessage({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05' } });
   assert.equal(initRes.result.serverInfo.version, WIND_VERSION);
 
   const listRes = await handleJsonRpcMessage({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-  assert.equal(listRes.result.tools.length, 13);
-  assert.equal(MCP_TOOLS.length, 13);
-  for (const required of ['wind_hot', 'wind_feed', 'wind_sweep', 'wind_thread', 'wind_read', 'wind_palette', 'wind_diff', 'wind_ledger', 'wind_watch_once', 'wind_catchup', 'wind_compile']) {
+  assert.equal(listRes.result.tools.length, 14);
+  assert.equal(MCP_TOOLS.length, 14);
+  for (const required of ['wind_hot', 'wind_feed', 'wind_sweep', 'wind_thread', 'wind_read', 'wind_palette', 'wind_diff', 'wind_ledger', 'wind_whois', 'wind_rep', 'wind_watch_once', 'wind_catchup', 'wind_compile']) {
     assert.ok(listRes.result.tools.some((t) => t.name === required), `Missing MCP tool ${required}`);
   }
 
@@ -597,7 +600,7 @@ test('MCP JSON-RPC handler (13 tools) & live stdio handshake', async () => {
   child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'tools/list' }) + '\n');
   const parsed = JSON.parse(await stdoutPromise);
   assert.equal(parsed.id, 9);
-  assert.equal(parsed.result.tools.length, 13);
+  assert.equal(parsed.result.tools.length, 14);
 });
 
 test('WeChat Official Account parser, RSS parser & offline catch-up engine', () => {
@@ -659,6 +662,335 @@ test('WeChat Official Account parser, RSS parser & offline catch-up engine', () 
   assert.match(md, /schema: wind\.catchup-pack\.v1/);
   assert.match(md, /CHRONOLOGICAL CHRONICLE/);
   assert.match(md, /GPT-Ada launch/);
+});
+
+test('reputation (风评) engine: evidence-locked score, verdict, platform breakdown & quotes', async () => {
+  const negativeItems = [
+    { source: 'hn', kind: 'comment', title: 'HN Comment on: TestPerson', author: 'a', url: 'https://news.ycombinator.com/item?id=1', snippet: 'This is overhyped vaporware, does not reproduce, pure marketing.', signal_role: 'comment_pushback' },
+    { source: 'hn', kind: 'comment', title: 'HN Comment on: TestPerson', author: 'b', url: 'https://news.ycombinator.com/item?id=2', snippet: 'Complete scam, misleading and deceptive, no evidence at all.', signal_role: 'comment_pushback' },
+    { source: 'wechat_mp', kind: 'article', title: '深度质疑：翻车现场', author: '公众号', url: 'https://mp.weixin.qq.com/s/abc', snippet: '这篇文章质疑其数据造假，称其套壳、吹牛，复现不了。', signal_role: 'web_context' },
+    { source: 'web', kind: 'article', title: 'Criticism mounts', author: 'site', url: 'https://example.com/1', snippet: 'Critics call the demo misleading hype with no proof.' },
+  ];
+  const positiveItems = [
+    { source: 'x', kind: 'tweet', title: 'tweet', author: 'c', url: 'https://x.com/c/status/1', snippet: 'This is a genuine breakthrough, incredible and impressive work!' },
+    { source: 'web', kind: 'article', title: 'Impressive', author: 'site2', url: 'https://example.com/2', snippet: 'An amazing game-changer, legit and transformative.' },
+  ];
+  const allItems = [...negativeItems, ...positiveItems];
+  const adapters = {
+    hn: async () => allItems.filter((i) => i.source === 'hn'),
+    web_zh: async () => allItems.filter((i) => i.source === 'web'),
+    web_en: async () => [],
+    wechat: async () => allItems.filter((i) => i.source === 'wechat_mp'),
+    reddit: async () => { throw new Error('blocked'); },
+    x: async () => allItems.filter((i) => i.source === 'x'),
+    xhs: async () => [],
+  };
+
+  const rep = await runReputation('@TestPerson', { adapters });
+  assert.equal(rep.schema, 'wind.reputation.v1');
+  assert.equal(rep.target, 'TestPerson');
+  assert.equal(rep.total_signals, 6);
+  assert.ok(rep.reputation_score < 45, `expected negative score, got ${rep.reputation_score}`);
+  assert.equal(rep.verdict, 'negative');
+  assert.match(rep.verdict_badge, /风评受损/);
+  assert.equal(rep.platform_breakdown[0].source, 'hn');
+  assert.equal(rep.platform_breakdown[0].count, 2);
+  assert.ok(rep.representative_quotes.length > 0);
+  assert.ok(rep.representative_quotes.every((q) => q.url && q.stance && q.quote));
+  assert.ok(rep.representative_quotes.some((q) => q.stance === 'negative'));
+  assert.ok(rep.receipts.length >= 5);
+  assert.equal(rep.sources_failed[0].source, 'reddit');
+  assert.ok(rep.caveats.some((c) => c.includes('事实定性')));
+  assert.match(rep.summary_zh, /TestPerson/);
+  assert.match(rep.summary_en, /reputation score/);
+  assert.equal(rep.evidence_strength, 'medium');
+
+  // Dedupe by URL
+  const dup = summarizeReputation([negativeItems[0], negativeItems[0], negativeItems[1]], { target: 'x' });
+  assert.equal(dup.total_signals, 2);
+
+  // Too few signals → insufficient
+  const few = summarizeReputation([negativeItems[0]], { target: 'x' });
+  assert.equal(few.verdict, 'insufficient');
+
+  // Empty → insufficient + unconfigured caveat
+  const empty = summarizeReputation([], { target: 'nobody', sources_unconfigured: ['x', 'xhs'] });
+  assert.equal(empty.total_signals, 0);
+  assert.equal(empty.verdict, 'insufficient');
+  assert.ok(empty.caveats.some((c) => c.includes('未配置 X')));
+
+  // Polarized: equally strong praise and pushback (comments weighted 1.5x)
+  const polarizedItems = [
+    { source: 'hn', kind: 'comment', title: 'c1', author: 'a', url: 'https://a/1', snippet: 'overhyped vaporware, misleading, no evidence, does not reproduce' },
+    { source: 'hn', kind: 'comment', title: 'c2', author: 'b', url: 'https://a/2', snippet: 'scam and deceptive, pure marketing hype' },
+    { source: 'hn', kind: 'comment', title: 'c3', author: 'c', url: 'https://a/3', snippet: 'genuine breakthrough, incredible, amazing, impressive, legit' },
+    { source: 'hn', kind: 'comment', title: 'c4', author: 'd', url: 'https://a/4', snippet: 'a game-changer, transformative, incredible, love this' },
+  ];
+  const pol = summarizeReputation(polarizedItems, { target: 'Split' });
+  assert.equal(pol.dominant_mood, 'polarized');
+  assert.equal(pol.verdict, 'polarized');
+  assert.match(pol.verdict_badge, /两极分化/);
+
+  // Strongly positive
+  const positiveOnly = [
+    ...positiveItems,
+    { source: 'web', kind: 'article', title: 'Great', author: 's3', url: 'https://example.com/3', snippet: 'A legit breakthrough and amazing work, truly impressive.' },
+    { source: 'hn', kind: 'story', title: 'Show HN: great', author: 's4', url: 'https://example.com/4', snippet: 'Impressive game-changer that is legit and transformative.' },
+    { source: 'web', kind: 'article', title: 'Mild concern', author: 's5', url: 'https://example.com/5', snippet: 'Some say it is overhyped, but mostly noise.' },
+  ];
+  const pos = summarizeReputation(positiveOnly, { target: 'Good' });
+  assert.equal(pos.verdict, 'positive');
+  assert.ok(pos.reputation_score >= 65, `expected positive score, got ${pos.reputation_score}`);
+  assert.match(pos.verdict_badge, /口碑良好/);
+
+  // One stray critical mention among neutral coverage must NOT brand someone "风评受损"
+  const noisyNeutral = [
+    { source: 'web', kind: 'article', title: 'Company reports earnings', author: 's', url: 'https://n/1', snippet: 'Quarterly revenue and delivery numbers were published today.' },
+    { source: 'web', kind: 'article', title: 'New factory opens', author: 's', url: 'https://n/2', snippet: 'The plant began production this week according to the filing.' },
+    { source: 'web', kind: 'article', title: 'Product launch event', author: 's', url: 'https://n/3', snippet: 'Executives presented the roadmap on stage.' },
+    { source: 'web', kind: 'article', title: 'Analyst note', author: 's', url: 'https://n/4', snippet: 'Shipments rose year over year, analysts wrote.' },
+    { source: 'web', kind: 'article', title: 'Supplier update', author: 's', url: 'https://n/5', snippet: 'A supplier confirmed the order volume.' },
+    { source: 'web', kind: 'article', title: 'Interview', author: 's', url: 'https://n/6', snippet: 'The founder discussed manufacturing plans.' },
+    { source: 'web', kind: 'article', title: 'Review roundup', author: 's', url: 'https://n/7', snippet: 'Reviewers called the software disappointing and overrated.' },
+  ];
+  const noisy = summarizeReputation(noisyNeutral, { target: 'NeutralCo' });
+  assert.equal(noisy.verdict, 'neutral');
+  assert.ok(noisy.reputation_score < 50, 'one negative hit lowers the score slightly');
+  assert.match(noisy.verdict_badge, /暂无强烈风评/);
+});
+
+test('AccountStore: key hashing, persistence reload & redeem code parsing', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wind-acc-'));
+  try {
+    const file = path.join(tmp, 'accounts.json');
+    const store = new AccountStore({ filePath: file, freeCredits: 10, costs: { sweep: 1 } });
+    assert.equal(parseRedeemCodes('A:5, B:10 ,bad, C:0, D:-2').size, 2);
+    assert.equal(parseRedeemCodes('A:5').get('A'), 5);
+
+    assert.throws(() => store.signup({ email: 'nope' }), /valid email/);
+    const { user, api_key } = store.signup({ email: 'a@b.co' });
+    assert.equal(user.credits, 10);
+    assert.ok(api_key.startsWith('wind_live_'));
+    assert.throws(() => store.signup({ email: 'A@B.co' }), /already exists/);
+    assert.equal(store.authenticate(api_key).id, user.id);
+    assert.equal(store.authenticate('wind_live_wrong'), null);
+    assert.equal(store.authenticate(''), null);
+
+    const ch = store.charge(user.id, { endpoint: 'sweep', query: 'q', credits: 3 });
+    assert.equal(ch.ok, true);
+    assert.equal(ch.remaining, 7);
+    assert.equal(ch.charged, 3);
+    const poor = store.charge(user.id, { endpoint: 'sweep', credits: 99 });
+    assert.equal(poor.ok, false);
+    assert.equal(poor.reason, 'insufficient_credits');
+    assert.equal(poor.remaining, 7);
+
+    // Reload from disk → key still authenticates, balance persisted
+    const store2 = new AccountStore({ filePath: file, freeCredits: 10 });
+    assert.equal(store2.authenticate(api_key).credits, 7);
+
+    const t1 = store2.addCredits(user.id, 5, { external_id: 'evt_1' });
+    const t2 = store2.addCredits(user.id, 5, { external_id: 'evt_1' });
+    assert.equal(t1.credits_added, 5);
+    assert.equal(t2.idempotent, true);
+    assert.equal(t2.credits_added, 0);
+    assert.equal(store2.getUser(user.id).credits, 12);
+    assert.equal(store2.addCredits(user.id, -5, {}).ok, false);
+    assert.equal(store2.addCredits(user.id, 0, {}).ok, false);
+    assert.equal(store2.addCredits('usr_missing', 5, {}).ok, false);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('gateway hosted accounts & credits: signup, 402 top-up wall, free cache hits, redeem & signed webhook', async () => {
+  const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), 'wind-cloud-'));
+  const prevHome = process.env.WIND_HOME;
+  const prevCodes = process.env.WIND_REDEEM_CODES;
+  process.env.WIND_HOME = tmpHome;
+  process.env.WIND_REDEEM_CODES = 'LAUNCH-50:50';
+  let sweepCalls = 0;
+  const server = createGatewayServer({
+    accountsPath: path.join(tmpHome, 'accounts.json'),
+    requireAccount: true,
+    freeCredits: 3,
+    costs: { sweep: 1, whois: 2, rep: 2 },
+    topupUrl: 'https://wind.ai/#cloud',
+    paymentWebhookSecret: 'whsec_test',
+    rateLimitPerMin: 100,
+    signupPerHour: 100,
+    sweepImpl: async (q) => {
+      sweepCalls += 1;
+      return { schema: 'wind.sweep.v2', query: q, items: [] };
+    },
+    whoisImpl: async (t) => ({ schema: 'wind.whois.v1', target: t, reputation: { reputation_score: 10 } }),
+    repImpl: async (t) => ({ schema: 'wind.reputation.v1', target: t, reputation_score: 10 }),
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    // Pricing is public
+    const pricing = await (await fetch(`${base}/api/pricing`)).json();
+    assert.equal(pricing.free_credits, 3);
+    assert.equal(pricing.costs.sweep, 1);
+    assert.equal(pricing.cache_hits, 'free');
+    assert.equal(pricing.topup_url, 'https://wind.ai/#cloud');
+
+    // Anonymous access is blocked when requireAccount is on
+    const anon = await fetch(`${base}/api/sweep?q=hello&sources=hn`);
+    assert.equal(anon.status, 401);
+
+    // Signup validation
+    const bad = await fetch(`${base}/api/signup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'not-an-email' }),
+    });
+    assert.equal(bad.status, 400);
+
+    const signupRes = await fetch(`${base}/api/signup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'Founder@Example.com', name: 'Founder' }),
+    });
+    assert.equal(signupRes.status, 201);
+    const signup = await signupRes.json();
+    assert.ok(signup.api_key.startsWith('wind_live_'));
+    assert.equal(signup.user.credits, 3);
+    assert.equal(signup.user.email, 'founder@example.com');
+    const key = signup.api_key;
+    const authHeaders = { Authorization: `Bearer ${key}` };
+
+    // Duplicate email → 409
+    const dup = await fetch(`${base}/api/signup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'founder@example.com' }),
+    });
+    assert.equal(dup.status, 409);
+
+    // Raw key is never persisted
+    const persisted = fs.readFileSync(path.join(tmpHome, 'accounts.json'), 'utf8');
+    assert.ok(!persisted.includes(key));
+
+    // /api/me
+    const me = await (await fetch(`${base}/api/me`, { headers: authHeaders })).json();
+    assert.equal(me.user.credits, 3);
+    assert.ok(Array.isArray(me.usage));
+
+    // Invalid key → 401
+    assert.equal((await fetch(`${base}/api/me`, { headers: { Authorization: 'Bearer wind_live_bogus' } })).status, 401);
+
+    // sweep #1: cache miss, costs 1
+    const s1 = await fetch(`${base}/api/sweep?q=hello&sources=hn`, { headers: authHeaders });
+    assert.equal(s1.status, 200);
+    assert.equal(s1.headers.get('x-wind-cache'), 'miss');
+    assert.equal(s1.headers.get('x-wind-credits-charged'), '1');
+    assert.equal(s1.headers.get('x-wind-credits-remaining'), '2');
+
+    // sweep #2 same query: cache hit is free
+    const s2 = await fetch(`${base}/api/sweep?q=hello&sources=hn`, { headers: authHeaders });
+    assert.equal(s2.status, 200);
+    assert.equal(s2.headers.get('x-wind-cache'), 'hit');
+    assert.equal(s2.headers.get('x-wind-credits-charged'), '0');
+    assert.equal(s2.headers.get('x-wind-credits-remaining'), '2');
+    assert.equal(sweepCalls, 1);
+
+    // rep costs 2 → remaining 0
+    const r1 = await fetch(`${base}/api/rep?target=TestPerson`, { headers: authHeaders });
+    assert.equal(r1.status, 200);
+    assert.equal(r1.headers.get('x-wind-credits-remaining'), '0');
+
+    // Next paid call → 402 top-up wall, impl NOT executed
+    const s3 = await fetch(`${base}/api/sweep?q=newquery&sources=hn`, { headers: authHeaders });
+    assert.equal(s3.status, 402);
+    const s3j = await s3.json();
+    assert.equal(s3j.code, 'insufficient_credits');
+    assert.equal(s3j.credits_remaining, 0);
+    assert.equal(s3j.required_credits, 1);
+    assert.equal(s3j.topup_url, 'https://wind.ai/#cloud');
+    assert.equal(s3.headers.get('x-wind-credits-remaining'), '0');
+    assert.equal(sweepCalls, 1);
+
+    // Cached result stays free even at 0 credits
+    const s4 = await fetch(`${base}/api/sweep?q=hello&sources=hn`, { headers: authHeaders });
+    assert.equal(s4.status, 200);
+    assert.equal(s4.headers.get('x-wind-cache'), 'hit');
+
+    // whois also gated (cost 2 > 0)
+    const w402 = await fetch(`${base}/api/whois?target=someone`, { headers: authHeaders });
+    assert.equal(w402.status, 402);
+
+    // Redeem a code
+    const redeem = await fetch(`${base}/api/redeem`, {
+      method: 'POST',
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: 'LAUNCH-50' }),
+    });
+    assert.equal(redeem.status, 200);
+    const redeemJson = await redeem.json();
+    assert.equal(redeemJson.credits_added, 50);
+    assert.equal(redeemJson.credits_remaining, 50);
+    const redeem2 = await fetch(`${base}/api/redeem`, {
+      method: 'POST',
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: 'LAUNCH-50' }),
+    });
+    assert.equal(redeem2.status, 409);
+    const redeem3 = await fetch(`${base}/api/redeem`, {
+      method: 'POST',
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: 'NOPE' }),
+    });
+    assert.equal(redeem3.status, 404);
+
+    // whois now works and charges 2
+    const w1 = await fetch(`${base}/api/whois?target=someone`, { headers: authHeaders });
+    assert.equal(w1.status, 200);
+    assert.equal(w1.headers.get('x-wind-credits-charged'), '2');
+    assert.equal(w1.headers.get('x-wind-credits-remaining'), '48');
+
+    // Top-up webhook: unsigned rejected, signed accepted, replay idempotent
+    const topupBody = JSON.stringify({ email: 'founder@example.com', credits: 500, amount_cents: 999, provider: 'stripe', external_id: 'evt_123' });
+    const unsigned = await fetch(`${base}/api/topup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: topupBody,
+    });
+    assert.equal(unsigned.status, 401);
+    const sig = crypto.createHmac('sha256', 'whsec_test').update(topupBody).digest('hex');
+    const signed = await fetch(`${base}/api/topup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Wind-Signature': sig },
+      body: topupBody,
+    });
+    assert.equal(signed.status, 200);
+    const signedJson = await signed.json();
+    assert.equal(signedJson.credits_added, 500);
+    assert.equal(signedJson.credits_remaining, 548);
+    const replay = await fetch(`${base}/api/topup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Wind-Signature': sig },
+      body: topupBody,
+    });
+    const replayJson = await replay.json();
+    assert.equal(replayJson.idempotent, true);
+    assert.equal(replayJson.credits_added, 0);
+
+    // Usage ledger recorded charges + topup
+    const me2 = await (await fetch(`${base}/api/me`, { headers: authHeaders })).json();
+    assert.equal(me2.user.credits, 548);
+    assert.ok(me2.usage.some((u) => u.type === 'topup' && u.credits === 500));
+    assert.ok(me2.usage.some((u) => u.type === 'charge' && u.endpoint === 'rep' && u.credits === -2));
+    assert.ok(me2.usage.some((u) => u.type === 'charge' && u.endpoint === 'sweep' && u.credits === -1));
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    if (prevHome === undefined) delete process.env.WIND_HOME;
+    else process.env.WIND_HOME = prevHome;
+    if (prevCodes === undefined) delete process.env.WIND_REDEEM_CODES;
+    else process.env.WIND_REDEEM_CODES = prevCodes;
+    fs.rmSync(tmpHome, { recursive: true, force: true });
+  }
 });
 
 test('CLI smoke: --version, doctor & strict compile all 3 public showcases', () => {

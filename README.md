@@ -2,48 +2,53 @@
   <img alt="Wind.ai — The First Real-World Super Input Engine for AI Agents" src="./assets/wind-hero.svg" width="100%">
 </p>
 
-<h3 align="center">The First Real-World Super Input Engine for AI Agents (v2.0)</h3>
-<p align="center"><em>ByteDance-style personalized live feed · 7×24 Watch Clock &amp; multi-channel push · SQLite FTS5 World Ledger · AST code clone Palette · Deep comment-tree &amp; OpenReview crawler · WeChat Official Accounts &amp; RSS · 90-day Offline Catch-Up · Wind Studio workbench · 13 native MCP tools.</em></p>
+<h3 align="center">The First Real-World Super Input Engine for AI Agents (v2.2)</h3>
+<p align="center"><em>ByteDance-style personalized live feed · 7×24 Watch Clock &amp; multi-channel push · Public Reputation / 风评 engine · SQLite FTS5 World Ledger · AST code clone Palette · Deep comment-tree &amp; OpenReview crawler · WeChat Official Accounts &amp; RSS · 90-day Offline Catch-Up · Wind Studio workbench · 14 native MCP tools · Hosted accounts &amp; credits gateway.</em></p>
 
 <p align="center">
   <a href="https://spearmintai.github.io/wind.ai/"><strong>Live Homepage</strong></a>
   &nbsp;&bull;&nbsp;
   <a href="#quick-install"><strong>Quick Install</strong></a>
   &nbsp;&bull;&nbsp;
-  <a href="#whats-inside-wind-v20-7-agent-subsystems"><strong>7 Subsystems</strong></a>
+  <a href="#whats-inside-wind-v22-8-agent-subsystems"><strong>8 Subsystems</strong></a>
   &nbsp;&bull;&nbsp;
   <a href="#bytedance-style-feed--7x24-watch-clock"><strong>Feed &amp; Watch Clock</strong></a>
   &nbsp;&bull;&nbsp;
-  <a href="#mcp-server-setup-12-native-tools"><strong>12 MCP Tools</strong></a>
+  <a href="#public-reputation--风评-engine-wind-rep"><strong>风评 Reputation</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#mcp-server-setup-14-native-tools"><strong>14 MCP Tools</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#optional-keys--cloud-gateway-accounts--credits"><strong>Cloud &amp; Credits</strong></a>
   &nbsp;&bull;&nbsp;
   <a href="./README.zh-CN.md"><strong>简体中文</strong></a>
 </p>
 
 <p align="center">
-  <img alt="Version 2.0.0" src="https://img.shields.io/badge/Version-2.0.0-FF8A2B?style=flat-square">
+  <img alt="Version 2.2.0" src="https://img.shields.io/badge/Version-2.2.0-FF8A2B?style=flat-square">
   <img alt="Node.js 20+" src="https://img.shields.io/badge/Node.js-20%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white">
   <img alt="Zero Dependencies" src="https://img.shields.io/badge/Dependencies-0-00C7B7?style=flat-square">
-  <img alt="13 Native MCP Tools" src="https://img.shields.io/badge/MCP-13%20Native%20Tools-6E40C9?style=flat-square">
+  <img alt="14 Native MCP Tools" src="https://img.shields.io/badge/MCP-14%20Native%20Tools-6E40C9?style=flat-square">
   <img alt="License Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-E3B341?style=flat-square">
 </p>
 
 ---
 
-## Why Wind v2.0?
+## Why Wind v2.2?
 
 **You don't need another agent. Your coding agent needs a full Real-World Input OS.**
 
 Naked AI agents (and static SEO search APIs like Exa/Perplexity) are blind to:
 - **What just exploded across 3 platforms 20 minutes ago** (before you even know what keyword to search!)
 - **The actual room mood in comment trees** (fear, despair, two-tier AI backlash, skepticism, peer-review weaknesses)
+- **What the public really thinks of a person / founder / project (风评)** — with receipts, not vibes
 - **Stealth edits, deleted claims, and variable-renamed code forks**
 - **Your own browsing tabs and private group-chat drops**
 
-**Wind v2.0** injects **7 full real-world subsystems** into **Claude Code, Codex, Cursor, Gemini CLI, and Claude Desktop** — with **0 external npm dependencies** and **0 required API keys**.
+**Wind v2.2** injects **8 full real-world subsystems** into **Claude Code, Codex, Cursor, Gemini CLI, and Claude Desktop** — with **0 external npm dependencies** and **0 required API keys**.
 
 ---
 
-## What's Inside Wind v2.0 (7 Agent Subsystems)
+## What's Inside Wind v2.2 (8 Agent Subsystems)
 
 | # | Subsystem | What It Gives Your Agent (That Naked Agents Cannot Do) | Core Commands |
 |---|---|---|---|
@@ -54,6 +59,27 @@ Naked AI agents (and static SEO search APIs like Exa/Perplexity) are blind to:
 | **5** | **AST Variable-Agnostic Code Clone Palette** | Strips comments/literals, normalizes identifiers while preserving control-flow k-gram fingerprints — catching **renamed code clones** (`structural_similarity` vs `raw_token_similarity`), recursive 400-path overlap, dependency Jaccard, and license swaps. | `wind palette <repoA> <repoB> --deep` |
 | **6** | **Wind Studio Local Web Workbench** | Bloomberg-terminal-style dark web UI on `127.0.0.1:3399`: For You Feed (live 👍/👎 weight training), Hot Radar, Deep Sweep + Sentiment Pulse, World Ledger FTS5 + Snapshot Diff, Watch Clock & Push panel, and Dossier Gallery. | `wind studio --open` |
 | **7** | **Chronicle-First Dual-Payload Compiler + 6 Playbooks** | Strictly enforces **Chronicle (`timeline[]`)** + **Facts vs. Narrative/Sentiment (`事实像 vs 风向/媒体向`)** + anti-RLHF-slop validation → outputs `.wind.md` AI Context Pack + offline `dossier.html` with **1200×630 X PNG** & **900×1400 WeChat/XHS Poster PNG**, guided by 6 specialized playbooks (`skills/wind/playbooks/`). | `wind compile <file.json> --strict --open` |
+| **8** | **Public Reputation / 风评 Engine + Hosted Accounts Gateway** | During any research, `wind rep "<name>"` (and `wind whois`, which embeds it) reads how the public actually receives a person/project across HN, Web (CN+EN), 微信公众号, Reddit (+ X / 小红书 / 微博 with keys): **reputation score 0–100**, verdict badge (口碑良好 / 褒贬不一 / 争议巨大 / 风评受损), platform breakdown, representative quotes, clickable receipts & evidence caveats. The bundled gateway adds **hosted accounts**: `POST /api/signup` → `wind_live_…` key + free credits, per-call credit deduction, `X-Wind-Credits-Remaining`, HTTP **402 + top-up wall**, redeem codes and an HMAC-signed top-up webhook. | `wind rep "<name>"`<br>`wind whois "<name>"`<br>`npm run gateway` |
+
+---
+
+## Public Reputation / 风评 Engine (`wind rep`)
+
+Ask Wind "这个人风评怎么样？" and get an evidence-locked answer instead of vibes:
+
+```bash
+wind rep "karpathy"
+wind whois "Junhan Sun"          # whois output now embeds a full `reputation` block (skip with --no-rep)
+```
+
+Returns `wind.reputation.v1`:
+- `reputation_score` (0–100) + `verdict` (`positive` / `mixed` / `polarized` / `negative` / `neutral` / `insufficient`) + `verdict_badge` (e.g. `🟡 褒贬不一`)
+- `dominant_label_zh` / `controversy_index` / `evidence_strength` (`low` / `medium` / `high`)
+- `platform_breakdown` — where the praise and criticism live (Hacker News · Web/Bing/Baidu · 微信公众号 · Reddit · X · 小红书/微博)
+- `representative_quotes` — sharpest praise and pushback, each with its `url`
+- `receipts[]`, `caveats[]`, `summary_zh` / `summary_en`
+
+**Honest limits:** 风评 is the **emotional distribution of public signals, not a factual ruling** — every verdict ships with clickable receipts and caveats. Without `twitterApiIoKey` / `tikhubApiKey`, X and 小红书/微博 samples are missing (listed in `sources_unconfigured`). Small samples return `insufficient` rather than a forced verdict.
 
 ---
 
@@ -118,9 +144,9 @@ wind doctor
 
 ---
 
-## MCP Server Setup (13 Native Tools)
+## MCP Server Setup (14 Native Tools)
 
-Wind ships a **zero-dependency stdio MCP server** exposing **13 tools**: `wind_hot`, `wind_feed`, `wind_sweep`, `wind_thread`, `wind_read`, `wind_palette`, `wind_diff`, `wind_ledger`, `wind_whois`, `wind_recent`, `wind_watch_once`, `wind_catchup`, and `wind_compile`.
+Wind ships a **zero-dependency stdio MCP server** exposing **14 tools**: `wind_hot`, `wind_feed`, `wind_sweep`, `wind_thread`, `wind_read`, `wind_palette`, `wind_diff`, `wind_ledger`, `wind_whois`, `wind_rep`, `wind_recent`, `wind_watch_once`, `wind_catchup`, and `wind_compile`.
 
 Add to Claude Code, Cursor (`.cursor/mcp.json`), Codex, or Claude Desktop:
 ```json
@@ -136,7 +162,7 @@ Add to Claude Code, Cursor (`.cursor/mcp.json`), Codex, or Claude Desktop:
 
 ---
 
-## Optional Keys & Cloud Gateway
+## Optional Keys & Cloud Gateway (Accounts + Credits)
 
 Everything above works with **0 API keys** on HackerNews (stories + comment trees), GitHub (repos, recursive trees, AST code diff, issues), ArXiv, Semantic Scholar, OpenReview API v2, Bing RSS, Baidu/Zhihu, **WeChat Official Accounts (`mp.weixin.qq.com` clean parser + `site:mp.weixin.qq.com` search + subscribed RSS/WeWe-RSS feeds via `wind feeds add`)**, local Chrome/Edge History, and chat exports (`wind ingest` supports WeChat, Slack, Discord, Telegram, ChatGPT, Claude).
 
@@ -151,9 +177,26 @@ Add optional keys in `~/.wind/config.json` (`wind config set <key> <value>`) to 
 - **`githubToken`** (`github.com/settings/tokens`, free) — raises GitHub rate limit from 60 → 5,000 req/hr
 - **`feishuWebhook` / `wecomWebhook` / `dingtalkWebhook` / `telegramBotToken` + `telegramChatId` / `discordWebhook` / `slackWebhook`** — 7×24 Watch Clock push delivery
 
+### Hosted Cloud Service (`gateway/server.mjs` + `gateway/accounts.mjs`)
+
 ```bash
-npm run gateway   # self-hostable hardened gateway (LRU cache + per-IP rate limit + Dockerfile)
+npm run gateway   # self-hostable hardened gateway (LRU cache + per-IP rate limit + Dockerfile + accounts/credits)
 ```
+
+| Endpoint | Cost | What it does |
+|---|---|---|
+| `POST /api/signup` `{ email, name? }` | free | Issues a `wind_live_…` API key (only its SHA-256 hash is stored) + **free credits** (`WIND_FREE_CREDITS`, default 200) |
+| `GET /api/sweep?q=…` | `credits.sweep` (1) | Federated sweep. **Cache hits are free** |
+| `GET /api/whois?target=…` | `credits.whois` (2) | Identity probe **including the 风评 reputation block** |
+| `GET /api/rep?target=…` | `credits.rep` (2) | Public Reputation (风评) report |
+| `GET /api/me` | free | Profile, credit balance, recent usage ledger |
+| `POST /api/redeem` `{ code }` | free | Redeem a manual top-up code (`WIND_REDEEM_CODES="CODE:CREDITS,…"`) |
+| `POST /api/topup` | webhook | Payment-provider callback (Stripe / LemonSqueezy / 爱发电 / WeChat Pay) — HMAC-SHA256 `X-Wind-Signature`, idempotent on `external_id` |
+| `GET /api/pricing` | free | Free credits, per-endpoint costs, top-up URL |
+
+- Responses carry `X-Wind-Credits-Remaining` / `X-Wind-Credits-Charged`; exhausted accounts get **HTTP 402** with `{ code: "insufficient_credits", topup_url }`.
+- Set `WIND_REQUIRE_ACCOUNT=1` to close the gateway to anonymous callers; `WIND_GATEWAY_KEYS` static keys still work for the operator with unlimited credits.
+- **Bring-your-own-key (BYOK) stays free forever** — the CLI and skill run locally with the user's own keys; the hosted gateway is the paid convenience layer.
 
 ---
 

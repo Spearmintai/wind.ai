@@ -63,6 +63,20 @@ const MOOD_RULES = {
 
 const NEGATIVE_MOODS = new Set(['fear_despair', 'skepticism_critique', 'anger_backlash', 'mockery_meme']);
 
+export function isNegativeMood(mood) {
+  return NEGATIVE_MOODS.has(mood);
+}
+
+export function moodLabelZh(mood) {
+  if (mood === 'polarized') return '舆论剧烈撕裂（支持与反噬两极分化）';
+  return MOOD_RULES[mood]?.label_zh || '中性信息流主导';
+}
+
+export function moodLabelEn(mood) {
+  if (mood === 'polarized') return 'Sharply Polarized (Split Between Hype & Pushback)';
+  return MOOD_RULES[mood]?.label_en || 'Neutral / Factual';
+}
+
 /**
  * Classify a single text/signal across mood dimensions.
  */

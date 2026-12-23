@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Wind.ai — The First Real-World Super Input Engine for AI Agents</title>
-<meta name="description" content="Wind.ai — The First Real-World Super Input Engine for AI Agents. Give Claude Code, Codex, Cursor, and Gemini CLI your live internet speed with federated real-time sweep + comment-section pushback + Dual Payloads (.wind.md + Dream-vs-Reality Hammer Dossiers)." />
+<meta name="description" content="Wind.ai — The First Real-World Super Input Engine for AI Agents. Give Claude Code, Codex, Cursor, and Gemini CLI your live internet speed with federated real-time sweep + comment-section pushback + Public Reputation (风评) engine + Dual Payloads (.wind.md + Facts-vs-Narrative Hammer Dossiers)." />
 <meta property="og:title" content="Wind.ai — The First Real-World Super Input Engine for AI Agents" />
 <meta property="og:description" content="1 command. Federated live sweep across HN pushback, GitHub .patch & Issues, ArXiv, Zhihu/Baidu/Bing, and Chrome History. Zero dependencies, zero API keys." />
 <meta property="og:type" content="website" />
@@ -641,12 +641,12 @@
           <span class="en">
             Static AI search reads yesterday's SEO press releases. <strong>Wind</strong> sweeps the live argument —
             HackerNews pushback, GitHub Issues &amp; recursive trees, ArXiv, Zhihu/Baidu/Bing, your local Chrome History, and optional X/Xiaohongshu —
-            and compiles an ultra-dense <code>.wind.md</code> Context Pack + shareable <strong>Dream-vs-Reality Hammer Dossier</strong>.
+            and compiles an ultra-dense <code>.wind.md</code> Context Pack + shareable <strong>Facts-vs-Narrative Hammer Dossier</strong>.
           </span>
           <span class="zh">
             传统 AI 搜索只看滞后的 SEO 公关通稿。<strong>Wind</strong> 直接深入实时对线现场——并发抓取
             HackerNews 毒舌评论、GitHub 递归代码树与 Issue、ArXiv、知乎/百度/必应、你本机 Chrome 最近浏览（及可选 X/小红书），
-            同步编译给 AI 吃的 <code>.wind.md</code> 状态胶囊 + 给人类发群的<strong>「梦境 vs. 现实」毒舌锤锤包</strong>。
+            同步编译给 AI 吃的 <code>.wind.md</code> 状态胶囊 + 给人类发群的<strong>「事实像 vs. 风向」锤锤包</strong>。
           </span>
         </p>
 
@@ -668,8 +668,9 @@
 
         <div class="hero-badges">
           <span><strong>0</strong> npm runtime deps</span>
-          <span><strong>7</strong> real-world subsystems</span>
-          <span><strong>12</strong> MCP tools built-in</span>
+          <span><strong>8</strong> real-world subsystems</span>
+          <span><strong>14</strong> MCP tools built-in</span>
+          <span><strong>风评</strong> Public Reputation engine</span>
           <span><strong>7×24</strong> Watch Clock + Push</span>
           <span><strong>SQLite FTS5</strong> World Ledger</span>
           <span><strong>AST</strong> Code Clone Palette</span>
@@ -682,9 +683,9 @@
               <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
               <span style="margin-left:8px;">wind compile junhan-sun-jepa-live-check.json --strict</span>
             </div>
-            <div class="lens-toggle" role="group" aria-label="Interactive Dream vs Reality preview">
-              <button class="lens-btn" data-lens="dream">✨ Dream</button>
-              <button class="lens-btn" data-lens="reality">🔨 Reality</button>
+            <div class="lens-toggle" role="group" aria-label="Interactive Facts vs Narrative preview">
+              <button class="lens-btn" data-lens="dream">🌪 Narrative 风向</button>
+              <button class="lens-btn" data-lens="reality">📌 Facts 事实像</button>
               <button class="lens-btn active" data-lens="split">⚡ Split</button>
             </div>
           </div>
@@ -706,7 +707,7 @@
 
             <div class="demo-grid">
               <div class="demo-panel dream">
-                <div class="panel-tag">✨ DREAM MODE · WHAT THE VIRAL THREADS CLAIMED</div>
+                <div class="panel-tag">🌪 NARRATIVE MODE · WHAT THE VIRAL THREADS CLAIMED (风向/媒体向)</div>
                 <ul class="panel-list">
                   <li><strong>"I've completely solved JEPA. A new era — the multimodal era — is coming."</strong> (~12M views on X)</li>
                   <li>Follow-up claim: <strong>"LLMs really are the wrong path."</strong></li>
@@ -715,7 +716,7 @@
                 </ul>
               </div>
               <div class="demo-panel reality">
-                <div class="panel-tag">🔨 REALITY MODE · WHAT WIND PULLED FROM PRIMARY RECEIPTS</div>
+                <div class="panel-tag">📌 FACTS MODE · WHAT WIND PULLED FROM PRIMARY RECEIPTS (事实像)</div>
                 <ul class="panel-list">
                   <li><strong>0 new code / 0 weights / 0 paper</strong> released 6 days after Dec 13; <code>open_solved_jepa</code> repos are community guesses.</li>
                   <li>Independent replication (<code>Spirtxiaoqi7/Sun-JEPA-Reappear</code>): weak baseline jumps 3/300 → 227/300, <strong>but strong baseline is 296/300 w/o SADL vs. 292/300 with SADL</strong>.</li>
@@ -816,10 +817,10 @@
             <div class="sec-eyebrow" style="color:var(--reality);">PAYLOAD B · FOR HUMANS &amp; VIRALITY</div>
             <h3 style="margin:0 0 8px;font-size:22px;"><code>.wind/packs/&lt;slug&gt;.dossier.html</code></h3>
             <p style="margin:0;color:var(--muted);font-size:14px;">
-              <span class="en">Single-file offline HTML with zero external CDNs. Press <code>D</code> to flip Dream ↔ Reality, and export client-side <code>&lt;canvas&gt;</code> PNG cards in one click.</span>
-              <span class="zh">零外部 CDN 的单文件离线网页：键盘按 <code>D</code> 秒切梦境/现实，内置纯前端 <code>&lt;canvas&gt;</code> 一键导出横版分享卡与竖版长图海报。</span>
+              <span class="en">Single-file offline HTML with zero external CDNs. Press <code>D</code> to flip Narrative ↔ Facts (风向 ↔ 事实像), and export client-side <code>&lt;canvas&gt;</code> PNG cards in one click.</span>
+              <span class="zh">零外部 CDN 的单文件离线网页：键盘按 <code>D</code> 秒切风向/事实像，内置纯前端 <code>&lt;canvas&gt;</code> 一键导出横版分享卡与竖版长图海报。</span>
             </p>
-            <div class="code-snippet"><span class="c-acc">✓</span> Dream / Reality / Split interactive lens (key <span class="c-str">D</span>)
+            <div class="code-snippet"><span class="c-acc">✓</span> Narrative / Facts / Split interactive lens (key <span class="c-str">D</span>)
 <span class="c-acc">✓</span> <span class="c-key">Save PNG 1200×630</span> — landscape card for X &amp; GitHub
 <span class="c-acc">✓</span> <span class="c-key">Save Poster 900×1400</span> — vertical poster for WeChat &amp; XHS
 <span class="c-acc">✓</span> <span class="c-key">Copy for X / WeChat</span> + <span class="c-key">Copy .wind.md</span> buttons
@@ -839,7 +840,7 @@
           <span class="zh">直接在浏览器里点开三份真实编译的锤锤包</span>
         </h2>
         <p class="sec-lead">
-          <span class="en">Every dossier below is generated straight from <code>examples/*.json</code> by <code>wind compile --strict</code> — click any card to flip Dream ↔ Reality and test the PNG export.</span>
+          <span class="en">Every dossier below is generated straight from <code>examples/*.json</code> by <code>wind compile --strict</code> — click any card to flip Narrative ↔ Facts and test the PNG export.</span>
           <span class="zh">以下三份均由 <code>wind compile --strict</code> 从仓库内置 <code>examples/*.json</code> 真实编译生成——点开即可体验一键切镜与 PNG 海报导出。</span>
         </p>
 
@@ -898,10 +899,11 @@
 
         <div class="bento">
           <div class="payload-card">
-            <h3 style="margin:0 0 14px;font-size:18px;">Core CLI Commands (v2.0)</h3>
+            <h3 style="margin:0 0 14px;font-size:18px;">Core CLI Commands (v2.2)</h3>
             <div class="cmd-list">
               <div class="cmd-row"><code>wind feed --pretty --save-brief</code><span>ByteDance-style personalized feed + resonance</span></div>
               <div class="cmd-row"><code>wind watch --daily "09:00,21:00" --desktop</code><span>7×24 Watch Clock &amp; multi-channel push</span></div>
+              <div class="cmd-row"><code>wind rep "karpathy"</code><span>Public Reputation 风评: score, verdict badge, quotes &amp; receipts</span></div>
               <div class="cmd-row"><code>wind sweep "GPT-Ada" --deep --pretty</code><span>Deep comment trees + auto Sentiment Pulse</span></div>
               <div class="cmd-row"><code>wind palette &lt;repoA&gt; &lt;repoB&gt; --deep</code><span>AST renamed-clone + tree/deps/license diff</span></div>
               <div class="cmd-row"><code>wind diff &lt;url-or-repo&gt; &amp;&amp; wind ledger</code><span>Stealth-edit diff &amp; SQLite FTS5 World Ledger</span></div>
@@ -910,9 +912,9 @@
           </div>
 
           <div class="payload-card">
-            <h3 style="margin:0 0 8px;font-size:18px;">MCP Config (13 Native Tools · <code>wind mcp</code>)</h3>
+            <h3 style="margin:0 0 8px;font-size:18px;">MCP Config (14 Native Tools · <code>wind mcp</code>)</h3>
             <p style="margin:0;color:var(--muted);font-size:13.5px;">
-              Exposes <code>wind_hot</code>, <code>wind_feed</code>, <code>wind_sweep</code>, <code>wind_thread</code>, <code>wind_read</code>, <code>wind_palette</code>, <code>wind_diff</code>, <code>wind_ledger</code>, <code>wind_whois</code>, <code>wind_recent</code>, <code>wind_watch_once</code>, <code>wind_catchup</code>, and <code>wind_compile</code>.
+              Exposes <code>wind_hot</code>, <code>wind_feed</code>, <code>wind_sweep</code>, <code>wind_thread</code>, <code>wind_read</code>, <code>wind_palette</code>, <code>wind_diff</code>, <code>wind_ledger</code>, <code>wind_whois</code>, <code>wind_rep</code>, <code>wind_recent</code>, <code>wind_watch_once</code>, <code>wind_catchup</code>, and <code>wind_compile</code>.
             </p>
             <div class="code-snippet">{
   <span class="c-key">"mcpServers"</span>: {
@@ -927,6 +929,66 @@
       </div>
     </section>
 
+    <!-- REPUTATION 风评 + CLOUD -->
+    <section class="block" id="cloud">
+      <div class="container">
+        <div class="sec-eyebrow">NEW IN v2.2 · PUBLIC REPUTATION 风评 + CLOUD CREDITS</div>
+        <h2 class="sec-h2">
+          <span class="en">Know anyone's public 风评 in one command — and serve it as a metered hosted API</span>
+          <span class="zh">一条命令看清一个人的公开风评——再把这份能力做成按量计费的云托管 API</span>
+        </h2>
+        <p class="sec-lead">
+          <span class="en">Researching a founder, author, or project? <code>wind rep "&lt;name&gt;"</code> (and <code>wind whois</code>, which embeds it) reads HN, Web (CN+EN), 微信公众号, Reddit and — with keys — X / 小红书 / 微博, then returns a score, a verdict badge, per-platform breakdown, representative quotes and clickable receipts. The bundled gateway adds signup, free credits, per-call deduction, a 402 top-up wall, redeem codes and a signed top-up webhook.</span>
+          <span class="zh">调研创始人、作者或项目时，<code>wind rep "&lt;名字&gt;"</code>（<code>wind whois</code> 已内嵌）会并发读取 HN、Web（中英文）、微信公众号、Reddit，以及配置 Key 后的 X / 小红书 / 微博，输出口碑分、结论徽章、各平台情绪分布、代表性原话与可点击回执。内置网关提供注册发 Key、免费额度、按量扣费、402 充值墙、兑换码与签名支付回调。</span>
+        </p>
+
+        <div class="bento">
+          <div class="payload-card">
+            <div class="sec-eyebrow" style="color:var(--accent);">REPUTATION ENGINE · <code>wind rep "&lt;name&gt;"</code></div>
+            <h3 style="margin:0 0 8px;font-size:22px;">风评 = 公开舆论情绪分布，<span style="color:var(--reality);">不是事实定性</span></h3>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">
+              <span class="en">Every verdict ships with clickable receipts and explicit caveats. Small samples return <code>insufficient</code> instead of a forced conclusion; missing X / 小红书 keys are listed in <code>sources_unconfigured</code>.</span>
+              <span class="zh">每个结论都附带可点击回执与免责声明；样本不足会返回 <code>insufficient</code> 而不是硬下结论；未配置的 X / 小红书来源会明确列在 <code>sources_unconfigured</code>。</span>
+            </p>
+            <div class="code-snippet"><span class="c-key">$</span> wind rep "karpathy"
+{
+  <span class="c-key">"reputation_score"</span>: <span class="c-str">59</span>,
+  <span class="c-key">"verdict"</span>: <span class="c-str">"positive"</span>,
+  <span class="c-key">"verdict_badge"</span>: <span class="c-str">"🟢 口碑良好"</span>,
+  <span class="c-key">"dominant_label_zh"</span>: <span class="c-str">"整体正面评价为主"</span>,
+  <span class="c-key">"evidence_strength"</span>: <span class="c-str">"medium"</span>,
+  <span class="c-key">"platform_breakdown"</span>: [
+    { <span class="c-key">"source"</span>: <span class="c-str">"hn"</span>, <span class="c-key">"count"</span>: <span class="c-str">9</span>, <span class="c-key">"sentiment"</span>: { <span class="c-key">"positive"</span>: <span class="c-str">2</span>, <span class="c-key">"negative"</span>: <span class="c-str">0</span>, <span class="c-key">"neutral"</span>: <span class="c-str">7</span> } }
+  ],
+  <span class="c-key">"representative_quotes"</span>: [{ <span class="c-key">"stance"</span>: <span class="c-str">"positive"</span>, <span class="c-key">"quote"</span>: <span class="c-str">"…"</span>, <span class="c-key">"url"</span>: <span class="c-str">"https://…"</span> }],
+  <span class="c-key">"receipts"</span>: [<span class="c-str">"…"</span>], <span class="c-key">"caveats"</span>: [<span class="c-str">"…"</span>]
+}</div>
+          </div>
+
+          <div class="payload-card">
+            <div class="sec-eyebrow" style="color:var(--reality);">CLOUD GATEWAY · <code>npm run gateway</code></div>
+            <h3 style="margin:0 0 8px;font-size:22px;">Hosted Accounts + Credits (<code>wind_live_…</code>)</h3>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">
+              <span class="en">Bring-your-own-key stays free forever. The hosted gateway is the paid convenience layer: signup issues a key + free credits, each call deducts credits, cache hits are free, and exhausted accounts get <strong>HTTP 402 + top-up URL</strong>.</span>
+              <span class="zh">自带 Key 永久免费；云托管是「省事」的付费层：注册即发 Key + 免费额度，每次调用按量扣额度，命中缓存免费，额度耗尽返回 <strong>HTTP 402 + 充值链接</strong>。</span>
+            </p>
+            <div class="code-snippet"><span class="c-key">POST</span> /api/signup  { "email": "you@example.com" }
+  → 201 { "api_key": "wind_live_…", "credits": 200 }
+
+<span class="c-key">GET</span>  /api/sweep?q=GPT-Ada        <span class="c-acc">-1 credit</span>   (cache hit: <span class="c-acc">free</span>)
+<span class="c-key">GET</span>  /api/whois?target=someone  <span class="c-acc">-2 credits</span>  (+ 风评 reputation block)
+<span class="c-key">GET</span>  /api/rep?target=someone    <span class="c-acc">-2 credits</span>
+<span class="c-key">GET</span>  /api/me                   → credits, usage ledger, pricing
+<span class="c-key">POST</span> /api/redeem { "code": "WIND-LAUNCH-50" }
+<span class="c-key">POST</span> /api/topup                <span class="c-acc">HMAC-SHA256 webhook</span> (Stripe / 爱发电 / WeChat Pay)
+
+<span class="c-key">X-Wind-Credits-Remaining: 197</span> · <span class="c-key">X-Wind-Credits-Charged: 1</span>
+<span class="c-str">402</span> { "code": "insufficient_credits", "topup_url": "…" }</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FINAL CTA -->
     <div class="container">
       <div class="cta-box">
@@ -935,7 +997,7 @@
           <span class="zh">别再当 AI 的人肉复制粘贴搬运工了。</span>
         </h2>
         <p>
-          <span class="en">Install Wind in 5 seconds. Run <code>wind hot</code>, sweep the receipts, and drop a Dream-vs-Reality Hammer Poster into your group chat.</span>
+          <span class="en">Install Wind in 5 seconds. Run <code>wind hot</code>, sweep the receipts, and drop a Facts-vs-Narrative Hammer Poster into your group chat.</span>
           <span class="zh">5 秒装上 Wind，跑一行 <code>wind hot</code>，拉出最新一手实锤与毒舌调色盘长图。</span>
         </p>
         <div class="cta-actions">
@@ -1009,7 +1071,7 @@
       const cur = demoShell.getAttribute('data-lens');
       const next = cur === 'dream' ? 'reality' : 'dream';
       setLens(next);
-      showToast('Preview flipped to ' + next.toUpperCase() + ' mode');
+      showToast('Preview flipped to ' + (next === 'dream' ? 'NARRATIVE 风向' : 'FACTS 事实像') + ' mode');
     }
   });
 

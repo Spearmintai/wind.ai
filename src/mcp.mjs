@@ -1,10 +1,10 @@
 /**
- * Wind.ai Zero-Dependency Stdio MCP Server (`wind mcp`) — v2.0 (12 Native Agent Tools)
+ * Wind.ai Zero-Dependency Stdio MCP Server (`wind mcp`) — v2.2 (14 Native Agent Tools)
  *
  * Implements JSON-RPC 2.0 Model Context Protocol over stdin/stdout (supports both
  * LSP Content-Length framing and newline-delimited JSON-RPC).
  *
- * Exposed 12 tools:
+ * Exposed 14 tools:
  *   - wind_hot        : Live Drama & Controversy Radar (Top N hottest tech topics right now)
  *   - wind_feed       : ByteDance-style Personalized "For You" Feed with Cross-Source Resonance
  *   - wind_sweep      : Federated live sweep (+ deep comment-tree & article crawl + Sentiment Pulse)
@@ -13,7 +13,8 @@
  *   - wind_palette    : Side-by-side repo / URL / prior-art Palette (+ --deep AST renamed-clone audit)
  *   - wind_diff       : Snapshot & Diff any URL or GitHub repo in World Ledger to catch stealth edits
  *   - wind_ledger     : Search persistent SQLite FTS5 World Ledger & Entity Graph across sessions
- *   - wind_whois      : GitHub (masked commit metadata) + Semantic Scholar + ArXiv + HN identity probe
+ *   - wind_whois      : GitHub (masked commit metadata) + Semantic Scholar + ArXiv + HN + Reputation (风评) probe
+ *   - wind_rep        : Public Reputation (风评) engine — score, verdict badge, platform breakdown, quotes & receipts
  *   - wind_recent     : Read local Chrome/Edge/Brave browsing history + ~/.wind/recent.jsonl
  *   - wind_watch_once : Run one 7x24 Sentinel tick (check breaking resonance + optional daily briefing)
  *   - wind_compile    : Validate (--strict Chronicle + Facts vs Narrative) and compile Dual Payloads
@@ -30,6 +31,7 @@ import { runPalette } from './palette.mjs';
 import { snapshotAndDiff } from './snapshot.mjs';
 import { openLedger } from './ledger.mjs';
 import { runWhois } from './whois.mjs';
+import { runReputation } from './reputation.mjs';
 import { readBrowserHistory, readPassiveFeed } from './providers/local.mjs';
 import { runWatchTick } from './watch.mjs';
 import { validateDossier } from './compile.mjs';
@@ -135,11 +137,24 @@ export const MCP_TOOLS = [
   },
   {
     name: 'wind_whois',
-    description: 'Probe public track-record receipts for a GitHub handle, owner/repo, or researcher: profile metadata, repos, masked commit provenance, Semantic Scholar/ArXiv publications, and HN mentions.',
+    description: 'Probe public track-record receipts for a GitHub handle, owner/repo, or researcher: profile metadata, repos, masked commit provenance, Semantic Scholar/ArXiv publications, HN mentions, and a Public Reputation (风评) summary with clickable receipts.',
     inputSchema: {
       type: 'object',
       properties: {
         target: { type: 'string', description: 'GitHub handle, owner/repo, or author name' },
+        include_reputation: { type: 'boolean', description: 'Include the 风评 reputation sweep (default: true)' },
+      },
+      required: ['target'],
+    },
+  },
+  {
+    name: 'wind_rep',
+    description: 'Public Reputation (风评) engine: when researching a person, project, or org, return how the public actually receives them — reputation score 0-100, verdict badge (口碑良好/褒贬不一/争议巨大/风评受损), dominant mood, per-platform breakdown (HN, Web, 微信公众号, Reddit, X, 小红书/微博), representative quotes, clickable receipts, and evidence caveats.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        target: { type: 'string', description: 'Person name, handle, project, or organization' },
+        limit: { type: 'number', description: 'Max signals per source (default 8)' },
       },
       required: ['target'],
     },
@@ -240,7 +255,10 @@ export async function executeMcpTool(toolName, args = {}) {
     }
     case 'wind_whois':
       if (!args.target) throw new Error('target is required');
-      return runWhois(args.target);
+      return runWhois(args.target, { reputation: args.include_reputation !== false });
+    case 'wind_rep':
+      if (!args.target) throw new Error('target is required');
+      return runReputation(args.target, { limit: Number(args.limit) || undefined });
     case 'wind_recent': {
       const query = args.query || '';
       const hours = Number(args.hours) || 72;
