@@ -1,4 +1,5 @@
 import test from 'node:test';
+import * as xProvider from '../src/providers/x.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -48,6 +49,35 @@ import { buildCatchupWindows, compileCatchupMarkdown, runCatchup } from '../src/
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const CLI = path.join(ROOT, 'bin', 'wind.mjs');
+
+test('X: Sorsa keeps search, timelines and thread metrics in the same format', async (t) => {
+  const saved = process.env.WIND_SORSA_API_KEY;
+  process.env.WIND_SORSA_API_KEY = 'mock-sorsa';
+  t.after(() => {
+    if (saved === undefined) delete process.env.WIND_SORSA_API_KEY;
+    else process.env.WIND_SORSA_API_KEY = saved;
+  });
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, opts) => {
+    calls.push([url, opts.method, opts.headers.ApiKey, opts.headers['X-API-Key'], JSON.parse(opts.body)]);
+    return Response.json({ tweets: [{
+      id: '12345678901', user: { username: 'wind' }, full_text: 'sample', likes_count: 7, view_count: 32,
+    }] });
+  });
+  const [hit] = await xProvider.search('sample', { mode: 'top' });
+  assert.equal(hit.url, 'https://x.com/wind/status/12345678901');
+  assert.equal(hit.metrics.likes, 7);
+  assert.equal(hit.metrics.views, 32);
+  await xProvider.fetchUserTimeline('@wind');
+  const thread = await xProvider.fetchTweetThread('12345678901');
+  assert.deepEqual(thread.comments.map((item) => item.kind), ['comment', 'quote_tweet']);
+  assert.deepEqual(calls, [
+    ['search-tweets', { query: 'sample', order: 'popular' }],
+    ['user-tweets', { username: 'wind', type: 'posts' }],
+    ['comments', { tweet_link: '12345678901' }],
+    ['quotes', { tweet_link: '12345678901' }],
+  ].map(([path, body]) => [`https://api.sorsa.io/v3/${path}`, 'POST', 'mock-sorsa', undefined, body]));
+});
 
 test('utils: slugify, parseSinceSeconds, stripHtml, escapeHtml', () => {
   assert.equal(slugify('Hello World!! Test'), 'hello-world-test');
