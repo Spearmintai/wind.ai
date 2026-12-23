@@ -1,5 +1,5 @@
 /**
- * X (Twitter) live provider — first-class support for TwitterAPI.io & SocialData.tools.
+ * X (Twitter) live provider — Sorsa, TwitterAPI.io and SocialData.tools.
  * Supports:
  *   - search(query, opts) — Latest / Top tweets + Quote Tweets
  *   - fetchTweetThread(tweetId, opts) — Replies + Quote-tweet pushback
@@ -12,18 +12,33 @@ export const name = 'x';
 export const label = 'X / Twitter (Latest, Replies & Quote Pushback)';
 export const requiresAuth = true;
 
+function sorsaKey() {
+  return getSetting('WIND_SORSA_API_KEY', 'sorsaApiKey')?.trim();
+}
+
+function sorsaRequest(path, body) {
+  return fetchJson(`https://api.sorsa.io/v3/${path}`, {
+    method: 'POST',
+    redirect: 'error',
+    headers: { ApiKey: sorsaKey(), 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    timeoutMs: 10_000,
+  });
+}
+
 export function isConfigured() {
   return Boolean(
+    sorsaKey() ||
     getSetting('TWITTERAPI_IO_KEY', 'twitterApiIoKey') ||
     getSetting('SOCIALDATA_API_KEY', 'socialDataApiKey')
   );
 }
 
 function normalizeTwitterApiIoTweet(t, roleOverride = null) {
-  const handle = t.author?.userName || t.user?.screen_name || 'unknown';
+  const handle = t.author?.userName || t.user?.username || t.user?.screen_name || 'unknown';
   const id = t.id || t.id_str;
   const text = t.text || t.full_text || '';
-  const isQuote = Boolean(t.quoted_tweet || t.quoted_status);
+  const isQuote = Boolean(roleOverride === 'quote' || t.quoted_tweet || t.quoted_status || t.is_quote_status);
   return {
     source: 'x',
     kind: roleOverride === 'reply' ? 'comment' : isQuote ? 'quote_tweet' : 'tweet',
@@ -34,11 +49,11 @@ function normalizeTwitterApiIoTweet(t, roleOverride = null) {
     url: t.url || `https://x.com/${handle}/status/${id}`,
     snippet: clipText(text, 650),
     metrics: {
-      likes: t.likeCount ?? t.favorite_count ?? 0,
+      likes: t.likeCount ?? t.likes_count ?? t.favorite_count ?? 0,
       retweets: t.retweetCount ?? t.retweet_count ?? 0,
       quotes: t.quoteCount ?? t.quote_count ?? 0,
       replies: t.replyCount ?? t.reply_count ?? 0,
-      views: t.viewCount ?? t.views_count ?? null,
+      views: t.viewCount ?? t.view_count ?? t.views_count ?? null,
       followers: t.author?.followers ?? t.user?.followers_count ?? null,
     },
     signal_role: (roleOverride === 'reply' || isQuote) ? 'comment_pushback' : 'primary_or_launch',
@@ -76,6 +91,11 @@ export async function search(query, opts = {}) {
   const twitterApiIoKey = getSetting('TWITTERAPI_IO_KEY', 'twitterApiIoKey');
   const socialDataKey = getSetting('SOCIALDATA_API_KEY', 'socialDataApiKey');
 
+  if (sorsaKey()) {
+    const data = await sorsaRequest('search-tweets', { query, order: opts.mode === 'top' ? 'popular' : 'latest' });
+    return (data.tweets ?? []).slice(0, limit).map((t) => normalizeTwitterApiIoTweet(t));
+  }
+
   if (twitterApiIoKey) {
     const queryType = opts.mode === 'top' ? 'Top' : 'Latest';
     const data = await fetchJson(
@@ -107,20 +127,23 @@ export async function fetchTweetThread(tweetId, { limit = 20 } = {}) {
   const twitterApiIoKey = getSetting('TWITTERAPI_IO_KEY', 'twitterApiIoKey');
   const socialDataKey = getSetting('SOCIALDATA_API_KEY', 'socialDataApiKey');
 
-  if (!twitterApiIoKey && !socialDataKey) {
+  if (!sorsaKey() && !twitterApiIoKey && !socialDataKey) {
     return {
       source: 'x',
       tweet_id: id,
       url: `https://x.com/i/status/${id}`,
       unconfigured: true,
-      hint: 'Set TWITTERAPI_IO_KEY or SOCIALDATA_API_KEY to fetch live X replies & quote-tweets.',
+      hint: 'Set WIND_SORSA_API_KEY, TWITTERAPI_IO_KEY or SOCIALDATA_API_KEY to fetch live X replies & quote-tweets.',
       comments: [],
     };
   }
 
-  if (twitterApiIoKey) {
+  if (sorsaKey() || twitterApiIoKey) {
     const headers = { 'X-API-Key': twitterApiIoKey };
-    const [repliesRes, quotesRes] = await Promise.allSettled([
+    const [repliesRes, quotesRes] = await Promise.allSettled(sorsaKey() ? [
+      sorsaRequest('comments', { tweet_link: id }),
+      sorsaRequest('quotes', { tweet_link: id }),
+    ] : [
       fetchJson(`https://api.twitterapi.io/twitter/tweet/replies?tweetId=${encodeURIComponent(id)}`, { headers, timeoutMs: 10_000 }),
       fetchJson(`https://api.twitterapi.io/twitter/tweet/quotes?tweetId=${encodeURIComponent(id)}`, { headers, timeoutMs: 10_000 }),
     ]);
@@ -171,6 +194,11 @@ export async function fetchUserTimeline(username, { limit = 10 } = {}) {
   const handle = String(username || '').replace(/^@/, '').trim();
   const twitterApiIoKey = getSetting('TWITTERAPI_IO_KEY', 'twitterApiIoKey');
   const socialDataKey = getSetting('SOCIALDATA_API_KEY', 'socialDataApiKey');
+
+  if (sorsaKey()) {
+    const data = await sorsaRequest('user-tweets', { username: handle, type: 'posts' });
+    return (data.tweets ?? []).slice(0, limit).map((t) => normalizeTwitterApiIoTweet(t));
+  }
 
   if (twitterApiIoKey) {
     const data = await fetchJson(
