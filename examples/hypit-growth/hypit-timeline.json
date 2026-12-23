@@ -1,0 +1,2576 @@
+{
+  "schema": "wind.timeline.v1",
+  "query": "Hypit",
+  "slug": "hypit",
+  "generated_at": "2026-12-23T18:49:29.500Z",
+  "duration_ms": 2860,
+  "since": "114d",
+  "days": 114,
+  "from": "2026-09-01T00:00:00.000Z",
+  "to": "2026-12-24T00:00:00.000Z",
+  "window_count": 30,
+  "total_signals": 31,
+  "total_engagement": 205,
+  "native": true,
+  "truncation": {
+    "per_window": [
+      "hn",
+      "x"
+    ],
+    "range_then_bucketed": [
+      "github",
+      "arxiv"
+    ],
+    "bucketed_by_published_at": [
+      "reddit",
+      "web",
+      "wechat",
+      "xhs",
+      "openreview"
+    ],
+    "clauses": {
+      "hn": "numericFilters=created_at_i>start,created_at_i<end",
+      "github": "created:YYYY-MM-DD..YYYY-MM-DD",
+      "x": "since:YYYY-MM-DD until:YYYY-MM-DD",
+      "arxiv": "submittedDate:[YYYYMMDDHHMM TO YYYYMMDDHHMM]"
+    }
+  },
+  "summary_zh": "原生时间序列：114 天切成 30 个时间窗口（每窗独立时间截断检索）；峰值窗口 2026-09-20 → 2026-09-23（2 条 · 中性信息流主导）；风向转折/量级突变 6 次；Day 0 = 2026-09-15T10:23:08.000Z [github] okletrinidindgren-rgb/hypit — Independent backup of https://github.com/hypit-ai…。",
+  "anchors": {
+    "day0": {
+      "published_at": "2026-09-15T10:23:08.000Z",
+      "source": "github",
+      "title": "okletrinidindgren-rgb/hypit — Independent backup of https://github.com/hypit-ai/hypit",
+      "url": "https://github.com/okletrinidindgren-rgb/hypit",
+      "window": "2026-09-12 → 2026-09-16"
+    },
+    "peak": {
+      "window": "2026-09-20 → 2026-09-23",
+      "count": 2,
+      "engagement": 162,
+      "mood": "neutral_factual",
+      "mood_label_zh": "中性信息流主导"
+    },
+    "latest": {
+      "published_at": "2026-12-23T13:32:00.000Z",
+      "source": "web",
+      "title": "Clone Any Viral Video with AI Agents, Open Source | Hypit",
+      "url": "https://hypit.ai/",
+      "window": "2026-12-20 → 2026-12-24"
+    }
+  },
+  "inflections": [
+    {
+      "window": "2026-09-16 → 2026-09-20",
+      "index": 4,
+      "reason": "volume_spike",
+      "detail": "信号量从 1 条升至 2 条"
+    },
+    {
+      "window": "2026-09-20 → 2026-09-23",
+      "index": 5,
+      "reason": "engagement_spike",
+      "detail": "互动量从 1 升至 162（162.0x）"
+    },
+    {
+      "window": "2026-09-27 → 2026-10-01",
+      "index": 7,
+      "reason": "engagement_spike",
+      "detail": "互动量从 1 升至 7（7.0x）"
+    },
+    {
+      "window": "2026-10-12 → 2026-10-16",
+      "index": 11,
+      "reason": "volume_spike",
+      "detail": "信号量从 1 条升至 2 条"
+    },
+    {
+      "window": "2026-11-04 → 2026-11-08",
+      "index": 17,
+      "reason": "volume_spike",
+      "detail": "信号量从 1 条升至 2 条"
+    },
+    {
+      "window": "2026-12-20 → 2026-12-24",
+      "index": 29,
+      "reason": "volume_spike",
+      "detail": "信号量从 2 条升至 5 条"
+    }
+  ],
+  "windows": [
+    {
+      "window": "2026-09-01 → 2026-09-04",
+      "index": 0,
+      "start": "2026-09-01T00:00:00.000Z",
+      "end": "2026-09-04T19:12:00.000Z",
+      "start_ms": 1788220800000,
+      "end_ms": 1788549120000,
+      "days": 3.8,
+      "count": 0,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 0
+        }
+      },
+      "scene_summary_zh": "「2026-09-01 → 2026-09-04」窗口内时间截断查询返回 0 条信号——这一时段没有公开讨论。",
+      "scene_summary_en": "Window \"2026-09-01 → 2026-09-04\": time-truncated queries returned 0 signals — no public discussion in this slice.",
+      "top_voices": [],
+      "top_signals": [],
+      "quotes": [],
+      "source_counts": {},
+      "receipts": [],
+      "mood_shift": null,
+      "signals": []
+    },
+    {
+      "window": "2026-09-04 → 2026-09-08",
+      "index": 1,
+      "start": "2026-09-04T19:12:00.000Z",
+      "end": "2026-09-08T14:24:00.000Z",
+      "start_ms": 1788549120000,
+      "end_ms": 1788877440000,
+      "days": 3.8,
+      "count": 0,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 0
+        }
+      },
+      "scene_summary_zh": "「2026-09-04 → 2026-09-08」窗口内时间截断查询返回 0 条信号——这一时段没有公开讨论。",
+      "scene_summary_en": "Window \"2026-09-04 → 2026-09-08\": time-truncated queries returned 0 signals — no public discussion in this slice.",
+      "top_voices": [],
+      "top_signals": [],
+      "quotes": [],
+      "source_counts": {},
+      "receipts": [],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 0,
+        "count_delta": 0
+      },
+      "signals": []
+    },
+    {
+      "window": "2026-09-08 → 2026-09-12",
+      "index": 2,
+      "start": "2026-09-08T14:24:00.000Z",
+      "end": "2026-09-12T09:36:00.000Z",
+      "start_ms": 1788877440000,
+      "end_ms": 1789205760000,
+      "days": 3.8,
+      "count": 0,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 0
+        }
+      },
+      "scene_summary_zh": "「2026-09-08 → 2026-09-12」窗口内时间截断查询返回 0 条信号——这一时段没有公开讨论。",
+      "scene_summary_en": "Window \"2026-09-08 → 2026-09-12\": time-truncated queries returned 0 signals — no public discussion in this slice.",
+      "top_voices": [],
+      "top_signals": [],
+      "quotes": [],
+      "source_counts": {},
+      "receipts": [],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 0,
+        "count_delta": 0
+      },
+      "signals": []
+    },
+    {
+      "window": "2026-09-12 → 2026-09-16",
+      "index": 3,
+      "start": "2026-09-12T09:36:00.000Z",
+      "end": "2026-09-16T04:48:00.000Z",
+      "start_ms": 1789205760000,
+      "end_ms": 1789534080000,
+      "days": 3.8,
+      "count": 1,
+      "engagement": 17,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-09-12 → 2026-09-16」共 1 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：okletrinidindgren-rgb (github)。最关键事件：okletrinidindgren-rgb/hypit — Independent backup of https://github.com/hypit-ai/hypit [github]。",
+      "scene_summary_en": "Window \"2026-09-12 → 2026-09-16\": 1 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: okletrinidindgren-rgb (github). Lead event: okletrinidindgren-rgb/hypit — Independent backup of https://github.com/hypit-ai/hypit [github].",
+      "top_voices": [
+        {
+          "author": "okletrinidindgren-rgb",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 17
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "okletrinidindgren-rgb/hypit — Independent backup of https://github.com/hypit-ai/hypit",
+          "url": "https://github.com/okletrinidindgren-rgb/hypit",
+          "published_at": "2026-09-15T10:23:08.000Z",
+          "author": "okletrinidindgren-rgb",
+          "snippet": "Independent backup of https://github.com/hypit-ai/hypit",
+          "metrics": {
+            "stars": 30,
+            "forks": 4
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 1
+      },
+      "receipts": [
+        "https://github.com/okletrinidindgren-rgb/hypit"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 17,
+        "count_delta": 1
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "okletrinidindgren-rgb/hypit — Independent backup of https://github.com/hypit-ai/hypit",
+          "url": "https://github.com/okletrinidindgren-rgb/hypit",
+          "published_at": "2026-09-15T10:23:08.000Z",
+          "author": "okletrinidindgren-rgb",
+          "snippet": "Independent backup of https://github.com/hypit-ai/hypit",
+          "metrics": {
+            "stars": 30,
+            "forks": 4
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-09-16 → 2026-09-20",
+      "index": 4,
+      "start": "2026-09-16T04:48:00.000Z",
+      "end": "2026-09-20T00:00:00.000Z",
+      "start_ms": 1789534080000,
+      "end_ms": 1789862400000,
+      "days": 3.8,
+      "count": 2,
+      "engagement": 1,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-09-16 → 2026-09-20」共 2 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：feezzz (github)、github.com (web)。最关键事件：feezzz/ai-short-drama-hypit — ai-short-drama-hypit [github]。",
+      "scene_summary_en": "Window \"2026-09-16 → 2026-09-20\": 2 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: feezzz (github), github.com (web). Lead event: feezzz/ai-short-drama-hypit — ai-short-drama-hypit [github].",
+      "top_voices": [
+        {
+          "author": "feezzz",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 1
+        },
+        {
+          "author": "github.com",
+          "sources": [
+            "web"
+          ],
+          "count": 1,
+          "engagement": 0
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "feezzz/ai-short-drama-hypit — ai-short-drama-hypit",
+          "url": "https://github.com/feezzz/ai-short-drama-hypit",
+          "published_at": "2026-09-19T15:57:10.000Z",
+          "author": "feezzz",
+          "snippet": "ai-short-drama-hypit",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "GitHub - hypit-ai/hypit: Clone any viral video with AI agents. Not just ...",
+          "url": "https://github.com/hypit-ai/hypit",
+          "published_at": "2026-09-17T03:31:00.000Z",
+          "author": "github.com",
+          "snippet": "Hypit is released under the Hypit Open Source License. The videos and other outputs you create belong to you; third-party models and services may have their own terms.",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 1,
+        "web": 1
+      },
+      "receipts": [
+        "https://github.com/feezzz/ai-short-drama-hypit",
+        "https://github.com/hypit-ai/hypit"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": -16,
+        "count_delta": 1
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "feezzz/ai-short-drama-hypit — ai-short-drama-hypit",
+          "url": "https://github.com/feezzz/ai-short-drama-hypit",
+          "published_at": "2026-09-19T15:57:10.000Z",
+          "author": "feezzz",
+          "snippet": "ai-short-drama-hypit",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "GitHub - hypit-ai/hypit: Clone any viral video with AI agents. Not just ...",
+          "url": "https://github.com/hypit-ai/hypit",
+          "published_at": "2026-09-17T03:31:00.000Z",
+          "author": "github.com",
+          "snippet": "Hypit is released under the Hypit Open Source License. The videos and other outputs you create belong to you; third-party models and services may have their own terms.",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        }
+      ]
+    },
+    {
+      "window": "2026-09-20 → 2026-09-23",
+      "index": 5,
+      "start": "2026-09-20T00:00:00.000Z",
+      "end": "2026-09-23T19:12:00.000Z",
+      "start_ms": 1789862400000,
+      "end_ms": 1790190720000,
+      "days": 3.8,
+      "count": 2,
+      "engagement": 162,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-09-20 → 2026-09-23」共 2 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：liangdabiao (github)、Yeadon8888 (github)。最关键事件：liangdabiao/video-clone-lite — 随便给它一个视频，让它复刻成自己想要的商品和效果，它自己搞定一切。 hypit要你安装10g 各种各样奇怪东西，效果一般。而你看看我的，你猜我在干嘛，那个hy… [github]。",
+      "scene_summary_en": "Window \"2026-09-20 → 2026-09-23\": 2 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: liangdabiao (github), Yeadon8888 (github). Lead event: liangdabiao/video-clone-lite — 随便给它一个视频，让它复刻成自己想要的商品和效果，它自己搞定一切。 hypit要你安装10g 各种各样奇怪东西，效果一般。而你看看我的，你猜我在干嘛，那个hy… [github].",
+      "top_voices": [
+        {
+          "author": "liangdabiao",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 156
+        },
+        {
+          "author": "Yeadon8888",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 6
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "liangdabiao/video-clone-lite — 随便给它一个视频，让它复刻成自己想要的商品和效果，它自己搞定一切。 hypit要你安装10g 各种各样奇怪东西，效果一般。而你看看我的，你猜我在干嘛，那个hy…",
+          "url": "https://github.com/liangdabiao/video-clone-lite",
+          "published_at": "2026-09-21T13:40:51.000Z",
+          "author": "liangdabiao",
+          "snippet": "随便给它一个视频，让它复刻成自己想要的商品和效果，它自己搞定一切。 hypit要你安装10g 各种各样奇怪东西，效果一般。而你看看我的，你猜我在干嘛，那个hypit根本不行，我自己开发一个hypit， 产出同款/同结构的新视频用于自己的内容，并且过程可控、可改。",
+          "metrics": {
+            "stars": 267,
+            "forks": 45
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "Yeadon8888/jev-hypit-commerce — Open-source product-to-creator matching: BM25 / Qdrant retrieval, Jev decisions…",
+          "url": "https://github.com/Yeadon8888/jev-hypit-commerce",
+          "published_at": "2026-09-22T10:36:25.000Z",
+          "author": "Yeadon8888",
+          "snippet": "Open-source product-to-creator matching: BM25 / Qdrant retrieval, Jev decisions, human review and dual-brand Hypit video production.",
+          "metrics": {
+            "stars": 8,
+            "forks": 4
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 2
+      },
+      "receipts": [
+        "https://github.com/liangdabiao/video-clone-lite",
+        "https://github.com/Yeadon8888/jev-hypit-commerce"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 161,
+        "count_delta": 0
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "liangdabiao/video-clone-lite — 随便给它一个视频，让它复刻成自己想要的商品和效果，它自己搞定一切。 hypit要你安装10g 各种各样奇怪东西，效果一般。而你看看我的，你猜我在干嘛，那个hy…",
+          "url": "https://github.com/liangdabiao/video-clone-lite",
+          "published_at": "2026-09-21T13:40:51.000Z",
+          "author": "liangdabiao",
+          "snippet": "随便给它一个视频，让它复刻成自己想要的商品和效果，它自己搞定一切。 hypit要你安装10g 各种各样奇怪东西，效果一般。而你看看我的，你猜我在干嘛，那个hypit根本不行，我自己开发一个hypit， 产出同款/同结构的新视频用于自己的内容，并且过程可控、可改。",
+          "metrics": {
+            "stars": 267,
+            "forks": 45
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "Yeadon8888/jev-hypit-commerce — Open-source product-to-creator matching: BM25 / Qdrant retrieval, Jev decisions…",
+          "url": "https://github.com/Yeadon8888/jev-hypit-commerce",
+          "published_at": "2026-09-22T10:36:25.000Z",
+          "author": "Yeadon8888",
+          "snippet": "Open-source product-to-creator matching: BM25 / Qdrant retrieval, Jev decisions, human review and dual-brand Hypit video production.",
+          "metrics": {
+            "stars": 8,
+            "forks": 4
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-09-23 → 2026-09-27",
+      "index": 6,
+      "start": "2026-09-23T19:12:00.000Z",
+      "end": "2026-09-27T14:24:00.000Z",
+      "start_ms": 1790190720000,
+      "end_ms": 1790519040000,
+      "days": 3.8,
+      "count": 1,
+      "engagement": 1,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-09-23 → 2026-09-27」共 1 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：coder2048hot (github)。最关键事件：coder2048hot/hypit-mythic-canvas-track —  [github]。",
+      "scene_summary_en": "Window \"2026-09-23 → 2026-09-27\": 1 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: coder2048hot (github). Lead event: coder2048hot/hypit-mythic-canvas-track —  [github].",
+      "top_voices": [
+        {
+          "author": "coder2048hot",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 1
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "coder2048hot/hypit-mythic-canvas-track — ",
+          "url": "https://github.com/coder2048hot/hypit-mythic-canvas-track",
+          "published_at": "2026-09-26T14:04:27.000Z",
+          "author": "coder2048hot",
+          "snippet": null,
+          "metrics": {
+            "stars": 2,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 1
+      },
+      "receipts": [
+        "https://github.com/coder2048hot/hypit-mythic-canvas-track"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": -161,
+        "count_delta": -1
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "coder2048hot/hypit-mythic-canvas-track — ",
+          "url": "https://github.com/coder2048hot/hypit-mythic-canvas-track",
+          "published_at": "2026-09-26T14:04:27.000Z",
+          "author": "coder2048hot",
+          "snippet": null,
+          "metrics": {
+            "stars": 2,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-09-27 → 2026-10-01",
+      "index": 7,
+      "start": "2026-09-27T14:24:00.000Z",
+      "end": "2026-10-01T09:36:00.000Z",
+      "start_ms": 1790519040000,
+      "end_ms": 1790847360000,
+      "days": 3.8,
+      "count": 3,
+      "engagement": 7,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-09-27 → 2026-10-01」共 3 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：ghao0630-droid (github)、jijuxie (github)、Cigano-agi (github)。最关键事件：ghao0630-droid/hypit-h3-video-replica — Hypit + MiniMax H3 肖像视频复刻教程、可安装 Skill 与本地交接工具 [github]。",
+      "scene_summary_en": "Window \"2026-09-27 → 2026-10-01\": 3 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: ghao0630-droid (github), jijuxie (github), Cigano-agi (github). Lead event: ghao0630-droid/hypit-h3-video-replica — Hypit + MiniMax H3 肖像视频复刻教程、可安装 Skill 与本地交接工具 [github].",
+      "top_voices": [
+        {
+          "author": "ghao0630-droid",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 6
+        },
+        {
+          "author": "jijuxie",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 1
+        },
+        {
+          "author": "Cigano-agi",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 1
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "ghao0630-droid/hypit-h3-video-replica — Hypit + MiniMax H3 肖像视频复刻教程、可安装 Skill 与本地交接工具",
+          "url": "https://github.com/ghao0630-droid/hypit-h3-video-replica",
+          "published_at": "2026-09-29T00:56:26.000Z",
+          "author": "ghao0630-droid",
+          "snippet": "Hypit + MiniMax H3 肖像视频复刻教程、可安装 Skill 与本地交接工具",
+          "metrics": {
+            "stars": 10,
+            "forks": 1
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "jijuxie/hypit-comfyui-local — hypit-comfyui-local",
+          "url": "https://github.com/jijuxie/hypit-comfyui-local",
+          "published_at": "2026-09-28T04:51:13.000Z",
+          "author": "jijuxie",
+          "snippet": "hypit-comfyui-local",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "Cigano-agi/repo-reel-farm — Farm aberta para vídeos sobre repositórios, com subagentes, QA e prova Hypit",
+          "url": "https://github.com/Cigano-agi/repo-reel-farm",
+          "published_at": "2026-09-28T15:41:55.000Z",
+          "author": "Cigano-agi",
+          "snippet": "Farm aberta para vídeos sobre repositórios, com subagentes, QA e prova Hypit",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 3
+      },
+      "receipts": [
+        "https://github.com/ghao0630-droid/hypit-h3-video-replica",
+        "https://github.com/jijuxie/hypit-comfyui-local",
+        "https://github.com/Cigano-agi/repo-reel-farm"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 6,
+        "count_delta": 2
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "ghao0630-droid/hypit-h3-video-replica — Hypit + MiniMax H3 肖像视频复刻教程、可安装 Skill 与本地交接工具",
+          "url": "https://github.com/ghao0630-droid/hypit-h3-video-replica",
+          "published_at": "2026-09-29T00:56:26.000Z",
+          "author": "ghao0630-droid",
+          "snippet": "Hypit + MiniMax H3 肖像视频复刻教程、可安装 Skill 与本地交接工具",
+          "metrics": {
+            "stars": 10,
+            "forks": 1
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "jijuxie/hypit-comfyui-local — hypit-comfyui-local",
+          "url": "https://github.com/jijuxie/hypit-comfyui-local",
+          "published_at": "2026-09-28T04:51:13.000Z",
+          "author": "jijuxie",
+          "snippet": "hypit-comfyui-local",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "Cigano-agi/repo-reel-farm — Farm aberta para vídeos sobre repositórios, com subagentes, QA e prova Hypit",
+          "url": "https://github.com/Cigano-agi/repo-reel-farm",
+          "published_at": "2026-09-28T15:41:55.000Z",
+          "author": "Cigano-agi",
+          "snippet": "Farm aberta para vídeos sobre repositórios, com subagentes, QA e prova Hypit",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-10-01 → 2026-10-05",
+      "index": 8,
+      "start": "2026-10-01T09:36:00.000Z",
+      "end": "2026-10-05T04:48:00.000Z",
+      "start_ms": 1790847360000,
+      "end_ms": 1791175680000,
+      "days": 3.8,
+      "count": 1,
+      "engagement": 3,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-10-01 → 2026-10-05」共 1 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：ymh3753201 (github)。最关键事件：ymh3753201/hypit-replication-toolkit — Hypit 视频复刻智能体二次开发版：完整公开源码、费用保护、MiniMax H3 接入与中文部署指南 [github]。",
+      "scene_summary_en": "Window \"2026-10-01 → 2026-10-05\": 1 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: ymh3753201 (github). Lead event: ymh3753201/hypit-replication-toolkit — Hypit 视频复刻智能体二次开发版：完整公开源码、费用保护、MiniMax H3 接入与中文部署指南 [github].",
+      "top_voices": [
+        {
+          "author": "ymh3753201",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 3
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "ymh3753201/hypit-replication-toolkit — Hypit 视频复刻智能体二次开发版：完整公开源码、费用保护、MiniMax H3 接入与中文部署指南",
+          "url": "https://github.com/ymh3753201/hypit-replication-toolkit",
+          "published_at": "2026-10-03T06:46:22.000Z",
+          "author": "ymh3753201",
+          "snippet": "Hypit 视频复刻智能体二次开发版：完整公开源码、费用保护、MiniMax H3 接入与中文部署指南",
+          "metrics": {
+            "stars": 6,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 1
+      },
+      "receipts": [
+        "https://github.com/ymh3753201/hypit-replication-toolkit"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": -4,
+        "count_delta": -2
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "ymh3753201/hypit-replication-toolkit — Hypit 视频复刻智能体二次开发版：完整公开源码、费用保护、MiniMax H3 接入与中文部署指南",
+          "url": "https://github.com/ymh3753201/hypit-replication-toolkit",
+          "published_at": "2026-10-03T06:46:22.000Z",
+          "author": "ymh3753201",
+          "snippet": "Hypit 视频复刻智能体二次开发版：完整公开源码、费用保护、MiniMax H3 接入与中文部署指南",
+          "metrics": {
+            "stars": 6,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-10-05 → 2026-10-09",
+      "index": 9,
+      "start": "2026-10-05T04:48:00.000Z",
+      "end": "2026-10-09T00:00:00.000Z",
+      "start_ms": 1791175680000,
+      "end_ms": 1791504000000,
+      "days": 3.8,
+      "count": 1,
+      "engagement": 1,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-10-05 → 2026-10-09」共 1 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：kisswyp3113 (github)。最关键事件：kisswyp3113/hypit — Clone any viral video with AI agents. Not just a script, the whole workflow: sw… [github]。",
+      "scene_summary_en": "Window \"2026-10-05 → 2026-10-09\": 1 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: kisswyp3113 (github). Lead event: kisswyp3113/hypit — Clone any viral video with AI agents. Not just a script, the whole workflow: sw… [github].",
+      "top_voices": [
+        {
+          "author": "kisswyp3113",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 1
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "kisswyp3113/hypit — Clone any viral video with AI agents. Not just a script, the whole workflow: sw…",
+          "url": "https://github.com/kisswyp3113/hypit",
+          "published_at": "2026-10-08T02:14:05.000Z",
+          "author": "kisswyp3113",
+          "snippet": "Clone any viral video with AI agents. Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one command, and get your 100M views.",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 1
+      },
+      "receipts": [
+        "https://github.com/kisswyp3113/hypit"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": -2,
+        "count_delta": 0
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "kisswyp3113/hypit — Clone any viral video with AI agents. Not just a script, the whole workflow: sw…",
+          "url": "https://github.com/kisswyp3113/hypit",
+          "published_at": "2026-10-08T02:14:05.000Z",
+          "author": "kisswyp3113",
+          "snippet": "Clone any viral video with AI agents. Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one command, and get your 100M views.",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-10-09 → 2026-10-12",
+      "index": 10,
+      "start": "2026-10-09T00:00:00.000Z",
+      "end": "2026-10-12T19:12:00.000Z",
+      "start_ms": 1791504000000,
+      "end_ms": 1791832320000,
+      "days": 3.8,
+      "count": 1,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-10-09 → 2026-10-12」共 1 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：chelsea-kka (github)。最关键事件：chelsea-kka/hypit — hypit test [github]。",
+      "scene_summary_en": "Window \"2026-10-09 → 2026-10-12\": 1 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: chelsea-kka (github). Lead event: chelsea-kka/hypit — hypit test [github].",
+      "top_voices": [
+        {
+          "author": "chelsea-kka",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 0
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "chelsea-kka/hypit — hypit test",
+          "url": "https://github.com/chelsea-kka/hypit",
+          "published_at": "2026-10-09T09:42:43.000Z",
+          "author": "chelsea-kka",
+          "snippet": "hypit test",
+          "metrics": {
+            "stars": 0,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 1
+      },
+      "receipts": [
+        "https://github.com/chelsea-kka/hypit"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": -1,
+        "count_delta": 0
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "chelsea-kka/hypit — hypit test",
+          "url": "https://github.com/chelsea-kka/hypit",
+          "published_at": "2026-10-09T09:42:43.000Z",
+          "author": "chelsea-kka",
+          "snippet": "hypit test",
+          "metrics": {
+            "stars": 0,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-10-12 → 2026-10-16",
+      "index": 11,
+      "start": "2026-10-12T19:12:00.000Z",
+      "end": "2026-10-16T14:24:00.000Z",
+      "start_ms": 1791832320000,
+      "end_ms": 1792160640000,
+      "days": 3.8,
+      "count": 2,
+      "engagement": 3,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-10-12 → 2026-10-16」共 2 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：KunjShah95 (github)、smallp80380 (github)。最关键事件：KunjShah95/hypit-free-cli —  [github]。",
+      "scene_summary_en": "Window \"2026-10-12 → 2026-10-16\": 2 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: KunjShah95 (github), smallp80380 (github). Lead event: KunjShah95/hypit-free-cli —  [github].",
+      "top_voices": [
+        {
+          "author": "KunjShah95",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 3
+        },
+        {
+          "author": "smallp80380",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 1
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "KunjShah95/hypit-free-cli — ",
+          "url": "https://github.com/KunjShah95/hypit-free-cli",
+          "published_at": "2026-10-16T09:32:26.000Z",
+          "author": "KunjShah95",
+          "snippet": null,
+          "metrics": {
+            "stars": 5,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "smallp80380/hypit-runninghub-skill — Portable Hypit RunningHub Provider skill for Codex and OMP",
+          "url": "https://github.com/smallp80380/hypit-runninghub-skill",
+          "published_at": "2026-10-14T21:23:59.000Z",
+          "author": "smallp80380",
+          "snippet": "Portable Hypit RunningHub Provider skill for Codex and OMP",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 2
+      },
+      "receipts": [
+        "https://github.com/KunjShah95/hypit-free-cli",
+        "https://github.com/smallp80380/hypit-runninghub-skill"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 3,
+        "count_delta": 1
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "KunjShah95/hypit-free-cli — ",
+          "url": "https://github.com/KunjShah95/hypit-free-cli",
+          "published_at": "2026-10-16T09:32:26.000Z",
+          "author": "KunjShah95",
+          "snippet": null,
+          "metrics": {
+            "stars": 5,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "smallp80380/hypit-runninghub-skill — Portable Hypit RunningHub Provider skill for Codex and OMP",
+          "url": "https://github.com/smallp80380/hypit-runninghub-skill",
+          "published_at": "2026-10-14T21:23:59.000Z",
+          "author": "smallp80380",
+          "snippet": "Portable Hypit RunningHub Provider skill for Codex and OMP",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-10-16 → 2026-10-20",
+      "index": 12,
+      "start": "2026-10-16T14:24:00.000Z",
+      "end": "2026-10-20T09:36:00.000Z",
+      "start_ms": 1792160640000,
+      "end_ms": 1792488960000,
+      "days": 3.8,
+      "count": 2,
+      "engagement": 1,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-10-16 → 2026-10-20」共 2 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：SIDDZUE (github)、zhou1736948757-cpu (github)。最关键事件：SIDDZUE/Hypit-GUI — Browser-based video production system for the Hypit architecture — SVML script… [github]。",
+      "scene_summary_en": "Window \"2026-10-16 → 2026-10-20\": 2 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: SIDDZUE (github), zhou1736948757-cpu (github). Lead event: SIDDZUE/Hypit-GUI — Browser-based video production system for the Hypit architecture — SVML script… [github].",
+      "top_voices": [
+        {
+          "author": "SIDDZUE",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 1
+        },
+        {
+          "author": "zhou1736948757-cpu",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 1
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "SIDDZUE/Hypit-GUI — Browser-based video production system for the Hypit architecture — SVML script…",
+          "url": "https://github.com/SIDDZUE/Hypit-GUI",
+          "published_at": "2026-10-19T00:47:10.000Z",
+          "author": "SIDDZUE",
+          "snippet": "Browser-based video production system for the Hypit architecture — SVML script editing, visual timeline, and reusable components. React + TypeScript + Vite + Tailwind CSS.",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "zhou1736948757-cpu/talking-head-production-skill — 中文口播写作、参考分析、可逆剪辑与 Hypit 本地视频制作 Skill；含 125 张原创参考图",
+          "url": "https://github.com/zhou1736948757-cpu/talking-head-production-skill",
+          "published_at": "2026-10-19T04:26:30.000Z",
+          "author": "zhou1736948757-cpu",
+          "snippet": "中文口播写作、参考分析、可逆剪辑与 Hypit 本地视频制作 Skill；含 125 张原创参考图",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 2
+      },
+      "receipts": [
+        "https://github.com/SIDDZUE/Hypit-GUI",
+        "https://github.com/zhou1736948757-cpu/talking-head-production-skill"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": -2,
+        "count_delta": 0
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "SIDDZUE/Hypit-GUI — Browser-based video production system for the Hypit architecture — SVML script…",
+          "url": "https://github.com/SIDDZUE/Hypit-GUI",
+          "published_at": "2026-10-19T00:47:10.000Z",
+          "author": "SIDDZUE",
+          "snippet": "Browser-based video production system for the Hypit architecture — SVML script editing, visual timeline, and reusable components. React + TypeScript + Vite + Tailwind CSS.",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "zhou1736948757-cpu/talking-head-production-skill — 中文口播写作、参考分析、可逆剪辑与 Hypit 本地视频制作 Skill；含 125 张原创参考图",
+          "url": "https://github.com/zhou1736948757-cpu/talking-head-production-skill",
+          "published_at": "2026-10-19T04:26:30.000Z",
+          "author": "zhou1736948757-cpu",
+          "snippet": "中文口播写作、参考分析、可逆剪辑与 Hypit 本地视频制作 Skill；含 125 张原创参考图",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-10-20 → 2026-10-24",
+      "index": 13,
+      "start": "2026-10-20T09:36:00.000Z",
+      "end": "2026-10-24T04:48:00.000Z",
+      "start_ms": 1792488960000,
+      "end_ms": 1792817280000,
+      "days": 3.8,
+      "count": 2,
+      "engagement": 1,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-10-20 → 2026-10-24」共 2 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：monkeybad (github)、inematds (github)。最关键事件：monkeybad/hypit-provider-minimax-h3-public — Third-party Hypit Provider for self-hosted MiniMax H3 Open V2 video APIs [github]。",
+      "scene_summary_en": "Window \"2026-10-20 → 2026-10-24\": 2 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: monkeybad (github), inematds (github). Lead event: monkeybad/hypit-provider-minimax-h3-public — Third-party Hypit Provider for self-hosted MiniMax H3 Open V2 video APIs [github].",
+      "top_voices": [
+        {
+          "author": "monkeybad",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 1
+        },
+        {
+          "author": "inematds",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 1
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "monkeybad/hypit-provider-minimax-h3-public — Third-party Hypit Provider for self-hosted MiniMax H3 Open V2 video APIs",
+          "url": "https://github.com/monkeybad/hypit-provider-minimax-h3-public",
+          "published_at": "2026-10-20T14:14:26.000Z",
+          "author": "monkeybad",
+          "snippet": "Third-party Hypit Provider for self-hosted MiniMax H3 Open V2 video APIs",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "inematds/clone-viral-hypit — Kit INEMA em português: clone um vídeo viral com o seu rosto usando o Hypit no…",
+          "url": "https://github.com/inematds/clone-viral-hypit",
+          "published_at": "2026-10-24T03:41:41.000Z",
+          "author": "inematds",
+          "snippet": "Kit INEMA em português: clone um vídeo viral com o seu rosto usando o Hypit no Claude Code, com modelos no fal",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 2
+      },
+      "receipts": [
+        "https://github.com/monkeybad/hypit-provider-minimax-h3-public",
+        "https://github.com/inematds/clone-viral-hypit"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 0,
+        "count_delta": 0
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "monkeybad/hypit-provider-minimax-h3-public — Third-party Hypit Provider for self-hosted MiniMax H3 Open V2 video APIs",
+          "url": "https://github.com/monkeybad/hypit-provider-minimax-h3-public",
+          "published_at": "2026-10-20T14:14:26.000Z",
+          "author": "monkeybad",
+          "snippet": "Third-party Hypit Provider for self-hosted MiniMax H3 Open V2 video APIs",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "inematds/clone-viral-hypit — Kit INEMA em português: clone um vídeo viral com o seu rosto usando o Hypit no…",
+          "url": "https://github.com/inematds/clone-viral-hypit",
+          "published_at": "2026-10-24T03:41:41.000Z",
+          "author": "inematds",
+          "snippet": "Kit INEMA em português: clone um vídeo viral com o seu rosto usando o Hypit no Claude Code, com modelos no fal",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-10-24 → 2026-10-28",
+      "index": 14,
+      "start": "2026-10-24T04:48:00.000Z",
+      "end": "2026-10-28T00:00:00.000Z",
+      "start_ms": 1792817280000,
+      "end_ms": 1793145600000,
+      "days": 3.8,
+      "count": 0,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 0
+        }
+      },
+      "scene_summary_zh": "「2026-10-24 → 2026-10-28」窗口内时间截断查询返回 0 条信号——这一时段没有公开讨论。",
+      "scene_summary_en": "Window \"2026-10-24 → 2026-10-28\": time-truncated queries returned 0 signals — no public discussion in this slice.",
+      "top_voices": [],
+      "top_signals": [],
+      "quotes": [],
+      "source_counts": {},
+      "receipts": [],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": -1,
+        "count_delta": -2
+      },
+      "signals": []
+    },
+    {
+      "window": "2026-10-28 → 2026-10-31",
+      "index": 15,
+      "start": "2026-10-28T00:00:00.000Z",
+      "end": "2026-10-31T19:12:00.000Z",
+      "start_ms": 1793145600000,
+      "end_ms": 1793473920000,
+      "days": 3.8,
+      "count": 0,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 0
+        }
+      },
+      "scene_summary_zh": "「2026-10-28 → 2026-10-31」窗口内时间截断查询返回 0 条信号——这一时段没有公开讨论。",
+      "scene_summary_en": "Window \"2026-10-28 → 2026-10-31\": time-truncated queries returned 0 signals — no public discussion in this slice.",
+      "top_voices": [],
+      "top_signals": [],
+      "quotes": [],
+      "source_counts": {},
+      "receipts": [],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 0,
+        "count_delta": 0
+      },
+      "signals": []
+    },
+    {
+      "window": "2026-10-31 → 2026-11-04",
+      "index": 16,
+      "start": "2026-10-31T19:12:00.000Z",
+      "end": "2026-11-04T14:24:00.000Z",
+      "start_ms": 1793473920000,
+      "end_ms": 1793802240000,
+      "days": 3.8,
+      "count": 1,
+      "engagement": 1,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-10-31 → 2026-11-04」共 1 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：simlpandordinary (github)。最关键事件：simlpandordinary/hypit — Hypit（一句话克隆爆款视频） · 来自 hypit-ai/hypit（拆分自飞书《全技能与提示词总目录》） [github]。",
+      "scene_summary_en": "Window \"2026-10-31 → 2026-11-04\": 1 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: simlpandordinary (github). Lead event: simlpandordinary/hypit — Hypit（一句话克隆爆款视频） · 来自 hypit-ai/hypit（拆分自飞书《全技能与提示词总目录》） [github].",
+      "top_voices": [
+        {
+          "author": "simlpandordinary",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 1
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "simlpandordinary/hypit — Hypit（一句话克隆爆款视频） · 来自 hypit-ai/hypit（拆分自飞书《全技能与提示词总目录》）",
+          "url": "https://github.com/simlpandordinary/hypit",
+          "published_at": "2026-11-04T03:31:44.000Z",
+          "author": "simlpandordinary",
+          "snippet": "Hypit（一句话克隆爆款视频） · 来自 hypit-ai/hypit（拆分自飞书《全技能与提示词总目录》）",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 1
+      },
+      "receipts": [
+        "https://github.com/simlpandordinary/hypit"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 1,
+        "count_delta": 1
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "simlpandordinary/hypit — Hypit（一句话克隆爆款视频） · 来自 hypit-ai/hypit（拆分自飞书《全技能与提示词总目录》）",
+          "url": "https://github.com/simlpandordinary/hypit",
+          "published_at": "2026-11-04T03:31:44.000Z",
+          "author": "simlpandordinary",
+          "snippet": "Hypit（一句话克隆爆款视频） · 来自 hypit-ai/hypit（拆分自飞书《全技能与提示词总目录》）",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-11-04 → 2026-11-08",
+      "index": 17,
+      "start": "2026-11-04T14:24:00.000Z",
+      "end": "2026-11-08T09:36:00.000Z",
+      "start_ms": 1793802240000,
+      "end_ms": 1794130560000,
+      "days": 3.8,
+      "count": 2,
+      "engagement": 1,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-11-04 → 2026-11-08」共 2 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：ss-zxt (github)。最关键事件：ss-zxt/hypit-ollama-kit — One-click replication kit for Muse accounts (Linux): Hypit skill + CLI 0.3.1, O… [github]。",
+      "scene_summary_en": "Window \"2026-11-04 → 2026-11-08\": 2 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: ss-zxt (github). Lead event: ss-zxt/hypit-ollama-kit — One-click replication kit for Muse accounts (Linux): Hypit skill + CLI 0.3.1, O… [github].",
+      "top_voices": [
+        {
+          "author": "ss-zxt",
+          "sources": [
+            "github"
+          ],
+          "count": 2,
+          "engagement": 1
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "ss-zxt/hypit-ollama-kit — One-click replication kit for Muse accounts (Linux): Hypit skill + CLI 0.3.1, O…",
+          "url": "https://github.com/ss-zxt/hypit-ollama-kit",
+          "published_at": "2026-11-05T02:25:23.000Z",
+          "author": "ss-zxt",
+          "snippet": "One-click replication kit for Muse accounts (Linux): Hypit skill + CLI 0.3.1, Ollama, qwen3 — official sources only, SHA-256 verified",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "ss-zxt/hypit-video-assistant — Hypit视频复刻助手 · Windows 本地视频拆解助手：链接/视频 → 拆帧 → 本地视觉模型逐帧读图 → 拆解初稿 DRAFT_NOTES.md（Hy…",
+          "url": "https://github.com/ss-zxt/hypit-video-assistant",
+          "published_at": "2026-11-08T07:41:43.000Z",
+          "author": "ss-zxt",
+          "snippet": "Hypit视频复刻助手 · Windows 本地视频拆解助手：链接/视频 → 拆帧 → 本地视觉模型逐帧读图 → 拆解初稿 DRAFT_NOTES.md（Hypit + Ollama，全本地运行）",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 2
+      },
+      "receipts": [
+        "https://github.com/ss-zxt/hypit-ollama-kit",
+        "https://github.com/ss-zxt/hypit-video-assistant"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 0,
+        "count_delta": 1
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "ss-zxt/hypit-ollama-kit — One-click replication kit for Muse accounts (Linux): Hypit skill + CLI 0.3.1, O…",
+          "url": "https://github.com/ss-zxt/hypit-ollama-kit",
+          "published_at": "2026-11-05T02:25:23.000Z",
+          "author": "ss-zxt",
+          "snippet": "One-click replication kit for Muse accounts (Linux): Hypit skill + CLI 0.3.1, Ollama, qwen3 — official sources only, SHA-256 verified",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "ss-zxt/hypit-video-assistant — Hypit视频复刻助手 · Windows 本地视频拆解助手：链接/视频 → 拆帧 → 本地视觉模型逐帧读图 → 拆解初稿 DRAFT_NOTES.md（Hy…",
+          "url": "https://github.com/ss-zxt/hypit-video-assistant",
+          "published_at": "2026-11-08T07:41:43.000Z",
+          "author": "ss-zxt",
+          "snippet": "Hypit视频复刻助手 · Windows 本地视频拆解助手：链接/视频 → 拆帧 → 本地视觉模型逐帧读图 → 拆解初稿 DRAFT_NOTES.md（Hypit + Ollama，全本地运行）",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-11-08 → 2026-11-12",
+      "index": 18,
+      "start": "2026-11-08T09:36:00.000Z",
+      "end": "2026-11-12T04:48:00.000Z",
+      "start_ms": 1794130560000,
+      "end_ms": 1794458880000,
+      "days": 3.8,
+      "count": 0,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 0
+        }
+      },
+      "scene_summary_zh": "「2026-11-08 → 2026-11-12」窗口内时间截断查询返回 0 条信号——这一时段没有公开讨论。",
+      "scene_summary_en": "Window \"2026-11-08 → 2026-11-12\": time-truncated queries returned 0 signals — no public discussion in this slice.",
+      "top_voices": [],
+      "top_signals": [],
+      "quotes": [],
+      "source_counts": {},
+      "receipts": [],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": -1,
+        "count_delta": -2
+      },
+      "signals": []
+    },
+    {
+      "window": "2026-11-12 → 2026-11-16",
+      "index": 19,
+      "start": "2026-11-12T04:48:00.000Z",
+      "end": "2026-11-16T00:00:00.000Z",
+      "start_ms": 1794458880000,
+      "end_ms": 1794787200000,
+      "days": 3.8,
+      "count": 0,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 0
+        }
+      },
+      "scene_summary_zh": "「2026-11-12 → 2026-11-16」窗口内时间截断查询返回 0 条信号——这一时段没有公开讨论。",
+      "scene_summary_en": "Window \"2026-11-12 → 2026-11-16\": time-truncated queries returned 0 signals — no public discussion in this slice.",
+      "top_voices": [],
+      "top_signals": [],
+      "quotes": [],
+      "source_counts": {},
+      "receipts": [],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 0,
+        "count_delta": 0
+      },
+      "signals": []
+    },
+    {
+      "window": "2026-11-16 → 2026-11-19",
+      "index": 20,
+      "start": "2026-11-16T00:00:00.000Z",
+      "end": "2026-11-19T19:12:00.000Z",
+      "start_ms": 1794787200000,
+      "end_ms": 1795115520000,
+      "days": 3.8,
+      "count": 1,
+      "engagement": 1,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-11-16 → 2026-11-19」共 1 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：fermelo3 (github)。最关键事件：fermelo3/FM-Hypit-Videos — Hypit proporciona a los agentes de IA (como Claude Code, Codex, etc.) un lengua… [github]。",
+      "scene_summary_en": "Window \"2026-11-16 → 2026-11-19\": 1 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: fermelo3 (github). Lead event: fermelo3/FM-Hypit-Videos — Hypit proporciona a los agentes de IA (como Claude Code, Codex, etc.) un lengua… [github].",
+      "top_voices": [
+        {
+          "author": "fermelo3",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 1
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "fermelo3/FM-Hypit-Videos — Hypit proporciona a los agentes de IA (como Claude Code, Codex, etc.) un lengua…",
+          "url": "https://github.com/fermelo3/FM-Hypit-Videos",
+          "published_at": "2026-11-16T18:33:36.000Z",
+          "author": "fermelo3",
+          "snippet": "Hypit proporciona a los agentes de IA (como Claude Code, Codex, etc.) un lenguaje y un sistema para crear vídeos. Solo tienes que introducir un vídeo y tu agente lo clonará, convirtiéndolo en un flujo de trabajo completo: material audiovisual, subtítulos, recursos complementario…",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 1
+      },
+      "receipts": [
+        "https://github.com/fermelo3/FM-Hypit-Videos"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 1,
+        "count_delta": 1
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "fermelo3/FM-Hypit-Videos — Hypit proporciona a los agentes de IA (como Claude Code, Codex, etc.) un lengua…",
+          "url": "https://github.com/fermelo3/FM-Hypit-Videos",
+          "published_at": "2026-11-16T18:33:36.000Z",
+          "author": "fermelo3",
+          "snippet": "Hypit proporciona a los agentes de IA (como Claude Code, Codex, etc.) un lenguaje y un sistema para crear vídeos. Solo tienes que introducir un vídeo y tu agente lo clonará, convirtiéndolo en un flujo de trabajo completo: material audiovisual, subtítulos, recursos complementario…",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-11-19 → 2026-11-23",
+      "index": 21,
+      "start": "2026-11-19T19:12:00.000Z",
+      "end": "2026-11-23T14:24:00.000Z",
+      "start_ms": 1795115520000,
+      "end_ms": 1795443840000,
+      "days": 3.8,
+      "count": 0,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 0
+        }
+      },
+      "scene_summary_zh": "「2026-11-19 → 2026-11-23」窗口内时间截断查询返回 0 条信号——这一时段没有公开讨论。",
+      "scene_summary_en": "Window \"2026-11-19 → 2026-11-23\": time-truncated queries returned 0 signals — no public discussion in this slice.",
+      "top_voices": [],
+      "top_signals": [],
+      "quotes": [],
+      "source_counts": {},
+      "receipts": [],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": -1,
+        "count_delta": -1
+      },
+      "signals": []
+    },
+    {
+      "window": "2026-11-23 → 2026-11-27",
+      "index": 22,
+      "start": "2026-11-23T14:24:00.000Z",
+      "end": "2026-11-27T09:36:00.000Z",
+      "start_ms": 1795443840000,
+      "end_ms": 1795772160000,
+      "days": 3.8,
+      "count": 2,
+      "engagement": 5,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-11-23 → 2026-11-27」共 2 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：Tao-of-Sailing (github)、aimanplay (github)。最关键事件：Tao-of-Sailing/rea-video-free — Agent skill for local video replication and mathematical explainer production u… [github]。",
+      "scene_summary_en": "Window \"2026-11-23 → 2026-11-27\": 2 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: Tao-of-Sailing (github), aimanplay (github). Lead event: Tao-of-Sailing/rea-video-free — Agent skill for local video replication and mathematical explainer production u… [github].",
+      "top_voices": [
+        {
+          "author": "Tao-of-Sailing",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 5
+        },
+        {
+          "author": "aimanplay",
+          "sources": [
+            "github"
+          ],
+          "count": 1,
+          "engagement": 1
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "Tao-of-Sailing/rea-video-free — Agent skill for local video replication and mathematical explainer production u…",
+          "url": "https://github.com/Tao-of-Sailing/rea-video-free",
+          "published_at": "2026-11-24T12:03:58.000Z",
+          "author": "Tao-of-Sailing",
+          "snippet": "Agent skill for local video replication and mathematical explainer production using rea-video, ManimCE, and Hypit — no paid video-generation API required",
+          "metrics": {
+            "stars": 8,
+            "forks": 1
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "aimanplay/hypit-shop — 跨境电商短视频矩阵与合规批产 AI Skill（基于 Hypit SVML/SVRun 引擎，面向 TikTok Shop / Meta Ads / Reel…",
+          "url": "https://github.com/aimanplay/hypit-shop",
+          "published_at": "2026-11-27T07:33:47.000Z",
+          "author": "aimanplay",
+          "snippet": "跨境电商短视频矩阵与合规批产 AI Skill（基于 Hypit SVML/SVRun 引擎，面向 TikTok Shop / Meta Ads / Reels / Shorts）",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "github": 2
+      },
+      "receipts": [
+        "https://github.com/Tao-of-Sailing/rea-video-free",
+        "https://github.com/aimanplay/hypit-shop"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 5,
+        "count_delta": 2
+      },
+      "signals": [
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "Tao-of-Sailing/rea-video-free — Agent skill for local video replication and mathematical explainer production u…",
+          "url": "https://github.com/Tao-of-Sailing/rea-video-free",
+          "published_at": "2026-11-24T12:03:58.000Z",
+          "author": "Tao-of-Sailing",
+          "snippet": "Agent skill for local video replication and mathematical explainer production using rea-video, ManimCE, and Hypit — no paid video-generation API required",
+          "metrics": {
+            "stars": 8,
+            "forks": 1
+          },
+          "signal_role": "code_artifact"
+        },
+        {
+          "source": "github",
+          "kind": "repo",
+          "title": "aimanplay/hypit-shop — 跨境电商短视频矩阵与合规批产 AI Skill（基于 Hypit SVML/SVRun 引擎，面向 TikTok Shop / Meta Ads / Reel…",
+          "url": "https://github.com/aimanplay/hypit-shop",
+          "published_at": "2026-11-27T07:33:47.000Z",
+          "author": "aimanplay",
+          "snippet": "跨境电商短视频矩阵与合规批产 AI Skill（基于 Hypit SVML/SVRun 引擎，面向 TikTok Shop / Meta Ads / Reels / Shorts）",
+          "metrics": {
+            "stars": 1,
+            "forks": 0
+          },
+          "signal_role": "code_artifact"
+        }
+      ]
+    },
+    {
+      "window": "2026-11-27 → 2026-12-01",
+      "index": 23,
+      "start": "2026-11-27T09:36:00.000Z",
+      "end": "2026-12-01T04:48:00.000Z",
+      "start_ms": 1795772160000,
+      "end_ms": 1796100480000,
+      "days": 3.8,
+      "count": 0,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 0
+        }
+      },
+      "scene_summary_zh": "「2026-11-27 → 2026-12-01」窗口内时间截断查询返回 0 条信号——这一时段没有公开讨论。",
+      "scene_summary_en": "Window \"2026-11-27 → 2026-12-01\": time-truncated queries returned 0 signals — no public discussion in this slice.",
+      "top_voices": [],
+      "top_signals": [],
+      "quotes": [],
+      "source_counts": {},
+      "receipts": [],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": -5,
+        "count_delta": -2
+      },
+      "signals": []
+    },
+    {
+      "window": "2026-12-01 → 2026-12-05",
+      "index": 24,
+      "start": "2026-12-01T04:48:00.000Z",
+      "end": "2026-12-05T00:00:00.000Z",
+      "start_ms": 1796100480000,
+      "end_ms": 1796428800000,
+      "days": 3.8,
+      "count": 0,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 0
+        }
+      },
+      "scene_summary_zh": "「2026-12-01 → 2026-12-05」窗口内时间截断查询返回 0 条信号——这一时段没有公开讨论。",
+      "scene_summary_en": "Window \"2026-12-01 → 2026-12-05\": time-truncated queries returned 0 signals — no public discussion in this slice.",
+      "top_voices": [],
+      "top_signals": [],
+      "quotes": [],
+      "source_counts": {},
+      "receipts": [],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 0,
+        "count_delta": 0
+      },
+      "signals": []
+    },
+    {
+      "window": "2026-12-05 → 2026-12-08",
+      "index": 25,
+      "start": "2026-12-05T00:00:00.000Z",
+      "end": "2026-12-08T19:12:00.000Z",
+      "start_ms": 1796428800000,
+      "end_ms": 1796757120000,
+      "days": 3.8,
+      "count": 0,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 0
+        }
+      },
+      "scene_summary_zh": "「2026-12-05 → 2026-12-08」窗口内时间截断查询返回 0 条信号——这一时段没有公开讨论。",
+      "scene_summary_en": "Window \"2026-12-05 → 2026-12-08\": time-truncated queries returned 0 signals — no public discussion in this slice.",
+      "top_voices": [],
+      "top_signals": [],
+      "quotes": [],
+      "source_counts": {},
+      "receipts": [],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 0,
+        "count_delta": 0
+      },
+      "signals": []
+    },
+    {
+      "window": "2026-12-08 → 2026-12-12",
+      "index": 26,
+      "start": "2026-12-08T19:12:00.000Z",
+      "end": "2026-12-12T14:24:00.000Z",
+      "start_ms": 1796757120000,
+      "end_ms": 1797085440000,
+      "days": 3.8,
+      "count": 0,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 0
+        }
+      },
+      "scene_summary_zh": "「2026-12-08 → 2026-12-12」窗口内时间截断查询返回 0 条信号——这一时段没有公开讨论。",
+      "scene_summary_en": "Window \"2026-12-08 → 2026-12-12\": time-truncated queries returned 0 signals — no public discussion in this slice.",
+      "top_voices": [],
+      "top_signals": [],
+      "quotes": [],
+      "source_counts": {},
+      "receipts": [],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 0,
+        "count_delta": 0
+      },
+      "signals": []
+    },
+    {
+      "window": "2026-12-12 → 2026-12-16",
+      "index": 27,
+      "start": "2026-12-12T14:24:00.000Z",
+      "end": "2026-12-16T09:36:00.000Z",
+      "start_ms": 1797085440000,
+      "end_ms": 1797413760000,
+      "days": 3.8,
+      "count": 0,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 0
+        }
+      },
+      "scene_summary_zh": "「2026-12-12 → 2026-12-16」窗口内时间截断查询返回 0 条信号——这一时段没有公开讨论。",
+      "scene_summary_en": "Window \"2026-12-12 → 2026-12-16\": time-truncated queries returned 0 signals — no public discussion in this slice.",
+      "top_voices": [],
+      "top_signals": [],
+      "quotes": [],
+      "source_counts": {},
+      "receipts": [],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 0,
+        "count_delta": 0
+      },
+      "signals": []
+    },
+    {
+      "window": "2026-12-16 → 2026-12-20",
+      "index": 28,
+      "start": "2026-12-16T09:36:00.000Z",
+      "end": "2026-12-20T04:48:00.000Z",
+      "start_ms": 1797413760000,
+      "end_ms": 1797742080000,
+      "days": 3.8,
+      "count": 2,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-12-16 → 2026-12-20」共 2 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：hypit.me (web)、hypit-ai.com (web)。最关键事件：Hypit AI — Clone any viral video with AI agents | Hypit.me [web]。",
+      "scene_summary_en": "Window \"2026-12-16 → 2026-12-20\": 2 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: hypit.me (web), hypit-ai.com (web). Lead event: Hypit AI — Clone any viral video with AI agents | Hypit.me [web].",
+      "top_voices": [
+        {
+          "author": "hypit.me",
+          "sources": [
+            "web"
+          ],
+          "count": 1,
+          "engagement": 0
+        },
+        {
+          "author": "hypit-ai.com",
+          "sources": [
+            "web"
+          ],
+          "count": 1,
+          "engagement": 0
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "Hypit AI — Clone any viral video with AI agents | Hypit.me",
+          "url": "https://hypit.me/",
+          "published_at": "2026-12-18T22:27:00.000Z",
+          "author": "hypit.me",
+          "snippet": "Hypit.me is independent; the workflow comparison explains how its creative tools fit different projects and production needs. The Hypit video guide collection connects research, writing, and review.",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        },
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "Hypit 中文制作指南 | Hypit 实战手记",
+          "url": "https://hypit-ai.com/guides/",
+          "published_at": "2026-12-19T23:23:00.000Z",
+          "author": "hypit-ai.com",
+          "snippet": "01 入门 · 阅读约 7 分钟 从零开始，用 Hypit 制作第一条视频 准备 Agent、安装 Skill、说明创作目标，再经过素材、编排和成片检查完成一次制作。",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "web": 2
+      },
+      "receipts": [
+        "https://hypit.me/",
+        "https://hypit-ai.com/guides/"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 0,
+        "count_delta": 2
+      },
+      "signals": [
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "Hypit AI — Clone any viral video with AI agents | Hypit.me",
+          "url": "https://hypit.me/",
+          "published_at": "2026-12-18T22:27:00.000Z",
+          "author": "hypit.me",
+          "snippet": "Hypit.me is independent; the workflow comparison explains how its creative tools fit different projects and production needs. The Hypit video guide collection connects research, writing, and review.",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        },
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "Hypit 中文制作指南 | Hypit 实战手记",
+          "url": "https://hypit-ai.com/guides/",
+          "published_at": "2026-12-19T23:23:00.000Z",
+          "author": "hypit-ai.com",
+          "snippet": "01 入门 · 阅读约 7 分钟 从零开始，用 Hypit 制作第一条视频 准备 Agent、安装 Skill、说明创作目标，再经过素材、编排和成片检查完成一次制作。",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        }
+      ]
+    },
+    {
+      "window": "2026-12-20 → 2026-12-24",
+      "index": 29,
+      "start": "2026-12-20T04:48:00.000Z",
+      "end": "2026-12-24T00:00:00.000Z",
+      "start_ms": 1797742080000,
+      "end_ms": 1798070400000,
+      "days": 3.8,
+      "count": 5,
+      "engagement": 0,
+      "mood": {
+        "dominant_mood": "neutral_factual",
+        "label_zh": "中性信息流主导",
+        "label_en": "Neutral / Factual",
+        "controversy_index": 0,
+        "polarization": 0,
+        "percentages": {
+          "fear_despair": 0,
+          "skepticism_critique": 0,
+          "anger_backlash": 0,
+          "mockery_meme": 0,
+          "excitement_support": 0,
+          "neutral_factual": 100
+        }
+      },
+      "scene_summary_zh": "「2026-12-20 → 2026-12-24」共 5 条信号，当时主流风向：中性信息流主导（争议指数 0/100）。头部声音：hypit.ai (web)、github.com (web)、hypit.video (web)。最关键事件：Releases · hypit-ai/hypit · GitHub [web]。",
+      "scene_summary_en": "Window \"2026-12-20 → 2026-12-24\": 5 signals, room mood then: Neutral / Factual (controversy 0/100). Top voices: hypit.ai (web), github.com (web), hypit.video (web). Lead event: Releases · hypit-ai/hypit · GitHub [web].",
+      "top_voices": [
+        {
+          "author": "hypit.ai",
+          "sources": [
+            "web"
+          ],
+          "count": 2,
+          "engagement": 0
+        },
+        {
+          "author": "github.com",
+          "sources": [
+            "web"
+          ],
+          "count": 1,
+          "engagement": 0
+        },
+        {
+          "author": "hypit.video",
+          "sources": [
+            "web"
+          ],
+          "count": 1,
+          "engagement": 0
+        },
+        {
+          "author": "hypit-ai.com",
+          "sources": [
+            "web"
+          ],
+          "count": 1,
+          "engagement": 0
+        }
+      ],
+      "top_signals": [
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "Releases · hypit-ai/hypit · GitHub",
+          "url": "https://github.com/hypit-ai/hypit/releases",
+          "published_at": "2026-12-21T09:09:00.000Z",
+          "author": "github.com",
+          "snippet": "This release publishes @hypit/hypit@0.3.7, @hypit/video@0.2.6, @hypit/provider-hypihub@0.2.6, and @hypit/noiz-audio@0.1.3. Model and skill updates, release preparation, and Noiz API alignment",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        },
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "用 AI agent 克隆任何爆款视频，开源免费 | Hypit",
+          "url": "https://hypit.video/zh/",
+          "published_at": "2026-12-22T12:28:00.000Z",
+          "author": "hypit.video",
+          "snippet": "丢进任意参考视频，Hypit 会用你的素材重建它的镜头、节奏、字幕和特效。 克隆一个视频 02 / 智能体 让 agent 替你做 描述你想要的视频，agent 会为你规划、生成并合成。 从 agent 开始 03 / 模板 用一个成熟模板 从播客、街访、双人对话、视频通话，或任何成熟 ...",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        },
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "Hypit 实战案例与视频制作指南 | Hypit 实战手记",
+          "url": "http://hypit-ai.com/",
+          "published_at": "2026-12-22T18:19:00.000Z",
+          "author": "hypit-ai.com",
+          "snippet": "THE INDEPENDENT VIDEO FIELD GUIDE 把灵感， 剪成下一条 好视频。 Hypit 实战案例与视频制作指南。 从一个镜头开始，看懂画面、拆解节奏， 把制作思路交给你的 AI Agent。 探索视频案例 ↗ 第一次使用？ 从这里开始 →",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        },
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "Agent 用户快速开始 — hypit.ai",
+          "url": "https://hypit.ai/zh/quickstart/",
+          "published_at": "2026-12-23T00:03:00.000Z",
+          "author": "hypit.ai",
+          "snippet": "Hypit 提供制作知识与工具，让它理解参考片、制作素材，并编排出可以继续编辑的视频。 你需要准备 支持 Skill 的 Coding Agent，例如 Claude Code 或 Codex。 参考视频，或对目标视频的描述。 在你的 Agent 中使用 Hypit 介绍不同工作环境与 Agent 入口合作方。 1. 安装 Hypit ...",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        },
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "Clone Any Viral Video with AI Agents, Open Source | Hypit",
+          "url": "https://hypit.ai/",
+          "published_at": "2026-12-23T13:32:00.000Z",
+          "author": "hypit.ai",
+          "snippet": "10, 50, or 100+ per run Fork, modify, self-host Claude, Codex, any agent BYOK or Hypit API $0 open-source core",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        }
+      ],
+      "quotes": [],
+      "source_counts": {
+        "web": 5
+      },
+      "receipts": [
+        "https://github.com/hypit-ai/hypit/releases",
+        "https://hypit.video/zh/",
+        "http://hypit-ai.com/",
+        "https://hypit.ai/zh/quickstart/",
+        "https://hypit.ai/"
+      ],
+      "mood_shift": {
+        "changed": false,
+        "from": "neutral_factual",
+        "to": "neutral_factual",
+        "controversy_delta": 0,
+        "engagement_delta": 0,
+        "count_delta": 3
+      },
+      "signals": [
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "Releases · hypit-ai/hypit · GitHub",
+          "url": "https://github.com/hypit-ai/hypit/releases",
+          "published_at": "2026-12-21T09:09:00.000Z",
+          "author": "github.com",
+          "snippet": "This release publishes @hypit/hypit@0.3.7, @hypit/video@0.2.6, @hypit/provider-hypihub@0.2.6, and @hypit/noiz-audio@0.1.3. Model and skill updates, release preparation, and Noiz API alignment",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        },
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "用 AI agent 克隆任何爆款视频，开源免费 | Hypit",
+          "url": "https://hypit.video/zh/",
+          "published_at": "2026-12-22T12:28:00.000Z",
+          "author": "hypit.video",
+          "snippet": "丢进任意参考视频，Hypit 会用你的素材重建它的镜头、节奏、字幕和特效。 克隆一个视频 02 / 智能体 让 agent 替你做 描述你想要的视频，agent 会为你规划、生成并合成。 从 agent 开始 03 / 模板 用一个成熟模板 从播客、街访、双人对话、视频通话，或任何成熟 ...",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        },
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "Hypit 实战案例与视频制作指南 | Hypit 实战手记",
+          "url": "http://hypit-ai.com/",
+          "published_at": "2026-12-22T18:19:00.000Z",
+          "author": "hypit-ai.com",
+          "snippet": "THE INDEPENDENT VIDEO FIELD GUIDE 把灵感， 剪成下一条 好视频。 Hypit 实战案例与视频制作指南。 从一个镜头开始，看懂画面、拆解节奏， 把制作思路交给你的 AI Agent。 探索视频案例 ↗ 第一次使用？ 从这里开始 →",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        },
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "Agent 用户快速开始 — hypit.ai",
+          "url": "https://hypit.ai/zh/quickstart/",
+          "published_at": "2026-12-23T00:03:00.000Z",
+          "author": "hypit.ai",
+          "snippet": "Hypit 提供制作知识与工具，让它理解参考片、制作素材，并编排出可以继续编辑的视频。 你需要准备 支持 Skill 的 Coding Agent，例如 Claude Code 或 Codex。 参考视频，或对目标视频的描述。 在你的 Agent 中使用 Hypit 介绍不同工作环境与 Agent 入口合作方。 1. 安装 Hypit ...",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        },
+        {
+          "source": "web",
+          "kind": "article",
+          "title": "Clone Any Viral Video with AI Agents, Open Source | Hypit",
+          "url": "https://hypit.ai/",
+          "published_at": "2026-12-23T13:32:00.000Z",
+          "author": "hypit.ai",
+          "snippet": "10, 50, or 100+ per run Fork, modify, self-host Claude, Codex, any agent BYOK or Hypit API $0 open-source core",
+          "metrics": {
+            "engine": "cn.bing.rss"
+          },
+          "signal_role": "web_context"
+        }
+      ]
+    }
+  ],
+  "undated_count": 0,
+  "undated_signals": [],
+  "before_window_count": 0
+}
