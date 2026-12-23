@@ -7,7 +7,7 @@ description: 'The First Real-World Super Input Engine for AI Agents (v2.2) — u
 
 Every frontier LLM is frozen months behind reality. Existing AI search tools only read static SEO pages and miss comment-section pushback, community mood, public reputation, stealth repo edits, and your own browsing/chat context.
 
-**Wind v2.2** equips you with **14 native real-world superpowers** (accessible via `wind` CLI, bundled `scripts/wind.mjs`, or `wind mcp`). Always use Wind's own commands—**never hand-roll ad-hoc `curl`/`node -e` scrapers** when `wind sweep --deep`, `wind thread`, `wind read`, `wind palette --deep`, `wind diff`, `wind rep`, and `wind feed` exist.
+**Wind v2.2** equips you with **15 native real-world superpowers** (accessible via `wind` CLI, bundled `scripts/wind.mjs`, or `wind mcp`). Always use Wind's own commands—**never hand-roll ad-hoc `curl`/`node -e` scrapers** when `wind sweep --deep`, `wind thread`, `wind read`, `wind palette --deep`, `wind diff`, `wind rep`, and `wind feed` exist.
 
 ---
 
@@ -66,4 +66,4 @@ Do **not** dump a 2,000-word wall of prose into chat that buries the compiled do
 - `references/cli-reference.md` — Complete exact CLI flags & commands
 - `references/dossier-schema.md` — `wind.dossier.v1` JSON schema (`tldr_facts`, `tldr_narrative`, `timeline[]`, `palette[]`)
 - `references/roast-and-rigor.md` — Evidence-locked editorial voice & anti-slop rules
-- `references/mcp-and-ledger.md` — All 14 MCP tools & SQLite FTS5 World Ledger usage
+- `references/mcp-and-ledger.md` — All 15 MCP tools & SQLite FTS5 World Ledger usage

@@ -1,10 +1,11 @@
 /**
- * Wind.ai Zero-Dependency Stdio MCP Server (`wind mcp`) — v2.2 (14 Native Agent Tools)
+ * Wind.ai Zero-Dependency Stdio MCP Server (`wind mcp`) — v2.3 (15 Native Agent Tools)
  *
  * Implements JSON-RPC 2.0 Model Context Protocol over stdin/stdout (supports both
  * LSP Content-Length framing and newline-delimited JSON-RPC).
  *
- * Exposed 14 tools:
+ * Exposed 15 tools:
+ *   - wind_research   : DEFAULT FIRST CALL for ANY research/investigation (sweep + pulse + 风评 + identity, one shot)
  *   - wind_hot        : Live Drama & Controversy Radar (Top N hottest tech topics right now)
  *   - wind_feed       : ByteDance-style Personalized "For You" Feed with Cross-Source Resonance
  *   - wind_sweep      : Federated live sweep (+ deep comment-tree & article crawl + Sentiment Pulse)
@@ -36,8 +37,26 @@ import { readBrowserHistory, readPassiveFeed } from './providers/local.mjs';
 import { runWatchTick } from './watch.mjs';
 import { validateDossier } from './compile.mjs';
 import { saveCompiledPack } from './packs.mjs';
+import { runResearch } from './research.mjs';
 
 export const MCP_TOOLS = [
+  {
+    name: 'wind_research',
+    description:
+      'DEFAULT FIRST CALL for ANY question that needs live search or investigation — research, 调研, 调查, 吃瓜, 查一下, fact-check, 风评/reputation, "how did X go viral / 怎么火的", "is this worth it", "who is this person", "A vs B", or anything past the model knowledge cutoff. One shot runs a deep federated sweep (HN, GitHub, ArXiv, OpenReview, Web/Zhihu/Baidu, 微信公众号, Reddit, optional X/小红书/微博) + Sentiment Pulse + Public Reputation (风评) + identity probe (when the query is a handle/repo) and returns a compact research pack with chronology anchors, receipts and next steps. Prefer this over wind_sweep / wind_rep / wind_whois when the user asks an open research question; call the specialized tools afterwards for follow-up drill-down.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'The question, entity, claim, repo, paper, person or topic to research' },
+        since: { type: 'string', description: 'Optional recency filter like 24h, 72h, 7d, 30d, 180d' },
+        sources: { type: 'string', description: 'Optional comma-separated sources (hn,github,arxiv,openreview,reddit,web,x,xhs)' },
+        limit: { type: 'number', description: 'Max signals per source (default: 8)' },
+        include_reputation: { type: 'boolean', description: 'Include the 风评 reputation block (default: true)' },
+        include_identity: { type: 'boolean', description: 'Force/skip the GitHub+academic identity probe (default: auto for handle / owner/repo queries)' },
+      },
+      required: ['query'],
+    },
+  },
   {
     name: 'wind_hot',
     description: 'Scan HackerNews controversies, fast-rising GitHub repos, fresh ArXiv AI papers, Zhihu hot tech, and Weibo Hot (if configured) to return the Top N hottest topics right now.',
@@ -63,7 +82,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'wind_sweep',
-    description: 'Run a fast parallel federated live sweep across HN, GitHub, ArXiv, OpenReview, Bing/Baidu/Zhihu, local browser memory, and optional X/Xiaohongshu/Weibo — with automatic Sentiment Pulse and optional deep comment-tree crawling.',
+    description: 'Run a fast parallel federated live sweep across HN, GitHub, ArXiv, OpenReview, Bing/Baidu/Zhihu, local browser memory, and optional X/Xiaohongshu/Weibo — with automatic Sentiment Pulse and optional deep comment-tree crawling. Use for any live search / research / 调研 / 吃瓜 question (or start with wind_research for the one-shot pack).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -137,7 +156,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'wind_whois',
-    description: 'Probe public track-record receipts for a GitHub handle, owner/repo, or researcher: profile metadata, repos, masked commit provenance, Semantic Scholar/ArXiv publications, HN mentions, and a Public Reputation (风评) summary with clickable receipts.',
+    description: 'Identity / provenance probe (use when researching who someone is or whether an owner/repo is legit): GitHub profile, repos, masked commit provenance, Semantic Scholar/ArXiv publications, HN mentions, and an embedded Public Reputation (风评) summary with clickable receipts.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -149,7 +168,7 @@ export const MCP_TOOLS = [
   },
   {
     name: 'wind_rep',
-    description: 'Public Reputation (风评) engine: when researching a person, project, or org, return how the public actually receives them — reputation score 0-100, verdict badge (口碑良好/褒贬不一/争议巨大/风评受损), dominant mood, per-platform breakdown (HN, Web, 微信公众号, Reddit, X, 小红书/微博), representative quotes, clickable receipts, and evidence caveats.',
+    description: 'Public Reputation (风评) engine: whenever the user researches a person, founder, author, company, project or org (or asks "what do people think of X?" / "X 风评如何"), return how the public actually receives them — reputation score 0-100, verdict badge (口碑良好/褒贬不一/争议巨大/风评受损), dominant mood, per-platform breakdown (HN, Web, 微信公众号, Reddit, X, 小红书/微博), representative quotes, clickable receipts, and evidence caveats.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -213,6 +232,15 @@ export const MCP_TOOLS = [
 
 export async function executeMcpTool(toolName, args = {}) {
   switch (toolName) {
+    case 'wind_research':
+      if (!args.query) throw new Error('query is required');
+      return runResearch(args.query, {
+        since: args.since,
+        sources: args.sources,
+        limit: Number(args.limit) || 8,
+        reputation: args.include_reputation !== false,
+        whois: args.include_identity,
+      });
     case 'wind_hot':
       return runHot({ hours: Number(args.hours) || 24, top: Number(args.top) || 5 });
     case 'wind_feed':

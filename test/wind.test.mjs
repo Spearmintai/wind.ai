@@ -34,6 +34,15 @@ import {
   verifyStripeSignature,
 } from '../gateway/payments.mjs';
 import { runReputation, summarizeReputation } from '../src/reputation.mjs';
+import {
+  runResearch,
+  looksLikeEntity,
+  installRoutingRule,
+  defaultRoutingTargets,
+  mcpConfigSnippet,
+  ROUTING_START,
+  ROUTING_END,
+} from '../src/research.mjs';
 import { openLedger } from '../src/ledger.mjs';
 import { analyzeSentimentPulse, classifyMood } from '../src/sentiment.mjs';
 import { computeLineDiff, snapshotAndDiff } from '../src/snapshot.mjs';
@@ -585,16 +594,19 @@ test('web provider parsers: Bing RSS/HTML, Baidu HTML, Chinese pubDate, relevanc
   assert.ok(!extracted.text.includes('bad()'));
 });
 
-test('MCP JSON-RPC handler (14 tools) & live stdio handshake', async () => {
+test('MCP JSON-RPC handler (15 tools) & live stdio handshake', async () => {
   const initRes = await handleJsonRpcMessage({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05' } });
   assert.equal(initRes.result.serverInfo.version, WIND_VERSION);
 
   const listRes = await handleJsonRpcMessage({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-  assert.equal(listRes.result.tools.length, 14);
-  assert.equal(MCP_TOOLS.length, 14);
-  for (const required of ['wind_hot', 'wind_feed', 'wind_sweep', 'wind_thread', 'wind_read', 'wind_palette', 'wind_diff', 'wind_ledger', 'wind_whois', 'wind_rep', 'wind_watch_once', 'wind_catchup', 'wind_compile']) {
+  assert.equal(listRes.result.tools.length, 15);
+  assert.equal(MCP_TOOLS.length, 15);
+  for (const required of ['wind_research', 'wind_hot', 'wind_feed', 'wind_sweep', 'wind_thread', 'wind_read', 'wind_palette', 'wind_diff', 'wind_ledger', 'wind_whois', 'wind_rep', 'wind_watch_once', 'wind_catchup', 'wind_compile']) {
     assert.ok(listRes.result.tools.some((t) => t.name === required), `Missing MCP tool ${required}`);
   }
+  const researchTool = listRes.result.tools.find((t) => t.name === 'wind_research');
+  assert.ok(/DEFAULT FIRST CALL/i.test(researchTool.description));
+  assert.equal(listRes.result.tools[0].name, 'wind_research');
 
   const child = spawn(process.execPath, [CLI, 'mcp'], { stdio: ['pipe', 'pipe', 'pipe'] });
   const stdoutPromise = new Promise((resolve, reject) => {
@@ -608,7 +620,7 @@ test('MCP JSON-RPC handler (14 tools) & live stdio handshake', async () => {
   child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'tools/list' }) + '\n');
   const parsed = JSON.parse(await stdoutPromise);
   assert.equal(parsed.id, 9);
-  assert.equal(parsed.result.tools.length, 14);
+  assert.equal(parsed.result.tools.length, 15);
 });
 
 test('WeChat Official Account parser, RSS parser & offline catch-up engine', () => {
@@ -1224,6 +1236,147 @@ test('gateway payments: POST /api/checkout + Stripe signed webhook top-up, repla
     if (prevHome === undefined) delete process.env.WIND_HOME;
     else process.env.WIND_HOME = prevHome;
     fs.rmSync(tmpHome, { recursive: true, force: true });
+  }
+});
+
+test('wind_research: one-shot orchestrator (sweep + pulse + 风评 + identity + chronology) & routing rule installer', async () => {
+  // Entity detection
+  assert.equal(looksLikeEntity('karpathy'), true);
+  assert.equal(looksLikeEntity('@karpathy'), true);
+  assert.equal(looksLikeEntity('hypit-ai/hypit'), true);
+  assert.equal(looksLikeEntity('https://github.com/hypit-ai/hypit'), true);
+  assert.equal(looksLikeEntity('how did hypit go viral'), false);
+  assert.equal(looksLikeEntity(''), false);
+
+  const calls = { sweep: null, rep: null, whois: null };
+  const impl = {
+    sweep: async (q, opts) => {
+      calls.sweep = { q, opts };
+      return {
+        schema: 'wind.sweep.v2',
+        query: q,
+        total_items: 3,
+        sources: { hn: { status: 'ok', count: 2 }, x: { status: 'unconfigured', count: 0 } },
+        signal_breakdown: { primary_or_launch: 1, comment_pushback: 1, user_browsing_memory: 0 },
+        sentiment_pulse: { dominant_mood: 'polarized', dominant_label_zh: '舆论剧烈撕裂', controversy_index: 72 },
+        deep_threads: [{ title: 't' }],
+        deep_pages: [],
+        items: [
+          { source: 'hn', kind: 'story', title: 'late', url: 'https://hn/2', published_at: '2026-09-20T00:00:00Z', score: 8 },
+          { source: 'hn', kind: 'story', title: 'early', url: 'https://hn/1', published_at: '2026-09-15T00:00:00Z', score: 9 },
+          { source: 'web', kind: 'page', title: 'undated', url: 'https://web/1' },
+        ],
+      };
+    },
+    rep: async (q) => {
+      calls.rep = q;
+      return { reputation_score: 59, verdict: 'neutral', verdict_badge: '🔵 中性信息为主', evidence_strength: 'high', total_signals: 9, sources_unconfigured: ['x', 'xhs'], representative_quotes: [] };
+    },
+    whois: async (q) => {
+      calls.whois = q;
+      return { target: q, github: { profile: { login: q } }, academic: null, hn_mentions: [] };
+    },
+  };
+
+  const r = await runResearch('karpathy', { impl });
+  assert.equal(r.schema, 'wind.research.v1');
+  assert.equal(r.query, 'karpathy');
+  assert.equal(calls.sweep.opts.deep, true);
+  assert.equal(calls.rep, 'karpathy');
+  assert.equal(calls.whois, 'karpathy');
+  assert.equal(r.top_signals.length, 3);
+  assert.deepEqual(r.source_counts, { hn: 2, web: 1 });
+  assert.equal(r.total_signals, 3);
+  assert.equal(r.chronology.earliest.title, 'early');
+  assert.equal(r.chronology.latest.title, 'late');
+  assert.equal(r.chronology.dated_signals, 2);
+  assert.equal(r.reputation.verdict, 'neutral');
+  assert.ok(r.identity && r.identity.github.profile.login === 'karpathy');
+  assert.deepEqual(r.sources_unconfigured.sort(), ['x', 'xhs']);
+  assert.ok(r.summary_lines.some((l) => l.includes('风评')));
+  assert.ok(r.summary_lines.some((l) => l.includes('舆论剧烈撕裂')));
+  assert.ok(r.next_steps.some((s) => /twitterApiIoKey/.test(s)));
+  assert.deepEqual(r.errors, []);
+
+  // Multi-word question → no identity probe; rep/whois opt-outs honoured
+  const calls2 = { whois: 0 };
+  const r2 = await runResearch('how did hypit go viral', {
+    impl: {
+      sweep: impl.sweep,
+      rep: async () => null,
+      whois: async () => { calls2.whois += 1; return null; },
+    },
+  });
+  assert.equal(calls2.whois, 0);
+  assert.equal(r2.identity, null);
+  assert.equal(r2.reputation, null);
+
+  const calls3 = { whois: 0, rep: 0 };
+  await runResearch('karpathy', {
+    impl: {
+      sweep: impl.sweep,
+      rep: async () => { calls3.rep += 1; return null; },
+      whois: async () => { calls3.whois += 1; return null; },
+    },
+    reputation: false,
+    whois: false,
+  });
+  assert.equal(calls3.rep, 0);
+  assert.equal(calls3.whois, 0);
+
+  // Failures are isolated, not thrown
+  const r4 = await runResearch('x', {
+    impl: {
+      sweep: async () => { throw new Error('boom'); },
+      rep: async () => { throw new Error('rep boom'); },
+      whois: async () => { throw new Error('whois boom'); },
+    },
+  });
+  assert.equal(r4.total_signals, 0);
+  assert.equal(r4.errors.length, 3);
+  assert.ok(r4.errors[0].includes('sweep: boom'));
+  await assert.rejects(() => runResearch('   ', { impl }), /non-empty/);
+
+  // Routing rule installer: create → idempotent → update in place → preserve user content
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wind-init-'));
+  try {
+    const file = path.join(tmp, 'AGENTS.md');
+    const first = installRoutingRule(file);
+    assert.equal(first.changed, true);
+    const content1 = fs.readFileSync(file, 'utf8');
+    assert.ok(content1.includes(ROUTING_START) && content1.includes(ROUTING_END));
+    assert.ok(content1.includes('wind research'));
+    assert.ok(content1.includes('wind_research'));
+    const second = installRoutingRule(file);
+    assert.equal(second.changed, false);
+    assert.equal(fs.readFileSync(file, 'utf8'), content1);
+
+    // Existing user content is preserved; block replaced in place, no duplicates
+    fs.writeFileSync(file, '# My rules\n\nDo not delete me.\n\n' + ROUTING_START + '\nold block\n' + ROUTING_END + '\n\nTail note.\n');
+    const third = installRoutingRule(file);
+    assert.equal(third.changed, true);
+    const content3 = fs.readFileSync(file, 'utf8');
+    assert.ok(content3.includes('Do not delete me.'));
+    assert.ok(content3.includes('Tail note.'));
+    assert.equal(content3.split(ROUTING_START).length - 1, 1);
+    assert.ok(!content3.includes('old block'));
+
+    assert.ok(defaultRoutingTargets({ global: false, cwd: tmp })[0].endsWith('AGENTS.md'));
+    assert.ok(defaultRoutingTargets({ global: true, home: tmp })[0].endsWith(path.join('.claude', 'CLAUDE.md')));
+    assert.deepEqual(mcpConfigSnippet('/x/bin/wind.mjs'), { mcpServers: { wind: { command: 'node', args: ['/x/bin/wind.mjs', 'mcp'] } } });
+    assert.deepEqual(mcpConfigSnippet(null), { mcpServers: { wind: { command: 'npx', args: ['-y', 'wind-ai', 'mcp'] } } });
+
+    // CLI: wind init (dry) prints the routing block; --write --target installs it
+    const dry = execFileSync(process.execPath, [CLI, 'init'], { encoding: 'utf8' });
+    assert.ok(dry.includes(ROUTING_START));
+    assert.ok(dry.includes('wind_research'));
+    const cliTarget = path.join(tmp, 'nested', 'CLAUDE.md');
+    const written = JSON.parse(execFileSync(process.execPath, [CLI, 'init', '--write', '--target', cliTarget], { encoding: 'utf8' }));
+    assert.equal(written.ok, true);
+    assert.equal(written.written[0].changed, true);
+    assert.ok(fs.readFileSync(cliTarget, 'utf8').includes(ROUTING_START));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
 

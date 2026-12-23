@@ -1,4 +1,4 @@
-# Wind v2.2 — 14 Native MCP Tools & Persistent World Ledger
+# Wind v2.3 — 15 Native MCP Tools & Persistent World Ledger
 
 Mount Wind as a zero-dependency stdio MCP server (`wind mcp`) in Claude Code, Cursor, Codex, or Claude Desktop:
 
@@ -13,10 +13,11 @@ Mount Wind as a zero-dependency stdio MCP server (`wind mcp`) in Claude Code, Cu
 }
 ```
 
-## Exposed Tools (14)
+## Exposed Tools (15)
 
 | Tool | Purpose |
 |---|---|
+| `wind_research` | ⭐ DEFAULT one-shot for ANY research / investigation: deep sweep + Sentiment Pulse + 风评 + identity + chronology anchors |
 | `wind_hot` | Live Drama & Controversy Radar (HN debate ratio, GitHub ★/hr surge, Zhihu, ArXiv, Weibo Hot) |
 | `wind_feed` | ByteDance-style Personalized "For You" Feed + Cross-Source Resonance clustering |
 | `wind_sweep` | Federated live sweep (+ `deep: true` auto-drills comment trees & calculates `sentiment_pulse`) |

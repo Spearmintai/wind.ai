@@ -3,7 +3,7 @@
 </p>
 
 <h3 align="center">The First Real-World Super Input Engine for AI Agents (v2.2)</h3>
-<p align="center"><em>ByteDance-style personalized live feed · 7×24 Watch Clock &amp; multi-channel push · Public Reputation / 风评 engine · SQLite FTS5 World Ledger · AST code clone Palette · Deep comment-tree &amp; OpenReview crawler · WeChat Official Accounts &amp; RSS · 90-day Offline Catch-Up · Wind Studio workbench · 14 native MCP tools · Hosted accounts &amp; credits gateway.</em></p>
+<p align="center"><em>ByteDance-style personalized live feed · 7×24 Watch Clock &amp; multi-channel push · Public Reputation / 风评 engine · SQLite FTS5 World Ledger · AST code clone Palette · Deep comment-tree &amp; OpenReview crawler · WeChat Official Accounts &amp; RSS · 90-day Offline Catch-Up · Wind Studio workbench · 15 native MCP tools · Hosted accounts &amp; credits gateway.</em></p>
 
 <p align="center">
   <a href="https://spearmintai.github.io/wind.ai/"><strong>Live Homepage</strong></a>
@@ -16,7 +16,7 @@
   &nbsp;&bull;&nbsp;
   <a href="#public-reputation--风评-engine-wind-rep"><strong>风评 Reputation</strong></a>
   &nbsp;&bull;&nbsp;
-  <a href="#mcp-server-setup-14-native-tools"><strong>14 MCP Tools</strong></a>
+  <a href="#mcp-server-setup-15-native-tools"><strong>15 MCP Tools</strong></a>
   &nbsp;&bull;&nbsp;
   <a href="#optional-keys--cloud-gateway-accounts--credits"><strong>Cloud &amp; Credits</strong></a>
   &nbsp;&bull;&nbsp;
@@ -24,10 +24,10 @@
 </p>
 
 <p align="center">
-  <img alt="Version 2.2.0" src="https://img.shields.io/badge/Version-2.2.1-FF8A2B?style=flat-square">
+  <img alt="Version 2.2.0" src="https://img.shields.io/badge/Version-2.3.0-FF8A2B?style=flat-square">
   <img alt="Node.js 20+" src="https://img.shields.io/badge/Node.js-20%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white">
   <img alt="Zero Dependencies" src="https://img.shields.io/badge/Dependencies-0-00C7B7?style=flat-square">
-  <img alt="14 Native MCP Tools" src="https://img.shields.io/badge/MCP-14%20Native%20Tools-6E40C9?style=flat-square">
+  <img alt="15 Native MCP Tools" src="https://img.shields.io/badge/MCP-15%20Native%20Tools-6E40C9?style=flat-square">
   <img alt="License Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-E3B341?style=flat-square">
 </p>
 
@@ -146,9 +146,9 @@ wind doctor
 
 ---
 
-## MCP Server Setup (14 Native Tools)
+## MCP Server Setup (15 Native Tools)
 
-Wind ships a **zero-dependency stdio MCP server** exposing **14 tools**: `wind_hot`, `wind_feed`, `wind_sweep`, `wind_thread`, `wind_read`, `wind_palette`, `wind_diff`, `wind_ledger`, `wind_whois`, `wind_rep`, `wind_recent`, `wind_watch_once`, `wind_catchup`, and `wind_compile`.
+Wind ships a **zero-dependency stdio MCP server** exposing **15 tools**: `wind_research` (one-shot default for anything), `wind_hot`, `wind_feed`, `wind_sweep`, `wind_thread`, `wind_read`, `wind_palette`, `wind_diff`, `wind_ledger`, `wind_whois`, `wind_rep`, `wind_recent`, `wind_watch_once`, `wind_catchup`, and `wind_compile`.
 
 Add to Claude Code, Cursor (`.cursor/mcp.json`), Codex, or Claude Desktop:
 ```json

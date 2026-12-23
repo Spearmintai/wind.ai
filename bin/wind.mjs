@@ -54,6 +54,13 @@ import { snapshotAndDiff } from '../src/snapshot.mjs';
 import { openLedger } from '../src/ledger.mjs';
 import { runWhois } from '../src/whois.mjs';
 import { runReputation } from '../src/reputation.mjs';
+import {
+  runResearch,
+  installRoutingRule,
+  defaultRoutingTargets,
+  mcpConfigSnippet,
+  ROUTING_BLOCK,
+} from '../src/research.mjs';
 import { startMcpServer } from '../src/mcp.mjs';
 import { startStudioServer } from '../src/studio/server.mjs';
 import { parseChatExport } from '../src/chat-parser.mjs';
@@ -108,6 +115,11 @@ PROACTIVE DISCOVERY & WATCH CLOCK (ByteDance-style Feed + 7x24 Push)
     --hours <n> --top <n> --pretty
 
 DEEP INVESTIGATION & FORENSICS
+  research <query>            ⭐ DEFAULT for ANY search/investigation: one-shot deep sweep + Sentiment Pulse + 风评 + identity
+    --since <window>          Recency filter (24h, 72h, 7d, 30d, 180d)
+    --limit <n>               Max items per source (default: 8)
+    --no-rep --no-whois       Skip the reputation block / identity probe
+    --pretty                  Human-readable research pack
   sweep <query>               Federated live sweep (+ automatic Sentiment Pulse & World Ledger storage)
     --deep                    Auto-drill into top HN/GitHub/OpenReview comment trees & full articles!
     --sources <list>          Comma-separated sources (hn,github,arxiv,openreview,reddit,local,x,xhs,web)
@@ -145,7 +157,9 @@ DUAL-PAYLOAD COMPILER & AGENT INTEGRATION
     --out-dir <dir> --global --open
   render <dossier.json>       Render standalone dossier.html (or --md for .wind.md)
   packs [list | show <slug>]  List compiled Wind Packs or print a pack's .wind.md
-  mcp                         Start zero-dependency stdio MCP server (14 native tools)
+  mcp                         Start zero-dependency stdio MCP server (15 native tools)
+  init [--write] [--global]   Make Wind the default research route: prints/writes the CLAUDE.md / AGENTS.md routing rule + MCP config
+    --write                   Write ./AGENTS.md (or --global → ~/.claude/CLAUDE.md, or --target <file>)
   doctor                      Check runtime, browsers, World Ledger, push channels & API keys
   config [set <key> <value>]  Manage ~/.wind/config.json (tikhubApiKey, twitterApiIoKey, githubToken, feishuWebhook...)
 
@@ -224,6 +238,36 @@ function printSweepPretty(bundle) {
     }
     console.log('');
   }
+}
+
+function printResearchPretty(r) {
+  console.log(`\n🔎 WIND RESEARCH :: "${r.query}" (${r.total_signals} signals · ${r.duration_ms}ms · playbook: ${r.playbook})\n`);
+  for (const line of r.summary_lines || []) console.log(`  ${line}`);
+  if (r.source_counts) {
+    console.log(`  Sources : ${Object.entries(r.source_counts).map(([k, v]) => `${k}:${v}`).join(' · ')}`);
+  }
+  if (r.reputation) {
+    const rep = r.reputation;
+    console.log(`\n  🌡️  风评 / Reputation: ${rep.reputation_score}/100 · ${rep.verdict_badge} (evidence: ${rep.evidence_strength})`);
+    if (rep.summary_zh) console.log(`     ${rep.summary_zh}`);
+    for (const q of (rep.representative_quotes || []).slice(0, 4)) {
+      console.log(`     - [${q.stance}] "${String(q.quote || '').slice(0, 110)}" — ${q.url || ''}`);
+    }
+  }
+  console.log('\n  📌 Top signals:');
+  for (const it of (r.top_signals || []).slice(0, 12)) {
+    const ts = it.published_at ? String(it.published_at).slice(0, 10) : 'no-date   ';
+    console.log(`  [${String(it.source).toUpperCase()}/${it.kind || 'item'}] ${ts} · ${it.title}`);
+    if (it.url) console.log(`    ↳ ${it.url}`);
+  }
+  if (r.chronology && (r.chronology.earliest || r.chronology.latest)) {
+    console.log('\n  🧭 Chronology anchors:');
+    if (r.chronology.earliest) console.log(`     earliest: ${r.chronology.earliest.published_at} [${r.chronology.earliest.source}] ${r.chronology.earliest.title}`);
+    if (r.chronology.latest) console.log(`     latest  : ${r.chronology.latest.published_at} [${r.chronology.latest.source}] ${r.chronology.latest.title}`);
+  }
+  if (r.sources_unconfigured?.length) console.log(`\n  🔑 Unconfigured sources: ${r.sources_unconfigured.join(', ')} (see next_steps)`);
+  if (r.errors?.length) console.log(`  ⚠️  Errors: ${r.errors.join(' | ')}`);
+  console.log('');
 }
 
 function printThreadPretty(t) {
@@ -331,6 +375,56 @@ async function main() {
       return;
     }
     await startWatchDaemon(opts);
+    return;
+  }
+
+  if (cmd === 'research') {
+    const query = positionals.slice(1).join(' ').trim();
+    if (!query) {
+      console.error('Error: `wind research <query|entity>` requires a query.');
+      process.exit(1);
+    }
+    const report = await runResearch(query, {
+      since: flags.since,
+      sources: flags.sources,
+      limit: Number(flags.limit) || 8,
+      deep: !flags['no-deep'],
+      reputation: !flags['no-rep'],
+      whois: flags['no-whois'] ? false : flags.whois ? true : undefined,
+    });
+    if (flags.pretty) printResearchPretty(report);
+    else console.log(JSON.stringify(report, null, 2));
+    return;
+  }
+
+  if (cmd === 'init') {
+    const targets = flags.target
+      ? [path.resolve(String(flags.target))]
+      : defaultRoutingTargets({ global: Boolean(flags.global) });
+    const mcp = mcpConfigSnippet(flags['mcp-path'] ? path.resolve(String(flags['mcp-path'])) : null);
+    if (flags.write) {
+      const results = targets.map((t) => installRoutingRule(t));
+      console.log(JSON.stringify({ ok: true, written: results, mcp_config: mcp }, null, 2));
+      return;
+    }
+    console.log(
+      [
+        '# wind init — make Wind the default route for ANY research / investigation question',
+        '',
+        '## 1) Add this routing rule to your agent instructions (CLAUDE.md / AGENTS.md):',
+        '   wind init --write              # writes ./AGENTS.md (project)',
+        '   wind init --write --global     # writes ~/.claude/CLAUDE.md (Claude Code user memory)',
+        '   wind init --write --target <file>',
+        '',
+        ROUTING_BLOCK,
+        '',
+        '## 2) Mount the MCP server (15 tools, incl. wind_research):',
+        JSON.stringify(mcp, null, 2),
+        '',
+        '## 3) Or install the Skill:',
+        '   npx skills add Spearmintai/wind.ai -g',
+      ].join('\n')
+    );
     return;
   }
 
