@@ -19,9 +19,10 @@
  *   - GET  /api/providers
  *   - GET  /api/pricing
  *   - POST /api/signup          { email, name? } → { api_key, user, credits }
- *   - POST /api/topup           payment-provider webhook (HMAC-SHA256 `X-Wind-Signature`)
+ *   - POST /api/topup           payment-provider webhook (Stripe `stripe-signature` OR generic HMAC `X-Wind-Signature`)
  *   - GET  /api/me              (account key) profile + credits + recent usage
  *   - POST /api/redeem          (account key) { code } → credits
+ *   - POST /api/checkout        (account key) { pack_id } → Stripe Checkout URL
  *   - GET  /api/sweep?q=...&sources=...&since=...&limit=...   (costs credits.sweep)
  *   - GET  /api/whois?target=...                              (costs credits.whois)
  *   - GET  /api/rep?target=...                                (costs credits.rep)
@@ -44,6 +45,12 @@ import {
   DEFAULT_FREE_CREDITS,
   parseRedeemCodes,
 } from './accounts.mjs';
+import {
+  createStripeCheckoutSession,
+  extractStripeTopup,
+  parseCreditPacks,
+  verifyStripeSignature,
+} from './payments.mjs';
 
 const PORT = Number(process.env.WIND_GATEWAY_PORT || process.env.PORT || 8787);
 const HOST = process.env.WIND_GATEWAY_HOST || '127.0.0.1';
@@ -283,6 +290,12 @@ export function createGatewayServer(options = {}) {
   const signupDisabled = Boolean(options.signupDisabled ?? (process.env.WIND_SIGNUP_DISABLED === '1'));
   const topupUrl = options.topupUrl ?? process.env.WIND_TOPUP_URL ?? 'https://github.com/Spearmintai/wind.ai#cloud';
   const paymentWebhookSecret = options.paymentWebhookSecret ?? process.env.WIND_PAYMENT_WEBHOOK_SECRET ?? '';
+  const stripeSecretKey = options.stripeSecretKey ?? process.env.WIND_STRIPE_SECRET_KEY ?? '';
+  const stripeWebhookSecret = options.stripeWebhookSecret ?? process.env.WIND_STRIPE_WEBHOOK_SECRET ?? '';
+  const checkoutSuccessUrl = options.checkoutSuccessUrl ?? process.env.WIND_CHECKOUT_SUCCESS_URL ?? topupUrl;
+  const checkoutCancelUrl = options.checkoutCancelUrl ?? process.env.WIND_CHECKOUT_CANCEL_URL ?? topupUrl;
+  const creditPacks = parseCreditPacks(options.creditPacks ?? process.env.WIND_CREDIT_PACKS ?? null);
+  const checkoutImpl = options.checkoutImpl || createStripeCheckoutSession;
   const redeemCodes =
     options.redeemCodes instanceof Map
       ? options.redeemCodes
@@ -339,7 +352,9 @@ export function createGatewayServer(options = {}) {
       costs: store.costs,
       cache_hits: 'free',
       topup_url: topupUrl,
-      payment_provider_configured: Boolean(paymentWebhookSecret),
+      packs: creditPacks,
+      checkout_enabled: Boolean(stripeSecretKey),
+      payment_provider_configured: Boolean(paymentWebhookSecret || stripeWebhookSecret),
       redeem_enabled: redeemCodes.size > 0,
     };
   }
@@ -369,7 +384,8 @@ export function createGatewayServer(options = {}) {
             costs: store.costs,
             require_account: requireAccount,
             signup_enabled: !signupDisabled,
-            payment_webhook_configured: Boolean(paymentWebhookSecret),
+            checkout_enabled: Boolean(stripeSecretKey),
+            payment_webhook_configured: Boolean(paymentWebhookSecret || stripeWebhookSecret),
             redeem_enabled: redeemCodes.size > 0,
           },
         });
@@ -437,15 +453,65 @@ export function createGatewayServer(options = {}) {
         return;
       }
 
-      // ---- Payment-provider webhook: credits a user's account (HMAC-SHA256 signed) ----
+      // ---- Payment-provider webhook: credits a user's account ----
+      // Stripe: `stripe-signature` header + WIND_STRIPE_WEBHOOK_SECRET (event: checkout.session.completed)
+      // Generic (LemonSqueezy / 爱发电 / WeChat Pay): `X-Wind-Signature` HMAC-SHA256 + WIND_PAYMENT_WEBHOOK_SECRET
       if (req.method === 'POST' && url.pathname === '/api/topup') {
-        if (!paymentWebhookSecret) {
+        if (!paymentWebhookSecret && !stripeWebhookSecret) {
           sendJson(req, res, 503, {
-            error: 'Payment webhook not configured. Set WIND_PAYMENT_WEBHOOK_SECRET to enable POST /api/topup.',
+            error: 'Payment webhook not configured. Set WIND_STRIPE_WEBHOOK_SECRET or WIND_PAYMENT_WEBHOOK_SECRET.',
           });
           return;
         }
         const raw = await readBody(req, 64_000);
+
+        // Stripe webhook path
+        if (stripeWebhookSecret && req.headers['stripe-signature']) {
+          if (!verifyStripeSignature(raw, req.headers['stripe-signature'], stripeWebhookSecret)) {
+            sendJson(req, res, 401, { error: 'Invalid Stripe signature' });
+            return;
+          }
+          const parsedStripe = safeJsonParse(raw);
+          if (!parsedStripe.ok || !parsedStripe.value) {
+            sendJson(req, res, 400, { error: 'Expected JSON body' });
+            return;
+          }
+          const topup = extractStripeTopup(parsedStripe.value);
+          if (!topup) {
+            // Other Stripe event types are acknowledged so Stripe stops retrying
+            sendJson(req, res, 200, { ok: true, ignored: true, type: parsedStripe.value?.type || null });
+            return;
+          }
+          const stripeUser = store.getUser(topup.user_id);
+          if (!stripeUser) {
+            sendJson(req, res, 404, { error: 'No matching account for Stripe metadata.user_id' });
+            return;
+          }
+          const stripeResult = store.addCredits(stripeUser.id, topup.credits, {
+            type: 'topup',
+            provider: 'stripe',
+            amount_cents: topup.amount_cents,
+            external_id: topup.external_id,
+          });
+          if (!stripeResult.ok) {
+            sendJson(req, res, 400, { error: `Top-up rejected: ${stripeResult.reason}` });
+            return;
+          }
+          sendJson(req, res, 200, {
+            ok: true,
+            idempotent: stripeResult.idempotent,
+            user_id: stripeUser.id,
+            credits_added: stripeResult.credits_added,
+            credits_remaining: stripeResult.remaining,
+          });
+          return;
+        }
+
+        // Generic HMAC webhook path
+        if (!paymentWebhookSecret) {
+          sendJson(req, res, 401, { error: 'Missing Stripe signature (stripe-signature)' });
+          return;
+        }
         if (!verifyHmacSha256(raw, paymentWebhookSecret, req.headers['x-wind-signature'])) {
           sendJson(req, res, 401, { error: 'Invalid X-Wind-Signature' });
           return;
@@ -593,6 +659,61 @@ export function createGatewayServer(options = {}) {
           { ok: true, credits_added: result.credits_added, credits_remaining: result.remaining },
           { ...rlHeaders, ...creditHeaders(result.remaining, -result.credits_added) }
         );
+        return;
+      }
+
+      // ---- Stripe Checkout: create a hosted payment session for a credit pack ----
+      if (req.method === 'POST' && url.pathname === '/api/checkout') {
+        if (auth.mode !== 'account') {
+          sendJson(req, res, 400, { error: 'This endpoint requires a Wind account API key.' }, rlHeaders);
+          return;
+        }
+        const raw = await readBody(req, 16_000);
+        const parsed = safeJsonParse(raw);
+        if (!parsed.ok || !parsed.value || typeof parsed.value !== 'object') {
+          sendJson(req, res, 400, { error: 'Expected a JSON body: { "pack_id": "starter" }' }, rlHeaders);
+          return;
+        }
+        const packId = String(parsed.value.pack_id || parsed.value.pack || '').trim();
+        const pack = creditPacks.find((p) => p.id === packId) || null;
+        if (!pack) {
+          sendJson(req, res, 400, { error: 'Unknown pack_id', packs: creditPacks.map((p) => p.id) }, rlHeaders);
+          return;
+        }
+        if (!stripeSecretKey) {
+          sendJson(
+            req,
+            res,
+            503,
+            { error: 'Stripe checkout is not configured. Set WIND_STRIPE_SECRET_KEY on the gateway.' },
+            rlHeaders
+          );
+          return;
+        }
+        try {
+          const session = await checkoutImpl({
+            secretKey: stripeSecretKey,
+            pack,
+            user: auth.user,
+            successUrl: checkoutSuccessUrl,
+            cancelUrl: checkoutCancelUrl,
+          });
+          sendJson(
+            req,
+            res,
+            200,
+            {
+              ok: true,
+              provider: 'stripe',
+              pack,
+              checkout_url: session.url,
+              session_id: session.id || null,
+            },
+            rlHeaders
+          );
+        } catch (err) {
+          sendJson(req, res, 502, { error: `Checkout failed: ${err.message}` }, rlHeaders);
+        }
         return;
       }
 

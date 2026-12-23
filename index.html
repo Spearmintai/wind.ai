@@ -4,802 +4,810 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Wind.ai — The First Real-World Super Input Engine for AI Agents</title>
-<meta name="description" content="Wind.ai — The First Real-World Super Input Engine for AI Agents. Give Claude Code, Codex, Cursor, and Gemini CLI your live internet speed with federated real-time sweep + comment-section pushback + Public Reputation (风评) engine + Dual Payloads (.wind.md + Facts-vs-Narrative Hammer Dossiers)." />
-<meta property="og:title" content="Wind.ai — The First Real-World Super Input Engine for AI Agents" />
-<meta property="og:description" content="1 command. Federated live sweep across HN pushback, GitHub .patch & Issues, ArXiv, Zhihu/Baidu/Bing, and Chrome History. Zero dependencies, zero API keys." />
+<meta name="description" content="Wind.ai gives Claude Code, Codex, Cursor and Gemini CLI your live internet speed: federated real-time sweep across HN pushback, GitHub trees & Issues, ArXiv, OpenReview, 知乎/百度/必应, 微信公众号 and your browse history — plus a Public Reputation (风评) engine and Dual Payloads (.wind.md + Facts-vs-Narrative dossier.html)." />
+<meta property="og:title" content="Wind.ai — Give your agent the live internet." />
+<meta property="og:description" content="1 command. 10+ live sources. Every claim with receipts. AI Context Pack + shareable Facts-vs-Narrative dossier, with a 0-key CLI, skill, and 14-tool MCP server." />
 <meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305060a'/%3E%3Cpath d='M12 24h26a8 8 0 1 0-8-8M12 32h38a8 8 0 1 1-8 8M12 40h20a7 7 0 1 1-7 7' fill='none' stroke='%23ff8a2b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #07080d;
-    --bg-2: #0c0e16;
-    --surface: #111420;
-    --surface-2: #171b2b;
-    --border: rgba(255, 255, 255, 0.09);
-    --border-strong: rgba(255, 255, 255, 0.18);
-    --text: #f3f5fa;
-    --muted: #8f98b2;
-    --dream: #a78bfa;
-    --dream-glow: rgba(167, 139, 250, 0.22);
-    --reality: #ff4d6d;
-    --reality-glow: rgba(255, 77, 109, 0.22);
-    --amber: #ff9a3c;
+    --bg: #05060a;
+    --bg-2: #0a0c13;
+    --surface: #0e111a;
+    --surface-2: #141826;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-2: rgba(255, 255, 255, 0.16);
+    --ink: #f4f6fb;
+    --muted: #8d96ad;
+    --dim: #5d6580;
+    --orange: #ff8a2b;
+    --amber: #ffb347;
     --gold: #f5c542;
+    --violet: #a78bfa;
+    --violet-2: #7c5cff;
+    --red: #ff4d6d;
     --green: #2ee59d;
     --cyan: #38bdf8;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --radius: 18px;
+    --maxw: 1180px;
   }
 
   html[data-lang="en"] .zh { display: none !important; }
   html[data-lang="zh"] .en { display: none !important; }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
   body {
     margin: 0;
     background: var(--bg);
-    color: var(--text);
+    color: var(--ink);
     font-family: var(--sans);
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.65;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
+  a { color: inherit; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    color: #ffe9c7;
+  }
+  ::selection { background: rgba(255, 138, 43, 0.35); }
 
-  /* Subtle animated grid + radial aura */
+  /* ---------- Ambient background ---------- */
+  .bg-orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .bg-orbs::before, .bg-orbs::after {
+    content: ""; position: absolute; border-radius: 50%; filter: blur(110px); opacity: .55;
+  }
+  .bg-orbs::before { width: 760px; height: 760px; left: -220px; top: -340px; background: radial-gradient(circle, rgba(255,138,43,.34), transparent 62%); }
+  .bg-orbs::after { width: 820px; height: 820px; right: -260px; top: -280px; background: radial-gradient(circle, rgba(124,92,255,.36), transparent 62%); }
   .bg-grid {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background-image:
-      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 30%, transparent 100%);
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 25%, transparent 100%);
   }
-  .bg-glow {
-    position: fixed;
-    inset: -200px 0 auto;
-    height: 760px;
-    pointer-events: none;
-    z-index: 0;
-    background:
-      radial-gradient(640px 420px at 18% 12%, rgba(167,139,250,0.18), transparent 65%),
-      radial-gradient(680px 420px at 84% 10%, rgba(255,77,109,0.16), transparent 65%),
-      radial-gradient(500px 340px at 50% 30%, rgba(245,197,66,0.07), transparent 70%);
+  .noise {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .035; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
   }
 
-  /* Navigation */
+  main, nav, footer { position: relative; z-index: 2; }
+  .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Nav ---------- */
   nav {
-    position: sticky;
-    top: 0;
-    z-index: 60;
-    backdrop-filter: blur(16px);
-    background: rgba(7, 8, 13, 0.78);
-    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(5, 6, 10, 0.62);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s ease, background .25s ease;
   }
+  nav.scrolled { border-bottom-color: var(--line); background: rgba(5, 6, 10, 0.86); }
   .nav-inner {
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 14px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    max-width: var(--maxw); margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
   }
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--text);
-    font-weight: 800;
-    font-size: 18px;
-    letter-spacing: -0.02em;
-  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; }
   .logo-mark {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(135deg, var(--dream), var(--amber), var(--reality));
-    color: #07080d;
-    font-family: var(--mono);
-    font-weight: 900;
-    font-size: 14px;
-    box-shadow: 0 0 22px rgba(255, 138, 43, 0.35);
+    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(140deg, var(--orange), var(--red) 55%, var(--violet-2));
+    box-shadow: 0 0 24px rgba(255,138,43,.45);
   }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .nav-links a {
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-  .nav-links a:hover { color: var(--text); }
-  @media (max-width: 780px) { .nav-links { display: none; } }
-
+  .logo-mark svg { width: 20px; height: 20px; }
+  .logo small { font-family: var(--mono); font-size: 10px; font-weight: 500; color: var(--muted); margin-left: 2px; letter-spacing: 0; }
+  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--muted); }
+  .nav-links a { text-decoration: none; transition: color .15s ease; }
+  .nav-links a:hover { color: var(--ink); }
   .nav-actions { display: flex; align-items: center; gap: 10px; }
-  .pill-btn {
-    border: 1px solid var(--border-strong);
-    background: rgba(255,255,255,0.04);
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 12px;
-    padding: 7px 13px;
-    border-radius: 999px;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    transition: all 0.18s ease;
-  }
-  .pill-btn:hover { border-color: var(--amber); background: rgba(255,154,60,0.1); }
-  .pill-btn.cta {
-    background: linear-gradient(90deg, #f3f5fa, #ffffff);
-    color: #07080d;
-    border-color: transparent;
-    font-weight: 700;
-  }
-  .pill-btn.cta:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(255,255,255,0.16); }
+  @media (max-width: 900px) { .nav-links { display: none; } }
 
-  main { position: relative; z-index: 1; }
-  .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--sans); font-weight: 600; font-size: 14px;
+    padding: 10px 18px; border-radius: 999px; text-decoration: none; cursor: pointer;
+    border: 1px solid var(--line-2); background: rgba(255,255,255,.05); color: var(--ink);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--orange); background: rgba(255,138,43,.1); transform: translateY(-1px); }
+  .btn.primary {
+    background: linear-gradient(180deg, #ffffff, #e9ecf5); color: #07080d; border-color: transparent;
+    box-shadow: 0 10px 34px rgba(255,255,255,.14);
+  }
+  .btn.primary:hover { box-shadow: 0 14px 44px rgba(255,255,255,.24); }
+  .btn.hot {
+    background: linear-gradient(100deg, var(--orange), #ff5f3d 60%, var(--red)); color: #0a0503; border-color: transparent;
+    box-shadow: 0 12px 36px rgba(255, 95, 61, .35);
+  }
+  .btn.hot:hover { box-shadow: 0 16px 46px rgba(255, 95, 61, .5); }
+  .btn.small { padding: 7px 14px; font-size: 12.5px; font-family: var(--mono); font-weight: 500; }
+  .btn.ghost { background: transparent; }
 
-  /* Hero */
-  .hero { padding: 86px 0 64px; text-align: center; }
+  /* ---------- Hero ---------- */
+  .hero { padding: 92px 0 30px; text-align: center; }
   .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border-strong);
-    font-family: var(--mono);
-    font-size: 12px;
-    color: #dbe2f4;
-    margin-bottom: 24px;
+    display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px 6px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.045); border: 1px solid var(--line-2);
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: #d9dfef; margin-bottom: 26px;
   }
-  .pulse {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 0 0 rgba(46,229,157,0.7);
-    animation: pulse 2s infinite;
+  .eyebrow .tag {
+    font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--orange), var(--red)); color: #120806;
   }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(46,229,157,.7); animation: pulse 2s infinite; }
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(46,229,157,0.65); }
+    0% { box-shadow: 0 0 0 0 rgba(46,229,157,.65); }
     70% { box-shadow: 0 0 0 10px rgba(46,229,157,0); }
     100% { box-shadow: 0 0 0 0 rgba(46,229,157,0); }
   }
-
   h1.hero-title {
-    margin: 0 auto 20px;
-    max-width: 920px;
-    font-size: clamp(38px, 6.2vw, 72px);
-    font-weight: 900;
-    line-height: 1.06;
-    letter-spacing: -0.035em;
+    margin: 0 auto 14px; max-width: 980px;
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(44px, 7vw, 88px); line-height: 1.02; letter-spacing: -0.045em;
   }
   .grad-text {
-    background: linear-gradient(95deg, #c4b5fd 0%, #f5c542 46%, #ff4d6d 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    background: linear-gradient(92deg, #ffb347 0%, #ff6a3d 38%, #ff4d6d 62%, #a78bfa 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .hero-sub {
-    margin: 0 auto 34px;
-    max-width: 720px;
-    font-size: clamp(16px, 2vw, 20px);
-    color: var(--muted);
-    line-height: 1.6;
+  .hero-kicker-line {
+    margin: 0 auto 20px; font-family: var(--display); font-weight: 500;
+    font-size: clamp(19px, 2.6vw, 30px); letter-spacing: -0.02em; color: #cdd4e6;
   }
+  .hero-sub { margin: 0 auto 30px; max-width: 760px; font-size: clamp(15px, 1.6vw, 17.5px); color: var(--muted); }
+  .hero-sub strong { color: var(--ink); font-weight: 600; }
 
-  /* Agent Install Strip (Skardi-inspired) */
+  /* Install switcher */
   .install-card {
-    max-width: 720px;
-    margin: 0 auto 24px;
-    background: rgba(17, 20, 32, 0.88);
-    border: 1px solid var(--border-strong);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
-    text-align: left;
+    max-width: 760px; margin: 0 auto 20px; text-align: left;
+    background: linear-gradient(180deg, rgba(20,24,38,.92), rgba(10,12,19,.92));
+    border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
   }
-  .agent-tabs {
-    display: flex;
-    gap: 2px;
-    padding: 8px 10px 0;
-    background: rgba(255,255,255,0.02);
-    border-bottom: 1px solid var(--border);
-    overflow-x: auto;
-  }
+  .agent-tabs { display: flex; gap: 2px; padding: 8px 10px 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
   .agent-tab {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 8px 14px;
-    border-bottom: 2px solid transparent;
-    cursor: pointer;
-    white-space: nowrap;
+    border: 0; background: transparent; color: var(--muted); font-family: var(--mono); font-size: 11.5px; font-weight: 500;
+    padding: 8px 13px 10px; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;
   }
-  .agent-tab.active {
-    color: var(--text);
-    border-bottom-color: var(--gold);
-  }
-  .install-body {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 16px 18px;
-  }
-  .install-cmd {
-    font-family: var(--mono);
-    font-size: 14px;
-    color: #fef08a;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-  .install-cmd .prompt { color: var(--muted); margin-right: 8px; user-select: none; }
+  .agent-tab:hover { color: var(--ink); }
+  .agent-tab.active { color: var(--ink); border-bottom-color: var(--orange); }
+  .install-body { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; }
+  .install-cmd { font-family: var(--mono); font-size: 13.5px; color: #ffe9c7; overflow-x: auto; white-space: nowrap; }
+  .install-cmd .prompt { color: var(--dim); margin-right: 9px; user-select: none; }
   .copy-btn {
-    flex-shrink: 0;
-    border: 1px solid var(--border-strong);
-    background: rgba(255,255,255,0.06);
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 12px;
-    padding: 7px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.15s ease;
+    flex-shrink: 0; border: 1px solid var(--line-2); background: rgba(255,255,255,.06); color: var(--ink);
+    font-family: var(--mono); font-size: 11.5px; padding: 7px 13px; border-radius: 8px; cursor: pointer; transition: all .15s ease;
   }
-  .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .copy-btn:hover { border-color: var(--orange); color: var(--orange); }
 
-  .hero-badges {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px 22px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 54px;
+  .hero-ctas { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 34px; }
+
+  /* Trust strip */
+  .trust { margin: 10px auto 40px; max-width: 900px; }
+  .trust-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
+  .trust-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 26px; color: #b9c1d6; font-family: var(--display); font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+  .trust-row span { opacity: .78; display: inline-flex; align-items: center; gap: 7px; }
+  .trust-row span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--orange); opacity: .7; }
+
+  /* Ticker */
+  .ticker {
+    position: relative; overflow: hidden; margin: 0 auto 46px; max-width: 1180px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: rgba(255,255,255,.02);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
-  .hero-badges span strong { color: var(--text); }
+  .ticker-track { display: flex; gap: 10px; width: max-content; padding: 11px 0; animation: ticker 38s linear infinite; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .tick {
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    font-family: var(--mono); font-size: 11.5px; color: #c6cde0;
+    padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03);
+  }
+  .tick b { font-weight: 700; font-size: 10px; letter-spacing: .06em; padding: 1px 6px; border-radius: 999px; }
+  .tick .t-hn { background: rgba(255,102,0,.18); color: #ff9d5c; }
+  .tick .t-gh { background: rgba(167,139,250,.18); color: #c4b5fd; }
+  .tick .t-arxiv { background: rgba(255,77,109,.16); color: #ff8096; }
+  .tick .t-wx { background: rgba(46,229,157,.14); color: #6ff0bd; }
+  .tick .t-rep { background: rgba(245,197,66,.16); color: #f8d56e; }
+  .tick .t-web { background: rgba(56,189,248,.14); color: #7dd3fc; }
 
-  /* Interactive Dream vs Reality Playground */
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; max-width: 1080px; margin: 0 auto 48px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--line); }
+  .stat { background: var(--bg-2); padding: 20px 12px; text-align: center; }
+  .stat strong { display: block; font-family: var(--display); font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -0.03em; }
+  .stat span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: .02em; }
+  @media (max-width: 880px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 520px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---------- Demo shell ---------- */
+  .demo-wrap { padding: 20px 0 0; }
   .demo-shell {
-    border: 1px solid var(--border-strong);
-    border-radius: 22px;
-    background: var(--surface);
-    overflow: hidden;
-    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55);
-    text-align: left;
+    border: 1px solid var(--line-2); border-radius: 22px; overflow: hidden; text-align: left;
+    background: linear-gradient(180deg, #0d1019, #090b11);
+    box-shadow: 0 40px 120px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.03) inset;
+    position: relative;
   }
-  .demo-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding: 14px 20px;
-    background: rgba(255,255,255,0.03);
-    border-bottom: 1px solid var(--border);
+  .demo-shell::before {
+    content: ""; position: absolute; inset: -1px; border-radius: 23px; padding: 1px; pointer-events: none;
+    background: linear-gradient(120deg, rgba(255,138,43,.5), transparent 30%, transparent 70%, rgba(124,92,255,.5));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
   }
-  .demo-dots { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 13px 18px; background: rgba(255,255,255,.025); border-bottom: 1px solid var(--line); }
+  .demo-dots { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
   .dot { width: 10px; height: 10px; border-radius: 50%; }
   .dot.r { background: #ff5f56; } .dot.y { background: #ffbd2e; } .dot.g { background: #27c93f; }
-
-  .lens-toggle {
-    display: inline-flex;
-    padding: 3px;
-    border-radius: 999px;
-    background: var(--bg);
-    border: 1px solid var(--border-strong);
-  }
-  .lens-btn {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 6px 15px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .lens-btn.active[data-lens="dream"] { background: var(--dream); color: #090613; }
-  .lens-btn.active[data-lens="reality"] { background: var(--reality); color: #fff; }
+  .lens-toggle { display: inline-flex; padding: 3px; border-radius: 999px; background: #05060a; border: 1px solid var(--line-2); }
+  .lens-btn { border: 0; background: transparent; color: var(--muted); font-family: var(--mono); font-size: 11.5px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all .2s ease; }
+  .lens-btn.active[data-lens="dream"] { background: var(--violet); color: #0b0716; }
+  .lens-btn.active[data-lens="reality"] { background: var(--red); color: #fff; }
   .lens-btn.active[data-lens="split"] { background: #fff; color: #07080d; }
-
-  .demo-body { padding: 26px; }
-  .demo-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-  }
-  .demo-badge {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 11px;
-    border-radius: 999px;
-    background: rgba(255, 154, 60, 0.16);
-    color: var(--amber);
-    border: 1px solid rgba(255, 154, 60, 0.45);
-  }
-  .demo-title { margin: 8px 0 4px; font-size: clamp(20px, 2.5vw, 26px); font-weight: 800; letter-spacing: -0.02em; }
-  .demo-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-
-  .demo-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 18px;
-  }
+  .demo-body { padding: 26px 26px 28px; }
+  .demo-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .demo-badge { font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255,154,60,.14); color: var(--amber); border: 1px solid rgba(255,154,60,.4); letter-spacing: .04em; }
+  .demo-title { margin: 10px 0 6px; font-family: var(--display); font-size: clamp(20px, 2.5vw, 28px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+  .demo-meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
   @media (max-width: 780px) { .demo-grid { grid-template-columns: 1fr; } }
-
-  .demo-panel {
-    border-radius: 16px;
-    padding: 20px;
-    border: 1px solid var(--border);
-    transition: all 0.25s ease;
-  }
-  .demo-panel.dream {
-    background: linear-gradient(160deg, rgba(167,139,250,0.14), rgba(167,139,250,0.04));
-    border-color: rgba(167,139,250,0.35);
-  }
-  .demo-panel.reality {
-    background: linear-gradient(160deg, rgba(255,77,109,0.14), rgba(255,77,109,0.04));
-    border-color: rgba(255,77,109,0.42);
-  }
-  .demo-shell[data-lens="dream"] .demo-panel.reality { opacity: 0.22; filter: blur(2.5px); transform: scale(0.985); }
-  .demo-shell[data-lens="reality"] .demo-panel.dream { opacity: 0.45; }
-
-  .panel-tag {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
+  .demo-panel { border-radius: 16px; padding: 20px; border: 1px solid var(--line); transition: all .25s ease; position: relative; overflow: hidden; }
+  .demo-panel.dream { background: linear-gradient(160deg, rgba(167,139,250,.13), rgba(167,139,250,.03)); border-color: rgba(167,139,250,.32); }
+  .demo-panel.reality { background: linear-gradient(160deg, rgba(255,77,109,.12), rgba(255,77,109,.03)); border-color: rgba(255,77,109,.36); }
+  .demo-shell[data-lens="dream"] .demo-panel.reality { opacity: .18; filter: blur(2.5px); transform: scale(.985); }
+  .demo-shell[data-lens="reality"] .demo-panel.dream { opacity: .38; }
+  .panel-tag { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; }
   .demo-panel.dream .panel-tag { color: #c4b5fd; }
-  .demo-panel.reality .panel-tag { color: #ff758f; }
-  .panel-list { margin: 0; padding-left: 18px; font-size: 14px; color: #e6ebf5; }
-  .panel-list li { margin-bottom: 8px; }
+  .demo-panel.reality .panel-tag { color: #ff8096; }
+  .panel-list { margin: 0; padding-left: 18px; font-size: 13.8px; color: #e2e7f3; }
+  .panel-list li { margin-bottom: 9px; }
   .panel-list li strong { color: #fff; }
+  .panel-list li::marker { color: var(--dim); }
+  .roast-banner { border-left: 3px solid var(--gold); background: linear-gradient(90deg, rgba(245,197,66,.12), transparent 85%); padding: 15px 18px; border-radius: 0 12px 12px 0; transition: all .25s ease; }
+  .demo-shell[data-lens="dream"] .roast-banner { opacity: .16; filter: blur(3px); }
+  .roast-kicker { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--gold); margin-bottom: 5px; letter-spacing: .08em; }
+  .roast-quote { font-family: var(--display); font-size: 16px; font-weight: 500; color: #fdf6d8; line-height: 1.5; }
 
-  .roast-banner {
-    border-left: 4px solid var(--gold);
-    background: linear-gradient(90deg, rgba(245,197,66,0.12), transparent 80%);
-    padding: 15px 18px;
-    border-radius: 0 12px 12px 0;
-    transition: all 0.25s ease;
-  }
-  .demo-shell[data-lens="dream"] .roast-banner { opacity: 0.2; filter: blur(3px); }
-  .roast-kicker { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--gold); margin-bottom: 4px; letter-spacing: 0.08em; }
-  .roast-quote { font-size: 15px; font-weight: 600; color: #fefce8; }
+  /* ---------- Sections ---------- */
+  section.block { padding: 110px 0 0; }
+  .sec-eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .sec-eyebrow::before { content: ""; width: 18px; height: 1px; background: var(--orange); display: inline-block; }
+  .sec-h2 { margin: 0 0 14px; font-family: var(--display); font-size: clamp(30px, 4.4vw, 52px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; }
+  .sec-lead { margin: 0 0 40px; max-width: 720px; color: var(--muted); font-size: 17px; }
+  .sec-lead code { color: #ffe9c7; }
 
-  /* Sections */
-  section.block { padding: 84px 0 0; }
-  .sec-eyebrow {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--amber);
-    margin-bottom: 10px;
-  }
-  .sec-h2 {
-    margin: 0 0 14px;
-    font-size: clamp(28px, 4vw, 42px);
-    font-weight: 850;
-    letter-spacing: -0.025em;
-    line-height: 1.14;
-  }
-  .sec-lead {
-    margin: 0 0 38px;
-    max-width: 680px;
-    color: var(--muted);
-    font-size: 17px;
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .ticker-track { animation: none; }
   }
 
-  /* Comparison Table (Wind vs Traditional AI Search) */
-  .vs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+  /* Steps 01/02/03 */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 880px) { .steps { grid-template-columns: 1fr; } }
+  .step {
+    position: relative; padding: 28px 26px 26px; border-radius: var(--radius);
+    border: 1px solid var(--line); background: linear-gradient(180deg, var(--surface), rgba(14,17,26,.6));
+    overflow: hidden; transition: border-color .2s ease, transform .2s ease;
   }
-  @media (max-width: 860px) { .vs-grid { grid-template-columns: 1fr; } }
-  .feat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 24px;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-  .feat-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-  .feat-icon {
-    width: 40px; height: 40px; border-radius: 11px;
-    display: grid; place-items: center;
-    font-size: 18px;
-    margin-bottom: 16px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border-strong);
-  }
-  .feat-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 750; }
-  .feat-card p { margin: 0; font-size: 14px; color: var(--muted); }
+  .step:hover { border-color: var(--line-2); transform: translateY(-3px); }
+  .step-num { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--orange); letter-spacing: .1em; }
+  .step h3 { margin: 14px 0 10px; font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .step p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
+  .step .cmd { display: inline-block; font-family: var(--mono); font-size: 12px; color: #ffe9c7; background: #05060a; border: 1px solid var(--line); border-radius: 9px; padding: 7px 11px; }
+  .step::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(255,138,43,.16), transparent 65%); pointer-events: none; }
 
-  /* Dual Payload Split */
-  .payload-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
+  /* Comparison table */
+  .table-wrap { border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .table-scroll { overflow-x: auto; }
+  table.compare { width: 100%; border-collapse: collapse; min-width: 760px; }
+  table.compare th, table.compare td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: middle; }
+  table.compare thead th { font-family: var(--display); font-size: 14px; font-weight: 600; color: var(--muted); background: rgba(255,255,255,.025); }
+  table.compare thead th.wind-col { color: var(--ink); background: rgba(255,138,43,.08); }
+  table.compare td.wind-col { background: rgba(255,138,43,.045); color: #f1f3f9; font-weight: 500; }
+  table.compare tbody tr:last-child td { border-bottom: 0; }
+  table.compare tbody tr:hover td { background: rgba(255,255,255,.025); }
+  table.compare tbody tr:hover td.wind-col { background: rgba(255,138,43,.08); }
+  .yes { color: var(--green); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+  .no { color: var(--dim); display: inline-flex; align-items: center; gap: 6px; }
+  .mid { color: var(--amber); }
+
+  /* Systems bento */
+  .systems { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 1000px) { .systems { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .systems { grid-template-columns: 1fr; } }
+  .sys {
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px 20px; background: var(--surface);
+    display: flex; flex-direction: column; gap: 10px; transition: border-color .2s ease, transform .2s ease, background .2s ease;
   }
+  .sys:hover { border-color: var(--line-2); transform: translateY(-3px); background: var(--surface-2); }
+  .sys.wide { grid-column: span 2; }
+  @media (max-width: 600px) { .sys.wide { grid-column: span 1; } }
+  .sys-top { display: flex; align-items: center; justify-content: space-between; }
+  .sys-ico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-size: 18px; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); }
+  .sys-idx { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  .sys h3 { margin: 2px 0 0; font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  .sys p { margin: 0; color: var(--muted); font-size: 13.8px; }
+  .sys code { font-size: 11.5px; }
+  .sys .cmd-row-mini { margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 11.5px; color: #ffe9c7; }
+
+  /* Dual payload */
+  .payload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 860px) { .payload-grid { grid-template-columns: 1fr; } }
-  .payload-card {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 18px;
-    padding: 26px;
-  }
+  .payload-card { background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 26px; min-width: 0; }
+  .payload-card h3 { font-family: var(--display); letter-spacing: -0.02em; }
+  .payload-card .sec-eyebrow { margin-bottom: 12px; }
   .code-snippet {
-    margin-top: 16px;
-    background: #08090e;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: #cbd5e1;
-    overflow-x: auto;
-    white-space: pre;
+    background: #04050a; border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+    font-family: var(--mono); font-size: 12.2px; line-height: 1.6; color: #cbd5e1; overflow-x: auto; white-space: pre; max-width: 100%;
   }
   .c-key { color: #c4b5fd; }
   .c-str { color: #86efac; }
   .c-acc { color: #ff9a3c; }
   .c-dim { color: #64748b; }
 
-  /* Showcase Gallery */
-  .showcase-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
+  /* Showcases */
+  .showcase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   @media (max-width: 920px) { .showcase-grid { grid-template-columns: 1fr; } }
   .case-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 18px;
-    padding: 24px;
-    text-decoration: none;
-    color: inherit;
-    transition: all 0.2s ease;
+    display: flex; flex-direction: column; justify-content: space-between; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+    transition: all .22s ease; position: relative; overflow: hidden;
   }
-  .case-card:hover {
-    border-color: var(--amber);
-    transform: translateY(-3px);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-  }
-  .case-kicker {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--amber);
-    letter-spacing: 0.08em;
-    margin-bottom: 10px;
-  }
-  .case-card h3 { margin: 0 0 10px; font-size: 19px; line-height: 1.3; }
+  .case-card:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: 0 26px 60px rgba(0,0,0,.5); }
+  .case-card::after { content: ""; position: absolute; inset: auto -30% -50% auto; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255,138,43,.12), transparent 65%); opacity: 0; transition: opacity .25s ease; }
+  .case-card:hover::after { opacity: 1; }
+  .case-kicker { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--orange); letter-spacing: .1em; margin-bottom: 12px; }
+  .case-card h3 { margin: 0 0 10px; font-family: var(--display); font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; }
   .case-card p { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
-  .case-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text);
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-  }
+  .case-footer { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: var(--ink); padding-top: 14px; border-top: 1px solid var(--line); }
 
-  /* CLI & MCP Bento */
-  .bento {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 18px;
-  }
+  /* Bento for CLI/MCP + cloud */
+  .bento { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 16px; }
   @media (max-width: 860px) { .bento { grid-template-columns: 1fr; } }
-  .cmd-list { display: grid; gap: 10px; }
-  .cmd-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding: 13px 16px;
-    border-radius: 12px;
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-  }
-  .cmd-row code { font-family: var(--mono); font-size: 13px; color: #fef08a; }
-  .cmd-row span { font-size: 13px; color: var(--muted); }
+  .cmd-list { display: grid; gap: 8px; }
+  .cmd-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 15px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); font-size: 13px; }
+  .cmd-row code { background: transparent; border: 0; padding: 0; color: #ffe9c7; font-size: 12.5px; }
+  .cmd-row span { color: var(--muted); font-size: 12.5px; }
 
-  /* Final CTA */
+  /* CTA */
   .cta-box {
-    margin: 92px 0 60px;
-    padding: 52px 32px;
-    border-radius: 24px;
-    text-align: center;
-    border: 1px solid var(--border-strong);
+    margin: 110px 0 70px; padding: 64px 32px; border-radius: 26px; text-align: center; position: relative; overflow: hidden;
+    border: 1px solid var(--line-2);
     background:
-      radial-gradient(80% 100% at 20% 0%, rgba(167,139,250,0.18), transparent 60%),
-      radial-gradient(80% 100% at 80% 100%, rgba(255,77,109,0.18), transparent 60%),
+      radial-gradient(70% 100% at 15% 0%, rgba(255,138,43,.2), transparent 60%),
+      radial-gradient(70% 100% at 85% 100%, rgba(124,92,255,.22), transparent 60%),
       var(--surface);
   }
-  .cta-box h2 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 40px); font-weight: 900; letter-spacing: -0.025em; }
-  .cta-box p { margin: 0 auto 28px; max-width: 580px; color: var(--muted); font-size: 16px; }
+  .cta-box h2 { margin: 0 0 12px; font-family: var(--display); font-size: clamp(30px, 4.6vw, 52px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; }
+  .cta-box p { margin: 0 auto 28px; max-width: 600px; color: var(--muted); font-size: 16px; }
   .cta-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 28px 0 48px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .footer-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  footer a { color: var(--text); text-decoration: none; }
-  footer a:hover { color: var(--amber); }
+  footer { border-top: 1px solid var(--line); padding: 36px 0 54px; color: var(--muted); font-size: 13px; }
+  .footer-grid { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .footer-brand { max-width: 340px; }
+  .footer-brand .logo { margin-bottom: 10px; }
+  .footer-brand p { margin: 0; color: var(--muted); font-size: 13px; }
+  .footer-cols { display: flex; gap: 56px; flex-wrap: wrap; }
+  .footer-col h4 { margin: 0 0 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+  .footer-col a { display: block; color: var(--muted); text-decoration: none; margin-bottom: 7px; font-size: 13.5px; }
+  .footer-col a:hover { color: var(--ink); }
+  .footer-bottom { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; color: var(--dim); }
+  .footer-bottom code { background: transparent; border: 0; padding: 0; color: var(--muted); }
+  footer a { text-decoration: none; }
 
   .toast {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    background: #fff;
-    color: #07080d;
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 10px 16px;
-    border-radius: 10px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-    z-index: 100;
+    position: fixed; bottom: 24px; right: 24px; background: #fff; color: #07080d;
+    font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 10px 16px; border-radius: 10px;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; transform: translateY(6px); z-index: 100;
   }
-  .toast.show { opacity: 1; }
+  .toast.show { opacity: 1; transform: none; }
+
+  @media (max-width: 640px) {
+    .hero { padding-top: 64px; }
+    section.block { padding-top: 84px; }
+    .demo-body { padding: 18px; }
+    .cta-box { padding: 44px 22px; margin-top: 84px; }
+  }
 </style>
 </head>
 <body>
+  <div class="bg-orbs"></div>
   <div class="bg-grid"></div>
-  <div class="bg-glow"></div>
+  <div class="noise"></div>
 
-  <nav>
+  <nav id="nav">
     <div class="nav-inner">
-      <a class="logo" href="#">
-        <span class="logo-mark">W</span>
-        <span>Wind.ai</span>
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M12 24h26a8 8 0 1 0-8-8M12 32h38a8 8 0 1 1-8 8M12 40h20a7 7 0 1 1-7 7" stroke="#0a0503" stroke-width="6" stroke-linecap="round"/></svg>
+        </span>
+        <span>Wind.ai <small>v2.2</small></span>
       </a>
       <div class="nav-links">
-        <a href="#live-demo"><span class="en">Live Demo</span><span class="zh">交互演示</span></a>
-        <a href="#dual-payload"><span class="en">Dual Payload</span><span class="zh">双态输出</span></a>
+        <a href="#how"><span class="en">How it works</span><span class="zh">怎么用</span></a>
+        <a href="#compare"><span class="en">Why Wind</span><span class="zh">为什么是 Wind</span></a>
+        <a href="#systems"><span class="en">Subsystems</span><span class="zh">子系统</span></a>
         <a href="#showcases"><span class="en">Showcases</span><span class="zh">实战样板</span></a>
+        <a href="#cloud"><span class="en">风评 &amp; Cloud</span><span class="zh">风评与云托管</span></a>
         <a href="#mcp"><span class="en">CLI &amp; MCP</span><span class="zh">CLI 与 MCP</span></a>
       </div>
       <div class="nav-actions">
-        <button class="pill-btn" id="lang-toggle">中文 / EN</button>
-        <a class="pill-btn cta" href="https://github.com/Spearmintai/wind.ai" target="_blank" rel="noopener noreferrer">
-          ★ Star on GitHub
-        </a>
+        <button class="btn small ghost" id="lang-toggle" type="button">中文 / EN</button>
+        <a class="btn small primary" href="https://github.com/Spearmintai/wind.ai" target="_blank" rel="noopener noreferrer">★ Star on GitHub</a>
       </div>
     </div>
   </nav>
 
-  <main>
-    <!-- HERO -->
+  <main id="top">
+    <!-- ============ HERO ============ -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">
+        <div class="eyebrow reveal">
+          <span class="tag">v2.2</span>
           <span class="pulse"></span>
-          <span class="en">THE FIRST REAL-WORLD SUPER INPUT ENGINE FOR AI AGENTS · ZERO DEPS · CLI + SKILL + MCP</span>
-          <span class="zh">全球首个面向 AI Agent 的现实世界超级输入引擎 · 零依赖 · CLI + Skill + MCP</span>
+          <span class="en">REAL-WORLD SUPER INPUT ENGINE FOR AI AGENTS · 0 DEPS · CLI + SKILL + 14 MCP TOOLS</span>
+          <span class="zh">面向 AI Agent 的现实世界超级输入引擎 · 零依赖 · CLI + Skill + 14 个 MCP 工具</span>
         </div>
 
-        <h1 class="hero-title">
-          <span class="en">Your agent is 6 months behind reality.<br /><span class="grad-text">Give it your live internet speed.</span></span>
-          <span class="zh">你的 Agent 比现实慢了 6 个月。<br /><span class="grad-text">给它装上和你一样的冲浪网速。</span></span>
+        <h1 class="hero-title reveal">
+          <span class="en">Give your agent<br /><span class="grad-text">the live internet.</span></span>
+          <span class="zh">给你的 Agent 装上<br /><span class="grad-text">实时互联网。</span></span>
         </h1>
-
-        <p class="hero-sub">
+        <p class="hero-kicker-line reveal">
+          <span class="en">1 command · 10+ live sources · every claim with receipts · anything that needs search/investigate.</span>
+          <span class="zh">一条命令 · 10+ 实时信源 · 每条结论都带实锤 · 任何需要搜索/调研的事。</span>
+        </p>
+        <p class="hero-sub reveal">
           <span class="en">
-            Static AI search reads yesterday's SEO press releases. <strong>Wind</strong> sweeps the live argument —
-            HackerNews pushback, GitHub Issues &amp; recursive trees, ArXiv, Zhihu/Baidu/Bing, your local Chrome History, and optional X/Xiaohongshu —
-            and compiles an ultra-dense <code>.wind.md</code> Context Pack + shareable <strong>Facts-vs-Narrative Hammer Dossier</strong>.
+            Static AI search reads yesterday's SEO press releases. <strong>Wind</strong> sweeps the live argument — HackerNews pushback, GitHub trees &amp; Issues, ArXiv, OpenReview, 知乎/百度/必应, 微信公众号, and your own browsing memory — then compiles an AI Context Pack (<code>.wind.md</code>) + a shareable <strong>Facts-vs-Narrative dossier</strong>.
           </span>
           <span class="zh">
-            传统 AI 搜索只看滞后的 SEO 公关通稿。<strong>Wind</strong> 直接深入实时对线现场——并发抓取
-            HackerNews 毒舌评论、GitHub 递归代码树与 Issue、ArXiv、知乎/百度/必应、你本机 Chrome 最近浏览（及可选 X/小红书），
-            同步编译给 AI 吃的 <code>.wind.md</code> 状态胶囊 + 给人类发群的<strong>「事实像 vs. 风向」锤锤包</strong>。
+            传统 AI 搜索只看滞后的 SEO 通稿。<strong>Wind</strong> 直接扎进实时对线现场——HackerNews 毒舌评论、GitHub 递归代码树与 Issue、ArXiv、OpenReview、知乎/百度/必应、微信公众号、你本机的浏览记忆——再同步编译成给 AI 吃的 <code>.wind.md</code> 状态包 + 给人类发群的<strong>「事实像 vs 风向」锤锤包</strong>。
           </span>
         </p>
 
-        <!-- Multi-Agent Install Switcher -->
-        <div class="install-card">
+        <!-- INSTALL SWITCHER -->
+        <div class="install-card reveal">
           <div class="agent-tabs" role="tablist">
-            <button class="agent-tab active" data-agent="skills">Claude Code / Codex / Cursor</button>
-            <button class="agent-tab" data-agent="plugin">Claude Plugin Marketplace</button>
-            <button class="agent-tab" data-agent="gemini">Gemini CLI</button>
-            <button class="agent-tab" data-agent="cli">Standalone CLI</button>
+            <button class="agent-tab active" data-agent="skills" type="button">Claude Code / Codex / Cursor</button>
+            <button class="agent-tab" data-agent="plugin" type="button">Claude Plugin</button>
+            <button class="agent-tab" data-agent="gemini" type="button">Gemini CLI</button>
+            <button class="agent-tab" data-agent="cli" type="button">Standalone CLI</button>
           </div>
           <div class="install-body">
-            <div class="install-cmd" id="install-cmd">
-              <span class="prompt">$</span><span id="install-text">npx skills add Spearmintai/wind.ai -g</span>
-            </div>
-            <button class="copy-btn" id="copy-install-btn">Copy</button>
+            <div class="install-cmd"><span class="prompt">$</span><span id="install-text">npx skills add Spearmintai/wind.ai -g</span></div>
+            <button class="copy-btn" id="copy-install-btn" type="button">Copy</button>
           </div>
         </div>
 
-        <div class="hero-badges">
-          <span><strong>0</strong> npm runtime deps</span>
-          <span><strong>8</strong> real-world subsystems</span>
-          <span><strong>14</strong> MCP tools built-in</span>
-          <span><strong>风评</strong> Public Reputation engine</span>
-          <span><strong>7×24</strong> Watch Clock + Push</span>
-          <span><strong>SQLite FTS5</strong> World Ledger</span>
-          <span><strong>AST</strong> Code Clone Palette</span>
+        <div class="hero-ctas reveal">
+          <a class="btn hot" href="https://github.com/Spearmintai/wind.ai" target="_blank" rel="noopener noreferrer">★ Star on GitHub</a>
+          <a class="btn" href="#live-demo"><span class="en">See a live audit ↓</span><span class="zh">看一次真实审计 ↓</span></a>
+          <a class="btn ghost" href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank"><span class="en">Open sample dossier ↗</span><span class="zh">打开样板锤锤包 ↗</span></a>
         </div>
 
-        <!-- INTERACTIVE DREAM VS REALITY DEMO -->
-        <div class="demo-shell" id="live-demo" data-lens="split">
-          <div class="demo-bar">
-            <div class="demo-dots">
-              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-              <span style="margin-left:8px;">wind compile junhan-sun-jepa-live-check.json --strict</span>
+        <div class="trust reveal">
+          <div class="trust-label"><span class="en">WORKS INSIDE</span><span class="zh">可挂进</span></div>
+          <div class="trust-row">
+            <span>Claude Code</span><span>Codex</span><span>Cursor</span><span>Gemini CLI</span><span>Claude Desktop</span><span>Any MCP Client</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIGNAL TICKER -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="ticker-track">
+          <span class="tick"><b class="t-hn">HN</b> 50990681 · fear &amp; despair 68% · 412 comments</span>
+          <span class="tick"><b class="t-gh">GITHUB</b> Junhan Sun · 0 new weights · 6 days after 12M views</span>
+          <span class="tick"><b class="t-arxiv">ARXIV</b> 2412.19437 · "$6M" claim vs. Table 1 footnotes</span>
+          <span class="tick"><b class="t-wx">公众号</b> elsewhere · 一级市场何以至此 · 7,099 chars</span>
+          <span class="tick"><b class="t-rep">风评</b> karpathy · 59/100 · 🔵 中性信息为主 · 23 signals</span>
+          <span class="tick"><b class="t-web">WEB</b> 知乎/百度/必应 cross-checked · 1.7s</span>
+          <span class="tick"><b class="t-gh">AST</b> renamed clone detected · 94% structural · 21% raw</span>
+          <span class="tick"><b class="t-hn">FEED</b> cross-source resonance · 2 platforms surging</span>
+          <span class="tick"><b class="t-wx">RSS</b> WeWe-RSS feed · 12 subscribed accounts</span>
+          <span class="tick"><b class="t-rep">LEDGER</b> SQLite FTS5 · 34 entities · 33 signals stored</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats reveal">
+          <div class="stat"><strong>0</strong><span>npm runtime deps</span></div>
+          <div class="stat"><strong>0</strong><span>keys required to start</span></div>
+          <div class="stat"><strong>8</strong><span>agent subsystems</span></div>
+          <div class="stat"><strong>14</strong><span>native MCP tools</span></div>
+          <div class="stat"><strong>10+</strong><span>live sources</span></div>
+          <div class="stat"><strong>1</strong><span>command to install</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIVE DEMO ============ -->
+    <section class="demo-wrap container" id="live-demo">
+      <div class="demo-shell reveal" data-lens="split">
+        <div class="demo-bar">
+          <div class="demo-dots">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span style="margin-left:8px;">wind compile junhan-sun-jepa-live-check.json --strict</span>
+          </div>
+          <div class="lens-toggle" role="group" aria-label="Interactive Facts vs Narrative preview">
+            <button class="lens-btn" data-lens="dream" type="button">🌪 Narrative 风向</button>
+            <button class="lens-btn" data-lens="reality" type="button">📌 Facts 事实像</button>
+            <button class="lens-btn active" data-lens="split" type="button">⚡ Split</button>
+          </div>
+        </div>
+        <div class="demo-body">
+          <div class="demo-head">
+            <div>
+              <span class="demo-badge">REAL WORK, OVERHYPED CLAIM · 5-SECOND ZERO-KEY AUDIT</span>
+              <h2 class="demo-title">
+                <span class="en">"I've Completely Solved JEPA" (~12M Views) vs. Live GitHub &amp; Paper Receipts</span>
+                <span class="zh">「彻底解决 JEPA」1200 万浏览 vs. 代码未开源与独立复现拆解</span>
+              </h2>
+              <div class="demo-meta">Swept in 1.7s · GitHub Issues &amp; Repos + ArXiv + HackerNews + Zhihu · Press D to flip lens</div>
             </div>
-            <div class="lens-toggle" role="group" aria-label="Interactive Facts vs Narrative preview">
-              <button class="lens-btn" data-lens="dream">🌪 Narrative 风向</button>
-              <button class="lens-btn" data-lens="reality">📌 Facts 事实像</button>
-              <button class="lens-btn active" data-lens="split">⚡ Split</button>
+            <a class="btn small" href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank">
+              <span class="en">Open Full Dossier →</span><span class="zh">打开完整锤锤包 →</span>
+            </a>
+          </div>
+
+          <div class="demo-grid">
+            <div class="demo-panel dream">
+              <div class="panel-tag">🌪 NARRATIVE MODE · WHAT THE VIRAL THREADS CLAIMED (风向/媒体向)</div>
+              <ul class="panel-list">
+                <li><strong>"I've completely solved JEPA. A new era — the multimodal era — is coming."</strong> (~12M views on X)</li>
+                <li>Follow-up claim: <strong>"LLMs really are the wrong path."</strong></li>
+                <li>Secondary blogs spun 18M model rumors as <strong>80% zero-shot real-robot success</strong> beating VLA.</li>
+                <li>Screenshots framed Yann LeCun's 👀 reply as full endorsement.</li>
+              </ul>
+            </div>
+            <div class="demo-panel reality">
+              <div class="panel-tag">📌 FACTS MODE · WHAT WIND PULLED FROM PRIMARY RECEIPTS (事实像)</div>
+              <ul class="panel-list">
+                <li><strong>0 new code / 0 weights / 0 paper</strong> released 6 days after Dec 13; <code>open_solved_jepa</code> repos are community guesses.</li>
+                <li>Independent replication (<code>Spirtxiaoqi7/Sun-JEPA-Reappear</code>): weak baseline jumps 3/300 → 227/300, <strong>but strong baseline is 296/300 w/o SADL vs. 292/300 with SADL</strong>.</li>
+                <li>Primary InSpatio report (<code>arXiv:2612.21930v1</code>): unseen objects <strong>50% (20/40) vs. 80% (32/40) for π₀.₅</strong> — true edge is <strong>9.5ms vs. 68.6ms</strong> speed.</li>
+                <li>Caught same-day <code>zju3dv/INTACT-JEPA#16</code> clean-training reproducibility issue.</li>
+              </ul>
             </div>
           </div>
-          <div class="demo-body">
-            <div class="demo-head">
-              <div>
-                <span class="demo-badge">REAL WORK, OVERHYPED CLAIM · 5-SECOND ZERO-KEY AUDIT</span>
-                <h2 class="demo-title">
-                  <span class="en">"I've Completely Solved JEPA" (~12M Views) vs. Live GitHub &amp; Paper Receipts</span>
-                  <span class="zh">「彻底解决 JEPA」1200 万浏览 vs. 代码未开源与独立复现拆解</span>
-                </h2>
-                <div class="demo-meta">Swept in 1.7s · GitHub Issues &amp; Repos + ArXiv + HackerNews + Zhihu · Press D to flip lens</div>
-              </div>
-              <a class="pill-btn" href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank">
-                <span class="en">Open Full Interactive Dossier →</span>
-                <span class="zh">打开完整交互式锤锤包 →</span>
-              </a>
-            </div>
 
-            <div class="demo-grid">
-              <div class="demo-panel dream">
-                <div class="panel-tag">🌪 NARRATIVE MODE · WHAT THE VIRAL THREADS CLAIMED (风向/媒体向)</div>
-                <ul class="panel-list">
-                  <li><strong>"I've completely solved JEPA. A new era — the multimodal era — is coming."</strong> (~12M views on X)</li>
-                  <li>Follow-up claim: <strong>"LLMs really are the wrong path."</strong></li>
-                  <li>Secondary blogs spun 18M model rumors as <strong>80% zero-shot real-robot success</strong> beating VLA.</li>
-                  <li>Screenshots framed Yann LeCun's 👀 reply as full endorsement.</li>
-                </ul>
-              </div>
-              <div class="demo-panel reality">
-                <div class="panel-tag">📌 FACTS MODE · WHAT WIND PULLED FROM PRIMARY RECEIPTS (事实像)</div>
-                <ul class="panel-list">
-                  <li><strong>0 new code / 0 weights / 0 paper</strong> released 6 days after Dec 13; <code>open_solved_jepa</code> repos are community guesses.</li>
-                  <li>Independent replication (<code>Spirtxiaoqi7/Sun-JEPA-Reappear</code>): weak baseline jumps 3/300 → 227/300, <strong>but strong baseline is 296/300 w/o SADL vs. 292/300 with SADL</strong>.</li>
-                  <li>Primary InSpatio report (<code>arXiv:2612.21930v1</code>): unseen objects <strong>50% (20/40) vs. 80% (32/40) for π₀.₅</strong> — true edge is <strong>9.5ms vs. 68.6ms</strong> speed.</li>
-                  <li>Caught same-day <code>zju3dv/INTACT-JEPA#16</code> clean-training reproducibility issue.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="roast-banner">
-              <div class="roast-kicker">⚡ EVIDENCE-LOCKED SAVAGE VERDICT // 毒舌判词 (--strict verified)</div>
-              <div class="roast-quote">
-                <span class="en">Two solid robotics preprints (9.5ms inference), oversold by a 12M-view "Solved JEPA" manifesto with zero new weights after 6 days — LeCun cooled it down, while clickbait blogs already declared LLMs dead.</span>
-                <span class="zh">手握两篇正经的 18M 机器人 JEPA 预印本，却用「彻底解决 JEPA + LLM 是错路」的 1200 万浏览大字报提前透支了六天——新代码一行没放，LeCun 亲自端水降温，倒是二手自媒体先高潮完了。</span>
-              </div>
+          <div class="roast-banner">
+            <div class="roast-kicker">⚡ EVIDENCE-LOCKED VERDICT // 毒舌判词 (--strict verified)</div>
+            <div class="roast-quote">
+              <span class="en">Two solid robotics preprints (9.5ms inference), oversold by a 12M-view "Solved JEPA" manifesto with zero new weights after 6 days — LeCun cooled it down, while clickbait blogs already declared LLMs dead.</span>
+              <span class="zh">手握两篇正经的 18M 机器人 JEPA 预印本，却用「彻底解决 JEPA + LLM 是错路」的 1200 万浏览大字报提前透支了六天——新代码一行没放，LeCun 亲自端水降温，倒是二手自媒体先高潮完了。</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- WHY WIND -->
-    <section class="block">
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="block" id="how">
       <div class="container">
-        <div class="sec-eyebrow">FIRST PRINCIPLES</div>
-        <h2 class="sec-h2">
-          <span class="en">Why Wind beats static SEO search</span>
-          <span class="zh">为什么 Wind 降维打击传统 SEO 搜索</span>
+        <div class="sec-eyebrow reveal">HOW IT WORKS</div>
+        <h2 class="sec-h2 reveal">
+          <span class="en">One command. Three moves. Zero blind spots.</span>
+          <span class="zh">一条命令，三步走，不留盲区。</span>
         </h2>
-        <p class="sec-lead">
-          <span class="en">The gap between model cutoff and today is where deals are won, papers get scooped, and wrappers get exposed.</span>
-          <span class="zh">模型截断日到此时此刻的最后 72 小时至 6 个月，集中了创投、科研与工程决策 99% 的超额信息价值。</span>
+        <p class="sec-lead reveal">
+          <span class="en">Your agent already knows how to think. Wind gives it the missing half: what the world actually said, in the last 72 hours, in the comment sections, with the receipts.</span>
+          <span class="zh">你的 Agent 不缺推理能力，缺的是现实世界的输入。Wind 把「最近 72 小时全世界到底在说什么、评论区在骂什么、实锤在哪」一次性喂到它嘴里。</span>
         </p>
 
-        <div class="vs-grid">
-          <div class="feat-card">
-            <div class="feat-icon">⚡</div>
-            <h3><span class="en">ByteDance-Style Feed &amp; 7×24 Watch Clock</span><span class="zh">字节式推荐流 + 7×24 挂钟自动推送</span></h3>
-            <p>
-              <span class="en">Learns interests from your browser history + 👍/👎 feedback, detects Cross-Source Resonance across 2+ platforms, and pushes breaking alerts &amp; daily briefings to Feishu, WeCom, DingTalk, Telegram, Discord, Slack &amp; Desktop.</span>
-              <span class="zh">自动学习本机浏览兴趣 + 点赞屏蔽反馈，实时捕捉跨平台共振异动，通过飞书/企微/钉钉/Telegram/Discord/桌面弹窗第一时间推送吃瓜与定时播报。</span>
-            </p>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">01 · SWEEP</div>
+            <h3><span class="en">Pull the live argument</span><span class="zh">并发扫全网的「正在吵」</span></h3>
+            <p><span class="en">One command fans out across HN, GitHub, ArXiv, OpenReview, Reddit, 知乎/百度/必应, 微信公众号 and optional X / 小红书 — then drills into the comment trees search engines never index.</span><span class="zh">一条命令并发扫过 HN、GitHub、ArXiv、OpenReview、Reddit、知乎/百度/必应、微信公众号及可选的 X / 小红书，并自动钻进搜索引擎永远抓不到的评论区。</span></p>
+            <span class="cmd">wind sweep "GPT-Ada" --deep</span>
           </div>
-          <div class="feat-card">
-            <div class="feat-icon">🧬</div>
-            <h3><span class="en">AST Code Clone Palette &amp; Stealth Diff</span><span class="zh">AST 变量无关鉴抄调色盘 &amp; 偷改监控</span></h3>
-            <p>
-              <span class="en">Strips comments &amp; renames identifiers to compare control-flow k-gram fingerprints (<code>wind palette --deep</code>) + tracks URL/README edits over time in the SQLite FTS5 World Ledger (<code>wind diff</code>).</span>
-              <span class="zh">剥离变量名比对底层控制流指纹抓套壳改名抄袭（<code>wind palette --deep</code>），配合世界账本快照 Diff（<code>wind diff</code>）当场抓现行偷改与删库。</span>
-            </p>
+          <div class="step reveal">
+            <div class="step-num">02 · READ THE ROOM</div>
+            <h3><span class="en">Mood + 风评, not vibes</span><span class="zh">读风向，也读风评</span></h3>
+            <p><span class="en">Sentiment Pulse surfaces fear/despair, skepticism, mockery or polarization automatically. <code>wind rep</code> turns public reception of any person or project into a 0–100 score with quotes and clickable receipts.</span><span class="zh">情绪脉冲自动读出恐惧绝望、质疑拆台、群嘲玩梗或舆论撕裂；<code>wind rep</code> 把任何人的公开风评算成 0–100 分，附代表性原话与可点击回执。</span></p>
+            <span class="cmd">wind rep "karpathy"</span>
           </div>
-          <div class="feat-card">
-            <div class="feat-icon">🖥️</div>
-            <h3><span class="en">Deep Threads, Sentiment Pulse &amp; Wind Studio</span><span class="zh">深抓评论树 · 情绪脉冲 · Wind Studio</span></h3>
-            <p>
-              <span class="en">Drills into HN, GitHub Issues, OpenReview peer reviews, X quotes &amp; XHS comments, reads room emotion proactively, and gives you a local Bloomberg-style web workbench (<code>wind studio --open</code>).</span>
-              <span class="zh">一键钻进 HN/GitHub/OpenReview/X/小红书评论楼自动计算恐惧/质疑/撕裂风向，并附带本地暗黑彭博风控制台 <code>wind studio</code>。</span>
-            </p>
+          <div class="step reveal">
+            <div class="step-num">03 · COMPILE</div>
+            <h3><span class="en">Two payloads, one truth</span><span class="zh">一份调查，两种产物</span></h3>
+            <p><span class="en"><code>--strict</code> enforces a dated Chronicle timeline, Facts-vs-Narrative split and evidence lock — emitting a dense <code>.wind.md</code> for your agent and a shareable <code>dossier.html</code> with PNG cards for humans.</span><span class="zh"><code>--strict</code> 强制编年史时间线、事实像 vs 风向双镜与证据锁——同时产出喂给 AI 的 <code>.wind.md</code> 和发群用的 <code>dossier.html</code>（含一键导出 PNG 分享卡）。</span></p>
+            <span class="cmd">wind compile report.json --strict --open</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- DUAL PAYLOAD -->
+    <!-- ============ COMPARE ============ -->
+    <section class="block" id="compare">
+      <div class="container">
+        <div class="sec-eyebrow reveal">WHY WIND</div>
+        <h2 class="sec-h2 reveal">
+          <span class="en">Your agent + Wind vs. your agent alone.</span>
+          <span class="zh">装了 Wind 的 Agent vs. 裸 Agent。</span>
+        </h2>
+        <p class="sec-lead reveal">
+          <span class="en">The gap between model cutoff and right now is where deals are won, papers get scooped, and wrappers get exposed.</span>
+          <span class="zh">从模型截断日到此时此刻的窗口，集中了创投、科研与工程决策 99% 的超额信息价值。</span>
+        </p>
+
+        <div class="table-wrap reveal">
+          <div class="table-scroll">
+            <table class="compare">
+              <thead>
+                <tr>
+                  <th style="width:31%"><span class="en">Capability</span><span class="zh">能力</span></th>
+                  <th class="wind-col" style="width:23%">Wind.ai</th>
+                  <th style="width:23%"><span class="en">Static AI search</span><span class="zh">传统 AI 搜索</span></th>
+                  <th style="width:23%"><span class="en">Naked agent</span><span class="zh">裸 Agent</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="en">Live multi-source sweep, in parallel</span><span class="zh">多源实时并发扫瓜</span></td>
+                  <td class="wind-col"><span class="yes">✓ 10+ sources, one call</span></td>
+                  <td><span class="no">✕ SEO pages only</span></td>
+                  <td><span class="no">✕ one search at a time</span></td>
+                </tr>
+                <tr>
+                  <td><span class="en">Comment-tree pushback &amp; room mood</span><span class="zh">评论区拆台与真实情绪</span></td>
+                  <td class="wind-col"><span class="yes">✓ deep crawl + bilingual Sentiment Pulse</span></td>
+                  <td><span class="no">✕</span></td>
+                  <td><span class="no">✕</span></td>
+                </tr>
+                <tr>
+                  <td><span class="en">Public Reputation (风评) with receipts</span><span class="zh">带实锤的公开风评</span></td>
+                  <td class="wind-col"><span class="yes">✓ <code>wind rep</code> · 0–100 + quotes + URLs</span></td>
+                  <td><span class="no">✕</span></td>
+                  <td><span class="mid">~ guesswork</span></td>
+                </tr>
+                <tr>
+                  <td><span class="en">AST renamed-clone code detection</span><span class="zh">AST 变量无关鉴抄</span></td>
+                  <td class="wind-col"><span class="yes">✓ <code>wind palette --deep</code></span></td>
+                  <td><span class="no">✕</span></td>
+                  <td><span class="no">✕</span></td>
+                </tr>
+                <tr>
+                  <td><span class="en">Stealth edits &amp; deleted claims</span><span class="zh">偷改 README / 删帖监控</span></td>
+                  <td class="wind-col"><span class="yes">✓ <code>wind diff</code> + SQLite snapshots</span></td>
+                  <td><span class="no">✕</span></td>
+                  <td><span class="no">✕</span></td>
+                </tr>
+                <tr>
+                  <td><span class="en">Memory across sessions</span><span class="zh">跨会话世界记忆</span></td>
+                  <td class="wind-col"><span class="yes">✓ SQLite FTS5 World Ledger</span></td>
+                  <td><span class="no">✕</span></td>
+                  <td><span class="mid">~ context window only</span></td>
+                </tr>
+                <tr>
+                  <td><span class="en">Personalized feed + 7×24 breaking push</span><span class="zh">个性推荐流 + 7×24 挂钟推送</span></td>
+                  <td class="wind-col"><span class="yes">✓ Feishu / WeCom / Telegram / Desktop</span></td>
+                  <td><span class="no">✕</span></td>
+                  <td><span class="no">✕</span></td>
+                </tr>
+                <tr>
+                  <td><span class="en">Output for both your agent and humans</span><span class="zh">AI 与人类双态输出</span></td>
+                  <td class="wind-col"><span class="yes">✓ Dual Payload: .wind.md + dossier.html</span></td>
+                  <td><span class="no">✕ markdown notes</span></td>
+                  <td><span class="no">✕ chat text</span></td>
+                </tr>
+                <tr>
+                  <td><span class="en">Works out of the box</span><span class="zh">开箱即用门槛</span></td>
+                  <td class="wind-col"><span class="yes">✓ 0 keys · 0 deps · 1 command</span></td>
+                  <td><span class="mid">~ paid API key</span></td>
+                  <td><span class="mid">~ depends on tools</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBSYSTEMS ============ -->
+    <section class="block" id="systems">
+      <div class="container">
+        <div class="sec-eyebrow reveal">THE TOOLKIT</div>
+        <h2 class="sec-h2 reveal">
+          <span class="en">8 subsystems. Every one is a command.</span>
+          <span class="zh">8 大硬核子系统，每一个都是一条命令。</span>
+        </h2>
+        <p class="sec-lead reveal">
+          <span class="en">Wind is a toolkit, not a single prompt. Agents discover the right playbook through <code>skills/wind/SKILL.md</code>; humans can run the same commands in the terminal.</span>
+          <span class="zh">Wind 是一整套工具包，而不是一段提示词。Agent 通过 <code>skills/wind/SKILL.md</code> 自动选对 playbook，人也可以在终端直接跑同一条命令。</span>
+        </p>
+
+        <div class="systems">
+          <div class="sys reveal">
+            <div class="sys-top"><span class="sys-ico">📡</span><span class="sys-idx">01</span></div>
+            <h3><span class="en">Personalized Feed &amp; Watch Clock</span><span class="zh">个性推荐流 + 挂钟</span></h3>
+            <p><span class="en">Learns from your browser history + 👍/👎, detects Cross-Source Resonance, and pushes breaking alerts to Feishu / WeCom / DingTalk / Telegram / Discord / Slack / Desktop.</span><span class="zh">从本机浏览历史与点赞/屏蔽中学习兴趣，检测跨平台共振，7×24 推送到飞书/企微/钉钉/Telegram/Discord/桌面。</span></p>
+            <div class="cmd-row-mini">wind feed · wind watch</div>
+          </div>
+          <div class="sys reveal">
+            <div class="sys-top"><span class="sys-ico">🌡️</span><span class="sys-idx">02</span></div>
+            <h3><span class="en">Deep Threads &amp; Sentiment Pulse</span><span class="zh">评论树 + 情绪脉冲</span></h3>
+            <p><span class="en">Drills into HN, GitHub Issues, OpenReview reviews, X quotes and XHS comments; reads fear/despair, skepticism, anger, mockery and polarization on its own.</span><span class="zh">钻进 HN、GitHub Issue、OpenReview 审稿、X 引用与小红书评论楼，主动读出恐惧绝望/质疑/愤怒/群嘲/撕裂。</span></p>
+            <div class="cmd-row-mini">wind sweep --deep · wind thread</div>
+          </div>
+          <div class="sys reveal">
+            <div class="sys-top"><span class="sys-ico">🧭</span><span class="sys-idx">03</span></div>
+            <h3><span class="en">Public Reputation 风评</span><span class="zh">公开风评引擎</span></h3>
+            <p><span class="en">Score 0–100, verdict badge, platform breakdown, representative quotes, clickable receipts and explicit caveats — embedded inside <code>wind whois</code>.</span><span class="zh">0–100 口碑分、结论徽章、各平台分布、代表性原话、可点击回执与免责声明——并已内嵌进 <code>wind whois</code>。</span></p>
+            <div class="cmd-row-mini">wind rep "&lt;name&gt;" · wind whois</div>
+          </div>
+          <div class="sys reveal">
+            <div class="sys-top"><span class="sys-ico">🧬</span><span class="sys-idx">04</span></div>
+            <h3><span class="en">AST Clone Palette</span><span class="zh">AST 鉴抄调色盘</span></h3>
+            <p><span class="en">Strips comments &amp; literals, normalizes identifiers to compare control-flow k-gram fingerprints — catching variable-renamed clones, tree overlap, deps and license swaps.</span><span class="zh">剥离注释与字面量、归一化标识符后比对控制流 k-gram 指纹——变量名全改也能抓出套壳，附目录树/依赖/协议差异。</span></p>
+            <div class="cmd-row-mini">wind palette A B --deep</div>
+          </div>
+          <div class="sys reveal">
+            <div class="sys-top"><span class="sys-ico">🗄️</span><span class="sys-idx">05</span></div>
+            <h3><span class="en">World Ledger + Snapshot Diff</span><span class="zh">世界账本 + 偷改监控</span></h3>
+            <p><span class="en">Every sweep, feed and chat drop lands in <code>~/.wind/ledger.sqlite</code> (FTS5 + entity co-mention graph). <code>wind diff</code> catches stealth edits and force-pushes.</span><span class="zh">每次扫瓜、推荐流与聊天导入自动沉淀进 <code>~/.wind/ledger.sqlite</code>（FTS5 + 实体共现图谱）；<code>wind diff</code> 抓偷改与 force-push。</span></p>
+            <div class="cmd-row-mini">wind ledger · wind diff</div>
+          </div>
+          <div class="sys reveal">
+            <div class="sys-top"><span class="sys-ico">📰</span><span class="sys-idx">06</span></div>
+            <h3><span class="en">WeChat 公众号 + RSS + Catch-Up</span><span class="zh">公众号 + RSS + 掉线补课</span></h3>
+            <p><span class="en">Clean <code>mp.weixin.qq.com</code> article parser, zero-key 公众号 search, subscribed RSS/WeWe-RSS feeds, and a 90-day Offline Catch-Up pack to restore a stale agent to current reality.</span><span class="zh">干净的公众号全文解析、零 Key 公众号搜索、RSS/WeWe-RSS 订阅，以及 90 天掉线补课包，把断网 Agent 一把拉回现在。</span></p>
+            <div class="cmd-row-mini">wind read · wind feeds · wind catchup</div>
+          </div>
+          <div class="sys reveal">
+            <div class="sys-top"><span class="sys-ico">🖥️</span><span class="sys-idx">07</span></div>
+            <h3><span class="en">Wind Studio</span><span class="zh">本地暗黑工作台</span></h3>
+            <p><span class="en">Bloomberg-style local web app on <code>127.0.0.1:3399</code>: For You feed with live weight training, Hot Radar, Deep Sweep, Ledger, Watch Clock and Dossier Gallery.</span><span class="zh"><code>127.0.0.1:3399</code> 上的彭博风本地网页：推荐流实时训权重、热瓜雷达、深度扫瓜、账本、挂钟与锤锤包陈列馆。</span></p>
+            <div class="cmd-row-mini">wind studio --open</div>
+          </div>
+          <div class="sys reveal">
+            <div class="sys-top"><span class="sys-ico">🔨</span><span class="sys-idx">08</span></div>
+            <h3><span class="en">Dual-Payload Compiler</span><span class="zh">双态编译器</span></h3>
+            <p><span class="en"><code>--strict</code> requires a dated Chronicle timeline, Facts-vs-Narrative lens, receipts and open unknowns; refuses RLHF slop. Emits <code>.wind.md</code> + offline <code>dossier.html</code> with PNG cards.</span><span class="zh"><code>--strict</code> 强制编年史时间线、事实像 vs 风向、回执与未证实边界，拒绝端水话术；输出 <code>.wind.md</code> + 离线 <code>dossier.html</code>（含 PNG 分享卡）。</span></p>
+            <div class="cmd-row-mini">wind compile --strict --open</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DUAL PAYLOAD ============ -->
     <section class="block" id="dual-payload">
       <div class="container">
-        <div class="sec-eyebrow">DUAL-PAYLOAD COMPILER</div>
-        <h2 class="sec-h2">
+        <div class="sec-eyebrow reveal">DUAL-PAYLOAD COMPILER</div>
+        <h2 class="sec-h2 reveal">
           <span class="en">One investigation. Two lethal outputs.</span>
           <span class="zh">一次调查，同步编译双态产物。</span>
         </h2>
-        <p class="sec-lead">
+        <p class="sec-lead reveal">
           <span class="en">Compiled under <code>--strict</code> evidence-lock &amp; anti-RLHF-slop validation so every sharp line traces back to a primary receipt.</span>
           <span class="zh">通过 <code>--strict</code> 证据锁与反端水校验编译——每一句锐评都必须锚定一手信源与明确未证实边界。</span>
         </p>
 
         <div class="payload-grid">
-          <div class="payload-card">
-            <div class="sec-eyebrow" style="color:var(--dream);">PAYLOAD A · FOR YOUR AI AGENT</div>
+          <div class="payload-card reveal">
+            <div class="sec-eyebrow" style="color:var(--violet);">PAYLOAD A · FOR YOUR AI AGENT</div>
             <h3 style="margin:0 0 8px;font-size:22px;"><code>.wind/packs/&lt;slug&gt;.wind.md</code></h3>
             <p style="margin:0;color:var(--muted);font-size:14px;">
-              <span class="en">Self-optimal machine Context Pack (~1.5k tokens). Mount in any future session via <code>wind packs show &lt;slug&gt;</code> — zero fluff, zero hallucination.</span>
-              <span class="zh">为下游大模型定制的高密度状态胶囊（~1.5k tokens），随时通过 <code>wind packs show</code> 挂载进后续对话，彻底抹平时间差。</span>
+              <span class="en">Ultra-dense machine Context Pack (~1.5k tokens). Mount in any future session via <code>wind packs show &lt;slug&gt;</code> — zero fluff, zero hallucination.</span>
+              <span class="zh">为下游大模型定制的高密度状态胶囊（~1.5k tokens），随时通过 <code>wind packs show</code> 挂载进后续对话，抹平时间差。</span>
             </p>
             <div class="code-snippet"><span class="c-dim">---</span>
 <span class="c-key">schema</span>: <span class="c-str">wind.context-pack.v1</span>
@@ -808,17 +816,17 @@
 <span class="c-dim">---</span>
 ## 1. VERDICT DELTA (CLAIM vs. REALITY)
 ## 3. CONTRADICTION PALETTE (CLAIM &lt;-&gt; RECEIPT)
-## 4. VERIFIED TIMELINE
+## 4. VERIFIED CHRONICLE TIMELINE
 ## 6. HARD RECEIPTS (PRIMARY ANCHORS)
 ## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)</div>
           </div>
 
-          <div class="payload-card">
-            <div class="sec-eyebrow" style="color:var(--reality);">PAYLOAD B · FOR HUMANS &amp; VIRALITY</div>
+          <div class="payload-card reveal">
+            <div class="sec-eyebrow" style="color:var(--red);">PAYLOAD B · FOR HUMANS &amp; VIRALITY</div>
             <h3 style="margin:0 0 8px;font-size:22px;"><code>.wind/packs/&lt;slug&gt;.dossier.html</code></h3>
             <p style="margin:0;color:var(--muted);font-size:14px;">
               <span class="en">Single-file offline HTML with zero external CDNs. Press <code>D</code> to flip Narrative ↔ Facts (风向 ↔ 事实像), and export client-side <code>&lt;canvas&gt;</code> PNG cards in one click.</span>
-              <span class="zh">零外部 CDN 的单文件离线网页：键盘按 <code>D</code> 秒切风向/事实像，内置纯前端 <code>&lt;canvas&gt;</code> 一键导出横版分享卡与竖版长图海报。</span>
+              <span class="zh">零外部 CDN 的单文件离线网页：按 <code>D</code> 秒切风向/事实像，内置纯前端 <code>&lt;canvas&gt;</code> 一键导出横版分享卡与竖版长图海报。</span>
             </p>
             <div class="code-snippet"><span class="c-acc">✓</span> Narrative / Facts / Split interactive lens (key <span class="c-str">D</span>)
 <span class="c-acc">✓</span> <span class="c-key">Save PNG 1200×630</span> — landscape card for X &amp; GitHub
@@ -831,79 +839,129 @@
       </div>
     </section>
 
-    <!-- LIVE INTERACTIVE SHOWCASES -->
+    <!-- ============ SHOWCASES ============ -->
     <section class="block" id="showcases">
       <div class="container">
-        <div class="sec-eyebrow">LIVE COMPILED SHOWCASES</div>
-        <h2 class="sec-h2">
-          <span class="en">Inspect real Hammer Dossiers right in your browser</span>
-          <span class="zh">直接在浏览器里点开三份真实编译的锤锤包</span>
+        <div class="sec-eyebrow reveal">LIVE COMPILED SHOWCASES</div>
+        <h2 class="sec-h2 reveal">
+          <span class="en">Open a real dossier right now.</span>
+          <span class="zh">直接在浏览器里点开三份真锤锤包。</span>
         </h2>
-        <p class="sec-lead">
+        <p class="sec-lead reveal">
           <span class="en">Every dossier below is generated straight from <code>examples/*.json</code> by <code>wind compile --strict</code> — click any card to flip Narrative ↔ Facts and test the PNG export.</span>
           <span class="zh">以下三份均由 <code>wind compile --strict</code> 从仓库内置 <code>examples/*.json</code> 真实编译生成——点开即可体验一键切镜与 PNG 海报导出。</span>
         </p>
 
         <div class="showcase-grid">
-          <a class="case-card" href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank">
+          <a class="case-card reveal" href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank">
             <div>
               <div class="case-kicker">ACADEMIC CHECK · 5-SECOND AUDIT</div>
               <h3>Junhan Sun: "I've Solved JEPA"</h3>
               <p>Audits the ~12M-view X post against independent replication (<code>296/300 vs 292/300</code>), InSpatio unseen-object numbers (<code>50% vs π₀.₅ 80%</code>), and same-day GitHub Issue #16.</p>
             </div>
-            <div class="case-footer">
-              <span>REAL WORK, OVERHYPED</span>
-              <span>Open Dossier →</span>
-            </div>
+            <div class="case-footer"><span>REAL WORK, OVERHYPED</span><span>Open Dossier →</span></div>
           </a>
-
-          <a class="case-card" href="./examples/compiled/deepseek-r1-6m-cost-check.dossier.html" target="_blank">
+          <a class="case-card reveal" href="./examples/compiled/deepseek-r1-6m-cost-check.dossier.html" target="_blank">
             <div>
               <div class="case-kicker">HYPE VS. RECEIPTS · COST AUDIT</div>
               <h3>DeepSeek-R1: The "$6M" Myth</h3>
               <p>Contrasts the viral "$6M pure-RL model" headline against DeepSeek's own paper footnotes (<code>arXiv:2412.19437</code> Table 1 &amp; <code>arXiv:2501.12948</code> cold-start SFT + RL).</p>
             </div>
-            <div class="case-footer">
-              <span>MISLEADING FRAMING</span>
-              <span>Open Dossier →</span>
-            </div>
+            <div class="case-footer"><span>MISLEADING FRAMING</span><span>Open Dossier →</span></div>
           </a>
-
-          <a class="case-card" href="./examples/compiled/pearai-vs-continue-palette.dossier.html" target="_blank">
+          <a class="case-card reveal" href="./examples/compiled/pearai-vs-continue-palette.dossier.html" target="_blank">
             <div>
               <div class="case-kicker">CODE PALETTE · 开源调色盘</div>
               <h3>PearAI vs. Continue.dev</h3>
               <p>Classic open-source fork &amp; Apache-2.0 license controversy documented side-by-side: launch positioning vs. upstream submodule lineage and community resolution.</p>
             </div>
-            <div class="case-footer">
-              <span>FORK &amp; LICENSE PALETTE</span>
-              <span>Open Dossier →</span>
-            </div>
+            <div class="case-footer"><span>FORK &amp; LICENSE PALETTE</span><span>Open Dossier →</span></div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- CLI & MCP -->
-    <section class="block" id="mcp">
+    <!-- ============ REPUTATION + CLOUD ============ -->
+    <section class="block" id="cloud">
       <div class="container">
-        <div class="sec-eyebrow">BUILT FOR AGENTS &amp; TERMINALS</div>
-        <h2 class="sec-h2">
-          <span class="en">Native Stdio MCP Server + Clean Zero-Dep CLI</span>
-          <span class="zh">原生零依赖 Stdio MCP Server + 极简 CLI</span>
+        <div class="sec-eyebrow reveal">NEW IN v2.2 · PUBLIC REPUTATION 风评 + CLOUD CREDITS</div>
+        <h2 class="sec-h2 reveal">
+          <span class="en">Know anyone's public 风评 in one command — and serve it as a metered API.</span>
+          <span class="zh">一条命令看清一个人的公开风评——再把这份能力做成按量计费的云托管 API。</span>
         </h2>
-        <p class="sec-lead">
-          <span class="en">Mount Wind directly inside Claude Code, Cursor, Codex, or Claude Desktop — or invoke any command from your shell.</span>
-          <span class="zh">可直接作为 MCP 工具挂进 Claude Code / Cursor / Codex / Claude Desktop，也可在任意终端独立调用。</span>
+        <p class="sec-lead reveal">
+          <span class="en">Researching a founder, author, or project? <code>wind rep "&lt;name&gt;"</code> (and <code>wind whois</code>, which embeds it) reads HN, Web (CN+EN), 微信公众号, Reddit and — with keys — X / 小红书 / 微博, then returns a score, a verdict badge, per-platform breakdown, representative quotes and clickable receipts. The bundled gateway adds signup, free credits, per-call deduction, a 402 top-up wall, redeem codes and a signed top-up webhook.</span>
+          <span class="zh">调研创始人、作者或项目时，<code>wind rep "&lt;名字&gt;"</code>（<code>wind whois</code> 已内嵌）会并发读取 HN、Web（中英文）、微信公众号、Reddit，以及配置 Key 后的 X / 小红书 / 微博，输出口碑分、结论徽章、各平台情绪分布、代表性原话与可点击回执。内置网关提供注册发 Key、免费额度、按量扣费、402 充值墙、兑换码与签名支付回调。</span>
         </p>
 
         <div class="bento">
-          <div class="payload-card">
+          <div class="payload-card reveal">
+            <div class="sec-eyebrow" style="color:var(--orange);">REPUTATION ENGINE · <code>wind rep "&lt;name&gt;"</code></div>
+            <h3 style="margin:0 0 8px;font-size:22px;">风评 = 公开舆论情绪分布，<span style="color:var(--red);">不是事实定性</span></h3>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">
+              <span class="en">Every verdict ships with clickable receipts and explicit caveats. Small samples return <code>insufficient</code> instead of a forced conclusion; missing X / 小红书 keys are listed in <code>sources_unconfigured</code>.</span>
+              <span class="zh">每个结论都附带可点击回执与免责声明；样本不足会返回 <code>insufficient</code> 而不是硬下结论；未配置的 X / 小红书来源会明确列在 <code>sources_unconfigured</code>。</span>
+            </p>
+            <div class="code-snippet"><span class="c-key">$</span> wind rep "karpathy"
+{
+  <span class="c-key">"reputation_score"</span>: <span class="c-str">59</span>,
+  <span class="c-key">"verdict"</span>: <span class="c-str">"neutral"</span>,
+  <span class="c-key">"verdict_badge"</span>: <span class="c-str">"🔵 中性信息为主 · 暂无强烈风评"</span>,
+  <span class="c-key">"dominant_label_zh"</span>: <span class="c-str">"中性信息流主导"</span>,
+  <span class="c-key">"evidence_strength"</span>: <span class="c-str">"high"</span>,
+  <span class="c-key">"platform_breakdown"</span>: [
+    { <span class="c-key">"source"</span>: <span class="c-str">"hn"</span>, <span class="c-key">"count"</span>: <span class="c-str">9</span>, <span class="c-key">"sentiment"</span>: { <span class="c-key">"positive"</span>: <span class="c-str">2</span>, <span class="c-key">"negative"</span>: <span class="c-str">0</span>, <span class="c-key">"neutral"</span>: <span class="c-str">7</span> } }
+  ],
+  <span class="c-key">"representative_quotes"</span>: [{ <span class="c-key">"stance"</span>: <span class="c-str">"positive"</span>, <span class="c-key">"quote"</span>: <span class="c-str">"…"</span>, <span class="c-key">"url"</span>: <span class="c-str">"https://…"</span> }],
+  <span class="c-key">"receipts"</span>: [<span class="c-str">"…"</span>], <span class="c-key">"caveats"</span>: [<span class="c-str">"…"</span>]
+}</div>
+          </div>
+
+          <div class="payload-card reveal">
+            <div class="sec-eyebrow" style="color:var(--pink, #ff8096);">CLOUD GATEWAY · <code>npm run gateway</code></div>
+            <h3 style="margin:0 0 8px;font-size:22px;">Hosted Accounts + Credits (<code>wind_live_…</code>)</h3>
+            <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">
+              <span class="en">Bring-your-own-key stays free forever. The hosted gateway is the paid convenience layer: signup issues a key + free credits, each call deducts credits, cache hits are free, exhausted accounts get <strong>HTTP 402 + top-up URL</strong>, and Stripe Checkout tops up any account in one POST.</span>
+              <span class="zh">自带 Key 永久免费；云托管是「省事」的付费层：注册即发 Key + 免费额度，每次调用按量扣额度，命中缓存免费，额度耗尽返回 <strong>HTTP 402 + 充值链接</strong>，Stripe Checkout 一个 POST 即可充值。</span>
+            </p>
+            <div class="code-snippet"><span class="c-key">POST</span> /api/signup  { "email": "you@example.com" }
+  → 201 { "api_key": "wind_live_…", "credits": 200 }
+
+<span class="c-key">GET</span>  /api/sweep?q=GPT-Ada        <span class="c-acc">-1 credit</span>   (cache hit: <span class="c-acc">free</span>)
+<span class="c-key">GET</span>  /api/whois?target=someone  <span class="c-acc">-2 credits</span>  (+ 风评 reputation block)
+<span class="c-key">GET</span>  /api/rep?target=someone    <span class="c-acc">-2 credits</span>
+<span class="c-key">GET</span>  /api/me                   → credits, usage ledger, pricing
+<span class="c-key">POST</span> /api/checkout { "pack_id": "starter" }  → Stripe Checkout URL
+<span class="c-key">POST</span> /api/redeem { "code": "WIND-LAUNCH-50" }
+<span class="c-key">POST</span> /api/topup                <span class="c-acc">stripe-signature / HMAC webhook</span> → credits
+
+<span class="c-key">X-Wind-Credits-Remaining: 197</span> · <span class="c-key">X-Wind-Credits-Charged: 1</span>
+<span class="c-str">402</span> { "code": "insufficient_credits", "topup_url": "…" }</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLI & MCP ============ -->
+    <section class="block" id="mcp">
+      <div class="container">
+        <div class="sec-eyebrow reveal">BUILT FOR AGENTS &amp; TERMINALS</div>
+        <h2 class="sec-h2 reveal">
+          <span class="en">Native Stdio MCP Server + zero-dependency CLI.</span>
+          <span class="zh">原生零依赖 Stdio MCP Server + 极简 CLI。</span>
+        </h2>
+        <p class="sec-lead reveal">
+          <span class="en">Mount Wind inside Claude Code, Cursor, Codex, or Claude Desktop — or invoke any command from your shell.</span>
+          <span class="zh">可作为 MCP 工具挂进 Claude Code / Cursor / Codex / Claude Desktop，也可在任意终端独立调用。</span>
+        </p>
+
+        <div class="bento">
+          <div class="payload-card reveal">
             <h3 style="margin:0 0 14px;font-size:18px;">Core CLI Commands (v2.2)</h3>
             <div class="cmd-list">
               <div class="cmd-row"><code>wind feed --pretty --save-brief</code><span>ByteDance-style personalized feed + resonance</span></div>
               <div class="cmd-row"><code>wind watch --daily "09:00,21:00" --desktop</code><span>7×24 Watch Clock &amp; multi-channel push</span></div>
-              <div class="cmd-row"><code>wind rep "karpathy"</code><span>Public Reputation 风评: score, verdict badge, quotes &amp; receipts</span></div>
+              <div class="cmd-row"><code>wind rep "karpathy"</code><span>Public Reputation 风评: score, badge, quotes &amp; receipts</span></div>
               <div class="cmd-row"><code>wind sweep "GPT-Ada" --deep --pretty</code><span>Deep comment trees + auto Sentiment Pulse</span></div>
               <div class="cmd-row"><code>wind palette &lt;repoA&gt; &lt;repoB&gt; --deep</code><span>AST renamed-clone + tree/deps/license diff</span></div>
               <div class="cmd-row"><code>wind diff &lt;url-or-repo&gt; &amp;&amp; wind ledger</code><span>Stealth-edit diff &amp; SQLite FTS5 World Ledger</span></div>
@@ -911,7 +969,7 @@
             </div>
           </div>
 
-          <div class="payload-card">
+          <div class="payload-card reveal">
             <h3 style="margin:0 0 8px;font-size:18px;">MCP Config (14 Native Tools · <code>wind mcp</code>)</h3>
             <p style="margin:0;color:var(--muted);font-size:13.5px;">
               Exposes <code>wind_hot</code>, <code>wind_feed</code>, <code>wind_sweep</code>, <code>wind_thread</code>, <code>wind_read</code>, <code>wind_palette</code>, <code>wind_diff</code>, <code>wind_ledger</code>, <code>wind_whois</code>, <code>wind_rep</code>, <code>wind_recent</code>, <code>wind_watch_once</code>, <code>wind_catchup</code>, and <code>wind_compile</code>.
@@ -929,90 +987,66 @@
       </div>
     </section>
 
-    <!-- REPUTATION 风评 + CLOUD -->
-    <section class="block" id="cloud">
-      <div class="container">
-        <div class="sec-eyebrow">NEW IN v2.2 · PUBLIC REPUTATION 风评 + CLOUD CREDITS</div>
-        <h2 class="sec-h2">
-          <span class="en">Know anyone's public 风评 in one command — and serve it as a metered hosted API</span>
-          <span class="zh">一条命令看清一个人的公开风评——再把这份能力做成按量计费的云托管 API</span>
-        </h2>
-        <p class="sec-lead">
-          <span class="en">Researching a founder, author, or project? <code>wind rep "&lt;name&gt;"</code> (and <code>wind whois</code>, which embeds it) reads HN, Web (CN+EN), 微信公众号, Reddit and — with keys — X / 小红书 / 微博, then returns a score, a verdict badge, per-platform breakdown, representative quotes and clickable receipts. The bundled gateway adds signup, free credits, per-call deduction, a 402 top-up wall, redeem codes and a signed top-up webhook.</span>
-          <span class="zh">调研创始人、作者或项目时，<code>wind rep "&lt;名字&gt;"</code>（<code>wind whois</code> 已内嵌）会并发读取 HN、Web（中英文）、微信公众号、Reddit，以及配置 Key 后的 X / 小红书 / 微博，输出口碑分、结论徽章、各平台情绪分布、代表性原话与可点击回执。内置网关提供注册发 Key、免费额度、按量扣费、402 充值墙、兑换码与签名支付回调。</span>
-        </p>
-
-        <div class="bento">
-          <div class="payload-card">
-            <div class="sec-eyebrow" style="color:var(--accent);">REPUTATION ENGINE · <code>wind rep "&lt;name&gt;"</code></div>
-            <h3 style="margin:0 0 8px;font-size:22px;">风评 = 公开舆论情绪分布，<span style="color:var(--reality);">不是事实定性</span></h3>
-            <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">
-              <span class="en">Every verdict ships with clickable receipts and explicit caveats. Small samples return <code>insufficient</code> instead of a forced conclusion; missing X / 小红书 keys are listed in <code>sources_unconfigured</code>.</span>
-              <span class="zh">每个结论都附带可点击回执与免责声明；样本不足会返回 <code>insufficient</code> 而不是硬下结论；未配置的 X / 小红书来源会明确列在 <code>sources_unconfigured</code>。</span>
-            </p>
-            <div class="code-snippet"><span class="c-key">$</span> wind rep "karpathy"
-{
-  <span class="c-key">"reputation_score"</span>: <span class="c-str">59</span>,
-  <span class="c-key">"verdict"</span>: <span class="c-str">"positive"</span>,
-  <span class="c-key">"verdict_badge"</span>: <span class="c-str">"🟢 口碑良好"</span>,
-  <span class="c-key">"dominant_label_zh"</span>: <span class="c-str">"整体正面评价为主"</span>,
-  <span class="c-key">"evidence_strength"</span>: <span class="c-str">"medium"</span>,
-  <span class="c-key">"platform_breakdown"</span>: [
-    { <span class="c-key">"source"</span>: <span class="c-str">"hn"</span>, <span class="c-key">"count"</span>: <span class="c-str">9</span>, <span class="c-key">"sentiment"</span>: { <span class="c-key">"positive"</span>: <span class="c-str">2</span>, <span class="c-key">"negative"</span>: <span class="c-str">0</span>, <span class="c-key">"neutral"</span>: <span class="c-str">7</span> } }
-  ],
-  <span class="c-key">"representative_quotes"</span>: [{ <span class="c-key">"stance"</span>: <span class="c-str">"positive"</span>, <span class="c-key">"quote"</span>: <span class="c-str">"…"</span>, <span class="c-key">"url"</span>: <span class="c-str">"https://…"</span> }],
-  <span class="c-key">"receipts"</span>: [<span class="c-str">"…"</span>], <span class="c-key">"caveats"</span>: [<span class="c-str">"…"</span>]
-}</div>
-          </div>
-
-          <div class="payload-card">
-            <div class="sec-eyebrow" style="color:var(--reality);">CLOUD GATEWAY · <code>npm run gateway</code></div>
-            <h3 style="margin:0 0 8px;font-size:22px;">Hosted Accounts + Credits (<code>wind_live_…</code>)</h3>
-            <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">
-              <span class="en">Bring-your-own-key stays free forever. The hosted gateway is the paid convenience layer: signup issues a key + free credits, each call deducts credits, cache hits are free, and exhausted accounts get <strong>HTTP 402 + top-up URL</strong>.</span>
-              <span class="zh">自带 Key 永久免费；云托管是「省事」的付费层：注册即发 Key + 免费额度，每次调用按量扣额度，命中缓存免费，额度耗尽返回 <strong>HTTP 402 + 充值链接</strong>。</span>
-            </p>
-            <div class="code-snippet"><span class="c-key">POST</span> /api/signup  { "email": "you@example.com" }
-  → 201 { "api_key": "wind_live_…", "credits": 200 }
-
-<span class="c-key">GET</span>  /api/sweep?q=GPT-Ada        <span class="c-acc">-1 credit</span>   (cache hit: <span class="c-acc">free</span>)
-<span class="c-key">GET</span>  /api/whois?target=someone  <span class="c-acc">-2 credits</span>  (+ 风评 reputation block)
-<span class="c-key">GET</span>  /api/rep?target=someone    <span class="c-acc">-2 credits</span>
-<span class="c-key">GET</span>  /api/me                   → credits, usage ledger, pricing
-<span class="c-key">POST</span> /api/redeem { "code": "WIND-LAUNCH-50" }
-<span class="c-key">POST</span> /api/topup                <span class="c-acc">HMAC-SHA256 webhook</span> (Stripe / 爱发电 / WeChat Pay)
-
-<span class="c-key">X-Wind-Credits-Remaining: 197</span> · <span class="c-key">X-Wind-Credits-Charged: 1</span>
-<span class="c-str">402</span> { "code": "insufficient_credits", "topup_url": "…" }</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL CTA -->
+    <!-- ============ CTA ============ -->
     <div class="container">
-      <div class="cta-box">
+      <div class="cta-box reveal">
+        <div class="sec-eyebrow" style="justify-content:center;">GET STARTED</div>
         <h2>
           <span class="en">Stop acting as your AI's copy-paste secretary.</span>
           <span class="zh">别再当 AI 的人肉复制粘贴搬运工了。</span>
         </h2>
         <p>
           <span class="en">Install Wind in 5 seconds. Run <code>wind hot</code>, sweep the receipts, and drop a Facts-vs-Narrative Hammer Poster into your group chat.</span>
-          <span class="zh">5 秒装上 Wind，跑一行 <code>wind hot</code>，拉出最新一手实锤与毒舌调色盘长图。</span>
+          <span class="zh">5 秒装上 Wind，跑一行 <code>wind hot</code>，拉出最新一手实锤与「事实像 vs 风向」长图。</span>
         </p>
         <div class="cta-actions">
-          <a class="pill-btn cta" href="https://github.com/Spearmintai/wind.ai" target="_blank" rel="noopener noreferrer">★ Star Spearmintai/wind.ai</a>
-          <a class="pill-btn" href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank">Try Interactive Dossier</a>
-          <a class="pill-btn" href="https://github.com/Spearmintai/wind.ai/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read Docs</a>
+          <a class="btn primary" href="https://github.com/Spearmintai/wind.ai" target="_blank" rel="noopener noreferrer">★ Star Spearmintai/wind.ai</a>
+          <a class="btn" href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank"><span class="en">Try Interactive Dossier</span><span class="zh">打开交互式锤锤包</span></a>
+          <a class="btn ghost" href="https://github.com/Spearmintai/wind.ai/blob/main/README.md" target="_blank" rel="noopener noreferrer"><span class="en">Read Docs</span><span class="zh">阅读文档</span></a>
         </div>
       </div>
     </div>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <div><strong>Wind.ai</strong> · Built by <a href="https://github.com/Spearmintai" target="_blank" rel="noopener noreferrer">Spearmint AI</a> · Apache-2.0 License</div>
-      <div><code>npx skills add Spearmintai/wind.ai -g</code></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="#top">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none"><path d="M12 24h26a8 8 0 1 0-8-8M12 32h38a8 8 0 1 1-8 8M12 40h20a7 7 0 1 1-7 7" stroke="#0a0503" stroke-width="6" stroke-linecap="round"/></svg>
+            </span>
+            <span>Wind.ai</span>
+          </a>
+          <p><span class="en">The First Real-World Super Input Engine for AI Agents. Zero dependencies, zero required keys, Apache-2.0.</span><span class="zh">全球首个面向 AI Agent 的现实世界超级输入引擎。零依赖、零必填 Key、Apache-2.0 开源。</span></p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="#how"><span class="en">How it works</span><span class="zh">怎么用</span></a>
+            <a href="#systems"><span class="en">Subsystems</span><span class="zh">子系统</span></a>
+            <a href="#showcases"><span class="en">Showcases</span><span class="zh">实战样板</span></a>
+            <a href="#cloud"><span class="en">风评 &amp; Cloud</span><span class="zh">风评与云托管</span></a>
+          </div>
+          <div class="footer-col">
+            <h4>Developers</h4>
+            <a href="https://github.com/Spearmintai/wind.ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/Spearmintai/wind.ai/blob/main/skills/wind/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+            <a href="https://github.com/Spearmintai/wind.ai/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">中文文档</a>
+            <a href="https://github.com/Spearmintai/wind.ai/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a>
+          </div>
+          <div class="footer-col">
+            <h4>Install</h4>
+            <a href="#top">npx skills add Spearmintai/wind.ai -g</a>
+            <a href="https://github.com/Spearmintai/wind.ai/blob/main/README.md#quick-install" target="_blank" rel="noopener noreferrer">Claude Plugin · Gemini CLI</a>
+            <a href="https://github.com/Spearmintai/wind.ai/blob/main/gateway/.env.example" target="_blank" rel="noopener noreferrer">Cloud Gateway .env</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div><span class="en">© Wind.ai · Built by Spearmint AI · Apache-2.0 License</span><span class="zh">© Wind.ai · Spearmint AI 出品 · Apache-2.0 协议</span></div>
+        <div><code>npx skills add Spearmintai/wind.ai -g</code></div>
+      </div>
     </div>
   </footer>
 
@@ -1026,34 +1060,38 @@
     gemini: 'gemini extensions install https://github.com/Spearmintai/wind.ai',
     cli: 'git clone https://github.com/Spearmintai/wind.ai.git && cd wind.ai && npm link && wind hot --pretty',
   };
+  const installText = document.getElementById('install-text');
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
 
   function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2100);
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2100);
   }
 
-  // Install tab switching
-  const installText = document.getElementById('install-text');
+  // Agent install tabs
   document.querySelectorAll('.agent-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
-      document.querySelectorAll('.agent-tab').forEach((t) => t.classList.remove('active'));
-      tab.classList.add('active');
-      installText.textContent = commands[tab.dataset.agent] || commands.skills;
+      document.querySelectorAll('.agent-tab').forEach((t) => t.classList.toggle('active', t === tab));
+      const cmd = commands[tab.dataset.agent] || commands.skills;
+      installText.textContent = cmd;
     });
   });
 
+  // Copy install command
   document.getElementById('copy-install-btn').addEventListener('click', async () => {
+    const text = installText.textContent.trim();
     try {
-      await navigator.clipboard.writeText(installText.textContent);
-      showToast('Copied install command');
+      await navigator.clipboard.writeText(text);
     } catch {
-      prompt('Copy command:', installText.textContent);
+      prompt('Copy command:', text);
     }
+    showToast('Copied: ' + text.slice(0, 42) + (text.length > 42 ? '…' : ''));
   });
 
-  // Interactive Dream vs Reality demo lens
+  // Interactive Narrative / Facts demo lens
   const demoShell = document.getElementById('live-demo');
   function setLens(lens) {
     demoShell.setAttribute('data-lens', lens);
@@ -1075,13 +1113,37 @@
     }
   });
 
-  // EN / ZH language toggle
+  // EN / ZH toggle
   document.getElementById('lang-toggle').addEventListener('click', () => {
     const html = document.documentElement;
     const next = html.getAttribute('data-lang') === 'en' ? 'zh' : 'en';
     html.setAttribute('data-lang', next);
     showToast(next === 'zh' ? '已切换至中文界面' : 'Switched to English');
   });
+
+  // Nav border on scroll + scroll reveal
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+  }
+
+  // Duplicate ticker content for a seamless loop
+  const track = document.getElementById('ticker-track');
+  if (track) track.innerHTML += track.innerHTML;
 })();
 </script>
 </body>

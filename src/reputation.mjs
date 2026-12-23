@@ -198,7 +198,7 @@ export function summarizeReputation(items = [], meta = {}) {
     if (isPolarized || (pulse.dominant_mood === 'polarized' && posWeight >= 2 && negWeight >= 2)) verdict = 'polarized';
     else if (posWeight < 2 && negWeight < 2) verdict = 'neutral'; // too little emotional evidence to call it
     else if (reputation_score >= 60 && posWeight >= 2 && posWeight > negWeight) verdict = 'positive';
-    else if (negWeight === 0 && posWeight >= 2) verdict = 'positive';
+    else if (negWeight === 0 && posWeight >= 2) verdict = positive_pct >= 30 ? 'positive' : 'neutral';
     else if ((negWeight >= 2 && negWeight >= posWeight * 2 && reputation_score < 50) || reputation_score < 35) verdict = 'negative';
     else verdict = 'mixed';
   }
@@ -212,7 +212,7 @@ export function summarizeReputation(items = [], meta = {}) {
     dominant_mood = 'polarized';
     dominant_label_zh = moodLabelZh('polarized');
     dominant_label_en = moodLabelEn('polarized');
-  } else if (dominant_mood === 'neutral_factual') {
+  } else if (dominant_mood === 'neutral_factual' && verdict !== 'neutral' && verdict !== 'insufficient') {
     if (posWeight > negWeight && posWeight > 0) {
       dominant_mood = 'positive_valence';
       dominant_label_zh = '整体正面评价为主';

@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 2.2.0" src="https://img.shields.io/badge/Version-2.2.0-FF8A2B?style=flat-square">
+  <img alt="Version 2.2.0" src="https://img.shields.io/badge/Version-2.2.1-FF8A2B?style=flat-square">
   <img alt="Node.js 20+" src="https://img.shields.io/badge/Node.js-20%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white">
   <img alt="Zero Dependencies" src="https://img.shields.io/badge/Dependencies-0-00C7B7?style=flat-square">
   <img alt="14 Native MCP Tools" src="https://img.shields.io/badge/MCP-14%20Native%20Tools-6E40C9?style=flat-square">
@@ -36,6 +36,8 @@
 ## Why Wind v2.2?
 
 **You don't need another agent. Your coding agent needs a full Real-World Input OS.**
+
+**Use Wind for anything that needs search or investigation** — not just breaking news. How did X go viral? What do people really think of this founder / company / product? Is this repo or tool worth switching to? Who's winning in a market right now? Who is this person? Is this paper's claim real? If a bare Google / Exa / RAG lookup would give you SEO pages and vibes, Wind is the better default engine: it sweeps live primary sources *and the argument around them*, then locks every claim to a receipt.
 
 Naked AI agents (and static SEO search APIs like Exa/Perplexity) are blind to:
 - **What just exploded across 3 platforms 20 minutes ago** (before you even know what keyword to search!)
@@ -58,7 +60,7 @@ Naked AI agents (and static SEO search APIs like Exa/Perplexity) are blind to:
 | **4** | **Stealth-Edit Snapshot Diff (`wind diff`)** | Snapshots any URL or GitHub `owner/repo` (README, description, license, latest commit SHA) in the World Ledger and computes line-by-line diffs whenever someone stealth-edits claims or force-pushes. | `wind diff <url-or-owner/repo>` |
 | **5** | **AST Variable-Agnostic Code Clone Palette** | Strips comments/literals, normalizes identifiers while preserving control-flow k-gram fingerprints — catching **renamed code clones** (`structural_similarity` vs `raw_token_similarity`), recursive 400-path overlap, dependency Jaccard, and license swaps. | `wind palette <repoA> <repoB> --deep` |
 | **6** | **Wind Studio Local Web Workbench** | Bloomberg-terminal-style dark web UI on `127.0.0.1:3399`: For You Feed (live 👍/👎 weight training), Hot Radar, Deep Sweep + Sentiment Pulse, World Ledger FTS5 + Snapshot Diff, Watch Clock & Push panel, and Dossier Gallery. | `wind studio --open` |
-| **7** | **Chronicle-First Dual-Payload Compiler + 6 Playbooks** | Strictly enforces **Chronicle (`timeline[]`)** + **Facts vs. Narrative/Sentiment (`事实像 vs 风向/媒体向`)** + anti-RLHF-slop validation → outputs `.wind.md` AI Context Pack + offline `dossier.html` with **1200×630 X PNG** & **900×1400 WeChat/XHS Poster PNG**, guided by 6 specialized playbooks (`skills/wind/playbooks/`). | `wind compile <file.json> --strict --open` |
+| **7** | **Chronicle-First Dual-Payload Compiler + 7 Playbooks** | Strictly enforces **Chronicle (`timeline[]`)** + **Facts vs. Narrative/Sentiment (`事实像 vs 风向/媒体向`)** + anti-RLHF-slop validation → outputs `.wind.md` AI Context Pack + offline `dossier.html` with **1200×630 X PNG** & **900×1400 WeChat/XHS Poster PNG**, guided by 7 playbooks (`skills/wind/playbooks/`, starting with `general-investigation.md` — anything that needs search/investigate). | `wind compile <file.json> --strict --open` |
 | **8** | **Public Reputation / 风评 Engine + Hosted Accounts Gateway** | During any research, `wind rep "<name>"` (and `wind whois`, which embeds it) reads how the public actually receives a person/project across HN, Web (CN+EN), 微信公众号, Reddit (+ X / 小红书 / 微博 with keys): **reputation score 0–100**, verdict badge (口碑良好 / 褒贬不一 / 争议巨大 / 风评受损), platform breakdown, representative quotes, clickable receipts & evidence caveats. The bundled gateway adds **hosted accounts**: `POST /api/signup` → `wind_live_…` key + free credits, per-call credit deduction, `X-Wind-Credits-Remaining`, HTTP **402 + top-up wall**, redeem codes and an HMAC-signed top-up webhook. | `wind rep "<name>"`<br>`wind whois "<name>"`<br>`npm run gateway` |
 
 ---
@@ -177,10 +179,10 @@ Add optional keys in `~/.wind/config.json` (`wind config set <key> <value>`) to 
 - **`githubToken`** (`github.com/settings/tokens`, free) — raises GitHub rate limit from 60 → 5,000 req/hr
 - **`feishuWebhook` / `wecomWebhook` / `dingtalkWebhook` / `telegramBotToken` + `telegramChatId` / `discordWebhook` / `slackWebhook`** — 7×24 Watch Clock push delivery
 
-### Hosted Cloud Service (`gateway/server.mjs` + `gateway/accounts.mjs`)
+### Hosted Cloud Service (`gateway/server.mjs` + `gateway/accounts.mjs` + `gateway/payments.mjs`)
 
 ```bash
-npm run gateway   # self-hostable hardened gateway (LRU cache + per-IP rate limit + Dockerfile + accounts/credits)
+npm run gateway   # self-hostable hardened gateway (LRU cache + per-IP rate limit + Dockerfile + accounts/credits + Stripe Checkout)
 ```
 
 | Endpoint | Cost | What it does |
@@ -191,9 +193,11 @@ npm run gateway   # self-hostable hardened gateway (LRU cache + per-IP rate limi
 | `GET /api/rep?target=…` | `credits.rep` (2) | Public Reputation (风评) report |
 | `GET /api/me` | free | Profile, credit balance, recent usage ledger |
 | `POST /api/redeem` `{ code }` | free | Redeem a manual top-up code (`WIND_REDEEM_CODES="CODE:CREDITS,…"`) |
-| `POST /api/topup` | webhook | Payment-provider callback (Stripe / LemonSqueezy / 爱发电 / WeChat Pay) — HMAC-SHA256 `X-Wind-Signature`, idempotent on `external_id` |
-| `GET /api/pricing` | free | Free credits, per-endpoint costs, top-up URL |
+| `POST /api/checkout` `{ pack_id }` | free | Create a **Stripe Checkout** session for a credit pack → `{ checkout_url, session_id }` (needs `WIND_STRIPE_SECRET_KEY`; packs: starter 1,000cr / $9, pro 6,000cr / $49, max 30,000cr / $199, overridable via `WIND_CREDIT_PACKS`) |
+| `POST /api/topup` | webhook | **Stripe** `checkout.session.completed` with `stripe-signature` verification (`WIND_STRIPE_WEBHOOK_SECRET`), or generic provider callback (LemonSqueezy / 爱发电 / WeChat Pay) with HMAC-SHA256 `X-Wind-Signature` — idempotent on `external_id` |
+| `GET /api/pricing` | free | Free credits, per-endpoint costs, credit packs, `checkout_enabled`, top-up URL |
 
+- **Payments in 3 env vars:** `WIND_STRIPE_SECRET_KEY`, `WIND_STRIPE_WEBHOOK_SECRET`, and point a Stripe webhook at `POST /api/topup` (`checkout.session.completed`). Credits land in the buyer's account the moment Stripe confirms payment; replays are idempotent.
 - Responses carry `X-Wind-Credits-Remaining` / `X-Wind-Credits-Charged`; exhausted accounts get **HTTP 402** with `{ code: "insufficient_credits", topup_url }`.
 - Set `WIND_REQUIRE_ACCOUNT=1` to close the gateway to anonymous callers; `WIND_GATEWAY_KEYS` static keys still work for the operator with unlimited credits.
 - **Bring-your-own-key (BYOK) stays free forever** — the CLI and skill run locally with the user's own keys; the hosted gateway is the paid convenience layer.

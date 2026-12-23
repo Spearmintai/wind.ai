@@ -25,6 +25,14 @@ import { scoreHnControversy } from '../src/hot.mjs';
 import { handleJsonRpcMessage, MCP_TOOLS } from '../src/mcp.mjs';
 import { createGatewayServer, getOrCreateBridgeToken, LruCache, RateLimiter } from '../gateway/server.mjs';
 import { AccountStore, parseRedeemCodes } from '../gateway/accounts.mjs';
+import {
+  DEFAULT_CREDIT_PACKS,
+  createStripeCheckoutSession,
+  extractStripeTopup,
+  parseCreditPacks,
+  signStripeWebhook,
+  verifyStripeSignature,
+} from '../gateway/payments.mjs';
 import { runReputation, summarizeReputation } from '../src/reputation.mjs';
 import { openLedger } from '../src/ledger.mjs';
 import { analyzeSentimentPulse, classifyMood } from '../src/sentiment.mjs';
@@ -989,6 +997,232 @@ test('gateway hosted accounts & credits: signup, 402 top-up wall, free cache hit
     else process.env.WIND_HOME = prevHome;
     if (prevCodes === undefined) delete process.env.WIND_REDEEM_CODES;
     else process.env.WIND_REDEEM_CODES = prevCodes;
+    fs.rmSync(tmpHome, { recursive: true, force: true });
+  }
+});
+
+test('payments: credit packs, Stripe signature verification & checkout.session.completed extraction', async () => {
+  // parseCreditPacks
+  assert.deepEqual(parseCreditPacks(null).map((p) => p.id), DEFAULT_CREDIT_PACKS.map((p) => p.id));
+  assert.equal(parseCreditPacks('not json').length, DEFAULT_CREDIT_PACKS.length);
+  const custom = parseCreditPacks('[{"id":"mini","credits":100,"amount_cents":100,"label":"Mini"},{"id":"mini","credits":9,"amount_cents":9},{"id":"bad","credits":0,"amount_cents":5},{"id":"free","credits":5,"amount_cents":0,"currency":"CNY"}]');
+  assert.equal(custom.length, 2);
+  assert.equal(custom[0].credits, 100);
+  assert.equal(custom[0].currency, 'usd');
+  assert.equal(custom[1].currency, 'cny');
+
+  // verifyStripeSignature: valid, wrong secret, tampered body, expired timestamp, multiple v1, malformed
+  const secret = 'whsec_test_secret';
+  const body = JSON.stringify({ id: 'evt_1', type: 'checkout.session.completed' });
+  const now = 1_800_000_000;
+  const header = signStripeWebhook(body, secret, now);
+  assert.equal(verifyStripeSignature(body, header, secret, { nowSec: now }), true);
+  assert.equal(verifyStripeSignature(body + ' ', header, secret, { nowSec: now }), false);
+  assert.equal(verifyStripeSignature(body, header, 'whsec_other', { nowSec: now }), false);
+  assert.equal(verifyStripeSignature(body, header, secret, { nowSec: now + 301 }), false);
+  assert.equal(verifyStripeSignature(body, header, secret, { nowSec: now + 299 }), true);
+  assert.equal(verifyStripeSignature(body, `t=${now},v1=deadbeef,${header.split(',')[1]}`, secret, { nowSec: now }), true);
+  assert.equal(verifyStripeSignature(body, '', secret, { nowSec: now }), false);
+  assert.equal(verifyStripeSignature(body, 'garbage', secret, { nowSec: now }), false);
+  assert.equal(verifyStripeSignature(body, header, '', { nowSec: now }), false);
+
+  // extractStripeTopup
+  const evt = {
+    id: 'evt_1',
+    type: 'checkout.session.completed',
+    data: { object: { payment_status: 'paid', amount_total: 900, currency: 'usd', metadata: { user_id: 'usr_1', credits: '1000', pack_id: 'starter' } } },
+  };
+  assert.deepEqual(extractStripeTopup(evt), { user_id: 'usr_1', credits: 1000, amount_cents: 900, currency: 'usd', provider: 'stripe', external_id: 'evt_1' });
+  // client_reference_id fallback
+  const evt2 = { id: 'evt_2', type: 'checkout.session.completed', data: { object: { client_reference_id: 'usr_2', metadata: { credits: '6000' }, payment_status: 'no_payment_required' } } };
+  assert.equal(extractStripeTopup(evt2).user_id, 'usr_2');
+  assert.equal(extractStripeTopup(evt2).credits, 6000);
+  // ignored: wrong event type, unpaid, missing user, bad credits, null
+  assert.equal(extractStripeTopup({ ...evt, type: 'checkout.session.expired' }), null);
+  assert.equal(extractStripeTopup({ ...evt, data: { object: { ...evt.data.object, payment_status: 'unpaid' } } }), null);
+  assert.equal(extractStripeTopup({ ...evt, data: { object: { ...evt.data.object, metadata: { credits: '1000' } } } }), null);
+  assert.equal(extractStripeTopup({ ...evt, data: { object: { ...evt.data.object, metadata: { user_id: 'usr_1', credits: '0' } } } }), null);
+  assert.equal(extractStripeTopup(null), null);
+
+  // createStripeCheckoutSession builds the right form-encoded request
+  let captured = null;
+  const session = await createStripeCheckoutSession({
+    secretKey: 'sk_test_123',
+    pack: DEFAULT_CREDIT_PACKS[0],
+    user: { id: 'usr_1', email: 'buyer@example.com' },
+    successUrl: 'https://wind.ai/?paid=1',
+    cancelUrl: 'https://wind.ai/#cloud',
+    fetchImpl: async (url, init) => {
+      captured = { url, init };
+      return { ok: true, status: 200, json: async () => ({ id: 'cs_test_1', url: 'https://checkout.stripe.com/c/pay/cs_test_1' }) };
+    },
+  });
+  assert.equal(session.id, 'cs_test_1');
+  assert.equal(session.url, 'https://checkout.stripe.com/c/pay/cs_test_1');
+  assert.equal(captured.url, 'https://api.stripe.com/v1/checkout/sessions');
+  assert.equal(captured.init.headers.Authorization, 'Bearer sk_test_123');
+  const form = new URLSearchParams(captured.init.body);
+  assert.equal(form.get('mode'), 'payment');
+  assert.equal(form.get('customer_email'), 'buyer@example.com');
+  assert.equal(form.get('line_items[0][price_data][unit_amount]'), '900');
+  assert.equal(form.get('metadata[user_id]'), 'usr_1');
+  assert.equal(form.get('metadata[credits]'), '1000');
+  assert.equal(form.get('metadata[pack_id]'), 'starter');
+  await assert.rejects(
+    () => createStripeCheckoutSession({ secretKey: 'sk', pack: DEFAULT_CREDIT_PACKS[0], user: { id: 'u' }, successUrl: 's', cancelUrl: 'c', fetchImpl: async () => ({ ok: false, status: 401, json: async () => ({ error: { message: 'Invalid API Key' } }) }) }),
+    /Stripe checkout failed: Invalid API Key/
+  );
+});
+
+test('gateway payments: POST /api/checkout + Stripe signed webhook top-up, replay idempotency & bad signatures', async () => {
+  const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), 'wind-pay-'));
+  const prevHome = process.env.WIND_HOME;
+  process.env.WIND_HOME = tmpHome;
+  const checkoutCalls = [];
+  const server = createGatewayServer({
+    accountsPath: path.join(tmpHome, 'accounts.json'),
+    requireAccount: true,
+    freeCredits: 1,
+    costs: { sweep: 1, whois: 2, rep: 2 },
+    topupUrl: 'https://wind.ai/#cloud',
+    stripeSecretKey: 'sk_test_gateway',
+    stripeWebhookSecret: 'whsec_gateway',
+    checkoutSuccessUrl: 'https://wind.ai/?paid=1#cloud',
+    checkoutCancelUrl: 'https://wind.ai/#cloud',
+    rateLimitPerMin: 100,
+    signupPerHour: 100,
+    checkoutImpl: async (args) => {
+      checkoutCalls.push(args);
+      return { id: 'cs_live_1', url: `https://checkout.stripe.com/pay/${args.pack.id}`, provider: 'stripe' };
+    },
+    sweepImpl: async (q) => ({ schema: 'wind.sweep.v2', query: q, items: [] }),
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const pricing = await (await fetch(`${base}/api/pricing`)).json();
+    assert.equal(pricing.checkout_enabled, true);
+    assert.equal(pricing.payment_provider_configured, true);
+    assert.deepEqual(pricing.packs.map((p) => p.id), ['starter', 'pro', 'max']);
+    const health = await (await fetch(`${base}/health`)).json();
+    assert.equal(health.accounts.checkout_enabled, true);
+
+    const signup = await (await fetch(`${base}/api/signup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'payer@example.com' }),
+    })).json();
+    const key = signup.api_key;
+    const userId = signup.user.id;
+    const authHeaders = { Authorization: `Bearer ${key}` };
+
+    // Anonymous checkout rejected
+    const anonCheckout = await fetch(`${base}/api/checkout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pack_id: 'starter' }),
+    });
+    assert.equal(anonCheckout.status, 401);
+
+    // Unknown pack → 400 with pack list
+    const badPack = await fetch(`${base}/api/checkout`, {
+      method: 'POST',
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pack_id: 'nope' }),
+    });
+    assert.equal(badPack.status, 400);
+    assert.deepEqual((await badPack.json()).packs, ['starter', 'pro', 'max']);
+
+    // Valid checkout
+    const checkout = await fetch(`${base}/api/checkout`, {
+      method: 'POST',
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pack_id: 'pro' }),
+    });
+    assert.equal(checkout.status, 200);
+    const checkoutJson = await checkout.json();
+    assert.equal(checkoutJson.checkout_url, 'https://checkout.stripe.com/pay/pro');
+    assert.equal(checkoutJson.session_id, 'cs_live_1');
+    assert.equal(checkoutJson.pack.credits, 6000);
+    assert.equal(checkoutCalls.length, 1);
+    assert.equal(checkoutCalls[0].secretKey, 'sk_test_gateway');
+    assert.equal(checkoutCalls[0].user.id, userId);
+    assert.equal(checkoutCalls[0].successUrl, 'https://wind.ai/?paid=1#cloud');
+
+    // Stripe webhook: bad signature → 401, no credits
+    const stripeEvent = JSON.stringify({
+      id: 'evt_paid_1',
+      type: 'checkout.session.completed',
+      data: { object: { payment_status: 'paid', amount_total: 4900, currency: 'usd', metadata: { user_id: userId, credits: '6000', pack_id: 'pro' } } },
+    });
+    const badSig = await fetch(`${base}/api/topup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'stripe-signature': `t=${Math.floor(Date.now() / 1000)},v1=${'0'.repeat(64)}` },
+      body: stripeEvent,
+    });
+    assert.equal(badSig.status, 401);
+    assert.equal((await (await fetch(`${base}/api/me`, { headers: authHeaders })).json()).user.credits, 1);
+
+    // Stripe webhook: valid signature → credits added
+    const goodSig = signStripeWebhook(stripeEvent, 'whsec_gateway');
+    const paid = await fetch(`${base}/api/topup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'stripe-signature': goodSig },
+      body: stripeEvent,
+    });
+    assert.equal(paid.status, 200);
+    const paidJson = await paid.json();
+    assert.equal(paidJson.ok, true);
+    assert.equal(paidJson.credits_added, 6000);
+    assert.equal(paidJson.credits_remaining, 6001);
+    assert.equal(paidJson.idempotent, false);
+
+    // Replay (Stripe retry) → idempotent, no double credit
+    const replay = await fetch(`${base}/api/topup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'stripe-signature': goodSig },
+      body: stripeEvent,
+    });
+    assert.equal(replay.status, 200);
+    const replayJson = await replay.json();
+    assert.equal(replayJson.idempotent, true);
+    assert.equal(replayJson.credits_added, 0);
+    assert.equal(replayJson.credits_remaining, 6001);
+
+    // Unrelated Stripe event → 200 ignored
+    const otherEvent = JSON.stringify({ id: 'evt_other', type: 'payment_intent.created', data: { object: {} } });
+    const other = await fetch(`${base}/api/topup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'stripe-signature': signStripeWebhook(otherEvent, 'whsec_gateway') },
+      body: otherEvent,
+    });
+    assert.equal(other.status, 200);
+    assert.equal((await other.json()).ignored, true);
+
+    // Unknown user in signed event → 404
+    const ghostEvent = JSON.stringify({
+      id: 'evt_ghost',
+      type: 'checkout.session.completed',
+      data: { object: { payment_status: 'paid', metadata: { user_id: 'usr_ghost', credits: '100' } } },
+    });
+    const ghost = await fetch(`${base}/api/topup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'stripe-signature': signStripeWebhook(ghostEvent, 'whsec_gateway') },
+      body: ghostEvent,
+    });
+    assert.equal(ghost.status, 404);
+
+    // Credits actually spendable + usage ledger records the topup
+    const s1 = await fetch(`${base}/api/sweep?q=afterpay&sources=hn`, { headers: authHeaders });
+    assert.equal(s1.status, 200);
+    assert.equal(s1.headers.get('x-wind-credits-remaining'), '6000');
+    const me = await (await fetch(`${base}/api/me`, { headers: authHeaders })).json();
+    assert.equal(me.user.credits, 6000);
+    assert.ok(me.usage.some((u) => u.type === 'topup' && u.credits === 6000 && u.note === 'stripe'));
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    if (prevHome === undefined) delete process.env.WIND_HOME;
+    else process.env.WIND_HOME = prevHome;
     fs.rmSync(tmpHome, { recursive: true, force: true });
   }
 });
