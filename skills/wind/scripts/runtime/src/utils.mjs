@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-export const WIND_VERSION = '2.3.0';
+export const WIND_VERSION = '2.3.1';
 export const DEFAULT_TIMEOUT_MS = 12_000;
 export const USER_AGENT = `wind-ai/${WIND_VERSION} (+https://wind.ai; federated-live-intel)`;
 
@@ -119,6 +119,75 @@ export function clipText(text, maxChars = 600) {
   const clean = String(text).replace(/\r\n/g, '\n').replace(/\s+/g, ' ').trim();
   if (clean.length <= maxChars) return clean;
   return clean.slice(0, maxChars - 1).trimEnd() + '…';
+}
+
+/**
+ * True when the query is a single ASCII token (e.g. "Hypit", "GPT-Ada", "karpathy",
+ * "hypit-ai/hypit") that must be matched as an exact word/token instead of a fuzzy
+ * substring. Search backends (HN Algolia, web engines) typo/prefix-match such tokens
+ * to unrelated words ("Hypit" → "hypothesis"); this lets callers filter that noise.
+ * CJK and multi-word queries return false (substring matching is the right behavior).
+ */
+export function isExactTokenQuery(query) {
+  const q = String(query || '').trim().replace(/^["'“”‘’]+|["'“”‘’]+$/g, '');
+  if (!q || /\s/.test(q)) return false;
+  if (/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(q)) return false;
+  return q.length >= 2 && q.length <= 40;
+}
+
+export function escapeRegExp(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Word/token-boundary match for one term against a lowercased haystack.
+ * ASCII terms require a token boundary: "hypit" matches "Hypit", "hypit.ai",
+ * "hypit-ai/hypit" but NOT "hypitoken" or "xhypit". CJK / mixed terms fall back
+ * to plain substring matching.
+ */
+export function textHasToken(haystackLower, termLower) {
+  const t = String(termLower || '');
+  if (!t) return false;
+  if (/^[\x21-\x7e]+$/.test(t)) {
+    const re = new RegExp(`(^|[^a-z0-9])${escapeRegExp(t)}(?=$|[^a-z0-9])`);
+    return re.test(String(haystackLower || ''));
+  }
+  return String(haystackLower || '').includes(t);
+}
+
+/**
+ * Extract normalized query terms: strips quotes and leading @/#, and for "owner/repo"
+ * style single tokens also returns the individual halves so related mentions score.
+ */
+export function extractQueryTerms(query) {
+  const cleaned = String(query || '')
+    .trim()
+    .toLowerCase()
+    .replace(/["'“”‘’]/g, ' ')
+    .replace(/(^|\s)[@#]/g, '$1');
+  let terms = cleaned.split(/\s+/).filter((t) => t.length >= 2);
+  if (terms.length === 1 && terms[0].includes('/') && !/^https?:/.test(terms[0])) {
+    const [a, b] = terms[0].split('/');
+    if (a && b) terms = [terms[0], a, b];
+  }
+  return terms;
+}
+
+/**
+ * Relevance 0..1 of an item for a query.
+ *  - Single-token queries ("Hypit", "karpathy", "owner/repo") use exact token boundaries.
+ *  - Multi-word / CJK queries keep substring matching (prefix hits count).
+ */
+export function queryRelevance(item, query) {
+  const haystack = `${item?.title || ''} ${item?.snippet || ''} ${item?.author || ''} ${item?.url || ''}`.toLowerCase();
+  const terms = extractQueryTerms(query);
+  if (terms.length === 0) return 0.5;
+  const exact = isExactTokenQuery(query);
+  let hits = 0;
+  for (const t of terms) {
+    if (exact ? textHasToken(haystack, t) : haystack.includes(t)) hits += 1;
+  }
+  return hits / terms.length;
 }
 
 /**

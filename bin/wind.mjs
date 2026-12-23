@@ -64,7 +64,7 @@ import {
 import { startMcpServer } from '../src/mcp.mjs';
 import { startStudioServer } from '../src/studio/server.mjs';
 import { parseChatExport } from '../src/chat-parser.mjs';
-import { compileDossierHtml, compileContextPackMarkdown, validateDossier } from '../src/compile.mjs';
+import { compileDossierHtml, compileContextPackMarkdown, validateDossier, extractSweepUrls } from '../src/compile.mjs';
 import { saveCompiledPack, listPacks, readPackMarkdown } from '../src/packs.mjs';
 import {
   readBrowserHistory,
@@ -154,6 +154,9 @@ LOCAL MEMORY & WORKBENCH
 DUAL-PAYLOAD COMPILER & AGENT INTEGRATION
   compile <dossier.json>      Compile Dual Payload: .wind.md (AI Pack) + dossier.html (Facts vs Narrative + PNG Cards)
     --strict                  Enforce Chronicle timeline[] + evidence-lock + anti-RLHF-slop validation
+                              AND verify every receipt URL exists in the sweep result set
+    --sweep <sweep.json>      Sweep output whose item URLs form the evidence set for --strict receipt verification
+                              (defaults to dossier.sweep_urls + the World Ledger)
     --out-dir <dir> --global --open
   render <dossier.json>       Render standalone dossier.html (or --md for .wind.md)
   packs [list | show <slug>]  List compiled Wind Packs or print a pack's .wind.md
@@ -726,9 +729,34 @@ async function main() {
     const raw = input === '-'
       ? JSON.parse(fs.readFileSync(0, 'utf8').replace(/^\uFEFF/, ''))
       : readJsonFile(path.resolve(input));
-    const check = validateDossier(raw, { strict: Boolean(flags.strict) });
+    const strict = Boolean(flags.strict);
+    // Strict receipt verification: every cited receipt URL must exist in the sweep result set.
+    // Evidence set = dossier.sweep_urls/evidence_urls ∪ --sweep <sweep.json> ∪ World Ledger URLs.
+    let sweepUrls = [];
+    if (strict) {
+      if (Array.isArray(raw.sweep_urls)) sweepUrls.push(...raw.sweep_urls);
+      if (Array.isArray(raw.evidence_urls)) sweepUrls.push(...raw.evidence_urls);
+      if (flags.sweep) {
+        try {
+          sweepUrls.push(...extractSweepUrls(readJsonFile(path.resolve(String(flags.sweep)))));
+        } catch (err) {
+          console.error(JSON.stringify({ ok: false, errors: [`Could not read --sweep file: ${err.message}`] }, null, 2));
+          process.exit(1);
+        }
+      }
+      try {
+        const ledger = await openLedger();
+        if (ledger) {
+          sweepUrls.push(...ledger.listSignalUrls());
+          ledger.close();
+        }
+      } catch {
+        // Ledger unavailable → dossier.sweep_urls / --sweep alone are used (or verification is skipped with a warning)
+      }
+    }
+    const check = validateDossier(raw, { strict, sweepUrls });
     if (!check.ok) {
-      console.error(JSON.stringify({ ok: false, errors: check.errors, warnings: check.warnings }, null, 2));
+      console.error(JSON.stringify({ ok: false, errors: check.errors, warnings: check.warnings, receipt_verification: check.receipt_verification }, null, 2));
       process.exit(1);
     }
     const saved = saveCompiledPack(raw, {
@@ -743,6 +771,7 @@ async function main() {
       ai_context_pack: saved.mdPath,
       human_dossier_html: saved.htmlPath,
       dossier_json: saved.jsonPath,
+      receipt_verification: check.receipt_verification,
       warnings: check.warnings,
     }, null, 2));
     return;

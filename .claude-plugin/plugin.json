@@ -1,6 +1,6 @@
 {
   "name": "wind",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "The First Real-World Super Input Engine for AI Agents: ByteDance-style personalized discovery feed, 7x24 Watch Clock push alerts, SQLite FTS5 World Ledger & Snapshot Diff, AST code clone Palette, deep HN/GitHub/OpenReview/X/XHS thread crawler, Sentiment Pulse, Public Reputation (风评) engine (wind rep / wind whois), Wind Studio workbench, 15 MCP tools, and Chronicle-first Dual-Payload compiler.",
   "author": { "name": "Wind.ai / Spearmint AI" },
   "homepage": "https://github.com/Spearmintai/wind.ai",

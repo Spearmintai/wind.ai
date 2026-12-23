@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Agent Skills for Wind.ai — give Claude Code, Codex, Cursor, and Gemini CLI your exact live internet speed with federated social/code/academic sweeps and Dual-Payload compilation.",
-    "version": "2.3.0"
+    "version": "2.3.1"
   },
   "plugins": [
     {

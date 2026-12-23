@@ -45,6 +45,7 @@ Pick the matching playbook before running commands:
    wind compile <dossier.json> --strict --open
    ```
    Produces both `.wind/packs/<slug>.wind.md` (AI Context Pack) and `.wind/packs/<slug>.dossier.html` (interactive Facts-vs-Narrative webpage + 1200×630 & 900×1400 PNG Share Cards).
+   - `--strict` also **verifies every cited receipt URL actually exists in the sweep result set** — copy the URLs from your `wind sweep` output into `dossier.sweep_urls[]`, or pass `--sweep <sweep.json>`; the World Ledger's captured sweep URLs are used as an additional fallback. Hallucinated or "remembered" receipt URLs are rejected with `Unverified receipt URL (not found in sweep results)`.
 5. **Reputation / 风评 Is Part of Research, Not an Afterthought:** Whenever the user asks you to research a person, founder, author, company, project, or org, run `wind rep "<name>"` (or `wind whois "<name>"`, which embeds the `reputation` block) **as part of the same sweep** — don't wait to be asked "what do people think of them?". Surface proactively:
    - `verdict_badge` + `reputation_score` (0–100) + `dominant_label_zh` + `controversy_index`
    - `platform_breakdown` (where the praise/criticism lives: HN / Web / 微信公众号 / Reddit / X / 小红书)

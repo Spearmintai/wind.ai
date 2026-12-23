@@ -18,6 +18,9 @@ import {
   slugify,
   getSetting,
   ensureWindHome,
+  isExactTokenQuery,
+  extractQueryTerms,
+  textHasToken,
 } from './utils.mjs';
 import * as hn from './providers/hn.mjs';
 import * as github from './providers/github.mjs';
@@ -86,7 +89,16 @@ async function fetchHnWindow(query, win, limit = 6) {
     { timeoutMs: 8000 }
   );
   const hits = Array.isArray(data?.hits) ? data.hits : [];
-  return hits.map((h) => ({
+  // Algolia fuzzy-matches short tokens ("Hypit" → "hypothesis"): enforce exact token hits.
+  const exact = isExactTokenQuery(query);
+  const terms = exact ? extractQueryTerms(query) : [];
+  return hits
+    .filter((h) => {
+      if (!exact) return true;
+      const hay = `${h.title || ''} ${h.story_text || ''} ${h.url || ''}`.toLowerCase();
+      return terms.some((t) => textHasToken(hay, t));
+    })
+    .map((h) => ({
     source: 'hn',
     kind: 'story',
     id: `hn-story-${h.objectID}`,
@@ -166,6 +178,19 @@ export async function runCatchup(topic, opts = {}) {
   const globalItems = [];
   for (const list of globalLists) {
     if (Array.isArray(list)) globalItems.push(...list);
+  }
+
+  // Exact-token guard for short brand/proper-noun topics ("Hypit" must not drag in
+  // "hypothesis" / "Riemann hypothesis" noise from fuzzy search backends).
+  if (isExactTokenQuery(query)) {
+    const terms = extractQueryTerms(query);
+    if (terms.length > 0) {
+      const filtered = globalItems.filter((it) => {
+        const hay = `${it.title || ''} ${it.snippet || ''} ${it.url || ''} ${it.author || ''}`.toLowerCase();
+        return terms.some((t) => textHasToken(hay, t));
+      });
+      if (filtered.length > 0) globalItems.length = 0, globalItems.push(...filtered);
+    }
   }
 
   // Filter global items to inside the catch-up window

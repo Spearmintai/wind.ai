@@ -352,12 +352,174 @@ export function extractReadableFromHtml(html, fallbackUrl = '') {
 }
 
 /**
+ * Parse a github.com URL into an API-readable target:
+ *   - github.com/owner/repo[#readme]          → { type: 'repo' }
+ *   - github.com/owner/repo/tree/branch/...   → { type: 'repo' }
+ *   - github.com/owner/repo/blob/branch/path  → { type: 'blob', branch, filePath }
+ *   - github.com/owner/repo/issues|pull/N     → { type: 'issue', number }
+ * Returns null for anything else (raw.githubusercontent.com etc. are fetched directly).
+ */
+export function parseGithubReadTarget(url) {
+  let u;
+  try { u = new URL(url); } catch { return null; }
+  const host = u.hostname.toLowerCase().replace(/^www\./, '');
+  if (host !== 'github.com') return null;
+  const parts = u.pathname.split('/').filter(Boolean).map((p) => decodeURIComponent(p));
+  if (parts.length < 2) return null;
+  const [owner, repo, kind, ...rest] = parts;
+  if (kind === 'blob' && rest.length >= 2) {
+    return { type: 'blob', owner, repo, branch: rest[0], filePath: rest.slice(1).join('/') };
+  }
+  if ((kind === 'issues' || kind === 'pull') && rest.length >= 1 && /^\d+$/.test(rest[0])) {
+    return { type: 'issue', owner, repo, number: Number(rest[0]) };
+  }
+  if (!kind || kind === 'tree' || kind === '') {
+    return { type: 'repo', owner, repo };
+  }
+  return null;
+}
+
+function ghReadHeaders(accept = 'application/vnd.github+json') {
+  const token = getSetting('GITHUB_TOKEN', 'githubToken');
+  const headers = { Accept: accept, 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'wind-ai' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  return headers;
+}
+
+/**
+ * Read a github.com URL through the GitHub API (README + repo metadata, raw blobs,
+ * issue/PR bodies) instead of scraping the JS-heavy HTML page.
+ */
+async function readGithubViaApi(url, target) {
+  const { owner, repo } = target;
+  const repoApi = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+
+  if (target.type === 'blob') {
+    const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(target.branch)}/${target.filePath.split('/').map(encodeURIComponent).join('/')}`;
+    const text = await fetchText(rawUrl, { timeoutMs: 8000, headers: { 'User-Agent': 'wind-ai' } });
+    return {
+      source: 'github',
+      kind: 'page_read',
+      id: `gh-file-${Buffer.from(url).toString('base64url').slice(0, 12)}`,
+      title: `${owner}/${repo}/${target.filePath}`,
+      author: owner,
+      published_at: new Date().toISOString(),
+      url,
+      snippet: clipText(text, 2500),
+      full_text: text.slice(0, 12_000),
+      metrics: { chars: text.length, via: 'github_raw' },
+      signal_role: 'primary_or_launch',
+    };
+  }
+
+  if (target.type === 'issue') {
+    const issue = await fetchJson(`${repoApi}/issues/${target.number}`, { headers: ghReadHeaders(), timeoutMs: 8000 });
+    const body = String(issue.body || '');
+    const text = `${issue.title || ''}\n\n${body}`.trim();
+    return {
+      source: 'github',
+      kind: 'page_read',
+      id: `gh-issue-${owner}-${repo}-${target.number}`,
+      title: `${owner}/${repo} #${target.number}: ${issue.title || ''}`,
+      author: issue.user?.login || owner,
+      published_at: toIsoTime(issue.created_at),
+      url,
+      snippet: clipText(text, 2500),
+      full_text: text.slice(0, 12_000),
+      metrics: { chars: text.length, state: issue.state, comments: issue.comments ?? 0, via: 'github_api' },
+      signal_role: 'comment_pushback',
+    };
+  }
+
+  // repo root
+  const meta = await fetchJson(repoApi, { headers: ghReadHeaders(), timeoutMs: 8000 });
+  let readme = '';
+  try {
+    readme = await fetchText(`${repoApi}/readme`, { headers: ghReadHeaders('application/vnd.github.raw+json'), timeoutMs: 8000 });
+  } catch {
+    readme = '';
+  }
+  const header = [
+    `${meta.full_name || `${owner}/${repo}`} — ${meta.description || ''}`.trim(),
+    `⭐ ${meta.stargazers_count ?? 0} stars · ${meta.forks_count ?? 0} forks · ${meta.language || 'n/a'} · license: ${meta.license?.spdx_id || 'none'} · default branch: ${meta.default_branch || 'main'}`,
+    meta.homepage ? `homepage: ${meta.homepage}` : '',
+    Array.isArray(meta.topics) && meta.topics.length ? `topics: ${meta.topics.join(', ')}` : '',
+    meta.archived ? 'ARCHIVED' : '',
+  ].filter(Boolean).join('\n');
+  const text = `${header}\n\n${readme}`.trim();
+  return {
+    source: 'github',
+    kind: 'page_read',
+    id: `gh-repo-${owner}-${repo}`,
+    title: `${meta.full_name || `${owner}/${repo}`}${meta.description ? ` — ${clipText(meta.description, 90)}` : ''}`,
+    author: meta.owner?.login || owner,
+    published_at: toIsoTime(meta.pushed_at || meta.updated_at || meta.created_at),
+    url,
+    snippet: clipText(readme || meta.description || header, 2500),
+    full_text: text.slice(0, 12_000),
+    metrics: {
+      chars: text.length,
+      stars: meta.stargazers_count ?? 0,
+      forks: meta.forks_count ?? 0,
+      via: readme ? 'github_api' : 'github_api_meta',
+    },
+    signal_role: 'primary_or_launch',
+  };
+}
+
+/**
+ * Extract <title> + meta/OG description from an HTML shell (used when a page is
+ * JS-rendered / Cloudflare-protected and yields no readable body text).
+ */
+export function extractHtmlMeta(html, fallbackUrl = '') {
+  const s = String(html || '');
+  const pick = (re) => {
+    const m = s.match(re);
+    return m ? decodeEntities(m[1]).trim() : '';
+  };
+  const title =
+    pick(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i) ||
+    pick(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:title["']/i) ||
+    pick(/<meta[^>]+name=["']twitter:title["'][^>]+content=["']([^"']+)["']/i) ||
+    pick(/<title[^>]*>([\s\S]*?)<\/title>/i) ||
+    fallbackUrl;
+  const description =
+    pick(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']/i) ||
+    pick(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:description["']/i) ||
+    pick(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i) ||
+    pick(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']description["']/i) ||
+    pick(/<meta[^>]+name=["']twitter:description["'][^>]+content=["']([^"']+)["']/i) ||
+    '';
+  const siteName = pick(/<meta[^>]+property=["']og:site_name["'][^>]+content=["']([^"']+)["']/i);
+  return { title: decodeEntities(stripHtml(title)).slice(0, 200), description: description.slice(0, 800), siteName };
+}
+
+function looksLikeJsShell(html) {
+  const s = String(html || '');
+  if (/cf-browser-verification|challenge-platform|Just a moment\.\.\.|Attention Required! \| Cloudflare|Enable JavaScript and cookies to continue/i.test(s)) return true;
+  if (/<noscript>[\s\S]*?(enable javascript|javascript is required)/i.test(s)) return true;
+  return false;
+}
+
+/**
  * Clean text extraction for any public URL:
+ *   0) github.com URLs → GitHub API (README + repo metadata, raw blobs, issue/PR bodies)
  *   1) Fast direct HTML fetch + readable text extractor (no external proxy timeout in mainland China)
- *   2) Jina Reader (`r.jina.ai`) fallback if direct fetch fails or yields < 250 chars
+ *   2) Jina Reader (`r.jina.ai`) fallback if direct fetch fails, is Cloudflare/JS-shell blocked, or yields < 250 chars
+ *   3) HTML <meta>/OG description fallback (never a bare error when the page has a real title/description)
  */
 export async function readUrl(url) {
   const host = (() => { try { return new URL(url).hostname; } catch { return 'web'; } })();
+
+  // GitHub URLs: use the API instead of scraping JS-heavy HTML (or failing outright)
+  const ghTarget = parseGithubReadTarget(url);
+  if (ghTarget) {
+    try {
+      return await readGithubViaApi(url, ghTarget);
+    } catch {
+      // Fall through to generic extractor (e.g. private repo / rate limit / gist-like path)
+    }
+  }
 
   // WeChat Official Account articles (mp.weixin.qq.com) have dedicated clean parser
   if (/^https?:\/\/mp\.weixin\.qq\.com\//i.test(url)) {
@@ -374,6 +536,9 @@ export async function readUrl(url) {
   }
 
   // Step 1: Direct fetch first (fast, reliable on domestic & GitHub/news pages)
+  let htmlMeta = null; // captured so JS-shell / Cloudflare pages can still yield a real title+description
+  let shellBlocked = false;
+  let directErr = null;
   try {
     const res = await fetchWithTimeout(url, {
       timeoutMs: 6000,
@@ -398,7 +563,7 @@ export async function readUrl(url) {
         };
       }
       const { title, text } = extractReadableFromHtml(raw, url);
-      if (text.length >= 250) {
+      if (text.length >= 250 && !looksLikeJsShell(raw)) {
         return {
           source: 'web',
           kind: 'page_read',
@@ -413,44 +578,79 @@ export async function readUrl(url) {
           signal_role: 'primary_or_launch',
         };
       }
+      // JS-rendered / Cloudflare challenge shell: keep meta for the last-resort fallback
+      htmlMeta = extractHtmlMeta(raw, url);
+      shellBlocked = looksLikeJsShell(raw) || text.length < 250;
+    } else {
+      directErr = `HTTP ${res.status}`;
     }
-  } catch {
-    // Fall through to Jina Reader
+  } catch (err) {
+    directErr = err.message || 'fetch failed';
   }
 
   // Step 2: Jina Reader fallback (handles JS-rendered pages when reachable)
   const jinaKey = getSetting('JINA_API_KEY', 'jinaApiKey');
   const headers = { Accept: 'text/plain' };
   if (jinaKey) headers.Authorization = `Bearer ${jinaKey}`;
+  let jinaErr = null;
 
-  try {
-    const md = await fetchText(`https://r.jina.ai/${url}`, { headers, timeoutMs: 8000 });
-    const titleMatch = md.match(/^Title:\s*(.+)$/m);
-    return {
-      source: 'web',
-      kind: 'page_read',
-      id: `jina-${Buffer.from(url).toString('base64url').slice(0, 12)}`,
-      title: titleMatch ? titleMatch[1].trim() : url,
-      author: host,
-      published_at: new Date().toISOString(),
-      url,
-      snippet: clipText(md, 2500),
-      full_text: md.slice(0, 12_000),
-      metrics: { chars: md.length, via: 'jina' },
-      signal_role: 'primary_or_launch',
-    };
-  } catch (err) {
-    return {
-      source: 'web',
-      kind: 'page_read_error',
-      id: `url-err-${Date.now()}`,
-      title: url,
-      author: host,
-      published_at: null,
-      url,
-      snippet: `Failed to read URL (direct & Jina): ${err.message}`,
-      metrics: {},
-      signal_role: 'error',
-    };
+  if (!shellBlocked || htmlMeta) {
+    try {
+      const md = await fetchText(`https://r.jina.ai/${url}`, { headers, timeoutMs: 8000 });
+      const titleMatch = md.match(/^Title:\s*(.+)$/m);
+      if (md && md.trim().length >= 80) {
+        return {
+          source: 'web',
+          kind: 'page_read',
+          id: `jina-${Buffer.from(url).toString('base64url').slice(0, 12)}`,
+          title: titleMatch ? titleMatch[1].trim() : (htmlMeta?.title || url),
+          author: host,
+          published_at: new Date().toISOString(),
+          url,
+          snippet: clipText(md, 2500),
+          full_text: md.slice(0, 12_000),
+          metrics: { chars: md.length, via: 'jina' },
+          signal_role: 'primary_or_launch',
+        };
+      }
+    } catch (err) {
+      jinaErr = err.message;
+    }
   }
+
+  // Step 3: Meta/OG fallback — JS or Cloudflare pages often still expose a real
+  // title + description in the HTML shell (better than a bare error record).
+  if (htmlMeta && (htmlMeta.title || htmlMeta.description)) {
+    const text = [htmlMeta.title, htmlMeta.description].filter(Boolean).join('\n\n');
+    if (text.length >= 20) {
+      return {
+        source: 'web',
+        kind: 'page_read',
+        id: `meta-${Buffer.from(url).toString('base64url').slice(0, 12)}`,
+        title: htmlMeta.title || url,
+        author: htmlMeta.siteName || host,
+        published_at: new Date().toISOString(),
+        url,
+        snippet: clipText(text, 2500),
+        full_text: text.slice(0, 12_000),
+        metrics: { chars: text.length, via: 'html_meta', js_shell: shellBlocked },
+        signal_role: 'web_context',
+        partial: true,
+        note: 'Only HTML <meta>/OG title+description were extractable (JS-rendered or bot-protected page). Verify details at the source URL.',
+      };
+    }
+  }
+
+  return {
+    source: 'web',
+    kind: 'page_read_error',
+    id: `url-err-${Date.now()}`,
+    title: url,
+    author: host,
+    published_at: null,
+    url,
+    snippet: `Failed to read URL (direct${directErr ? `: ${directErr}` : ''}${jinaErr ? `; Jina: ${jinaErr}` : '; Jina: no readable text'}): ${directErr || jinaErr || 'empty page'}`,
+    metrics: {},
+    signal_role: 'error',
+  };
 }

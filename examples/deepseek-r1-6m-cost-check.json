@@ -12,10 +12,26 @@
   "tldr_reality": "DeepSeek's own technical reports (V3 arXiv:2412.19437 & R1 arXiv:2501.12948) explicitly disprove the simplified viral headline: the $5.576M figure is ONLY the final pre-training GPU-hour rental estimate for DeepSeek-V3 (at $2/GPU-hr), explicitly excluding prior R&D, architecture ablations, data pipelines, and cluster capex — and DeepSeek-R1 itself uses cold-start SFT + multi-stage RL (only R1-Zero was pure RL).",
   "roast_verdict": "DeepSeek didn't train a frontier model for $6 million; it billed $5.576M for the final lap and wrote 'prior R&D, ablations, and hardware not included' right inside the paper — nobody got lied to by DeepSeek, they just stopped reading after the tweet.",
   "stats": [
-    { "label": "QUOTED FINAL RUN", "value": "$5.576M", "delta": "2.788M H800 GPU-hrs @ $2/hr (V3 base)" },
-    { "label": "EXCLUDED COSTS", "value": "Not disclosed", "delta": "Prior runs, ablations, data & cluster capex" },
-    { "label": "R1 TRAINING RECIPE", "value": "SFT + RL", "delta": "Only R1-Zero was pure RL" },
-    { "label": "MARKET SHOCK", "value": "~$600B", "delta": "Single-day NVDA market-cap swing (Jan 27, 2025)" }
+    {
+      "label": "QUOTED FINAL RUN",
+      "value": "$5.576M",
+      "delta": "2.788M H800 GPU-hrs @ $2/hr (V3 base)"
+    },
+    {
+      "label": "EXCLUDED COSTS",
+      "value": "Not disclosed",
+      "delta": "Prior runs, ablations, data & cluster capex"
+    },
+    {
+      "label": "R1 TRAINING RECIPE",
+      "value": "SFT + RL",
+      "delta": "Only R1-Zero was pure RL"
+    },
+    {
+      "label": "MARKET SHOCK",
+      "value": "~$600B",
+      "delta": "Single-day NVDA market-cap swing (Jan 27, 2025)"
+    }
   ],
   "palette": [
     {
@@ -79,7 +95,11 @@
       "role": "AI Research Lab (backed by High-Flyer Quant)",
       "handle": "github.com/deepseek-ai",
       "summary": "Hangzhou-based AI research lab spun out of quantitative hedge fund High-Flyer; shipped MIT-licensed DeepSeek-V3 and DeepSeek-R1 with transparent technical reports.",
-      "signals": ["MIT License", "671B MoE (37B active)", "arXiv:2412.19437 & 2501.12948"]
+      "signals": [
+        "MIT License",
+        "671B MoE (37B active)",
+        "arXiv:2412.19437 & 2501.12948"
+      ]
     }
   ],
   "receipts": [
@@ -106,5 +126,14 @@
     "DeepSeek has not publicly audited or disclosed exact total R&D spend, ablation GPU-hours, or full cluster ownership/depreciation costs.",
     "Additional compute spent specifically on R1's RL post-training stages beyond V3's $5.576M base run is not itemized in arXiv:2501.12948."
   ],
-  "sources_used": ["arxiv", "github", "hn"]
+  "sources_used": [
+    "arxiv",
+    "github",
+    "hn"
+  ],
+  "sweep_urls": [
+    "https://arxiv.org/abs/2412.19437",
+    "https://arxiv.org/abs/2501.12948",
+    "https://github.com/deepseek-ai/DeepSeek-R1"
+  ]
 }

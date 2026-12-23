@@ -385,6 +385,27 @@ export async function openLedger(customDbPath = null) {
     };
   }
 
+  /**
+   * Every URL captured by sweeps (signal url + discussion_url) — used by
+   * `wind compile --strict` to verify cited receipt URLs exist in the sweep result set.
+   */
+  function listSignalUrls({ limit = 8000 } = {}) {
+    try {
+      const rows = db.prepare('SELECT url, raw_json FROM signals ORDER BY captured_at DESC LIMIT ?').all(limit);
+      const urls = [];
+      for (const r of rows) {
+        if (r.url) urls.push(r.url);
+        try {
+          const raw = r.raw_json ? JSON.parse(r.raw_json) : null;
+          if (raw && raw.discussion_url) urls.push(raw.discussion_url);
+        } catch {}
+      }
+      return urls;
+    } catch {
+      return [];
+    }
+  }
+
   function close() {
     try { db.close(); } catch {}
   }
@@ -403,6 +424,7 @@ export async function openLedger(customDbPath = null) {
     recordPush,
     getPushLog,
     getStats,
+    listSignalUrls,
     close,
   };
 }

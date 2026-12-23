@@ -49,16 +49,89 @@ export function normalizeDossier(raw = {}) {
     timeline: Array.isArray(raw.timeline) ? raw.timeline : [],
     whois: Array.isArray(raw.whois) ? raw.whois : [],
     receipts: Array.isArray(raw.receipts) ? raw.receipts : [],
+    // Optional explicit sweep evidence set: URLs returned by `wind sweep` that the dossier was built from.
+    // `--strict` verifies every receipt URL exists in this set (or the caller-supplied sweepUrls / World Ledger).
+    sweep_urls: Array.isArray(raw.sweep_urls) ? raw.sweep_urls : (Array.isArray(raw.evidence_urls) ? raw.evidence_urls : []),
     open_unknowns: Array.isArray(raw.open_unknowns) ? raw.open_unknowns : [],
     sources_used: Array.isArray(raw.sources_used) ? raw.sources_used : [],
   };
 }
 
 /**
- * Validate a dossier against Wind's evidence-lock rules.
- * In strict mode, rejects dossiers with unverified claims or thin/unsourced roasts.
+ * Normalize a URL for receipt ↔ sweep-result comparison:
+ * lowercase host, drop protocol / www., drop hash + tracking params, drop trailing slash.
  */
-export function validateDossier(dossierInput, { strict = false } = {}) {
+export function normalizeReceiptUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  try {
+    const u = new URL(s);
+    u.hash = '';
+    let host = u.hostname.toLowerCase().replace(/^www\./, '');
+    if (host === 'twitter.com' || host === 'mobile.twitter.com') host = 'x.com';
+    if (host === 'youtu.be') { /* keep short links as-is; exact match only */ }
+    for (const k of [...u.searchParams.keys()]) {
+      if (/^(utm_.*|fbclid|gclid|ref|ref_src|s|t|spm|from|source)$/i.test(k)) u.searchParams.delete(k);
+    }
+    const qs = u.searchParams.toString();
+    return `${host}${u.pathname.replace(/\/+$/, '')}${qs ? `?${qs}` : ''}`.toLowerCase();
+  } catch {
+    return s.toLowerCase().replace(/^[a-z]+:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
+  }
+}
+
+/**
+ * Extract every URL from a `wind sweep` JSON payload (items[].url, discussion_url,
+ * deep thread URLs) so `wind compile --strict --sweep sweep.json` can verify receipts.
+ */
+export function extractSweepUrls(sweepPayload) {
+  const urls = [];
+  const push = (u) => { if (typeof u === 'string' && /^https?:\/\//i.test(u)) urls.push(u); };
+  const data = sweepPayload && typeof sweepPayload === 'object' ? sweepPayload : {};
+  const items = Array.isArray(data.items) ? data.items : Array.isArray(data) ? data : [];
+  for (const it of items) {
+    if (!it || typeof it !== 'object') continue;
+    push(it.url);
+    push(it.discussion_url);
+    if (Array.isArray(it.receipts)) it.receipts.forEach(push);
+  }
+  for (const key of ['deep_threads', 'deep_pages']) {
+    for (const t of Array.isArray(data[key]) ? data[key] : []) {
+      if (t && typeof t === 'object') { push(t.url); push(t.discussion_url); }
+    }
+  }
+  for (const s of Array.isArray(data.signals) ? data.signals : []) {
+    if (s && typeof s === 'object') { push(s.url); push(s.discussion_url); }
+  }
+  return urls;
+}
+
+/**
+ * Verify every cited receipt URL exists in the sweep result set.
+ * Returns { allowed_count, checked, verified, unverified: [url], skipped }.
+ */
+export function verifyReceiptUrls(receipts, sweepUrls) {
+  const allowed = new Set((Array.isArray(sweepUrls) ? sweepUrls : []).map(normalizeReceiptUrl).filter(Boolean));
+  const urlReceipts = (Array.isArray(receipts) ? receipts : []).filter((r) => r && typeof r.url === 'string' && r.url.trim());
+  if (allowed.size === 0) {
+    return { allowed_count: 0, checked: urlReceipts.length, verified: 0, unverified: [], skipped: true };
+  }
+  const unverified = [];
+  let verified = 0;
+  for (const r of urlReceipts) {
+    if (allowed.has(normalizeReceiptUrl(r.url))) verified += 1;
+    else unverified.push(r.url);
+  }
+  return { allowed_count: allowed.size, checked: urlReceipts.length, verified, unverified, skipped: false };
+}
+
+/**
+ * Validate a dossier against Wind's evidence-lock rules.
+ * In strict mode, rejects dossiers with unverified claims or thin/unsourced roasts,
+ * AND verifies that every cited receipt URL exists in the sweep result set
+ * (`sweepUrls` option, or `dossier.sweep_urls` / `evidence_urls`).
+ */
+export function validateDossier(dossierInput, { strict = false, sweepUrls = null } = {}) {
   const d = normalizeDossier(dossierInput);
   const errors = [];
   const warnings = [];
@@ -96,7 +169,21 @@ export function validateDossier(dossierInput, { strict = false } = {}) {
     }
   }
 
-  return { ok: errors.length === 0, errors, warnings, dossier: d };
+  // Strict receipt verification: every cited receipt URL must exist in the sweep result set.
+  let receipt_verification = null;
+  if (strict && d.receipts.length > 0) {
+    const allowedUrls = Array.isArray(sweepUrls) && sweepUrls.length > 0 ? sweepUrls : d.sweep_urls;
+    if (!allowedUrls || allowedUrls.length === 0) {
+      warnings.push('Receipt URL verification skipped: no sweep result set supplied (pass sweepUrls / dossier.sweep_urls / --sweep <sweep.json>, or run a sweep so the World Ledger has evidence)');
+    } else {
+      receipt_verification = verifyReceiptUrls(d.receipts, allowedUrls);
+      for (const u of receipt_verification.unverified) {
+        errors.push(`Unverified receipt URL (not found in sweep results): ${u}`);
+      }
+    }
+  }
+
+  return { ok: errors.length === 0, errors, warnings, dossier: d, receipt_verification };
 }
 
 /**

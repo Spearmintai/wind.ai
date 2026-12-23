@@ -14,16 +14,29 @@ export async function search(query, opts = {}) {
   const sort = opts.sort || 'new';
   const enc = encodeURIComponent(query);
   const timeRange = opts.since && /^[0-9]+h$/i.test(opts.since) ? 'day' : 'month';
+  const headers = {
+    'User-Agent': `wind-ai/${WIND_VERSION} (live-research-skill; +https://wind.ai)`,
+    Accept: 'application/json',
+  };
 
-  const data = await fetchJson(
-    `https://www.reddit.com/search.json?q=${enc}&sort=${sort}&t=${timeRange}&limit=${limit}`,
-    {
-      timeoutMs: 4500,
-      headers: {
-        'User-Agent': `wind-ai/${WIND_VERSION} (live-research-skill; +https://wind.ai)`,
-      },
+  // Public reddit JSON rate-limits (HTTP 429/403) aggressively. Try the canonical
+  // endpoint, then the old.reddit mirror, and finally degrade silently to [] so a
+  // rate-limited Reddit never throws or pollutes the sweep output.
+  let data = null;
+  for (const host of ['www.reddit.com', 'old.reddit.com']) {
+    try {
+      const res = await fetchJson(
+        `https://${host}/search.json?q=${enc}&sort=${sort}&t=${timeRange}&limit=${limit}`,
+        { timeoutMs: 4500, headers }
+      );
+      if (res && res.data && Array.isArray(res.data.children)) {
+        data = res;
+        break;
+      }
+    } catch {
+      // Rate-limited / blocked → try the next mirror, then return [] gracefully.
     }
-  );
+  }
 
   const children = data?.data?.children || [];
   return children.map((c) => {

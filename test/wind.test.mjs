@@ -7,8 +7,8 @@ import crypto from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-import { slugify, parseSinceSeconds, stripHtml, escapeHtml, WIND_VERSION } from '../src/utils.mjs';
-import { compileContextPackMarkdown, compileDossierHtml, validateDossier } from '../src/compile.mjs';
+import { slugify, parseSinceSeconds, stripHtml, escapeHtml, WIND_VERSION, isExactTokenQuery, textHasToken, queryRelevance, extractQueryTerms } from '../src/utils.mjs';
+import { compileContextPackMarkdown, compileDossierHtml, validateDossier, normalizeReceiptUrl, verifyReceiptUrls, extractSweepUrls } from '../src/compile.mjs';
 import { saveCompiledPack, listPacks, readPackMarkdown } from '../src/packs.mjs';
 import { appendPassiveFeed, readPassiveFeed } from '../src/providers/local.mjs';
 import {
@@ -18,7 +18,10 @@ import {
   parseBaiduHtml,
   extractReadableFromHtml,
   scoreQueryRelevance,
+  parseGithubReadTarget,
+  extractHtmlMeta,
 } from '../src/providers/web.mjs';
+import * as redditProvider from '../src/providers/reddit.mjs';
 import { buildArxivQuery, filterArxivRelevance } from '../src/providers/arxiv.mjs';
 import { canonicalUrl, scoreSignal, rankAndDedupeSignals } from '../src/sweep.mjs';
 import { scoreHnControversy } from '../src/hot.mjs';
@@ -1377,6 +1380,140 @@ test('wind_research: one-shot orchestrator (sweep + pulse + 风评 + identity + 
     assert.ok(fs.readFileSync(cliTarget, 'utf8').includes(ROUTING_START));
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('launch fixes: exact-token brand matching, GitHub read routing, Reddit graceful fallback, strict receipt verification', async () => {
+  // ---- 1) Short proper-noun exact matching ("Hypit" must not match "hypothesis") ----
+  assert.equal(isExactTokenQuery('Hypit'), true);
+  assert.equal(isExactTokenQuery('karpathy'), true);
+  assert.equal(isExactTokenQuery('hypit-ai/hypit'), true);
+  assert.equal(isExactTokenQuery('小米汽车'), false);
+  assert.equal(isExactTokenQuery('how did hypit go viral'), false);
+  assert.equal(textHasToken('the silurian hypothesis (2020)', 'hypit'), false);
+  assert.equal(textHasToken('riemann hypothesis', 'hypit'), false);
+  assert.equal(textHasToken('hypitokens are fine', 'hypit'), false);
+  assert.equal(textHasToken('hypit.ai — clone any viral video', 'hypit'), true);
+  assert.equal(textHasToken('https://github.com/hypit-ai/hypit', 'hypit'), true);
+  assert.equal(textHasToken('hypit-ai/hypit: the repo', 'hypit-ai/hypit'), true);
+  assert.equal(textHasToken('机器人行业观察', '机器人'), true);
+  assert.deepEqual(extractQueryTerms('@karpathy'), ['karpathy']);
+  assert.deepEqual(extractQueryTerms('hypit-ai/hypit'), ['hypit-ai/hypit', 'hypit-ai', 'hypit']);
+
+  const hypothesisStory = { source: 'hn', kind: 'story', id: 'h1', title: 'The Silurian Hypothesis (2020)', url: 'https://example.com/silurian', snippet: 'A thought experiment about ancient civilizations', published_at: new Date().toISOString(), metrics: { points: 400, comments: 200 }, signal_role: 'primary_or_launch' };
+  const hypitStory = { source: 'web', kind: 'article', id: 'h2', title: 'Hypit.ai — clone any viral video', url: 'https://hypit.ai/', snippet: 'Show HN: Hypit lets agents clone viral videos', published_at: '2026-09-15T00:00:00Z', metrics: {}, signal_role: 'web_context' };
+  assert.equal(queryRelevance(hypothesisStory, 'Hypit'), 0);
+  assert.equal(queryRelevance(hypitStory, 'Hypit'), 1);
+  assert.ok(scoreSignal(hypitStory, 'Hypit') > scoreSignal(hypothesisStory, 'Hypit'));
+  const rankedHypit = rankAndDedupeSignals([hypothesisStory, hypitStory], 'Hypit');
+  assert.equal(rankedHypit.length, 1, 'fuzzy "hypothesis" noise must be dropped for brand query');
+  assert.equal(rankedHypit[0].id, 'h2');
+  // Multi-word / CJK queries keep substring matching
+  assert.ok(queryRelevance({ title: '小米汽车发布' }, '小米') > 0);
+  assert.ok(queryRelevance({ title: 'Hypit went viral' }, 'how did hypit go viral') > 0);
+
+  // ---- 2) `wind read` GitHub routing + JS/Cloudflare meta fallback ----
+  assert.deepEqual(parseGithubReadTarget('https://github.com/hypit-ai/hypit'), { type: 'repo', owner: 'hypit-ai', repo: 'hypit' });
+  assert.deepEqual(parseGithubReadTarget('https://github.com/hypit-ai/hypit/tree/main'), { type: 'repo', owner: 'hypit-ai', repo: 'hypit' });
+  assert.deepEqual(parseGithubReadTarget('https://github.com/hypit-ai/hypit/blob/main/docs/overview.md'), { type: 'blob', owner: 'hypit-ai', repo: 'hypit', branch: 'main', filePath: 'docs/overview.md' });
+  assert.deepEqual(parseGithubReadTarget('https://github.com/hypit-ai/hypit/issues/367'), { type: 'issue', owner: 'hypit-ai', repo: 'hypit', number: 367 });
+  assert.equal(parseGithubReadTarget('https://github.com/onlyowner'), null);
+  assert.equal(parseGithubReadTarget('https://example.com/a/b'), null);
+  const shellHtml = '<html><head><title>Just a moment...</title><meta property="og:title" content="Hypit — Clone any viral video"><meta name="description" content="1 command, 100 variants, 100M views."></head><body><div id="cf-browser-verification">Enable JavaScript and cookies to continue</div></body></html>';
+  const meta = extractHtmlMeta(shellHtml, 'https://hypit.ai');
+  assert.equal(meta.title, 'Hypit — Clone any viral video');
+  assert.equal(meta.description, '1 command, 100 variants, 100M views.');
+
+  // ---- 3) Reddit provider never throws / pollutes when rate-limited ----
+  const origFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => { throw new Error('fetch failed (429)'); };
+    const limited = await redditProvider.search('Hypit', { limit: 5 });
+    assert.deepEqual(limited, []);
+    globalThis.fetch = async (url) => {
+      if (String(url).includes('old.reddit.com')) {
+        return { ok: true, status: 200, json: async () => ({ data: { children: [{ data: { id: 'abc', title: 'Hypit thread', author: 'u1', created_utc: 1700000000, permalink: '/r/LocalLLaMA/comments/abc/x/', selftext: 'body', subreddit: 'LocalLLaMA', score: 10, num_comments: 3 } }] } }) };
+      }
+      return { ok: false, status: 429, text: async () => 'Too Many Requests' };
+    };
+    const fallback = await redditProvider.search('Hypit', { limit: 5 });
+    assert.equal(fallback.length, 1);
+    assert.equal(fallback[0].source, 'reddit');
+    assert.equal(fallback[0].id, 'reddit-abc');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+
+  // ---- 4) --strict receipt URL verification against the sweep result set ----
+  assert.equal(normalizeReceiptUrl('https://www.Example.com/a/b/?utm_source=x&ref=y#frag'), 'example.com/a/b');
+  assert.equal(normalizeReceiptUrl('https://twitter.com/foo/status/1/'), 'x.com/foo/status/1');
+  assert.equal(normalizeReceiptUrl('https://news.ycombinator.com/item?id=50990681'), 'news.ycombinator.com/item?id=50990681');
+  const sweepPayload = {
+    items: [
+      { url: 'https://arxiv.org/abs/2412.19437', discussion_url: 'https://news.ycombinator.com/item?id=1' },
+      { url: 'https://github.com/hypit-ai/hypit' },
+    ],
+  };
+  const extracted = extractSweepUrls(sweepPayload);
+  assert.ok(extracted.includes('https://arxiv.org/abs/2412.19437'));
+  assert.ok(extracted.includes('https://news.ycombinator.com/item?id=1'));
+  assert.ok(extracted.includes('https://github.com/hypit-ai/hypit'));
+
+  const v1 = verifyReceiptUrls([{ url: 'https://arxiv.org/abs/2412.19437/' }, { url: 'https://news.ycombinator.com/item?id=1' }], extracted);
+  assert.equal(v1.skipped, false);
+  assert.equal(v1.verified, 2);
+  assert.deepEqual(v1.unverified, []);
+  const v2 = verifyReceiptUrls([{ url: 'https://hallucinated.example/paper' }], extracted);
+  assert.deepEqual(v2.unverified, ['https://hallucinated.example/paper']);
+  assert.equal(verifyReceiptUrls([{ url: 'https://x.com/a' }], []).skipped, true);
+
+  const baseDossier = {
+    slug: 'receipt-test',
+    title: 'Receipt Test',
+    tldr_narrative: 'Claim',
+    tldr_facts: 'Reality',
+    roast_verdict: '宣称自研引擎，git log 里还留着上游作者的 TODO。',
+    palette: [{ aspect: 'A', narrative: 'X', facts: 'Y' }],
+    timeline: [{ time: '2026-12-20', actor: 'Repo', source: 'GitHub', event: 'Initial commit' }],
+    receipts: [{ source: 'arxiv', title: 'Paper', url: 'https://arxiv.org/abs/2412.19437' }],
+    open_unknowns: ['n/a'],
+  };
+  const strictUnverified = validateDossier({ ...baseDossier, receipts: [{ source: 'web', title: 'Hallucinated', url: 'https://hallucinated.example/x' }] }, { strict: true, sweepUrls: extracted });
+  assert.equal(strictUnverified.ok, false);
+  assert.ok(strictUnverified.errors.some((e) => e.includes('Unverified receipt URL') && e.includes('hallucinated.example')));
+  assert.equal(strictUnverified.receipt_verification.unverified.length, 1);
+  const strictVerified = validateDossier(baseDossier, { strict: true, sweepUrls: extracted });
+  assert.equal(strictVerified.ok, true);
+  assert.equal(strictVerified.receipt_verification.verified, 1);
+  // dossier.sweep_urls is used when no explicit sweepUrls are passed
+  const strictSelf = validateDossier({ ...baseDossier, sweep_urls: ['https://arxiv.org/abs/2412.19437'] }, { strict: true });
+  assert.equal(strictSelf.ok, true);
+  assert.equal(strictSelf.receipt_verification.verified, 1);
+  // no evidence set at all → skipped with a warning (never silently pretends to verify)
+  const strictSkipped = validateDossier(baseDossier, { strict: true });
+  assert.equal(strictSkipped.ok, true);
+  assert.ok(strictSkipped.warnings.some((w) => w.includes('verification skipped')));
+  assert.equal(strictSkipped.receipt_verification, null);
+  // non-strict never enforces receipt verification
+  assert.equal(validateDossier({ ...baseDossier, receipts: [{ url: 'https://hallucinated.example/x' }], sweep_urls: [] }, { strict: false, sweepUrls: extracted }).ok, true);
+
+  // World Ledger exposes sweep URLs (incl. HN discussion_url) for the CLI/MCP fallback
+  const tmpLedger = fs.mkdtempSync(path.join(os.tmpdir(), 'wind-ledger-'));
+  try {
+    const ledger = await openLedger(path.join(tmpLedger, 'ledger.sqlite'));
+    if (ledger) {
+      ledger.upsertSignals([
+        { source: 'hn', kind: 'story', id: 'hn-1', title: 'Hypit story', url: 'https://hypit.ai/', discussion_url: 'https://news.ycombinator.com/item?id=42', snippet: 's', published_at: new Date().toISOString() },
+        { source: 'web', kind: 'article', id: 'web-1', title: 'Article', url: 'https://example.com/article', snippet: 's' },
+      ]);
+      const urls = ledger.listSignalUrls();
+      assert.ok(urls.includes('https://hypit.ai/'));
+      assert.ok(urls.includes('https://news.ycombinator.com/item?id=42'));
+      assert.ok(urls.includes('https://example.com/article'));
+      ledger.close();
+    }
+  } finally {
+    fs.rmSync(tmpLedger, { recursive: true, force: true });
   }
 });
 

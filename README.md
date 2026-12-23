@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 2.2.0" src="https://img.shields.io/badge/Version-2.3.0-FF8A2B?style=flat-square">
+  <img alt="Version 2.2.0" src="https://img.shields.io/badge/Version-2.3.1-FF8A2B?style=flat-square">
   <img alt="Node.js 20+" src="https://img.shields.io/badge/Node.js-20%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white">
   <img alt="Zero Dependencies" src="https://img.shields.io/badge/Dependencies-0-00C7B7?style=flat-square">
   <img alt="15 Native MCP Tools" src="https://img.shields.io/badge/MCP-15%20Native%20Tools-6E40C9?style=flat-square">
@@ -60,7 +60,7 @@ Naked AI agents (and static SEO search APIs like Exa/Perplexity) are blind to:
 | **4** | **Stealth-Edit Snapshot Diff (`wind diff`)** | Snapshots any URL or GitHub `owner/repo` (README, description, license, latest commit SHA) in the World Ledger and computes line-by-line diffs whenever someone stealth-edits claims or force-pushes. | `wind diff <url-or-owner/repo>` |
 | **5** | **AST Variable-Agnostic Code Clone Palette** | Strips comments/literals, normalizes identifiers while preserving control-flow k-gram fingerprints — catching **renamed code clones** (`structural_similarity` vs `raw_token_similarity`), recursive 400-path overlap, dependency Jaccard, and license swaps. | `wind palette <repoA> <repoB> --deep` |
 | **6** | **Wind Studio Local Web Workbench** | Bloomberg-terminal-style dark web UI on `127.0.0.1:3399`: For You Feed (live 👍/👎 weight training), Hot Radar, Deep Sweep + Sentiment Pulse, World Ledger FTS5 + Snapshot Diff, Watch Clock & Push panel, and Dossier Gallery. | `wind studio --open` |
-| **7** | **Chronicle-First Dual-Payload Compiler + 7 Playbooks** | Strictly enforces **Chronicle (`timeline[]`)** + **Facts vs. Narrative/Sentiment (`事实像 vs 风向/媒体向`)** + anti-RLHF-slop validation → outputs `.wind.md` AI Context Pack + offline `dossier.html` with **1200×630 X PNG** & **900×1400 WeChat/XHS Poster PNG**, guided by 7 playbooks (`skills/wind/playbooks/`, starting with `general-investigation.md` — anything that needs search/investigate). | `wind compile <file.json> --strict --open` |
+| **7** | **Chronicle-First Dual-Payload Compiler + 7 Playbooks** | Strictly enforces **Chronicle (`timeline[]`)** + **Facts vs. Narrative/Sentiment (`事实像 vs 风向/媒体向`)** + anti-RLHF-slop validation + **receipt-URL verification** (every cited receipt must exist in the sweep result set: `dossier.sweep_urls`, `--sweep <sweep.json>`, or the World Ledger) → outputs `.wind.md` AI Context Pack + offline `dossier.html` with **1200×630 X PNG** & **900×1400 WeChat/XHS Poster PNG**, guided by 7 playbooks (`skills/wind/playbooks/`, starting with `general-investigation.md` — anything that needs search/investigate). | `wind compile <file.json> --strict --open` |
 | **8** | **Public Reputation / 风评 Engine + Hosted Accounts Gateway** | During any research, `wind rep "<name>"` (and `wind whois`, which embeds it) reads how the public actually receives a person/project across HN, Web (CN+EN), 微信公众号, Reddit (+ X / 小红书 / 微博 with keys): **reputation score 0–100**, verdict badge (口碑良好 / 褒贬不一 / 争议巨大 / 风评受损), platform breakdown, representative quotes, clickable receipts & evidence caveats. The bundled gateway adds **hosted accounts**: `POST /api/signup` → `wind_live_…` key + free credits, per-call credit deduction, `X-Wind-Credits-Remaining`, HTTP **402 + top-up wall**, redeem codes and an HMAC-signed top-up webhook. | `wind rep "<name>"`<br>`wind whois "<name>"`<br>`npm run gateway` |
 
 ---

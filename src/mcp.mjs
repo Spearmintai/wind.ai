@@ -217,12 +217,13 @@ export const MCP_TOOLS = [
   },
   {
     name: 'wind_compile',
-    description: 'Validate (strict Chronicle timeline + Facts vs Narrative evidence-lock + anti-RLHF-slop checks) and compile a wind.dossier.v1 JSON object into Dual Payloads (.wind.md + interactive dossier.html with PNG share cards).',
+    description: 'Validate (strict Chronicle timeline + Facts vs Narrative evidence-lock + anti-RLHF-slop checks + receipt URL verification against the sweep result set) and compile a wind.dossier.v1 JSON object into Dual Payloads (.wind.md + interactive dossier.html with PNG share cards).',
     inputSchema: {
       type: 'object',
       properties: {
-        dossier: { type: 'object', description: 'wind.dossier.v1 JSON object' },
-        strict: { type: 'boolean', description: 'Enforce strict Chronicle & evidence-lock rules (default: true)' },
+        dossier: { type: 'object', description: 'wind.dossier.v1 JSON object (may include sweep_urls[] = URLs from the wind sweep output)' },
+        strict: { type: 'boolean', description: 'Enforce strict Chronicle & evidence-lock rules + verify receipt URLs exist in sweep results (default: true)' },
+        sweep_urls: { type: 'array', items: { type: 'string' }, description: 'Optional sweep result URLs (items[].url / discussion_url) to verify receipts against; defaults to dossier.sweep_urls + World Ledger' },
         global: { type: 'boolean', description: 'Save to ~/.wind/packs instead of ./.wind/packs' },
       },
       required: ['dossier'],
@@ -322,9 +323,22 @@ export async function executeMcpTool(toolName, args = {}) {
         throw new Error('dossier object is required');
       }
       const strict = args.strict !== false;
-      const check = validateDossier(args.dossier, { strict });
+      let sweepUrls = [];
+      if (strict) {
+        if (Array.isArray(args.sweep_urls)) sweepUrls.push(...args.sweep_urls);
+        if (Array.isArray(args.dossier.sweep_urls)) sweepUrls.push(...args.dossier.sweep_urls);
+        if (Array.isArray(args.dossier.evidence_urls)) sweepUrls.push(...args.dossier.evidence_urls);
+        try {
+          const ledger = await openLedger();
+          if (ledger) {
+            sweepUrls.push(...ledger.listSignalUrls());
+            ledger.close();
+          }
+        } catch {}
+      }
+      const check = validateDossier(args.dossier, { strict, sweepUrls });
       if (!check.ok) {
-        return { ok: false, errors: check.errors, warnings: check.warnings };
+        return { ok: false, errors: check.errors, warnings: check.warnings, receipt_verification: check.receipt_verification };
       }
       const saved = saveCompiledPack(args.dossier, { global: Boolean(args.global) });
       return {
@@ -333,6 +347,7 @@ export async function executeMcpTool(toolName, args = {}) {
         ai_context_pack: saved.mdPath,
         human_dossier_html: saved.htmlPath,
         dossier_json: saved.jsonPath,
+        receipt_verification: check.receipt_verification,
         warnings: check.warnings,
       };
     }

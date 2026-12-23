@@ -12,10 +12,26 @@
   "tldr_reality": "Developers inspecting PearAI's public `pearai-submodule` repository found it was a direct fork of Continue.dev (`continuedev/continue`, Apache-2.0) whose license file had been swapped to a custom restrictive license while removing/obscuring upstream Apache-2.0 attribution — triggering immediate HN/X backlash and a public apology + license restoration.",
   "roast_verdict": "Launched as the open-source Cursor killer; took HackerNews less than one afternoon to notice the engine was Continue.dev with the Apache-2.0 license swapped out — proving once again that `git log` always outlives the launch tweet.",
   "stats": [
-    { "label": "UPSTREAM BASE", "value": "Continue.dev", "delta": "Apache-2.0 licensed open-source extension" },
-    { "label": "LICENSE SWAP", "value": "Apache-2.0 → Custom", "delta": "Reverted after community outcry (Sept 2024)" },
-    { "label": "BACKLASH SPEED", "value": "< 24 hours", "delta": "Top of HackerNews & X dev timeline" },
-    { "label": "RESOLUTION", "value": "Apology + Revert", "delta": "Restored Apache-2.0 & explicit attribution" }
+    {
+      "label": "UPSTREAM BASE",
+      "value": "Continue.dev",
+      "delta": "Apache-2.0 licensed open-source extension"
+    },
+    {
+      "label": "LICENSE SWAP",
+      "value": "Apache-2.0 → Custom",
+      "delta": "Reverted after community outcry (Sept 2024)"
+    },
+    {
+      "label": "BACKLASH SPEED",
+      "value": "< 24 hours",
+      "delta": "Top of HackerNews & X dev timeline"
+    },
+    {
+      "label": "RESOLUTION",
+      "value": "Apology + Revert",
+      "delta": "Restored Apache-2.0 & explicit attribution"
+    }
   ],
   "palette": [
     {
@@ -72,14 +88,22 @@
       "role": "Upstream Apache-2.0 AI Code Assistant",
       "handle": "github.com/continuedev/continue",
       "summary": "Leading open-source VS Code & JetBrains AI assistant whose core extension architecture powered downstream forks.",
-      "signals": ["Apache-2.0", "Upstream Prior Art", "Open-Source Ecosystem"]
+      "signals": [
+        "Apache-2.0",
+        "Upstream Prior Art",
+        "Open-Source Ecosystem"
+      ]
     },
     {
       "name": "PearAI (`trypear`)",
       "role": "YC F24 AI Code Editor",
       "handle": "github.com/trypear",
       "summary": "Open-source VS Code fork bundling AI tools; faced September 2024 fork/license backlash and subsequently restored Apache-2.0 compliance.",
-      "signals": ["YC F24", "Restored Apache-2.0", "Reproducible via `wind palette`"]
+      "signals": [
+        "YC F24",
+        "Restored Apache-2.0",
+        "Reproducible via `wind palette`"
+      ]
     }
   ],
   "receipts": [
@@ -99,5 +123,12 @@
   "open_unknowns": [
     "PearAI has continued iterating its editor and integrations since September 2024; this Palette documents the well-established September 2024 fork & license compliance episode."
   ],
-  "sources_used": ["github", "hn"]
+  "sources_used": [
+    "github",
+    "hn"
+  ],
+  "sweep_urls": [
+    "https://github.com/continuedev/continue",
+    "https://github.com/trypear/pearai-app"
+  ]
 }

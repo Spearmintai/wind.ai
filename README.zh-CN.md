@@ -60,7 +60,7 @@
 6. **🖥️ 本地 Wind Studio 暗黑控制台（`wind studio --open`）**
    - 彭博终端风格本地 Web 工作台：For You 推荐流（支持点 👍/👎 实时训权重）、热瓜雷达、深度扫瓜与情绪脉冲、世界账本 FTS5 + Snapshot Diff、挂钟推送管理、锤锤包陈列馆。
 7. **🔨 编年史主干 + 事实像/风向双镜编译器 + 6 大专项 Playbooks（`wind compile --strict`）**
-   - `--strict` 强制要求 **编年史时间线（`timeline[]`）** + **事实像 vs. 风向/媒体向** + 反端水校验，同步输出 `.wind.md` AI 状态包与离线 `dossier.html`（一键导出 1200×630 X 横卡 + 900×1400 微信/小红书竖版海报）。
+   - `--strict` 强制要求 **编年史时间线（`timeline[]`）** + **事实像 vs. 风向/媒体向** + 反端水校验 + **回执 URL 校验**（每条回执必须真实存在于 sweep 结果集：`dossier.sweep_urls`、`--sweep <sweep.json>` 或 World Ledger），同步输出 `.wind.md` AI 状态包与离线 `dossier.html`（一键导出 1200×630 X 横卡 + 900×1400 微信/小红书竖版海报）。
    - `wind ingest` 原生解析 **微信合并转发/导出文本、Slack、Discord、Telegram、ChatGPT、Claude** 聊天记录。
 8. **🧭 公开风评引擎 + 云托管账号额度网关（`wind rep` / `npm run gateway`）**
    - 调研任何人/项目时，直接给出 **公开风评**：口碑分 0–100、结论徽章（🟢 口碑良好 / 🟡 褒贬不一 / 🟠 争议巨大·两极分化 / 🔴 风评受损 / ⚪ 样本不足）、各平台情绪分布（HN / Web / 微信公众号 / Reddit / X / 小红书·微博）、代表性原话与可点击回执、证据强度与免责声明。

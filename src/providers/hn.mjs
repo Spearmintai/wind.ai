@@ -3,11 +3,25 @@
  * Fetches both stories (claims/launches) AND comments (pushback/receipts).
  */
 
-import { fetchJson, toIsoTime, clipText, stripHtml, parseSinceSeconds } from '../utils.mjs';
+import { fetchJson, toIsoTime, clipText, stripHtml, parseSinceSeconds, isExactTokenQuery, extractQueryTerms, textHasToken } from '../utils.mjs';
 
 export const name = 'hn';
 export const label = 'HackerNews (Stories + Pushback Comments)';
 export const requiresAuth = false;
+
+/**
+ * HN Algolia fuzzy-matches short tokens ("Hypit" → "hypothesis" / "Riemann hypothesis").
+ * For single-token queries keep only hits that contain the token on a word boundary.
+ */
+function makeExactMatcher(query) {
+  if (!isExactTokenQuery(query)) return null;
+  const terms = extractQueryTerms(query);
+  if (terms.length === 0) return null;
+  return (rawText) => {
+    const hay = String(rawText || '').toLowerCase();
+    return terms.some((t) => textHasToken(hay, t));
+  };
+}
 
 export async function search(query, opts = {}) {
   const limit = Math.min(Number(opts.limit) || 10, 25);
@@ -23,9 +37,11 @@ export async function search(query, opts = {}) {
   ]);
 
   const items = [];
+  const exactMatch = makeExactMatcher(query);
 
   if (storiesRes.status === 'fulfilled' && Array.isArray(storiesRes.value?.hits)) {
     for (const h of storiesRes.value.hits) {
+      if (exactMatch && !exactMatch(`${h.title || ''} ${h.story_text || ''} ${h.url || ''}`)) continue;
       items.push({
         source: 'hn',
         kind: 'story',
@@ -49,6 +65,7 @@ export async function search(query, opts = {}) {
     for (const h of commentsRes.value.hits) {
       const text = stripHtml(h.comment_text || '');
       if (!text) continue;
+      if (exactMatch && !exactMatch(`${text} ${h.story_title || ''} ${h.story_url || ''}`)) continue;
       items.push({
         source: 'hn',
         kind: 'comment',

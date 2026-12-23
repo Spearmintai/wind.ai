@@ -25,7 +25,7 @@ import * as local from './providers/local.mjs';
 import { fetchThread } from './thread.mjs';
 import { analyzeSentimentPulse } from './sentiment.mjs';
 import { openLedger } from './ledger.mjs';
-import { fetchJson, getSetting, slugify } from './utils.mjs';
+import { fetchJson, getSetting, slugify, isExactTokenQuery, queryRelevance } from './utils.mjs';
 
 export const PROVIDERS = {
   hn,
@@ -72,22 +72,9 @@ export function canonicalUrl(rawUrl) {
  *         + signal_role_weight (primary & pushback boosted) * 0.15
  */
 export function scoreSignal(item, query, nowMs = Date.now()) {
-  const haystack = `${item.title || ''} ${item.snippet || ''} ${item.author || ''} ${item.url || ''}`.toLowerCase();
-  const terms = String(query || '')
-    .trim()
-    .toLowerCase()
-    .replace(/["'""'']/g, ' ')
-    .split(/\s+/)
-    .filter((t) => t.length >= 2);
-
-  let rel = 0.5;
-  if (terms.length > 0) {
-    let hits = 0;
-    for (const t of terms) {
-      if (haystack.includes(t)) hits += 1;
-    }
-    rel = hits / terms.length;
-  }
+  // Relevance: exact token boundaries for single-token queries ("Hypit" must not match
+  // "hypothesis"); substring matching for multi-word / CJK queries. See utils.queryRelevance.
+  const rel = queryRelevance(item, query);
 
   let recency = 0.35;
   if (item.published_at) {
@@ -142,10 +129,18 @@ export function rankAndDedupeSignals(items, query, { maxPerSource = 10 } = {}) {
   }
 
   const nowMs = Date.now();
-  const scored = [...seen.values()].map((item) => ({
+  let scored = [...seen.values()].map((item) => ({
     ...item,
     wind_score: scoreSignal(item, query, nowMs),
   }));
+
+  // Exact-token queries (short proper nouns / brands like "Hypit", handles, owner/repo):
+  // drop items with zero real token hits — search backends fuzzy-match these to unrelated
+  // words ("Hypit" → "hypothesis", "Riemann hypothesis"). Never applies to multi-word/CJK.
+  if (isExactTokenQuery(query)) {
+    const relevant = scored.filter((item) => queryRelevance(item, query) > 0);
+    if (relevant.length > 0) scored = relevant;
+  }
 
   scored.sort((a, b) => b.wind_score - a.wind_score);
 
