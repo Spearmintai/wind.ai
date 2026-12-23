@@ -4,24 +4,24 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Wind.ai — The First Real-World Super Input Engine for AI Agents</title>
-<meta name="description" content="Wind.ai gives Claude Code, Codex, Cursor and Gemini CLI your live internet speed: federated real-time sweep across HN pushback, GitHub trees & Issues, ArXiv, OpenReview, 知乎/百度/必应, 微信公众号 and your browse history — plus a Public Reputation (风评) engine and Dual Payloads (.wind.md + Facts-vs-Narrative dossier.html)." />
+<meta name="description" content="Wind.ai gives Claude Code, Codex, Cursor and Gemini CLI your live internet speed: federated real-time sweep across HN pushback, GitHub trees & Issues, ArXiv, OpenReview, 知乎/百度/必应, 微信公众号 and your browse history — plus native time-truncated timeline, Public Reputation (风评) engine and Dual Payloads (.wind.md + Facts-vs-Narrative dossier.html)." />
 <meta property="og:title" content="Wind.ai — Give your agent the live internet." />
-<meta property="og:description" content="1 command. 10+ live sources. Every claim with receipts. AI Context Pack + shareable Facts-vs-Narrative dossier, with a 0-key CLI, skill, and 14-tool MCP server." />
+<meta property="og:description" content="1 command. 10+ live sources. Native time-truncated chronicle. Every claim with receipts. AI Context Pack + shareable Facts-vs-Narrative dossier, with a 0-key CLI, skill, and 16-tool MCP server." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305060a'/%3E%3Cpath d='M12 24h26a8 8 0 1 0-8-8M12 32h38a8 8 0 1 1-8 8M12 40h20a7 7 0 1 1-7 7' fill='none' stroke='%23ff8a2b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #05060a;
-    --bg-2: #0a0c13;
-    --surface: #0e111a;
-    --surface-2: #141826;
+    --bg-2: #090b12;
+    --surface: #0d1019;
+    --surface-2: #131726;
     --line: rgba(255, 255, 255, 0.08);
     --line-2: rgba(255, 255, 255, 0.16);
     --ink: #f4f6fb;
-    --muted: #8d96ad;
+    --muted: #8f98b0;
     --dim: #5d6580;
     --orange: #ff8a2b;
     --amber: #ffb347;
@@ -32,17 +32,19 @@
     --green: #2ee59d;
     --cyan: #38bdf8;
     --display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --serif: "Instrument Serif", "Times New Roman", "Songti SC", serif;
     --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --radius: 18px;
+    --radius: 20px;
     --maxw: 1180px;
+    --grad-warm: linear-gradient(92deg, #ffb347 0%, #ff6a3d 38%, #ff4d6d 62%, #a78bfa 100%);
   }
 
   html[data-lang="en"] .zh { display: none !important; }
   html[data-lang="zh"] .en { display: none !important; }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 92px; }
   body {
     margin: 0;
     background: var(--bg);
@@ -57,29 +59,34 @@
   a { color: inherit; }
   code {
     font-family: var(--mono);
-    font-size: 0.88em;
+    font-size: 0.86em;
     background: rgba(255,255,255,0.06);
     border: 1px solid var(--line);
     border-radius: 6px;
     padding: 1px 6px;
     color: #ffe9c7;
+    white-space: nowrap;
   }
   ::selection { background: rgba(255, 138, 43, 0.35); }
 
   /* ---------- Ambient background ---------- */
   .bg-orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .bg-orbs::before, .bg-orbs::after {
-    content: ""; position: absolute; border-radius: 50%; filter: blur(110px); opacity: .55;
+  .bg-orbs::before, .bg-orbs::after, .bg-orbs i {
+    content: ""; position: absolute; border-radius: 50%; filter: blur(120px);
   }
-  .bg-orbs::before { width: 760px; height: 760px; left: -220px; top: -340px; background: radial-gradient(circle, rgba(255,138,43,.34), transparent 62%); }
-  .bg-orbs::after { width: 820px; height: 820px; right: -260px; top: -280px; background: radial-gradient(circle, rgba(124,92,255,.36), transparent 62%); }
+  .bg-orbs::before { width: 780px; height: 780px; left: -240px; top: -360px; background: radial-gradient(circle, rgba(255,138,43,.30), transparent 62%); animation: drift-a 26s ease-in-out infinite alternate; }
+  .bg-orbs::after { width: 860px; height: 860px; right: -280px; top: -300px; background: radial-gradient(circle, rgba(124,92,255,.32), transparent 62%); animation: drift-b 32s ease-in-out infinite alternate; }
+  .bg-orbs i { width: 620px; height: 620px; left: 38%; top: 44%; background: radial-gradient(circle, rgba(56,189,248,.14), transparent 64%); animation: drift-a 40s ease-in-out infinite alternate-reverse; }
+  @keyframes drift-a { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(60px, 50px, 0) scale(1.12); } }
+  @keyframes drift-b { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-70px, 60px, 0) scale(1.08); } }
   .bg-grid {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background-image:
-      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
     background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 25%, transparent 100%);
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 100%);
   }
   .noise {
     position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .035; mix-blend-mode: overlay;
@@ -92,15 +99,15 @@
   /* ---------- Nav ---------- */
   nav {
     position: sticky; top: 0; z-index: 60;
-    background: rgba(5, 6, 10, 0.62);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    background: rgba(5, 6, 10, 0.55);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
     border-bottom: 1px solid transparent;
     transition: border-color .25s ease, background .25s ease;
   }
   nav.scrolled { border-bottom-color: var(--line); background: rgba(5, 6, 10, 0.86); }
   .nav-inner {
-    max-width: var(--maxw); margin: 0 auto; padding: 14px 24px;
+    max-width: var(--maxw); margin: 0 auto; padding: 13px 24px;
     display: flex; align-items: center; justify-content: space-between; gap: 18px;
   }
   .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; }
@@ -111,11 +118,11 @@
   }
   .logo-mark svg { width: 20px; height: 20px; }
   .logo small { font-family: var(--mono); font-size: 10px; font-weight: 500; color: var(--muted); margin-left: 2px; letter-spacing: 0; }
-  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--muted); }
-  .nav-links a { text-decoration: none; transition: color .15s ease; }
+  .nav-links { display: flex; align-items: center; gap: 24px; font-size: 13.5px; color: var(--muted); }
+  .nav-links a { text-decoration: none; transition: color .15s ease; position: relative; }
   .nav-links a:hover { color: var(--ink); }
   .nav-actions { display: flex; align-items: center; gap: 10px; }
-  @media (max-width: 900px) { .nav-links { display: none; } }
+  @media (max-width: 940px) { .nav-links { display: none; } }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -140,11 +147,21 @@
   .btn.ghost { background: transparent; }
 
   /* ---------- Hero ---------- */
-  .hero { padding: 92px 0 30px; text-align: center; }
+  .hero { padding: 86px 0 24px; text-align: center; position: relative; }
+  .hero-wind {
+    position: absolute; left: 50%; top: 70px; transform: translateX(-50%);
+    width: min(1100px, 96vw); height: 420px; pointer-events: none; opacity: .5; z-index: -1;
+  }
+  .hero-wind path { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: wind-draw 4.2s cubic-bezier(.4,.1,.2,1) forwards; }
+  .hero-wind path:nth-child(2) { animation-delay: .35s; }
+  .hero-wind path:nth-child(3) { animation-delay: .7s; }
+  @keyframes wind-draw { to { stroke-dashoffset: 0; } }
+
   .eyebrow {
     display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px 6px 10px; border-radius: 999px;
     background: rgba(255,255,255,.045); border: 1px solid var(--line-2);
     font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: #d9dfef; margin-bottom: 26px;
+    backdrop-filter: blur(8px);
   }
   .eyebrow .tag {
     font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
@@ -157,27 +174,38 @@
     100% { box-shadow: 0 0 0 0 rgba(46,229,157,0); }
   }
   h1.hero-title {
-    margin: 0 auto 14px; max-width: 980px;
+    margin: 0 auto 16px; max-width: 1000px;
     font-family: var(--display); font-weight: 700;
-    font-size: clamp(44px, 7vw, 88px); line-height: 1.02; letter-spacing: -0.045em;
+    font-size: clamp(46px, 7.4vw, 96px); line-height: 0.98; letter-spacing: -0.05em;
   }
   .grad-text {
-    background: linear-gradient(92deg, #ffb347 0%, #ff6a3d 38%, #ff4d6d 62%, #a78bfa 100%);
+    background: var(--grad-warm);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .hero-kicker-line {
-    margin: 0 auto 20px; font-family: var(--display); font-weight: 500;
-    font-size: clamp(19px, 2.6vw, 30px); letter-spacing: -0.02em; color: #cdd4e6;
+  .serif-accent {
+    font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em;
+    font-size: 0.94em;
   }
-  .hero-sub { margin: 0 auto 30px; max-width: 760px; font-size: clamp(15px, 1.6vw, 17.5px); color: var(--muted); }
+  .hero-kicker-line {
+    margin: 0 auto 18px; font-family: var(--display); font-weight: 500;
+    font-size: clamp(18px, 2.4vw, 27px); letter-spacing: -0.02em; color: #cdd4e6;
+  }
+  .hero-sub { margin: 0 auto 30px; max-width: 740px; font-size: clamp(15px, 1.6vw, 17px); color: var(--muted); }
   .hero-sub strong { color: var(--ink); font-weight: 600; }
 
   /* Install switcher */
   .install-card {
-    max-width: 760px; margin: 0 auto 20px; text-align: left;
+    max-width: 760px; margin: 0 auto 22px; text-align: left;
     background: linear-gradient(180deg, rgba(20,24,38,.92), rgba(10,12,19,.92));
     border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden;
     box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+    position: relative;
+  }
+  .install-card::before {
+    content: ""; position: absolute; inset: 0; border-radius: 16px; pointer-events: none;
+    background: linear-gradient(120deg, rgba(255,138,43,.22), transparent 34%, transparent 66%, rgba(124,92,255,.22));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; padding: 1px;
   }
   .agent-tabs { display: flex; gap: 2px; padding: 8px 10px 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
   .agent-tab {
@@ -198,7 +226,7 @@
   .hero-ctas { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 34px; }
 
   /* Trust strip */
-  .trust { margin: 10px auto 40px; max-width: 900px; }
+  .trust { margin: 6px auto 40px; max-width: 900px; }
   .trust-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
   .trust-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 26px; color: #b9c1d6; font-family: var(--display); font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
   .trust-row span { opacity: .78; display: inline-flex; align-items: center; gap: 7px; }
@@ -210,8 +238,9 @@
     border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
     background: rgba(255,255,255,.02);
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
-  .ticker-track { display: flex; gap: 10px; width: max-content; padding: 11px 0; animation: ticker 38s linear infinite; }
+  .ticker-track { display: flex; gap: 10px; width: max-content; padding: 11px 0; animation: ticker 46s linear infinite; }
   .ticker:hover .ticker-track { animation-play-state: paused; }
   @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .tick {
@@ -226,25 +255,118 @@
   .tick .t-wx { background: rgba(46,229,157,.14); color: #6ff0bd; }
   .tick .t-rep { background: rgba(245,197,66,.16); color: #f8d56e; }
   .tick .t-web { background: rgba(56,189,248,.14); color: #7dd3fc; }
+  .tick .t-tl { background: rgba(255,138,43,.18); color: #ffb347; }
 
   /* Stats */
   .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; max-width: 1080px; margin: 0 auto 48px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--line); }
-  .stat { background: var(--bg-2); padding: 20px 12px; text-align: center; }
+  .stat { background: var(--bg-2); padding: 20px 12px; text-align: center; transition: background .2s ease; }
+  .stat:hover { background: #0d1019; }
   .stat strong { display: block; font-family: var(--display); font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -0.03em; }
   .stat span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: .02em; }
   @media (max-width: 880px) { .stats { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 520px) { .stats { grid-template-columns: repeat(2, 1fr); } }
 
+  /* ---------- Sections ---------- */
+  section.block { padding: 112px 0 0; }
+  .sec-eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .sec-eyebrow::before { content: ""; width: 18px; height: 1px; background: var(--orange); display: inline-block; }
+  .sec-h2 { margin: 0 0 14px; font-family: var(--display); font-size: clamp(30px, 4.4vw, 52px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.06; }
+  .sec-lead { margin: 0 0 40px; max-width: 720px; color: var(--muted); font-size: 17px; }
+  .sec-lead code { color: #ffe9c7; }
+  .sec-head.center { text-align: center; }
+  .sec-head.center .sec-eyebrow { justify-content: center; }
+  .sec-head.center .sec-lead { margin-left: auto; margin-right: auto; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s cubic-bezier(.2,.7,.2,1), transform .65s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .ticker-track { animation: none; }
+    .bg-orbs::before, .bg-orbs::after, .bg-orbs i { animation: none; }
+    .hero-wind path { animation: none; stroke-dashoffset: 0; }
+  }
+
+  /* ---------- Native timeline showcase ---------- */
+  .tl-shell {
+    border: 1px solid var(--line-2); border-radius: 24px; overflow: hidden;
+    background: linear-gradient(180deg, #0d1019, #080a10);
+    box-shadow: 0 40px 120px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.05);
+    position: relative;
+  }
+  .tl-shell::before {
+    content: ""; position: absolute; inset: -1px; border-radius: 25px; padding: 1px; pointer-events: none;
+    background: linear-gradient(120deg, rgba(255,138,43,.55), transparent 30%, transparent 70%, rgba(56,189,248,.45));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .tl-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.02); }
+  .tl-cmd { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .tl-cmd b { color: #ffe9c7; font-weight: 500; }
+  .tl-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tl-chip { font-family: var(--mono); font-size: 10.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .tl-chip.on { border-color: rgba(255,138,43,.5); color: var(--amber); background: rgba(255,138,43,.08); }
+  .tl-body { padding: 24px 22px 22px; }
+  .tl-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tl-title { font-family: var(--display); font-size: clamp(18px, 2.2vw, 24px); font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+  .tl-sub { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .tl-bars { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; align-items: end; height: 210px; padding: 10px 4px 0; border-bottom: 1px solid var(--line); position: relative; }
+  .tl-bar {
+    position: relative; border: 0; padding: 0; cursor: pointer; height: 100%;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; background: transparent; color: inherit;
+    font-family: var(--mono);
+  }
+  .tl-bar .fill {
+    width: 100%; border-radius: 10px 10px 4px 4px; min-height: 6px;
+    background: linear-gradient(180deg, rgba(255,138,43,.95), rgba(255,77,109,.55) 60%, rgba(124,92,255,.35));
+    box-shadow: 0 0 0 1px rgba(255,255,255,.06) inset, 0 8px 26px rgba(255,95,61,.18);
+    transition: transform .25s ease, filter .25s ease, box-shadow .25s ease;
+    position: relative; overflow: hidden;
+  }
+  .tl-bar .fill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.28), transparent 42%); }
+  .tl-bar:hover .fill { filter: brightness(1.18); transform: translateY(-3px); }
+  .tl-bar.active .fill { box-shadow: 0 0 0 2px #fff inset, 0 12px 34px rgba(255,95,61,.45); filter: brightness(1.25); }
+  .tl-bar .day { display: block; text-align: center; font-size: 10.5px; color: var(--muted); margin-top: 8px; padding-bottom: 8px; letter-spacing: .02em; white-space: nowrap; }
+  .tl-bar.active .day { color: var(--ink); }
+  .tl-bar .peak-flag {
+    position: absolute; top: -2px; left: 50%; transform: translateX(-50%);
+    font-size: 9px; font-weight: 700; letter-spacing: .06em; padding: 1px 6px; border-radius: 999px;
+    background: #fff; color: #07080d; white-space: nowrap;
+  }
+  .tl-detail {
+    margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 14px;
+  }
+  @media (max-width: 820px) { .tl-detail { grid-template-columns: 1fr; } }
+  .tl-event { border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; background: rgba(255,255,255,.025); }
+  .tl-event .k { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .tl-event .k .date { font-family: var(--mono); font-size: 12px; color: var(--amber); font-weight: 700; }
+  .tl-event .k .tag { font-family: var(--mono); font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
+  .tl-event .k .tag.hot { border-color: rgba(255,95,61,.5); color: #ffb09a; background: rgba(255,95,61,.08); }
+  .tl-event p { margin: 0; font-size: 14.5px; color: #e2e7f3; }
+  .tl-event p strong { color: #fff; }
+  .tl-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .tl-stat { border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 8px; background: rgba(0,0,0,.22); }
+  .tl-stat b { display: block; font-family: var(--display); font-size: 20px; letter-spacing: -0.02em; }
+  .tl-stat span { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+  .tl-scene { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: linear-gradient(160deg, rgba(167,139,250,.10), rgba(167,139,250,.02)); display: flex; flex-direction: column; gap: 10px; }
+  .tl-scene .lbl { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .12em; color: #c4b5fd; text-transform: uppercase; }
+  .tl-scene .moodrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tl-mood { font-family: var(--mono); font-size: 11px; padding: 3px 10px; border-radius: 999px; background: rgba(46,229,157,.12); color: #6ff0bd; border: 1px solid rgba(46,229,157,.3); }
+  .tl-controv { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .tl-quote { margin: 0; font-family: var(--display); font-size: 15px; line-height: 1.5; color: #f3f0ff; }
+  .tl-quote small { display: block; margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .tl-foot { margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--dim); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
   /* ---------- Demo shell ---------- */
   .demo-wrap { padding: 20px 0 0; }
   .demo-shell {
-    border: 1px solid var(--line-2); border-radius: 22px; overflow: hidden; text-align: left;
+    border: 1px solid var(--line-2); border-radius: 24px; overflow: hidden; text-align: left;
     background: linear-gradient(180deg, #0d1019, #090b11);
     box-shadow: 0 40px 120px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.03) inset;
     position: relative;
   }
   .demo-shell::before {
-    content: ""; position: absolute; inset: -1px; border-radius: 23px; padding: 1px; pointer-events: none;
+    content: ""; position: absolute; inset: -1px; border-radius: 25px; padding: 1px; pointer-events: none;
     background: linear-gradient(120deg, rgba(255,138,43,.5), transparent 30%, transparent 70%, rgba(124,92,255,.5));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor; mask-composite: exclude;
@@ -282,31 +404,15 @@
   .roast-kicker { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--gold); margin-bottom: 5px; letter-spacing: .08em; }
   .roast-quote { font-family: var(--display); font-size: 16px; font-weight: 500; color: #fdf6d8; line-height: 1.5; }
 
-  /* ---------- Sections ---------- */
-  section.block { padding: 110px 0 0; }
-  .sec-eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-  .sec-eyebrow::before { content: ""; width: 18px; height: 1px; background: var(--orange); display: inline-block; }
-  .sec-h2 { margin: 0 0 14px; font-family: var(--display); font-size: clamp(30px, 4.4vw, 52px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; }
-  .sec-lead { margin: 0 0 40px; max-width: 720px; color: var(--muted); font-size: 17px; }
-  .sec-lead code { color: #ffe9c7; }
-
-  /* Reveal on scroll */
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .ticker-track { animation: none; }
-  }
-
   /* Steps 01/02/03 */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative; }
   @media (max-width: 880px) { .steps { grid-template-columns: 1fr; } }
   .step {
     position: relative; padding: 28px 26px 26px; border-radius: var(--radius);
     border: 1px solid var(--line); background: linear-gradient(180deg, var(--surface), rgba(14,17,26,.6));
-    overflow: hidden; transition: border-color .2s ease, transform .2s ease;
+    overflow: hidden; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
   }
-  .step:hover { border-color: var(--line-2); transform: translateY(-3px); }
+  .step:hover { border-color: var(--line-2); transform: translateY(-4px); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
   .step-num { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--orange); letter-spacing: .1em; }
   .step h3 { margin: 14px 0 10px; font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
   .step p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
@@ -319,11 +425,11 @@
   table.compare { width: 100%; border-collapse: collapse; min-width: 760px; }
   table.compare th, table.compare td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: middle; }
   table.compare thead th { font-family: var(--display); font-size: 14px; font-weight: 600; color: var(--muted); background: rgba(255,255,255,.025); }
-  table.compare thead th.wind-col { color: var(--ink); background: rgba(255,138,43,.08); }
-  table.compare td.wind-col { background: rgba(255,138,43,.045); color: #f1f3f9; font-weight: 500; }
+  table.compare thead th.wind-col { color: var(--ink); background: linear-gradient(180deg, rgba(255,138,43,.16), rgba(255,138,43,.06)); }
+  table.compare td.wind-col { background: rgba(255,138,43,.05); color: #f1f3f9; font-weight: 500; }
   table.compare tbody tr:last-child td { border-bottom: 0; }
   table.compare tbody tr:hover td { background: rgba(255,255,255,.025); }
-  table.compare tbody tr:hover td.wind-col { background: rgba(255,138,43,.08); }
+  table.compare tbody tr:hover td.wind-col { background: rgba(255,138,43,.09); }
   .yes { color: var(--green); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
   .no { color: var(--dim); display: inline-flex; align-items: center; gap: 6px; }
   .mid { color: var(--amber); }
@@ -333,14 +439,16 @@
   @media (max-width: 1000px) { .systems { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 600px) { .systems { grid-template-columns: 1fr; } }
   .sys {
-    border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px 20px; background: var(--surface);
-    display: flex; flex-direction: column; gap: 10px; transition: border-color .2s ease, transform .2s ease, background .2s ease;
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px 20px;
+    background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+    display: flex; flex-direction: column; gap: 10px; transition: border-color .2s ease, transform .2s ease, background .2s ease, box-shadow .2s ease;
+    position: relative; overflow: hidden;
   }
-  .sys:hover { border-color: var(--line-2); transform: translateY(-3px); background: var(--surface-2); }
+  .sys:hover { border-color: var(--line-2); transform: translateY(-4px); background: var(--surface-2); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
   .sys.wide { grid-column: span 2; }
   @media (max-width: 600px) { .sys.wide { grid-column: span 1; } }
   .sys-top { display: flex; align-items: center; justify-content: space-between; }
-  .sys-ico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-size: 18px; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); }
+  .sys-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; border: 1px solid var(--line-2); background: linear-gradient(160deg, rgba(255,138,43,.16), rgba(124,92,255,.12)); }
   .sys-idx { font-family: var(--mono); font-size: 11px; color: var(--dim); }
   .sys h3 { margin: 2px 0 0; font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
   .sys p { margin: 0; color: var(--muted); font-size: 13.8px; }
@@ -350,7 +458,10 @@
   /* Dual payload */
   .payload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 860px) { .payload-grid { grid-template-columns: 1fr; } }
-  .payload-card { background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 26px; min-width: 0; }
+  .payload-card {
+    background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+    border: 1px solid var(--line-2); border-radius: var(--radius); padding: 26px; min-width: 0;
+  }
   .payload-card h3 { font-family: var(--display); letter-spacing: -0.02em; }
   .payload-card .sec-eyebrow { margin-bottom: 12px; }
   .code-snippet {
@@ -363,20 +474,23 @@
   .c-dim { color: #64748b; }
 
   /* Showcases */
-  .showcase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .showcase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   @media (max-width: 920px) { .showcase-grid { grid-template-columns: 1fr; } }
   .case-card {
     display: flex; flex-direction: column; justify-content: space-between; text-decoration: none;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+    background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012));
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
     transition: all .22s ease; position: relative; overflow: hidden;
   }
   .case-card:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: 0 26px 60px rgba(0,0,0,.5); }
-  .case-card::after { content: ""; position: absolute; inset: auto -30% -50% auto; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255,138,43,.12), transparent 65%); opacity: 0; transition: opacity .25s ease; }
+  .case-card::after { content: ""; position: absolute; inset: auto -30% -50% auto; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255,138,43,.14), transparent 65%); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
   .case-card:hover::after { opacity: 1; }
-  .case-kicker { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--orange); letter-spacing: .1em; margin-bottom: 12px; }
+  .case-card.featured { border-color: rgba(255,138,43,.4); background: linear-gradient(160deg, rgba(255,138,43,.10), rgba(124,92,255,.07) 55%, rgba(255,255,255,.012)); }
+  .case-kicker { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--orange); letter-spacing: .1em; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .case-kicker .new { background: linear-gradient(90deg, var(--orange), var(--red)); color: #120806; padding: 1px 7px; border-radius: 999px; font-size: 9.5px; }
   .case-card h3 { margin: 0 0 10px; font-family: var(--display); font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; }
   .case-card p { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
-  .case-footer { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: var(--ink); padding-top: 14px; border-top: 1px solid var(--line); }
+  .case-footer { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: var(--ink); padding-top: 14px; border-top: 1px solid var(--line); gap: 10px; }
 
   /* Bento for CLI/MCP + cloud */
   .bento { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 16px; }
@@ -388,14 +502,22 @@
 
   /* CTA */
   .cta-box {
-    margin: 110px 0 70px; padding: 64px 32px; border-radius: 26px; text-align: center; position: relative; overflow: hidden;
+    margin: 112px 0 70px; padding: 68px 32px; border-radius: 28px; text-align: center; position: relative; overflow: hidden;
     border: 1px solid var(--line-2);
     background:
-      radial-gradient(70% 100% at 15% 0%, rgba(255,138,43,.2), transparent 60%),
-      radial-gradient(70% 100% at 85% 100%, rgba(124,92,255,.22), transparent 60%),
+      radial-gradient(70% 100% at 15% 0%, rgba(255,138,43,.22), transparent 60%),
+      radial-gradient(70% 100% at 85% 100%, rgba(124,92,255,.24), transparent 60%),
       var(--surface);
   }
-  .cta-box h2 { margin: 0 0 12px; font-family: var(--display); font-size: clamp(30px, 4.6vw, 52px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; }
+  .cta-box::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 10%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 10%, transparent 100%);
+  }
+  .cta-box > * { position: relative; }
+  .cta-box h2 { margin: 0 0 12px; font-family: var(--display); font-size: clamp(30px, 4.6vw, 52px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.06; }
   .cta-box p { margin: 0 auto 28px; max-width: 600px; color: var(--muted); font-size: 16px; }
   .cta-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
@@ -420,15 +542,35 @@
   .toast.show { opacity: 1; transform: none; }
 
   @media (max-width: 640px) {
-    .hero { padding-top: 64px; }
+    .hero { padding-top: 60px; }
     section.block { padding-top: 84px; }
     .demo-body { padding: 18px; }
+    .tl-body { padding: 18px 14px 16px; }
+    .tl-bars { height: 170px; gap: 4px; }
+    .tl-bar .day { font-size: 8.5px; letter-spacing: -0.02em; }
+    .tl-bar .peak-flag { display: none; }
+    .tl-stat b { font-size: 16px; }
+    .tl-stats { gap: 6px; }
     .cta-box { padding: 44px 22px; margin-top: 84px; }
+    .footer-cols { gap: 32px; }
+    .nav-inner { padding: 10px 14px; gap: 8px; }
+    .logo { font-size: 17px; gap: 8px; }
+    .logo small { display: none; }
+    .nav-actions { gap: 6px; }
+    .nav-actions .btn.small { padding: 6px 10px; font-size: 11px; }
+    #lang-toggle { padding: 6px 9px; }
+    .payload-card { padding: 20px 16px; }
+    .payload-card h3 { font-size: 19px !important; }
+    .payload-card h3 code, .cmd-row code, .sec-eyebrow code, .demo-title code { white-space: normal; overflow-wrap: anywhere; }
+    .cmd-row code { font-size: 11.5px; }
+    .case-card { padding: 20px 16px; }
+    .step { padding: 22px 18px; }
+    .sys { padding: 18px 16px; }
   }
 </style>
 </head>
 <body>
-  <div class="bg-orbs"></div>
+  <div class="bg-orbs"><i></i></div>
   <div class="bg-grid"></div>
   <div class="noise"></div>
 
@@ -438,9 +580,10 @@
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" fill="none"><path d="M12 24h26a8 8 0 1 0-8-8M12 32h38a8 8 0 1 1-8 8M12 40h20a7 7 0 1 1-7 7" stroke="#0a0503" stroke-width="6" stroke-linecap="round"/></svg>
         </span>
-        <span>Wind.ai <small>v2.2</small></span>
+        <span>Wind.ai <small>v2.4</small></span>
       </a>
       <div class="nav-links">
+        <a href="#timeline"><span class="en">Timeline</span><span class="zh">原生时间线</span></a>
         <a href="#how"><span class="en">How it works</span><span class="zh">怎么用</span></a>
         <a href="#compare"><span class="en">Why Wind</span><span class="zh">为什么是 Wind</span></a>
         <a href="#systems"><span class="en">Subsystems</span><span class="zh">子系统</span></a>
@@ -458,12 +601,22 @@
   <main id="top">
     <!-- ============ HERO ============ -->
     <section class="hero">
+      <svg class="hero-wind" viewBox="0 0 1100 420" aria-hidden="true">
+        <defs>
+          <linearGradient id="wg1" x1="0" x2="1"><stop offset="0" stop-color="#ff8a2b" stop-opacity="0"/><stop offset=".35" stop-color="#ffb347" stop-opacity=".9"/><stop offset=".7" stop-color="#ff4d6d" stop-opacity=".8"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
+          <linearGradient id="wg2" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity="0"/><stop offset=".4" stop-color="#7c5cff" stop-opacity=".7"/><stop offset=".8" stop-color="#38bdf8" stop-opacity=".6"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M-40 150 C 180 60, 360 240, 580 150 S 980 60, 1140 170" stroke="url(#wg1)"/>
+        <path d="M-40 230 C 200 140, 400 320, 620 230 S 1000 130, 1140 250" stroke="url(#wg2)"/>
+        <path d="M-40 310 C 220 230, 420 390, 660 310 S 1020 220, 1140 330" stroke="url(#wg1)" opacity=".5"/>
+      </svg>
+
       <div class="container">
         <div class="eyebrow reveal">
-          <span class="tag">v2.2</span>
+          <span class="tag">v2.4</span>
           <span class="pulse"></span>
-          <span class="en">REAL-WORLD SUPER INPUT ENGINE FOR AI AGENTS · 0 DEPS · CLI + SKILL + 16 MCP TOOLS</span>
-          <span class="zh">面向 AI Agent 的现实世界超级输入引擎 · 零依赖 · CLI + Skill + 16 个 MCP 工具</span>
+          <span class="en">REAL-WORLD SUPER INPUT ENGINE FOR AI AGENTS · 0 DEPS · CLI + SKILL + 16 MCP TOOLS · NATIVE TIMELINE</span>
+          <span class="zh">面向 AI Agent 的现实世界超级输入引擎 · 零依赖 · CLI + Skill + 16 个 MCP 工具 · 原生时间线</span>
         </div>
 
         <h1 class="hero-title reveal">
@@ -471,8 +624,8 @@
           <span class="zh">给你的 Agent 装上<br /><span class="grad-text">实时互联网。</span></span>
         </h1>
         <p class="hero-kicker-line reveal">
-          <span class="en">1 command · 10+ live sources · every claim with receipts · anything that needs search/investigate.</span>
-          <span class="zh">一条命令 · 10+ 实时信源 · 每条结论都带实锤 · 任何需要搜索/调研的事。</span>
+          <span class="en">1 command · 10+ live sources · <span class="serif-accent">a native, time-truncated chronicle</span> · every claim with receipts.</span>
+          <span class="zh">一条命令 · 10+ 实时信源 · <span class="serif-accent">原生时间截断的编年史</span> · 每条结论都带实锤。</span>
         </p>
         <p class="hero-sub reveal">
           <span class="en">
@@ -499,8 +652,8 @@
 
         <div class="hero-ctas reveal">
           <a class="btn hot" href="https://github.com/Spearmintai/wind.ai" target="_blank" rel="noopener noreferrer">★ Star on GitHub</a>
-          <a class="btn" href="#live-demo"><span class="en">See a live audit ↓</span><span class="zh">看一次真实审计 ↓</span></a>
-          <a class="btn ghost" href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank"><span class="en">Open sample dossier ↗</span><span class="zh">打开样板锤锤包 ↗</span></a>
+          <a class="btn" href="#timeline"><span class="en">Watch a timeline replay ↓</span><span class="zh">看一次时间线回放 ↓</span></a>
+          <a class="btn ghost" href="./examples/compiled/hypit-growth-path.dossier.html" target="_blank"><span class="en">Open sample dossier ↗</span><span class="zh">打开样板锤锤包 ↗</span></a>
         </div>
 
         <div class="trust reveal">
@@ -516,12 +669,14 @@
         <div class="ticker-track" id="ticker-track">
           <span class="tick"><b class="t-hn">HN</b> 50990681 · fear &amp; despair 68% · 412 comments</span>
           <span class="tick"><b class="t-gh">GITHUB</b> Junhan Sun · 0 new weights · 6 days after 12M views</span>
+          <span class="tick"><b class="t-tl">TIMELINE</b> Hypit · 09-14 → 09-23 · 10 daily windows · +12.7K★</span>
           <span class="tick"><b class="t-arxiv">ARXIV</b> 2412.19437 · "$6M" claim vs. Table 1 footnotes</span>
           <span class="tick"><b class="t-wx">公众号</b> elsewhere · 一级市场何以至此 · 7,099 chars</span>
           <span class="tick"><b class="t-rep">风评</b> karpathy · 59/100 · 🔵 中性信息为主 · 23 signals</span>
           <span class="tick"><b class="t-web">WEB</b> 知乎/百度/必应 cross-checked · 1.7s</span>
           <span class="tick"><b class="t-gh">AST</b> renamed clone detected · 94% structural · 21% raw</span>
           <span class="tick"><b class="t-hn">FEED</b> cross-source resonance · 2 platforms surging</span>
+          <span class="tick"><b class="t-tl">SCENE</b> 09-21 window · 中性信息流主导 · 争议 0/100 · voices: liangdabiao</span>
           <span class="tick"><b class="t-wx">RSS</b> WeWe-RSS feed · 12 subscribed accounts</span>
           <span class="tick"><b class="t-rep">LEDGER</b> SQLite FTS5 · 34 entities · 33 signals stored</span>
         </div>
@@ -531,10 +686,64 @@
         <div class="stats reveal">
           <div class="stat"><strong>0</strong><span>npm runtime deps</span></div>
           <div class="stat"><strong>0</strong><span>keys required to start</span></div>
-          <div class="stat"><strong>8</strong><span>agent subsystems</span></div>
-          <div class="stat"><strong>14</strong><span>native MCP tools</span></div>
+          <div class="stat"><strong>16</strong><span>native MCP tools</span></div>
           <div class="stat"><strong>10+</strong><span>live sources</span></div>
+          <div class="stat"><strong>≤30</strong><span>time-truncated windows</span></div>
           <div class="stat"><strong>1</strong><span>command to install</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NATIVE TIMELINE ============ -->
+    <section class="block" id="timeline">
+      <div class="container">
+        <div class="sec-head center">
+          <div class="sec-eyebrow reveal">NEW IN v2.4 · NATIVE TIMELINE · <code style="letter-spacing:0">wind timeline</code></div>
+          <h2 class="sec-h2 reveal">
+            <span class="en">Search the past <span class="grad-text">as it actually was.</span></span>
+            <span class="zh">回到当时，<span class="grad-text">搜当时的互联网。</span></span>
+          </h2>
+          <p class="sec-lead reveal">
+            <span class="en">Every window is its own time-truncated query — HN <code>created_at_i</code> bounds, GitHub <code>created:</code> ranges, ArXiv <code>submittedDate</code>, X <code>since:/until:</code> — then the scene is rebuilt <em>only</em> from what existed in that slice: mood, voices, quotes, receipts. No hindsight bleed.</span>
+            <span class="zh">每个窗口都是一次独立的时间截断检索——HN <code>created_at_i</code> 上下界、GitHub <code>created:</code> 区间、ArXiv <code>submittedDate</code>、X <code>since:/until:</code>——场景只由那个时间片里真实存在过的信号重建：风向、声音、原话、回执。不拿后见之明倒推。</span>
+          </p>
+        </div>
+
+        <div class="tl-shell reveal" id="tl-shell">
+          <div class="tl-top">
+            <div class="tl-cmd"><b>$ wind timeline "Hypit" --from 2026-09-01 --to 2026-10-01 --buckets 30</b></div>
+            <div class="tl-chips">
+              <span class="tl-chip on">30 daily windows</span>
+              <span class="tl-chip">per-window truncation: hn · github · x</span>
+              <span class="tl-chip">mood · voices · quotes</span>
+            </div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-meta">
+              <h3 class="tl-title"><span class="en">Case study: how Hypit lit up — 09-14 → 09-23, 2026</span><span class="zh">实战回放：Hypit 是怎么被点燃的——2026-09-14 → 09-23</span></h3>
+              <div class="tl-sub">stars ≈ sampled from star-history · ±5% · click a day</div>
+            </div>
+
+            <div class="tl-bars" id="tl-bars" role="tablist" aria-label="Hypit daily star curve"></div>
+
+            <div class="tl-detail">
+              <div class="tl-event" id="tl-event">
+                <div class="k"><span class="date" id="tl-date">2026-09-14</span><span class="tag hot" id="tl-tag">IGNITION</span><span class="tag" id="tl-src">GitHub · X</span></div>
+                <p id="tl-text"></p>
+                <div class="tl-stats">
+                  <div class="tl-stat"><b id="tl-stars">≈885</b><span>STARS THAT DAY</span></div>
+                  <div class="tl-stat"><b id="tl-delta">+217</b><span>DAY-OVER-DAY</span></div>
+                  <div class="tl-stat"><b id="tl-cum">9d +12.7K</b><span>WINDOW TOTAL</span></div>
+                </div>
+              </div>
+              <div class="tl-scene">
+                <div class="lbl">SCENE RECONSTRUCTION · 当时场景</div>
+                <div class="moodrow"><span class="tl-mood" id="tl-mood">中性信息流主导</span><span class="tl-controv" id="tl-controv">争议 0/100</span></div>
+                <p class="tl-quote" id="tl-quote"></p>
+                <div class="tl-foot"><span id="tl-voices">voices: —</span><span>wind.timeline.v1</span></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -605,8 +814,8 @@
       <div class="container">
         <div class="sec-eyebrow reveal">HOW IT WORKS</div>
         <h2 class="sec-h2 reveal">
-          <span class="en">One command. Three moves. Zero blind spots.</span>
-          <span class="zh">一条命令，三步走，不留盲区。</span>
+          <span class="en">One command. Three moves. <span class="grad-text">Zero blind spots.</span></span>
+          <span class="zh">一条命令，三步走，<span class="grad-text">不留盲区。</span></span>
         </h2>
         <p class="sec-lead reveal">
           <span class="en">Your agent already knows how to think. Wind gives it the missing half: what the world actually said, in the last 72 hours, in the comment sections, with the receipts.</span>
@@ -629,8 +838,8 @@
           <div class="step reveal">
             <div class="step-num">03 · COMPILE</div>
             <h3><span class="en">Two payloads, one truth</span><span class="zh">一份调查，两种产物</span></h3>
-            <p><span class="en"><code>--strict</code> enforces a dated Chronicle timeline, Facts-vs-Narrative split and evidence lock — emitting a dense <code>.wind.md</code> for your agent and a shareable <code>dossier.html</code> with PNG cards for humans.</span><span class="zh"><code>--strict</code> 强制编年史时间线、事实像 vs 风向双镜与证据锁——同时产出喂给 AI 的 <code>.wind.md</code> 和发群用的 <code>dossier.html</code>（含一键导出 PNG 分享卡）。</span></p>
-            <span class="cmd">wind compile report.json --strict --open</span>
+            <p><span class="en"><code>--strict</code> enforces a dated Chronicle timeline (attach a native timeline with <code>--timeline</code>), Facts-vs-Narrative split and evidence lock — emitting a dense <code>.wind.md</code> for your agent and a shareable <code>dossier.html</code> with PNG cards for humans.</span><span class="zh"><code>--strict</code> 强制编年史时间线（<code>--timeline</code> 挂载原生时间线）、事实像 vs 风向双镜与证据锁——同时产出喂给 AI 的 <code>.wind.md</code> 和发群用的 <code>dossier.html</code>（含一键导出 PNG 分享卡）。</span></p>
+            <span class="cmd">wind compile report.json --strict --timeline tl.json --open</span>
           </div>
         </div>
       </div>
@@ -641,8 +850,8 @@
       <div class="container">
         <div class="sec-eyebrow reveal">WHY WIND</div>
         <h2 class="sec-h2 reveal">
-          <span class="en">Your agent + Wind vs. your agent alone.</span>
-          <span class="zh">装了 Wind 的 Agent vs. 裸 Agent。</span>
+          <span class="en">Your agent + Wind vs. <span class="grad-text">your agent alone.</span></span>
+          <span class="zh">装了 Wind 的 Agent vs. <span class="grad-text">裸 Agent。</span></span>
         </h2>
         <p class="sec-lead reveal">
           <span class="en">The gap between model cutoff and right now is where deals are won, papers get scooped, and wrappers get exposed.</span>
@@ -666,6 +875,12 @@
                   <td class="wind-col"><span class="yes">✓ 10+ sources, one call</span></td>
                   <td><span class="no">✕ SEO pages only</span></td>
                   <td><span class="no">✕ one search at a time</span></td>
+                </tr>
+                <tr>
+                  <td><span class="en">Native time-truncated timeline + scene reconstruction</span><span class="zh">原生时间截断时间线 + 场景还原</span></td>
+                  <td class="wind-col"><span class="yes">✓ <code>wind timeline --from --to</code> · mood / voices / quotes per window</span></td>
+                  <td><span class="no">✕</span></td>
+                  <td><span class="mid">~ date-filtered search, flat list</span></td>
                 </tr>
                 <tr>
                   <td><span class="en">Comment-tree pushback &amp; room mood</span><span class="zh">评论区拆台与真实情绪</span></td>
@@ -698,12 +913,6 @@
                   <td><span class="mid">~ context window only</span></td>
                 </tr>
                 <tr>
-                  <td><span class="en">Personalized feed + 7×24 breaking push</span><span class="zh">个性推荐流 + 7×24 挂钟推送</span></td>
-                  <td class="wind-col"><span class="yes">✓ Feishu / WeCom / Telegram / Desktop</span></td>
-                  <td><span class="no">✕</span></td>
-                  <td><span class="no">✕</span></td>
-                </tr>
-                <tr>
                   <td><span class="en">Output for both your agent and humans</span><span class="zh">AI 与人类双态输出</span></td>
                   <td class="wind-col"><span class="yes">✓ Dual Payload: .wind.md + dossier.html</span></td>
                   <td><span class="no">✕ markdown notes</span></td>
@@ -727,8 +936,8 @@
       <div class="container">
         <div class="sec-eyebrow reveal">THE TOOLKIT</div>
         <h2 class="sec-h2 reveal">
-          <span class="en">8 subsystems. Every one is a command.</span>
-          <span class="zh">8 大硬核子系统，每一个都是一条命令。</span>
+          <span class="en">8 subsystems. <span class="grad-text">Every one is a command.</span></span>
+          <span class="zh">8 大硬核子系统，<span class="grad-text">每一个都是一条命令。</span></span>
         </h2>
         <p class="sec-lead reveal">
           <span class="en">Wind is a toolkit, not a single prompt. Agents discover the right playbook through <code>skills/wind/SKILL.md</code>; humans can run the same commands in the terminal.</span>
@@ -755,34 +964,34 @@
             <div class="cmd-row-mini">wind rep "&lt;name&gt;" · wind whois</div>
           </div>
           <div class="sys reveal">
-            <div class="sys-top"><span class="sys-ico">🧬</span><span class="sys-idx">04</span></div>
+            <div class="sys-top"><span class="sys-ico">🕰️</span><span class="sys-idx">04</span></div>
+            <h3><span class="en">Native Timeline</span><span class="zh">原生时间线</span></h3>
+            <p><span class="en">Time-truncated search per window + scene reconstruction (mood, voices, quotes, receipts) + Chronicle beats that <code>wind compile --timeline</code> verifies URL-by-URL.</span><span class="zh">逐窗口时间截断检索 + 场景还原（风向、声音、原话、回执）+ 编年史节拍，<code>wind compile --timeline</code> 逐条校验 URL。</span></p>
+            <div class="cmd-row-mini">wind timeline "&lt;q&gt;" --from … --to …</div>
+          </div>
+          <div class="sys reveal">
+            <div class="sys-top"><span class="sys-ico">🧬</span><span class="sys-idx">05</span></div>
             <h3><span class="en">AST Clone Palette</span><span class="zh">AST 鉴抄调色盘</span></h3>
             <p><span class="en">Strips comments &amp; literals, normalizes identifiers to compare control-flow k-gram fingerprints — catching variable-renamed clones, tree overlap, deps and license swaps.</span><span class="zh">剥离注释与字面量、归一化标识符后比对控制流 k-gram 指纹——变量名全改也能抓出套壳，附目录树/依赖/协议差异。</span></p>
             <div class="cmd-row-mini">wind palette A B --deep</div>
           </div>
           <div class="sys reveal">
-            <div class="sys-top"><span class="sys-ico">🗄️</span><span class="sys-idx">05</span></div>
+            <div class="sys-top"><span class="sys-ico">🗄️</span><span class="sys-idx">06</span></div>
             <h3><span class="en">World Ledger + Snapshot Diff</span><span class="zh">世界账本 + 偷改监控</span></h3>
-            <p><span class="en">Every sweep, feed and chat drop lands in <code>~/.wind/ledger.sqlite</code> (FTS5 + entity co-mention graph). <code>wind diff</code> catches stealth edits and force-pushes.</span><span class="zh">每次扫瓜、推荐流与聊天导入自动沉淀进 <code>~/.wind/ledger.sqlite</code>（FTS5 + 实体共现图谱）；<code>wind diff</code> 抓偷改与 force-push。</span></p>
+            <p><span class="en">Every sweep, timeline, feed and chat drop lands in <code>~/.wind/ledger.sqlite</code> (FTS5 + entity co-mention graph). <code>wind diff</code> catches stealth edits and force-pushes.</span><span class="zh">每次扫瓜、时间线、推荐流与聊天导入自动沉淀进 <code>~/.wind/ledger.sqlite</code>（FTS5 + 实体共现图谱）；<code>wind diff</code> 抓偷改与 force-push。</span></p>
             <div class="cmd-row-mini">wind ledger · wind diff</div>
           </div>
           <div class="sys reveal">
-            <div class="sys-top"><span class="sys-ico">📰</span><span class="sys-idx">06</span></div>
+            <div class="sys-top"><span class="sys-ico">📰</span><span class="sys-idx">07</span></div>
             <h3><span class="en">WeChat 公众号 + RSS + Catch-Up</span><span class="zh">公众号 + RSS + 掉线补课</span></h3>
             <p><span class="en">Clean <code>mp.weixin.qq.com</code> article parser, zero-key 公众号 search, subscribed RSS/WeWe-RSS feeds, and a 90-day Offline Catch-Up pack to restore a stale agent to current reality.</span><span class="zh">干净的公众号全文解析、零 Key 公众号搜索、RSS/WeWe-RSS 订阅，以及 90 天掉线补课包，把断网 Agent 一把拉回现在。</span></p>
             <div class="cmd-row-mini">wind read · wind feeds · wind catchup</div>
           </div>
           <div class="sys reveal">
-            <div class="sys-top"><span class="sys-ico">🖥️</span><span class="sys-idx">07</span></div>
-            <h3><span class="en">Wind Studio</span><span class="zh">本地暗黑工作台</span></h3>
-            <p><span class="en">Bloomberg-style local web app on <code>127.0.0.1:3399</code>: For You feed with live weight training, Hot Radar, Deep Sweep, Ledger, Watch Clock and Dossier Gallery.</span><span class="zh"><code>127.0.0.1:3399</code> 上的彭博风本地网页：推荐流实时训权重、热瓜雷达、深度扫瓜、账本、挂钟与锤锤包陈列馆。</span></p>
-            <div class="cmd-row-mini">wind studio --open</div>
-          </div>
-          <div class="sys reveal">
-            <div class="sys-top"><span class="sys-ico">🔨</span><span class="sys-idx">08</span></div>
-            <h3><span class="en">Dual-Payload Compiler</span><span class="zh">双态编译器</span></h3>
-            <p><span class="en"><code>--strict</code> requires a dated Chronicle timeline, Facts-vs-Narrative lens, receipts and open unknowns; refuses RLHF slop. Emits <code>.wind.md</code> + offline <code>dossier.html</code> with PNG cards.</span><span class="zh"><code>--strict</code> 强制编年史时间线、事实像 vs 风向、回执与未证实边界，拒绝端水话术；输出 <code>.wind.md</code> + 离线 <code>dossier.html</code>（含 PNG 分享卡）。</span></p>
-            <div class="cmd-row-mini">wind compile --strict --open</div>
+            <div class="sys-top"><span class="sys-ico">🖥️</span><span class="sys-idx">08</span></div>
+            <h3><span class="en">Wind Studio + Dual-Payload Compiler</span><span class="zh">工作台 + 双态编译器</span></h3>
+            <p><span class="en">Bloomberg-style local web app on <code>127.0.0.1:3399</code> — and <code>--strict</code> compile to <code>.wind.md</code> + offline <code>dossier.html</code> with PNG cards. Refuses RLHF slop.</span><span class="zh"><code>127.0.0.1:3399</code> 上的彭博风本地网页，加上 <code>--strict</code> 编译出的 <code>.wind.md</code> + 离线 <code>dossier.html</code>（含 PNG 分享卡），拒绝端水话术。</span></p>
+            <div class="cmd-row-mini">wind studio --open · wind compile --strict --open</div>
           </div>
         </div>
       </div>
@@ -793,12 +1002,12 @@
       <div class="container">
         <div class="sec-eyebrow reveal">DUAL-PAYLOAD COMPILER</div>
         <h2 class="sec-h2 reveal">
-          <span class="en">One investigation. Two lethal outputs.</span>
-          <span class="zh">一次调查，同步编译双态产物。</span>
+          <span class="en">One investigation. <span class="grad-text">Two lethal outputs.</span></span>
+          <span class="zh">一次调查，<span class="grad-text">同步编译双态产物。</span></span>
         </h2>
         <p class="sec-lead reveal">
-          <span class="en">Compiled under <code>--strict</code> evidence-lock &amp; anti-RLHF-slop validation so every sharp line traces back to a primary receipt.</span>
-          <span class="zh">通过 <code>--strict</code> 证据锁与反端水校验编译——每一句锐评都必须锚定一手信源与明确未证实边界。</span>
+          <span class="en">Compiled under <code>--strict</code> evidence-lock &amp; anti-RLHF-slop validation so every sharp line traces back to a primary receipt — and with <code>--timeline</code>, every Chronicle beat is verified against the native timeline it came from.</span>
+          <span class="zh">通过 <code>--strict</code> 证据锁与反端水校验编译——每一句锐评都必须锚定一手信源与明确未证实边界；挂上 <code>--timeline</code> 后，每条编年史节拍都会对着原生时间线逐 URL 校验。</span>
         </p>
 
         <div class="payload-grid">
@@ -814,9 +1023,9 @@
 <span class="c-key">verdict</span>: <span class="c-acc">REAL WORK, OVERHYPED CLAIM</span>
 <span class="c-key">sources</span>: [github, hn, arxiv, web]
 <span class="c-dim">---</span>
-## 1. VERDICT DELTA (CLAIM vs. REALITY)
+## 1. FACTUAL REALITY vs. PUBLIC NARRATIVE
+## 2. VERIFIED CHRONICLE (native timeline attached)
 ## 3. CONTRADICTION PALETTE (CLAIM &lt;-&gt; RECEIPT)
-## 4. VERIFIED CHRONICLE TIMELINE
 ## 6. HARD RECEIPTS (PRIMARY ANCHORS)
 ## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)</div>
           </div>
@@ -829,9 +1038,9 @@
               <span class="zh">零外部 CDN 的单文件离线网页：按 <code>D</code> 秒切风向/事实像，内置纯前端 <code>&lt;canvas&gt;</code> 一键导出横版分享卡与竖版长图海报。</span>
             </p>
             <div class="code-snippet"><span class="c-acc">✓</span> Narrative / Facts / Split interactive lens (key <span class="c-str">D</span>)
+<span class="c-acc">✓</span> <span class="c-key">Scene</span> per beat — 风向, 争议 N/100, voices, quote, link
 <span class="c-acc">✓</span> <span class="c-key">Save PNG 1200×630</span> — landscape card for X &amp; GitHub
 <span class="c-acc">✓</span> <span class="c-key">Save Poster 900×1400</span> — vertical poster for WeChat &amp; XHS
-<span class="c-acc">✓</span> <span class="c-key">Copy for X / WeChat</span> + <span class="c-key">Copy .wind.md</span> buttons
 <span class="c-acc">✓</span> EN / 中 UI toggle + Dark / Light + Print stylesheet
 <span class="c-acc">✓</span> Strict CSP + safe URL &amp; HTML XSS escaping</div>
           </div>
@@ -844,15 +1053,23 @@
       <div class="container">
         <div class="sec-eyebrow reveal">LIVE COMPILED SHOWCASES</div>
         <h2 class="sec-h2 reveal">
-          <span class="en">Open a real dossier right now.</span>
-          <span class="zh">直接在浏览器里点开三份真锤锤包。</span>
+          <span class="en">Open a real dossier <span class="grad-text">right now.</span></span>
+          <span class="zh">直接在浏览器里<span class="grad-text">点开真锤锤包。</span></span>
         </h2>
         <p class="sec-lead reveal">
           <span class="en">Every dossier below is generated straight from <code>examples/*.json</code> by <code>wind compile --strict</code> — click any card to flip Narrative ↔ Facts and test the PNG export.</span>
-          <span class="zh">以下三份均由 <code>wind compile --strict</code> 从仓库内置 <code>examples/*.json</code> 真实编译生成——点开即可体验一键切镜与 PNG 海报导出。</span>
+          <span class="zh">以下四份均由 <code>wind compile --strict</code> 从仓库内置 <code>examples/*.json</code> 真实编译生成——点开即可体验一键切镜与 PNG 海报导出。</span>
         </p>
 
         <div class="showcase-grid">
+          <a class="case-card featured reveal" href="./examples/compiled/hypit-growth-path.dossier.html" target="_blank">
+            <div>
+              <div class="case-kicker">GROWTH TEARDOWN · NATIVE TIMELINE <span class="new">NEW</span></div>
+              <h3>Hypit: 0 → 13.6K Stars in 9 Days</h3>
+              <p>30 time-truncated windows + release cadence + star-curve sampling: what lit the fuse (<code>v0.1.8</code>, 17:04Z), who translated it (@GithubProjects 13 min later, 甲木 08:21 CST), and where it bent (liangdabiao, 09-21). Strict: 15/15 receipts, 28/28 timeline URLs.</p>
+            </div>
+            <div class="case-footer"><span>PRODUCT SELF-IGNITED · 09-14 → 09-23</span><span>Open Dossier →</span></div>
+          </a>
           <a class="case-card reveal" href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank">
             <div>
               <div class="case-kicker">ACADEMIC CHECK · 5-SECOND AUDIT</div>
@@ -884,10 +1101,10 @@
     <!-- ============ REPUTATION + CLOUD ============ -->
     <section class="block" id="cloud">
       <div class="container">
-        <div class="sec-eyebrow reveal">NEW IN v2.2 · PUBLIC REPUTATION 风评 + CLOUD CREDITS</div>
+        <div class="sec-eyebrow reveal">PUBLIC REPUTATION 风评 + CLOUD CREDITS</div>
         <h2 class="sec-h2 reveal">
-          <span class="en">Know anyone's public 风评 in one command — and serve it as a metered API.</span>
-          <span class="zh">一条命令看清一个人的公开风评——再把这份能力做成按量计费的云托管 API。</span>
+          <span class="en">Know anyone's public 风评 in one command — <span class="grad-text">and serve it as a metered API.</span></span>
+          <span class="zh">一条命令看清一个人的公开风评——<span class="grad-text">再把这份能力做成按量计费的云托管 API。</span></span>
         </h2>
         <p class="sec-lead reveal">
           <span class="en">Researching a founder, author, or project? <code>wind rep "&lt;name&gt;"</code> (and <code>wind whois</code>, which embeds it) reads HN, Web (CN+EN), 微信公众号, Reddit and — with keys — X / 小红书 / 微博, then returns a score, a verdict badge, per-platform breakdown, representative quotes and clickable receipts. The bundled gateway adds signup, free credits, per-call deduction, a 402 top-up wall, redeem codes and a signed top-up webhook.</span>
@@ -918,7 +1135,7 @@
           </div>
 
           <div class="payload-card reveal">
-            <div class="sec-eyebrow" style="color:var(--pink, #ff8096);">CLOUD GATEWAY · <code>npm run gateway</code></div>
+            <div class="sec-eyebrow" style="color:#ff8096;">CLOUD GATEWAY · <code>npm run gateway</code></div>
             <h3 style="margin:0 0 8px;font-size:22px;">Hosted Accounts + Credits (<code>wind_live_…</code>)</h3>
             <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">
               <span class="en">Bring-your-own-key stays free forever. The hosted gateway is the paid convenience layer: signup issues a key + free credits, each call deducts credits, cache hits are free, exhausted accounts get <strong>HTTP 402 + top-up URL</strong>, and Stripe Checkout tops up any account in one POST.</span>
@@ -947,8 +1164,8 @@
       <div class="container">
         <div class="sec-eyebrow reveal">BUILT FOR AGENTS &amp; TERMINALS</div>
         <h2 class="sec-h2 reveal">
-          <span class="en">Native Stdio MCP Server + zero-dependency CLI.</span>
-          <span class="zh">原生零依赖 Stdio MCP Server + 极简 CLI。</span>
+          <span class="en">Native Stdio MCP Server + <span class="grad-text">zero-dependency CLI.</span></span>
+          <span class="zh">原生零依赖 Stdio MCP Server + <span class="grad-text">极简 CLI。</span></span>
         </h2>
         <p class="sec-lead reveal">
           <span class="en">Mount Wind inside Claude Code, Cursor, Codex, or Claude Desktop — or invoke any command from your shell.</span>
@@ -957,14 +1174,16 @@
 
         <div class="bento">
           <div class="payload-card reveal">
-            <h3 style="margin:0 0 14px;font-size:18px;">Core CLI Commands (v2.2)</h3>
+            <h3 style="margin:0 0 14px;font-size:18px;">Core CLI Commands (v2.4)</h3>
             <div class="cmd-list">
+              <div class="cmd-row"><code>wind research "Hypit" --pretty</code><span>One-shot default: sweep + pulse + 风评 + whois + native timeline</span></div>
+              <div class="cmd-row"><code>wind timeline "Hypit" --from 2026-09-01 --to 2026-10-01 --buckets 30</code><span>Native time-truncated search per window + scene reconstruction</span></div>
               <div class="cmd-row"><code>wind feed --pretty --save-brief</code><span>ByteDance-style personalized feed + resonance</span></div>
               <div class="cmd-row"><code>wind watch --daily "09:00,21:00" --desktop</code><span>7×24 Watch Clock &amp; multi-channel push</span></div>
               <div class="cmd-row"><code>wind rep "karpathy"</code><span>Public Reputation 风评: score, badge, quotes &amp; receipts</span></div>
               <div class="cmd-row"><code>wind sweep "GPT-Ada" --deep --pretty</code><span>Deep comment trees + auto Sentiment Pulse</span></div>
               <div class="cmd-row"><code>wind palette &lt;repoA&gt; &lt;repoB&gt; --deep</code><span>AST renamed-clone + tree/deps/license diff</span></div>
-              <div class="cmd-row"><code>wind diff &lt;url-or-repo&gt; &amp;&amp; wind ledger</code><span>Stealth-edit diff &amp; SQLite FTS5 World Ledger</span></div>
+              <div class="cmd-row"><code>wind compile report.json --strict --timeline tl.json --open</code><span>Dual payload + native-timeline URL verification</span></div>
               <div class="cmd-row"><code>wind studio --open</code><span>Local Bloomberg-style interactive Web App</span></div>
             </div>
           </div>
@@ -992,8 +1211,8 @@
       <div class="cta-box reveal">
         <div class="sec-eyebrow" style="justify-content:center;">GET STARTED</div>
         <h2>
-          <span class="en">Stop acting as your AI's copy-paste secretary.</span>
-          <span class="zh">别再当 AI 的人肉复制粘贴搬运工了。</span>
+          <span class="en">Stop acting as your AI's <span class="grad-text">copy-paste secretary.</span></span>
+          <span class="zh">别再当 AI 的<span class="grad-text">人肉复制粘贴搬运工</span>了。</span>
         </h2>
         <p>
           <span class="en">Install Wind in 5 seconds. Run <code>wind hot</code>, sweep the receipts, and drop a Facts-vs-Narrative Hammer Poster into your group chat.</span>
@@ -1001,7 +1220,7 @@
         </p>
         <div class="cta-actions">
           <a class="btn primary" href="https://github.com/Spearmintai/wind.ai" target="_blank" rel="noopener noreferrer">★ Star Spearmintai/wind.ai</a>
-          <a class="btn" href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank"><span class="en">Try Interactive Dossier</span><span class="zh">打开交互式锤锤包</span></a>
+          <a class="btn" href="./examples/compiled/hypit-growth-path.dossier.html" target="_blank"><span class="en">Try Interactive Dossier</span><span class="zh">打开交互式锤锤包</span></a>
           <a class="btn ghost" href="https://github.com/Spearmintai/wind.ai/blob/main/README.md" target="_blank" rel="noopener noreferrer"><span class="en">Read Docs</span><span class="zh">阅读文档</span></a>
         </div>
       </div>
@@ -1023,6 +1242,7 @@
         <div class="footer-cols">
           <div class="footer-col">
             <h4>Product</h4>
+            <a href="#timeline"><span class="en">Native timeline</span><span class="zh">原生时间线</span></a>
             <a href="#how"><span class="en">How it works</span><span class="zh">怎么用</span></a>
             <a href="#systems"><span class="en">Subsystems</span><span class="zh">子系统</span></a>
             <a href="#showcases"><span class="en">Showcases</span><span class="zh">实战样板</span></a>
@@ -1144,6 +1364,113 @@
   // Duplicate ticker content for a seamless loop
   const track = document.getElementById('ticker-track');
   if (track) track.innerHTML += track.innerHTML;
+
+  // ---------- Native timeline showcase (Hypit, 09-14 → 09-23) ----------
+  const TL = [
+    { d: '09-14', stars: 885, delta: 217, src: 'GitHub · X', tag: 'IGNITION', tagHot: true,
+      en: '<strong>v0.1.8, the first release, 17:04Z</strong> — CLI + Release-driven npm publishing, one-line install. <strong>13 minutes later</strong> (17:17Z) @GithubProjects posts it. Day 0 of the curve.',
+      zh: '<strong>v0.1.8 首个 release，17:04Z</strong>——CLI + Release 驱动的 npm 发布，一行安装。<strong>13 分钟后</strong>（17:17Z）@GithubProjects 发推。曲线第 0 天。',
+      mood: '中性信息流主导', c: 0, qEn: '“Clone any viral video with AI agents.”', qZh: '「用 AI Agent 克隆任何爆款视频。」', who: 'v0.1.8 release · @GithubProjects' },
+    { d: '09-15', stars: 1136, delta: 251, src: '公众号 · GitHub', tag: 'TRANSLATION', tagHot: false,
+      en: '<strong>甲木的AI笔记 publishes the first Chinese hands-on</strong> (00:21Z / 08:21 CST), calling <code>.svml</code> “the HTML of video”. 10:23Z: the first backup fork appears — someone already fears the repo may vanish.',
+      zh: '<strong>甲木的AI笔记发出首篇中文实测</strong>（00:21Z / 北京时间 08:21），把 <code>.svml</code> 叫「视频版的 HTML」。10:23Z 出现第一个备份 fork——已经有人怕仓库消失。',
+      mood: '中性信息流主导', c: 0, qEn: '“An open-source project that makes agents clone viral videos.”', qZh: '「一个令人惊艳的开源项目，Agent 开始自己复刻爆款视频了!」', who: '甲木的AI笔记 · okletrinidindgren-rgb' },
+    { d: '09-16', stars: 1575, delta: 439, src: 'GitHub Releases', tag: 'PATCH SPRINT', tagHot: false,
+      en: '<strong>Four releases in one day</strong> — v0.1.11 npm package resolution, v0.1.12 Seedance m4a fix, v0.1.13 render lifecycle, v0.1.14 portable credentials. The “fixed it today” loop begins.',
+      zh: '<strong>一天连发四个版本</strong>——v0.1.11 npm 包解析、v0.1.12 Seedance m4a 兼容、v0.1.13 渲染生命周期、v0.1.14 便携凭证。「今天提明天修」的循环开始。',
+      mood: '中性信息流主导', c: 0, qEn: 'v0.1.11 → v0.1.14 in 12 hours.', qZh: '12 小时内 v0.1.11 → v0.1.14。', who: 'hypit-ai/hypit' },
+    { d: '09-17', stars: 2624, delta: 1049, src: 'X · Web', tag: 'TAKEOFF', tagHot: true,
+      en: '<strong>@songguoxiansen posts “批量跑出100个爆款视频，可以起号了”</strong> (02:09Z). 03:31Z the repo enters Bing. v0.2.0 ships at 01:10Z. This is where the curve bends upward.',
+      zh: '<strong>@songguoxiansen 发帖「批量跑出100个爆款视频，可以起号了」</strong>（02:09Z）；03:31Z 仓库首次进入 Bing 索引；01:10Z 发 v0.2.0。曲线从这天开始拐头向上。',
+      mood: '中性信息流主导', c: 0, qEn: '“Two files into Codex → 100 viral variants.”', qZh: '「把两个文件丢给 Codex…批量跑出 100 个爆款视频。」', who: '@songguoxiansen · github.com' },
+    { d: '09-18', stars: 4158, delta: 1534, src: 'Web · GitHub', tag: 'DIRECTORY', tagHot: false,
+      en: '<strong>ai-bot.cn lists Hypit</strong> (14:24 CST) — the first Chinese tool-directory entry. v0.2.6 / v0.2.7 ship the same day.',
+      zh: '<strong>ai-bot.cn 收录 Hypit</strong>（北京时间 14:24）——首个中文工具目录条目。同日发 v0.2.6 / v0.2.7。',
+      mood: '中性信息流主导', c: 0, qEn: '“Hypit — open-source AI video generation tool that clones viral videos.”', qZh: '「Hypit - 开源的 AI 视频生成工具，自动复刻爆款视频」', who: 'ai-bot.cn' },
+    { d: '09-19', stars: 6667, delta: 2509, src: 'GitHub', tag: 'STEEPEST DAY', tagHot: true,
+      en: '<strong>+2,509 in 24 hours — the steepest single day.</strong> feezzz/ai-short-drama-hypit, the first vertical fork (AI short drama), lands at 15:57Z.',
+      zh: '<strong>单日 +2,509——全程最陡的一天。</strong>15:57Z 出现第一个垂直方向 fork：feezzz/ai-short-drama-hypit（AI 短剧）。',
+      mood: '中性信息流主导', c: 0, qEn: 'feezzz/ai-short-drama-hypit — ai-short-drama-hypit', qZh: 'feezzz/ai-short-drama-hypit——AI 短剧', who: 'feezzz' },
+    { d: '09-20', stars: 8009, delta: 1342, src: 'GitHub', tag: 'ECOSYSTEM', tagHot: false,
+      en: '<strong>Third-party repos arrive in a batch</strong> — ArrayWay/hypit, CurLeaf/hypit-hub, TingsongD/Refactored_hypit. v0.2.10 ships at 02:45Z.',
+      zh: '<strong>第三方仓库成批出现</strong>——ArrayWay/hypit、CurLeaf/hypit-hub、TingsongD/Refactored_hypit。02:45Z 发 v0.2.10。',
+      mood: '中性信息流主导', c: 0, qEn: '“Give your Agent a reference video and tell it how to change it.”', qZh: '「给你的 Agent 一条参考视频，告诉它你想怎么改。」', who: 'ArrayWay · CurLeaf · TingsongD' },
+    { d: '09-21', stars: 10622, delta: 2613, src: 'GitHub · Web', tag: 'BACKLASH', tagHot: true,
+      en: '<strong>liangdabiao/video-clone-lite (267★) publicly pushes back</strong> — “hypit要你安装10g 各种各样奇怪东西，效果一般…我自己开发一个hypit”. TapVid publishes a route analysis the same day.',
+      zh: '<strong>liangdabiao/video-clone-lite（267★）公开拆台</strong>——「hypit要你安装10g 各种各样奇怪东西，效果一般…我自己开发一个hypit」。同日 TapVid 发出路线分析。',
+      mood: '中性信息流主导', c: 0, qEn: '“Hypit isn’t good enough — I’ll build my own Hypit.”', qZh: '「那个hypit根本不行，我自己开发一个hypit，产出同款/同结构的新视频…过程可控、可改。」', who: 'liangdabiao · Yeadon8888' },
+    { d: '09-22', stars: 12325, delta: 1703, src: 'CSDN · GitHub', tag: 'TUTORIALS', tagHot: false,
+      en: '<strong>CSDN publishes the SVML syntax guide</strong> (23:03 CST). Four third-party repos land the same day (jev-hypit-commerce, Jev-hypit, hypit-local-video-skill, Hypit-Skill).',
+      zh: '<strong>CSDN 发出 SVML 语法完全指南</strong>（北京时间 23:03）。同日四个第三方仓库落地（jev-hypit-commerce、Jev-hypit、hypit-local-video-skill、Hypit-Skill）。',
+      mood: '中性信息流主导', c: 0, qEn: '“How to read and write your first .svml script.”', qZh: '「如何读懂并写出你的第一个 .svml 视频脚本：Hypit SVML 语法完全指南」', who: 'CSDN · Yeadon8888' },
+    { d: '09-23', stars: 13621, delta: 1296, src: 'GitHub', tag: 'END OF WINDOW', tagHot: false,
+      en: '<strong>v0.2.13 ships.</strong> Nine days after the first release: ≈885 → ≈13,621 stars (+12.7K, ~1,410/day). Media features (10-10, 11-16) will arrive after the steepest part is over.',
+      zh: '<strong>v0.2.13 发布。</strong>首个 release 后 9 天：≈885 → ≈13,621★（+1.27 万，约 1,410/天）。媒体大稿（10-10、11-16）到场时，最陡的一段已经过去了。',
+      mood: '中性信息流主导', c: 0, qEn: 'Window total: 9 days, +12.7K stars.', qZh: '窗口合计：9 天 +1.27 万 Star。', who: 'hypit-ai/hypit' },
+  ];
+  const barsEl = document.getElementById('tl-bars');
+  const tlDate = document.getElementById('tl-date');
+  const tlTag = document.getElementById('tl-tag');
+  const tlSrc = document.getElementById('tl-src');
+  const tlText = document.getElementById('tl-text');
+  const tlStars = document.getElementById('tl-stars');
+  const tlDelta = document.getElementById('tl-delta');
+  const tlMood = document.getElementById('tl-mood');
+  const tlControv = document.getElementById('tl-controv');
+  const tlQuote = document.getElementById('tl-quote');
+  const tlVoices = document.getElementById('tl-voices');
+  const maxStars = Math.max(...TL.map((x) => x.stars));
+  let tlActive = 0;
+  let tlTimer = null;
+  let tlTouched = false;
+
+  const barEls = TL.map((item, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tl-bar';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', '2026-' + item.d + ' — about ' + item.stars + ' stars');
+    const h = 12 + Math.round((item.stars / maxStars) * 88);
+    b.innerHTML = '<span class="fill" style="height:' + h + '%"></span>' + (item.tagHot ? '<span class="peak-flag">' + item.tag + '</span>' : '') + '<span class="day">' + item.d + '</span>';
+    b.addEventListener('click', () => { tlTouched = true; setTl(i); });
+    barsEl.appendChild(b);
+    return b;
+  });
+
+  function setTl(i) {
+    tlActive = i;
+    const it = TL[i];
+    barEls.forEach((b, k) => { b.classList.toggle('active', k === i); b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    tlDate.textContent = '2026-' + it.d;
+    tlTag.textContent = it.tag;
+    tlTag.classList.toggle('hot', Boolean(it.tagHot));
+    tlSrc.textContent = it.src;
+    tlText.innerHTML = '<span class="en">' + it.en + '</span><span class="zh">' + it.zh + '</span>';
+    tlStars.textContent = '≈' + it.stars.toLocaleString('en-US');
+    tlDelta.textContent = '+' + it.delta.toLocaleString('en-US');
+    tlMood.textContent = it.mood;
+    tlControv.textContent = '争议 ' + it.c + '/100';
+    tlQuote.innerHTML = '<span class="en">' + it.qEn + '</span><span class="zh">' + it.qZh + '</span><small>' + it.who + '</small>';
+    tlVoices.textContent = 'voices: ' + it.who;
+  }
+  setTl(0);
+
+  function startTl() {
+    if (tlTimer || tlTouched) return;
+    tlTimer = setInterval(() => { if (!tlTouched) setTl((tlActive + 1) % TL.length); }, 2600);
+  }
+  const tlShell = document.getElementById('tl-shell');
+  if (tlShell && 'IntersectionObserver' in window) {
+    const tio = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { startTl(); tio.unobserve(e.target); }
+      }
+    }, { threshold: 0.25 });
+    tio.observe(tlShell);
+  } else {
+    startTl();
+  }
+  window.addEventListener('beforeunload', () => { if (tlTimer) clearInterval(tlTimer); });
 })();
 </script>
 </body>
