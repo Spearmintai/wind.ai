@@ -25,8 +25,9 @@ Pick the matching playbook before running commands:
 | "Prep me for a VC / founder meeting in 3 mins" | **VC & Founder Diligence** | `wind sweep "<q>" --deep`, `wind whois`, `wind recent`, `wind ledger search` | `playbooks/vc-founder-diligence.md` |
 | "Give me the full timeline & receipts of this drama" | **Chronicle & Rashomon** | `wind sweep "<q>" --deep`, `wind compile --strict` | `playbooks/chronicle-rashomon.md` |
 | "Ingest this WeChat / Slack / Discord log", `/wind recent` | **Local Memory & Studio** | `wind ingest <file>`, `wind recent`, `wind studio --open` | `references/mcp-and-ledger.md` |
+| "I was offline for 3 months / catch me up on X", `/wind catchup` | **Offline Catch-Up (掉线补课)** | `wind catchup "<topic>" --since 90d --pretty` | `playbooks/deep-editorial-catchup.md` |
 
-> **Locating the CLI:** Prefer mounted MCP tools (`wind_feed`, `wind_sweep`, `wind_thread`, etc.) if available. Otherwise run `wind`, `npx -y wind-ai`, or `node <skill-dir>/scripts/wind.mjs`.
+> **Locating the CLI:** Prefer mounted MCP tools (`wind_feed`, `wind_sweep`, `wind_catchup`, etc.) if available. Otherwise run `wind`, `npx -y wind-ai`, or `node <skill-dir>/scripts/wind.mjs` (locate `<skill-dir>` via the directory containing this `SKILL.md`). Full flags: `references/cli-reference.md`.
 
 ---
 
@@ -54,6 +55,7 @@ Do **not** dump a 2,000-word wall of prose into chat that buries the compiled do
 4. **Paths to compiled `.wind.md` & `.dossier.html`** (and mention `wind studio --open` if the user wants to browse interactively).
 
 ## References
+- `references/cli-reference.md` — Complete exact CLI flags & commands
 - `references/dossier-schema.md` — `wind.dossier.v1` JSON schema (`tldr_facts`, `tldr_narrative`, `timeline[]`, `palette[]`)
 - `references/roast-and-rigor.md` — Evidence-locked editorial voice & anti-slop rules
-- `references/mcp-and-ledger.md` — All 12 MCP tools & SQLite FTS5 World Ledger usage
+- `references/mcp-and-ledger.md` — All 13 MCP tools & SQLite FTS5 World Ledger usage

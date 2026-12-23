@@ -1,4 +1,4 @@
-# Wind v2.0 — 12 Native MCP Tools & Persistent World Ledger
+# Wind v2.1 — 13 Native MCP Tools & Persistent World Ledger
 
 Mount Wind as a zero-dependency stdio MCP server (`wind mcp`) in Claude Code, Cursor, Codex, or Claude Desktop:
 
@@ -13,7 +13,7 @@ Mount Wind as a zero-dependency stdio MCP server (`wind mcp`) in Claude Code, Cu
 }
 ```
 
-## Exposed Tools (12)
+## Exposed Tools (13)
 
 | Tool | Purpose |
 |---|---|
@@ -21,17 +21,18 @@ Mount Wind as a zero-dependency stdio MCP server (`wind mcp`) in Claude Code, Cu
 | `wind_feed` | ByteDance-style Personalized "For You" Feed + Cross-Source Resonance clustering |
 | `wind_sweep` | Federated live sweep (+ `deep: true` auto-drills comment trees & calculates `sentiment_pulse`) |
 | `wind_thread` | Extract full comment tree + `sentiment_pulse` (HN, GitHub Issue/PR, OpenReview, X, XHS) |
-| `wind_read` | Direct HTML / Jina clean article text extractor |
+| `wind_read` | Direct HTML / Jina clean article text extractor (clean WeChat Official Account parser built in) |
 | `wind_palette` | Side-by-side repo/URL comparison (+ `deep: true` AST variable-agnostic clone detector) |
 | `wind_diff` | Snapshot & line-diff any URL or GitHub repo in World Ledger to catch stealth edits |
 | `wind_ledger` | Search persistent SQLite FTS5 World Ledger (`search` / `graph` / `stats`) |
 | `wind_whois` | Public track-record probe (GitHub repos/masked provenance, Semantic Scholar, ArXiv, HN) |
 | `wind_recent` | Read local Chrome/Edge/Brave recent history + `~/.wind/recent.jsonl` |
 | `wind_watch_once` | Run one 7×24 Sentinel tick + optional daily briefing dispatch |
+| `wind_catchup` | Offline Catch-Up Engine: 90-day chronological world-delta pack (`catchup.wind.md`) |
 | `wind_compile` | Strict Chronicle + Facts vs Narrative Dual-Payload compiler (`.wind.md` + `dossier.html`) |
 
 ## Using the World Ledger Across Sessions
-Every `wind sweep`, `wind feed`, and `wind ingest` automatically upserts signals and entity co-mentions into `~/.wind/ledger.sqlite` (FTS5 indexed). Before sweeping from scratch, check what you already captured:
+Every `wind sweep`, `wind feed`, `wind catchup`, and `wind ingest` automatically upserts signals and entity co-mentions into `~/.wind/ledger.sqlite` (FTS5 indexed). Before sweeping from scratch, check what you already captured:
 ```bash
 wind ledger search "GPT-Ada"
 wind ledger graph

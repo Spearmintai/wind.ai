@@ -3,7 +3,7 @@
 </p>
 
 <h3 align="center">The First Real-World Super Input Engine for AI Agents (v2.0)</h3>
-<p align="center"><em>ByteDance-style personalized live feed · 7×24 Watch Clock &amp; multi-channel push · SQLite FTS5 World Ledger · AST code clone Palette · Deep comment-tree &amp; OpenReview crawler · Wind Studio workbench · 12 native MCP tools.</em></p>
+<p align="center"><em>ByteDance-style personalized live feed · 7×24 Watch Clock &amp; multi-channel push · SQLite FTS5 World Ledger · AST code clone Palette · Deep comment-tree &amp; OpenReview crawler · WeChat Official Accounts &amp; RSS · 90-day Offline Catch-Up · Wind Studio workbench · 13 native MCP tools.</em></p>
 
 <p align="center">
   <a href="https://spearmintai.github.io/wind.ai/"><strong>Live Homepage</strong></a>
@@ -23,7 +23,7 @@
   <img alt="Version 2.0.0" src="https://img.shields.io/badge/Version-2.0.0-FF8A2B?style=flat-square">
   <img alt="Node.js 20+" src="https://img.shields.io/badge/Node.js-20%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white">
   <img alt="Zero Dependencies" src="https://img.shields.io/badge/Dependencies-0-00C7B7?style=flat-square">
-  <img alt="12 Native MCP Tools" src="https://img.shields.io/badge/MCP-12%20Native%20Tools-6E40C9?style=flat-square">
+  <img alt="13 Native MCP Tools" src="https://img.shields.io/badge/MCP-13%20Native%20Tools-6E40C9?style=flat-square">
   <img alt="License Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-E3B341?style=flat-square">
 </p>
 
@@ -118,9 +118,9 @@ wind doctor
 
 ---
 
-## MCP Server Setup (12 Native Tools)
+## MCP Server Setup (13 Native Tools)
 
-Wind ships a **zero-dependency stdio MCP server** exposing **12 tools**: `wind_hot`, `wind_feed`, `wind_sweep`, `wind_thread`, `wind_read`, `wind_palette`, `wind_diff`, `wind_ledger`, `wind_whois`, `wind_recent`, `wind_watch_once`, and `wind_compile`.
+Wind ships a **zero-dependency stdio MCP server** exposing **13 tools**: `wind_hot`, `wind_feed`, `wind_sweep`, `wind_thread`, `wind_read`, `wind_palette`, `wind_diff`, `wind_ledger`, `wind_whois`, `wind_recent`, `wind_watch_once`, `wind_catchup`, and `wind_compile`.
 
 Add to Claude Code, Cursor (`.cursor/mcp.json`), Codex, or Claude Desktop:
 ```json
@@ -138,7 +138,12 @@ Add to Claude Code, Cursor (`.cursor/mcp.json`), Codex, or Claude Desktop:
 
 ## Optional Keys & Cloud Gateway
 
-Everything above works with **0 API keys** on HackerNews (stories + comment trees), GitHub (repos, recursive trees, AST code diff, issues), ArXiv, Semantic Scholar, OpenReview API v2, Bing RSS, Baidu/Zhihu, local Chrome/Edge History, and chat exports (`wind ingest` supports WeChat, Slack, Discord, Telegram, ChatGPT, Claude).
+Everything above works with **0 API keys** on HackerNews (stories + comment trees), GitHub (repos, recursive trees, AST code diff, issues), ArXiv, Semantic Scholar, OpenReview API v2, Bing RSS, Baidu/Zhihu, **WeChat Official Accounts (`mp.weixin.qq.com` clean parser + `site:mp.weixin.qq.com` search + subscribed RSS/WeWe-RSS feeds via `wind feeds add`)**, local Chrome/Edge History, and chat exports (`wind ingest` supports WeChat, Slack, Discord, Telegram, ChatGPT, Claude).
+
+**Offline Catch-Up (90-day World Delta):**
+```bash
+wind catchup "AI agents" --since 90d --pretty   # -> ~/.wind/catchups/ai-agents-catchup.wind.md
+```
 
 Add optional keys in `~/.wind/config.json` (`wind config set <key> <value>`) to unlock full social firehose:
 - **`twitterApiIoKey`** (`twitterapi.io`) or **`socialDataApiKey`** (`socialdata.tools`) — X Latest, Replies, Quote Tweets & User Timelines

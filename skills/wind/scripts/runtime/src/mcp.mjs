@@ -23,6 +23,7 @@ import { WIND_VERSION } from './utils.mjs';
 import { runHot } from './hot.mjs';
 import { runFeed } from './feed.mjs';
 import { runSweep } from './sweep.mjs';
+import { runCatchup, saveCatchup } from './catchup.mjs';
 import { fetchThread } from './thread.mjs';
 import { readUrl } from './providers/web.mjs';
 import { runPalette } from './palette.mjs';
@@ -168,6 +169,19 @@ export const MCP_TOOLS = [
     },
   },
   {
+    name: 'wind_catchup',
+    description: 'Offline Catch-Up Engine: reconstruct a chronological world-delta pack for the past N days (default 90d) across HN milestones, GitHub star surges, ArXiv, OpenReview, Web/Zhihu, WeChat Official Accounts & RSS feeds — instantly restoring an offline agent to current reality.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        topic: { type: 'string', description: 'Domain or topic to catch up on (e.g. AI models, robotics, JEPA)' },
+        since: { type: 'string', description: 'Window to cover (default: 90d)' },
+        limit: { type: 'number', description: 'Max milestones per window (default: 6)' },
+      },
+      required: ['topic'],
+    },
+  },
+  {
     name: 'wind_compile',
     description: 'Validate (strict Chronicle timeline + Facts vs Narrative evidence-lock + anti-RLHF-slop checks) and compile a wind.dossier.v1 JSON object into Dual Payloads (.wind.md + interactive dossier.html with PNG share cards).',
     inputSchema: {
@@ -248,6 +262,15 @@ export async function executeMcpTool(toolName, args = {}) {
         forceBriefing: Boolean(args.force_briefing),
         dryRun: Boolean(args.dry_run),
       });
+    case 'wind_catchup': {
+      if (!args.topic) throw new Error('topic is required');
+      const report = await runCatchup(args.topic, {
+        since: args.since || '90d',
+        limit: Number(args.limit) || 6,
+      });
+      const saved = saveCatchup(report);
+      return { ...report, saved };
+    }
     case 'wind_compile': {
       if (!args.dossier || typeof args.dossier !== 'object') {
         throw new Error('dossier object is required');

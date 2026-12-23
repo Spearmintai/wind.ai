@@ -19,6 +19,7 @@ import * as openreview from './providers/openreview.mjs';
 import * as reddit from './providers/reddit.mjs';
 import * as x from './providers/x.mjs';
 import * as xhs from './providers/xhs.mjs';
+import * as wechat from './providers/wechat-mp.mjs';
 import * as web from './providers/web.mjs';
 import * as local from './providers/local.mjs';
 import { fetchThread } from './thread.mjs';
@@ -34,11 +35,12 @@ export const PROVIDERS = {
   reddit,
   x,
   xhs,
+  wechat,
   web,
   local,
 };
 
-export const DEFAULT_SOURCES = ['hn', 'github', 'arxiv', 'openreview', 'reddit', 'local', 'x', 'xhs', 'web'];
+export const DEFAULT_SOURCES = ['hn', 'github', 'arxiv', 'openreview', 'reddit', 'local', 'x', 'xhs', 'wechat', 'web'];
 
 /**
  * Normalize URLs for cross-provider deduplication (strip utm_*, trailing slash, twitter->x).

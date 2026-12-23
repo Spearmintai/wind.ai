@@ -1,6 +1,6 @@
 {
   "name": "wind-ai",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "The First Real-World Super Input Engine for AI Agents — ByteDance-style personalized news feed, 7x24 watch clock & multi-channel push, SQLite FTS5 World Ledger, AST code clone palette, OpenReview/HN/GitHub/X/XHS deep threads, Wind Studio web workbench, 12 MCP tools, and Dual-Payload compiler.",
   "type": "module",
   "license": "Apache-2.0",

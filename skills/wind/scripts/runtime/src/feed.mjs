@@ -18,6 +18,7 @@ import * as github from './providers/github.mjs';
 import * as web from './providers/web.mjs';
 import * as x from './providers/x.mjs';
 import * as xhs from './providers/xhs.mjs';
+import * as wechat from './providers/wechat-mp.mjs';
 import { readBrowserHistory } from './providers/local.mjs';
 import {
   loadInterestProfile,
@@ -76,6 +77,9 @@ export async function runFeed(opts = {}) {
   if (xhs.isConfigured()) {
     tasks.push(xhs.fetchWeiboHot({ limit: 8 }).catch(() => []));
   }
+
+  // Add subscribed RSS/WeChat feeds (WeWe-RSS 公众号转 RSS + blogs) if any are configured
+  tasks.push(wechat.fetchSubscribedFeeds({ limit: 8 }).catch(() => []));
 
   // Pull targeted topic streams concurrently
   for (const topic of activeTopics) {

@@ -3,7 +3,7 @@
 </p>
 
 <h3 align="center">全球首个面向 AI Agent 的现实世界超级输入引擎 · Wind v2.0</h3>
-<p align="center"><em>字节跳动式个性推荐情报流 · 7×24 挂钟自动推送 · SQLite FTS5 持久化世界账本 · AST 代码鉴抄调色盘 · 评论树与 OpenReview 深抓 · 本地 Wind Studio 控制台 · 12 个原生 MCP 工具。</em></p>
+<p align="center"><em>字节跳动式个性推荐情报流 · 7×24 挂钟自动推送 · SQLite FTS5 持久化世界账本 · AST 代码鉴抄调色盘 · 评论树与 OpenReview 深抓 · 微信公众号全文与 RSS 订阅 · 90 天掉线补课 · 本地 Wind Studio 控制台 · 13 个原生 MCP 工具。</em></p>
 
 <p align="center">
   <a href="https://spearmintai.github.io/wind.ai/"><strong>在线主页</strong></a>
@@ -101,9 +101,9 @@ wind doctor
 
 ---
 
-## 12 个原生 MCP 工具
+## 13 个原生 MCP 工具
 
-通过 `wind mcp` 暴露 `wind_hot`、`wind_feed`、`wind_sweep`、`wind_thread`、`wind_read`、`wind_palette`、`wind_diff`、`wind_ledger`、`wind_whois`、`wind_recent`、`wind_watch_once`、`wind_compile`：
+通过 `wind mcp` 暴露 `wind_hot`、`wind_feed`、`wind_sweep`、`wind_thread`、`wind_read`、`wind_palette`、`wind_diff`、`wind_ledger`、`wind_whois`、`wind_recent`、`wind_watch_once`、`wind_catchup`、`wind_compile`：
 
 ```json
 {

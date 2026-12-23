@@ -45,6 +45,8 @@ import { addTopic, muteTopic, removeTopic, loadInterestProfile } from '../src/re
 import { runWatchTick, startWatchDaemon } from '../src/watch.mjs';
 import { listConfiguredChannels } from '../src/notifier.mjs';
 import { runSweep, PROVIDERS } from '../src/sweep.mjs';
+import { runCatchup, saveCatchup } from '../src/catchup.mjs';
+import { addFeed, removeFeed, loadFeeds, fetchFeed, fetchWechatMpArticle } from '../src/providers/wechat-mp.mjs';
 import { fetchThread } from '../src/thread.mjs';
 import { runPalette } from '../src/palette.mjs';
 import { snapshotAndDiff } from '../src/snapshot.mjs';
@@ -112,7 +114,14 @@ DEEP INVESTIGATION & FORENSICS
     --save --pretty
 
   thread <url-or-hn-id>       Deep comment tree + Sentiment Pulse (HN, GitHub Issue/PR, OpenReview, X, XHS)
-  read <url>                  Direct HTML / Jina clean article text extractor
+  read <url>                  Direct HTML / Jina clean article text extractor (WeChat MP parser built in!)
+  catchup <topic>             Offline Catch-Up Engine: 90-day world-delta Context Pack (catchup.wind.md)
+    --since <window>          Window to cover (default: 90d; supports 30d, 90d, 180d)
+    --limit <n>               Max milestones per window (default: 6)
+    --out-dir <dir>           Output directory (default: ~/.wind/catchups)
+    --pretty                  Human-readable terminal timeline
+  feeds [list | add <name> <url> [tags] | remove <name> | fetch <name|url>]
+                              Manage subscribed RSS/Atom feeds & WeWe-RSS WeChat MP feeds (~/.wind/feeds.json)
   palette <A> [B] [--deep]    Side-by-side Palette (with --deep AST variable-agnostic clone detection!)
   diff <url-or-owner/repo>    Snapshot & diff any URL or GitHub repo in World Ledger to catch stealth edits
   ledger [search <q>|graph|stats]  Query persistent SQLite FTS5 World Ledger & Entity Co-mention Graph
@@ -364,6 +373,83 @@ async function main() {
     }
     const page = await readUrl(url);
     console.log(JSON.stringify(page, null, 2));
+    return;
+  }
+
+  if (cmd === 'catchup') {
+    const topic = positionals.slice(1).join(' ').trim();
+    if (!topic) {
+      console.error('Error: `wind catchup <topic> [--since 90d]` requires a topic.');
+      process.exit(1);
+    }
+    const report = await runCatchup(topic, {
+      since: flags.since || flags.days || '90d',
+      limit: flags.limit,
+    });
+    const saved = saveCatchup(report, { outDir: flags['out-dir'] || null });
+    if (flags.pretty) {
+      console.log(`\n🧭 WIND CATCH-UP :: "${report.topic}" (last ${report.days}d · ${report.total_signals} signals · ${report.duration_ms}ms)\n`);
+      console.log(`  🌊 Pulse : ${report.sentiment_pulse?.summary_zh || ''}`);
+      console.log(`  Entities : ${(report.key_entities || []).slice(0, 10).map((e) => e.token).join(', ')}\n`);
+      for (const wm of report.windows) {
+        console.log(`  ── ${wm.window} (${wm.count} signals)`);
+        for (const m of wm.milestones.slice(0, 6)) {
+          console.log(`     • [${m.source}] ${m.title}`);
+        }
+        console.log('');
+      }
+      console.log(`  📝 Saved: ${saved.mdPath}\n`);
+    } else {
+      console.log(JSON.stringify({ ...report, saved }, null, 2));
+    }
+    return;
+  }
+
+  if (cmd === 'feeds') {
+    const sub = positionals[1] || 'list';
+    if (sub === 'add') {
+      const feedName = positionals[2];
+      const url = positionals[3];
+      if (!feedName || !url) {
+        console.error('Usage: wind feeds add <name> <rss-url> [tag1,tag2]');
+        process.exit(1);
+      }
+      const data = addFeed(feedName, url, positionals[4] || '');
+      console.log(JSON.stringify({ ok: true, feeds: data.feeds }, null, 2));
+      return;
+    }
+    if (sub === 'remove' || sub === 'rm') {
+      const feedName = positionals[2];
+      if (!feedName) {
+        console.error('Usage: wind feeds remove <name>');
+        process.exit(1);
+      }
+      const data = removeFeed(feedName);
+      console.log(JSON.stringify({ ok: true, feeds: data.feeds }, null, 2));
+      return;
+    }
+    if (sub === 'fetch') {
+      const target = positionals[2];
+      if (!target) {
+        console.error('Usage: wind feeds fetch <name-or-url>');
+        process.exit(1);
+      }
+      if (/^https?:\/\//i.test(target)) {
+        const items = await fetchFeed(target, { feedName: target, limit: Number(flags.limit) || 10 });
+        console.log(JSON.stringify({ url: target, count: items.length, items }, null, 2));
+      } else {
+        const { feeds } = loadFeeds();
+        const f = feeds.find((x) => x.name.toLowerCase() === target.toLowerCase());
+        if (!f) {
+          console.error(`Feed not found: ${target}`);
+          process.exit(1);
+        }
+        const items = await fetchFeed(f.url, { feedName: f.name, limit: Number(flags.limit) || 10 });
+        console.log(JSON.stringify({ name: f.name, url: f.url, count: items.length, items }, null, 2));
+      }
+      return;
+    }
+    console.log(JSON.stringify(loadFeeds(), null, 2));
     return;
   }
 
@@ -642,6 +728,7 @@ async function main() {
         openreview: 'ready (zero-auth · API v2 peer reviews)',
         reddit: 'best-effort (public JSON)',
         web: getSetting('TAVILY_API_KEY', 'tavilyApiKey') ? 'ready (Tavily + Bing + Baidu + Direct HTML)' : 'ready (Bing RSS + Baidu + Direct HTML + Jina)',
+        wechat_mp: `ready (0-key direct mp.weixin parser + ${loadFeeds().feeds.length} RSS feeds subscribed)`,
         x: PROVIDERS.x.isConfigured() ? 'ready (TwitterAPI.io / SocialData)' : 'unconfigured (set TWITTERAPI_IO_KEY or SOCIALDATA_API_KEY)',
         xhs_weibo: PROVIDERS.xhs.isConfigured() ? 'ready (TikHub · XHS notes+comments + Weibo)' : 'unconfigured (set TIKHUB_API_KEY)',
         we2api: getSetting('WE2API_URL', 'we2apiUrl') ? 'ready' : 'unconfigured (optional: set WE2API_URL)',

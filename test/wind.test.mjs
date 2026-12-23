@@ -39,6 +39,8 @@ import { parseDailySlots, shouldFireDailySlot, runWatchTick } from '../src/watch
 import { compareCodeFiles, compareFileSets } from '../src/ast-diff.mjs';
 import { detectChatFormat, parseChatExport } from '../src/chat-parser.mjs';
 import { createStudioServer, renderStudioHtml } from '../src/studio/server.mjs';
+import { isWechatMpUrl, parseWechatMpHtml, parseRssXml, addFeed, loadFeeds } from '../src/providers/wechat-mp.mjs';
+import { buildCatchupWindows, compileCatchupMarkdown, runCatchup } from '../src/catchup.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -572,14 +574,14 @@ test('web provider parsers: Bing RSS/HTML, Baidu HTML, Chinese pubDate, relevanc
   assert.ok(!extracted.text.includes('bad()'));
 });
 
-test('MCP JSON-RPC handler (12 tools) & live stdio handshake', async () => {
+test('MCP JSON-RPC handler (13 tools) & live stdio handshake', async () => {
   const initRes = await handleJsonRpcMessage({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05' } });
   assert.equal(initRes.result.serverInfo.version, WIND_VERSION);
 
   const listRes = await handleJsonRpcMessage({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-  assert.equal(listRes.result.tools.length, 12);
-  assert.equal(MCP_TOOLS.length, 12);
-  for (const required of ['wind_hot', 'wind_feed', 'wind_sweep', 'wind_thread', 'wind_read', 'wind_palette', 'wind_diff', 'wind_ledger', 'wind_watch_once', 'wind_compile']) {
+  assert.equal(listRes.result.tools.length, 13);
+  assert.equal(MCP_TOOLS.length, 13);
+  for (const required of ['wind_hot', 'wind_feed', 'wind_sweep', 'wind_thread', 'wind_read', 'wind_palette', 'wind_diff', 'wind_ledger', 'wind_watch_once', 'wind_catchup', 'wind_compile']) {
     assert.ok(listRes.result.tools.some((t) => t.name === required), `Missing MCP tool ${required}`);
   }
 
@@ -595,7 +597,68 @@ test('MCP JSON-RPC handler (12 tools) & live stdio handshake', async () => {
   child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'tools/list' }) + '\n');
   const parsed = JSON.parse(await stdoutPromise);
   assert.equal(parsed.id, 9);
-  assert.equal(parsed.result.tools.length, 12);
+  assert.equal(parsed.result.tools.length, 13);
+});
+
+test('WeChat Official Account parser, RSS parser & offline catch-up engine', () => {
+  assert.equal(isWechatMpUrl('https://mp.weixin.qq.com/s/xqL3u4Fc2psFwOTu4HVVbQ'), true);
+  assert.equal(isWechatMpUrl('https://example.com/a'), false);
+
+  const sampleHtml = `<html><head>
+    <meta property="og:title" content="一级市场何以至此" />
+    <meta property="og:description" content="到底是世界变了还是我变了。" />
+    <meta property="og:image" content="https://mmbiz.qpic.cn/cover.jpg" />
+    <meta property="article:author" content="elsewhere" />
+  </head><body>
+    <h1 id="activity-name"><span class="js_title_inner">一级市场何以至此</span></h1>
+    <a id="js_name">elsewhere别处发生</a>
+    <script>var ct = "1797573751";</script>
+    <div id="js_content"><p>第一段正文，谈论一级市场的思潮演变。</p><p>第二段正文，包含具体数据与案例。</p></div>
+    <div class="rich_media_tool">end</div>
+  </body></html>`;
+  const parsed = parseWechatMpHtml(sampleHtml, 'https://mp.weixin.qq.com/s/test');
+  assert.equal(parsed.title, '一级市场何以至此');
+  assert.equal(parsed.account, 'elsewhere别处发生');
+  assert.equal(parsed.published_at, '2026-12-18T06:02:31.000Z');
+  assert.ok(parsed.content_text.includes('第一段正文'));
+  assert.ok(!parsed.content_text.includes('rich_media_tool'));
+
+  const rssXml = `<rss><channel>
+    <item>
+      <title><![CDATA[卡兹克：GPT-Ada 深度解析]]></title>
+      <link>https://mp.weixin.qq.com/s/abc123</link>
+      <description><![CDATA[<p>正文摘要内容</p>]]></description>
+      <pubDate>Mon, 22 Dec 2026 08:00:00 GMT</pubDate>
+      <dc:creator>卡兹克</dc:creator>
+    </item>
+  </channel></rss>`;
+  const rssItems = parseRssXml(rssXml, { feedName: 'WeWe-RSS', limit: 5 });
+  assert.equal(rssItems.length, 1);
+  assert.equal(rssItems[0].title, '卡兹克：GPT-Ada 深度解析');
+  assert.equal(rssItems[0].author, '卡兹克');
+  assert.equal(rssItems[0].snippet, '正文摘要正文摘要'.slice(0, 0) + '正文摘要内容');
+
+  // Catch-up windows & markdown
+  const wins = buildCatchupWindows(90, Date.parse('2026-12-23T00:00:00Z'));
+  assert.equal(wins.length, 3);
+  assert.ok(wins[0].start_ms < wins[2].end_ms);
+  assert.ok(wins[0].start_ms < wins[1].start_ms && wins[1].start_ms < wins[2].start_ms);
+  const md = compileCatchupMarkdown({
+    topic: 'AI agents',
+    days: 90,
+    since: '90d',
+    generated_at: '2026-12-23T00:00:00Z',
+    window_count: 3,
+    total_signals: 12,
+    sentiment_pulse: { dominant_label_zh: '高度质疑与拆台主导', dominant_label_en: 'Skepticism', controversy_index: 62, polarization: 0.3, summary_zh: '测试风向' },
+    key_entities: [{ token: 'openai', count: 4 }],
+    resonant_clusters: [{ cluster_key: 'gpt-ada', sources: ['hn', 'github'], titles: ['a', 'b'] }],
+    windows: [{ window: '2026-10-01 → 2026-11-01', start: '2026-10-01', end: '2026-11-01', count: 2, milestones: [{ source: 'hn', kind: 'story', title: 'GPT-Ada launch', url: 'https://a.com', published_at: '2026-10-15T00:00:00Z' }] }],
+    top_milestones: [{ source: 'hn', kind: 'story', title: 'GPT-Ada launch', url: 'https://a.com', published_at: '2026-10-15T00:00:00Z', snippet: 'Big launch' }],
+  });
+  assert.match(md, /schema: wind\.catchup-pack\.v1/);
+  assert.match(md, /CHRONOLOGICAL CHRONICLE/);
+  assert.match(md, /GPT-Ada launch/);
 });
 
 test('CLI smoke: --version, doctor & strict compile all 3 public showcases', () => {

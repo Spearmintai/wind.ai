@@ -359,6 +359,20 @@ export function extractReadableFromHtml(html, fallbackUrl = '') {
 export async function readUrl(url) {
   const host = (() => { try { return new URL(url).hostname; } catch { return 'web'; } })();
 
+  // WeChat Official Account articles (mp.weixin.qq.com) have dedicated clean parser
+  if (/^https?:\/\/mp\.weixin\.qq\.com\//i.test(url)) {
+    try {
+      const { fetchWechatMpArticle } = await import('./wechat-mp.mjs');
+      const article = await fetchWechatMpArticle(url);
+      return {
+        ...article,
+        kind: 'page_read',
+      };
+    } catch {
+      // Fall through to generic extractor
+    }
+  }
+
   // Step 1: Direct fetch first (fast, reliable on domestic & GitHub/news pages)
   try {
     const res = await fetchWithTimeout(url, {
