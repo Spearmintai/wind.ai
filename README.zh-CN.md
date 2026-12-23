@@ -145,6 +145,8 @@ wind doctor
 
 ## 配上 X / 小红书 / 微博 / GitHub Key 即可满血
 
+设置 `sorsaApiKey` 或环境变量 `WIND_SORSA_API_KEY` 可优先使用 Sorsa 读取 X。搜索和时间线各发送一次查询词或用户名，讨论串会用同一个帖子 ID 分别请求回复和引用。各接口只读取第一页，调用可能产生费用。
+
 ```bash
 wind config set twitterApiIoKey "<TwitterAPI.io Key>"   # X 实时流 + 回复树 + 引战 Quote
 wind config set tikhubApiKey "<TikHub Key>"             # 小红书笔记+热评 + 微博搜索+热搜榜
