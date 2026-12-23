@@ -1799,6 +1799,27 @@ test('native timeline: time-truncated search per window + scene reconstruction (
   });
   assert.deepEqual(rSmall.truncation.per_window, ['hn', 'github', 'x']);
 
+  // Absolute range: --from/--to slices historical events (e.g. daily windows around a launch)
+  const seenRange = [];
+  const rRange = await runTimeline('Hypit', {
+    from: '2026-09-12',
+    to: '2026-09-16',
+    buckets: 4,
+    noLedger: true,
+    impl: {
+      fetchWindow: async (q, w) => { seenRange.push(w); return []; },
+      fetchGlobal: async () => [],
+    },
+  });
+  assert.equal(rRange.window_count, 4);
+  assert.equal(rRange.windows[0].window, '2026-09-12');
+  assert.equal(rRange.windows[3].window, '2026-09-15');
+  assert.equal(rRange.from, '2026-09-12T00:00:00.000Z');
+  assert.equal(rRange.to, '2026-09-16T00:00:00.000Z');
+  assert.equal(seenRange[0].start_ms, Date.parse('2026-09-12T00:00:00.000Z'));
+  assert.equal(seenRange[3].end_ms, Date.parse('2026-09-16T00:00:00.000Z'));
+  assert.equal(seenRange[0].end_ms, seenRange[1].start_ms);
+
   await assert.rejects(() => runTimeline('   '), /non-empty/);
 });
 

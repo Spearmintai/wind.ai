@@ -126,6 +126,7 @@ DEEP INVESTIGATION & FORENSICS
     --pretty                  Human-readable research pack
   timeline <query>            🕰  Native Time-Series Timeline: time-truncated search PER WINDOW + scene reconstruction
     --since <window>          Span to slice (default 30d; 7d→daily, 30d→10 windows, 90d→12 windows)
+    --from <date> --to <date> Absolute range instead of --since, e.g. --from 2026-09-12 --to 2026-10-02 (UTC dates)
     --buckets <n>             Force window count (1-48)
     --sources <list>          Comma-separated sources (hn,github,x,arxiv,reddit,web,wechat,xhs,openreview)
     --limit <n>               Max signals kept per window (default: 8)
@@ -463,6 +464,8 @@ async function main() {
     }
     const report = await runTimeline(query, {
       since: flags.since || flags.days || '30d',
+      from: flags.from,
+      to: flags.to,
       buckets: flags.buckets ? Number(flags.buckets) : undefined,
       limit: flags.limit ? Number(flags.limit) : undefined,
       sources: flags.sources,

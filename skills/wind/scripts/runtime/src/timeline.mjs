@@ -105,6 +105,52 @@ export function buildTimelineWindows(days, { buckets, nowMs = Date.now() } = {})
 }
 
 /**
+ * Build chronological windows for an ABSOLUTE date range [startMs, endMs) (oldest first).
+ * Used by `wind timeline --from 2026-09-12 --to 2026-10-02 --buckets 21` to slice historical events.
+ */
+export function buildTimelineRange(startMs, endMs, { buckets } = {}) {
+  const spanMs = Math.max(DAY_MS, endMs - startMs);
+  const d = Math.max(1, Math.round(spanMs / DAY_MS));
+  let count;
+  if (buckets) count = Math.max(1, Math.min(48, Math.round(Number(buckets))));
+  else if (d <= 7) count = d;
+  else if (d <= 14) count = 7;
+  else if (d <= 45) count = 10;
+  else count = 12;
+  count = Math.max(1, Math.min(count, d));
+  const stepMs = Math.floor(spanMs / count);
+  const windows = [];
+  for (let i = 0; i < count; i++) {
+    const start = startMs + i * stepMs;
+    const end = i === count - 1 ? endMs : startMs + (i + 1) * stepMs;
+    const startIso = new Date(start).toISOString();
+    const endIso = new Date(end).toISOString();
+    const spanDays = (end - start) / DAY_MS;
+    windows.push({
+      index: i,
+      label: spanDays <= 1.5 ? startIso.slice(0, 10) : `${startIso.slice(0, 10)} → ${endIso.slice(0, 10)}`,
+      start_ms: start,
+      end_ms: end,
+      start_iso: startIso,
+      end_iso: endIso,
+      days: Math.round(spanDays * 10) / 10,
+    });
+  }
+  return windows;
+}
+
+/**
+ * Parse an absolute date boundary: 'YYYY-MM-DD' or ISO string. Returns ms or NaN.
+ */
+export function parseTimelineDate(value) {
+  if (value === undefined || value === null || value === '') return NaN;
+  if (typeof value === 'number') return value;
+  const s = String(value).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return Date.parse(`${s}T00:00:00.000Z`);
+  return Date.parse(s);
+}
+
+/**
  * The time-truncation clause for a given backend + window.
  * Pure function — exposed so callers/tests can inspect exactly how each engine is sliced.
  */
@@ -307,7 +353,9 @@ export async function defaultFetchGlobal(query, opts = {}) {
   const want = (s) => !sources || sources.includes(s);
   const nowMs = opts.nowMs || Date.now();
   const days = opts.days || 30;
-  const span = { start_ms: nowMs - days * DAY_MS, end_ms: nowMs };
+  const span = opts.span && Number.isFinite(opts.span.start_ms) && Number.isFinite(opts.span.end_ms)
+    ? opts.span
+    : { start_ms: nowMs - days * DAY_MS, end_ms: nowMs };
 
   const tasks = [];
   if (want('web')) tasks.push(web.search(query, { limit: Math.max(6, limit) }).catch(() => []));
@@ -485,17 +533,23 @@ export function buildWindowScene(win, rawItems, { limit = 8, prev = null } = {})
 
 /**
  * Run the native time-series timeline for a query.
- * opts: { since (default '30d'), buckets, limit, sources, nowMs, impl, noLedger, github }
+ * opts: { since (default '30d'), from, to (absolute range overrides since), buckets, limit, sources, nowMs, impl, noLedger, github }
  */
 export async function runTimeline(query, opts = {}) {
   const startedAt = Date.now();
   const q = String(query || '').trim();
   if (!q) throw new Error('runTimeline requires a non-empty query');
 
-  const days = parseTimelineDays(opts.since ?? opts.days ?? '30d');
-  const nowMs = opts.nowMs || Date.now();
+  const fromMs = parseTimelineDate(opts.from);
+  const toMs = parseTimelineDate(opts.to);
+  const useRange = Number.isFinite(fromMs) && Number.isFinite(toMs) && toMs > fromMs;
+  const days = useRange ? Math.max(1, Math.round((toMs - fromMs) / DAY_MS)) : parseTimelineDays(opts.since ?? opts.days ?? '30d');
+  const nowMs = useRange ? toMs : (opts.nowMs || Date.now());
+  const rangeStartMs = useRange ? fromMs : nowMs - days * DAY_MS;
   const limit = Math.min(Number(opts.limit) || 8, 20);
-  const windows = buildTimelineWindows(days, { buckets: opts.buckets, nowMs });
+  const windows = useRange
+    ? buildTimelineRange(fromMs, toMs, { buckets: opts.buckets })
+    : buildTimelineWindows(days, { buckets: opts.buckets, nowMs });
   const impl = opts.impl || { fetchWindow: defaultFetchWindow, fetchGlobal: defaultFetchGlobal };
   // GitHub Search API allows 10 req/min unauthenticated (30 with a token): per-window `created:` queries
   // for ≤6 windows or with a token; otherwise one whole-span `created:` range query bucketed by created_at.
@@ -509,7 +563,7 @@ export async function runTimeline(query, opts = {}) {
 
   // 2) Whole-span probes for backends without per-window operators → bucketed by published_at
   const globalItems = (await Promise.resolve(
-    impl.fetchGlobal(q, { limit: Math.max(limit, 8), sources: opts.sources, days, nowMs, githubRange: opts.github !== false && !githubPerWindow })
+    impl.fetchGlobal(q, { limit: Math.max(limit, 8), sources: opts.sources, days, nowMs, span: { start_ms: rangeStartMs, end_ms: nowMs }, githubRange: opts.github !== false && !githubPerWindow })
   ).catch(() => [])) || [];
 
   // 3) Assign global items to the window that contains their published_at
@@ -624,6 +678,8 @@ export async function runTimeline(query, opts = {}) {
     duration_ms: Date.now() - startedAt,
     since: `${days}d`,
     days,
+    from: useRange ? new Date(fromMs).toISOString() : windows[0].start_iso,
+    to: new Date(nowMs).toISOString(),
     window_count: windows.length,
     total_signals: allSignals.length,
     total_engagement: totalEngagement,

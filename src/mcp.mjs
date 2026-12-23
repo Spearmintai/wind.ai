@@ -71,6 +71,8 @@ export const MCP_TOOLS = [
       properties: {
         query: { type: 'string', description: 'Entity, topic, claim, repo or question to timeline' },
         since: { type: 'string', description: 'Span to slice: 7d, 30d (default), 90d, 180d, 1y' },
+        from: { type: 'string', description: 'Absolute range start (YYYY-MM-DD, UTC) — overrides since when paired with to' },
+        to: { type: 'string', description: 'Absolute range end (YYYY-MM-DD, UTC) — e.g. from 2026-09-12 to 2026-10-02 for daily launch slices' },
         buckets: { type: 'number', description: 'Force window count (1-48; default auto)' },
         sources: { type: 'string', description: 'Optional comma-separated sources (hn,github,x,arxiv,reddit,web,wechat,xhs,openreview)' },
         limit: { type: 'number', description: 'Max signals kept per window (default: 8)' },
@@ -273,6 +275,8 @@ export async function executeMcpTool(toolName, args = {}) {
       if (!args.query) throw new Error('query is required');
       const report = await runTimeline(args.query, {
         since: args.since || '30d',
+        from: args.from,
+        to: args.to,
         buckets: args.buckets ? Number(args.buckets) : undefined,
         limit: Number(args.limit) || 8,
         sources: args.sources,

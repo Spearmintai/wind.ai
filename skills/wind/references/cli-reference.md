@@ -11,7 +11,7 @@ Quick exact command/flag reference for agents (so you never guess flags).
 
 ## Deep Investigation & Forensics
 - `wind research <query> [--since 30d] [--limit 8] [--no-rep] [--no-whois] [--no-timeline] [--timeline-since 90d] [--buckets 12] [--pretty]` — ⭐ one-shot default: sweep + pulse + 风评 + identity + native timeline
-- `wind timeline <query> [--since 30d] [--buckets 12] [--sources hn,github,x,arxiv,reddit,web,wechat,xhs,openreview] [--limit 8] [--save] [--beats] [--pretty]` — native time-truncated search per window + scene reconstruction (mood/voices/quotes/receipts at that time); `--beats` emits Chronicle beats for `wind compile --timeline`
+- `wind timeline <query> [--since 30d | --from YYYY-MM-DD --to YYYY-MM-DD] [--buckets 12] [--sources hn,github,x,arxiv,reddit,web,wechat,xhs,openreview] [--limit 8] [--save] [--beats] [--pretty]` — native time-truncated search per window + scene reconstruction (mood/voices/quotes/receipts at that time); `--beats` emits Chronicle beats for `wind compile --timeline`
 - `wind sweep <query> [--deep] [--sources hn,github,arxiv,openreview,reddit,local,x,xhs,wechat,web] [--since 72h] [--limit 8] [--save] [--pretty]`
 - `wind thread <url-or-hn-id> [--limit 20] [--pretty]`
 - `wind read <url>` — supports WeChat Official Accounts (`mp.weixin.qq.com`) with clean title/account/date/body extraction
