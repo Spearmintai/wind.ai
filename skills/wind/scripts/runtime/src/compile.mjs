@@ -14,6 +14,7 @@
  */
 
 import { escapeHtml } from './utils.mjs';
+import { extractTimelineUrls } from './timeline.mjs';
 
 /**
  * Normalize & validate a Dossier JSON payload (fills sensible defaults if partial).
@@ -47,6 +48,11 @@ export function normalizeDossier(raw = {}) {
     stats: Array.isArray(raw.stats) ? raw.stats : [],
     palette: Array.isArray(raw.palette) ? raw.palette : [],
     timeline: Array.isArray(raw.timeline) ? raw.timeline : [],
+    // Native timeline payload (`wind timeline` output, schema wind.timeline.v1). When supplied,
+    // --strict verifies every timeline beat's url / quote.url / receipts against its signals.
+    timeline_source: raw.timeline_source && typeof raw.timeline_source === 'object'
+      ? raw.timeline_source
+      : (raw.native_timeline && typeof raw.native_timeline === 'object' ? raw.native_timeline : null),
     whois: Array.isArray(raw.whois) ? raw.whois : [],
     receipts: Array.isArray(raw.receipts) ? raw.receipts : [],
     // Optional explicit sweep evidence set: URLs returned by `wind sweep` that the dossier was built from.
@@ -183,7 +189,39 @@ export function validateDossier(dossierInput, { strict = false, sweepUrls = null
     }
   }
 
-  return { ok: errors.length === 0, errors, warnings, dossier: d, receipt_verification };
+  // Strict native-timeline verification: when a `wind.timeline.v1` payload is attached, every URL
+  // cited by a timeline beat (url / quote.url / receipts[]) must exist inside that native timeline.
+  let timeline_verification = null;
+  if (strict && d.timeline.length > 0 && d.timeline_source) {
+    const allowed = new Set(extractTimelineUrls(d.timeline_source).map(normalizeReceiptUrl).filter(Boolean));
+    if (allowed.size === 0) {
+      warnings.push('Timeline URL verification skipped: timeline_source contains no URLs');
+    } else {
+      let checked = 0;
+      let verified = 0;
+      const unverified = [];
+      for (const ev of d.timeline) {
+        if (!ev || typeof ev !== 'object') continue;
+        const urls = [];
+        if (typeof ev.url === 'string') urls.push(ev.url);
+        if (ev.quote && typeof ev.quote === 'object' && typeof ev.quote.url === 'string') urls.push(ev.quote.url);
+        for (const u of Array.isArray(ev.receipts) ? ev.receipts : []) if (typeof u === 'string') urls.push(u);
+        for (const u of urls) {
+          if (!/^https?:\/\//i.test(u)) continue;
+          checked += 1;
+          if (allowed.has(normalizeReceiptUrl(u))) verified += 1;
+          else unverified.push(u);
+        }
+      }
+      const uniqueUnverified = [...new Set(unverified)];
+      timeline_verification = { allowed_count: allowed.size, checked, verified, unverified: uniqueUnverified, skipped: false };
+      for (const u of uniqueUnverified) {
+        errors.push(`Unverified timeline URL (not found in native timeline): ${u}`);
+      }
+    }
+  }
+
+  return { ok: errors.length === 0, errors, warnings, dossier: d, receipt_verification, timeline_verification };
 }
 
 /**
@@ -217,10 +255,26 @@ export function compileContextPackMarkdown(dossierInput) {
 
   if (d.timeline.length > 0) {
     lines.push(`## 2. VERIFIED CHRONICLE (编年史时间线)`);
+    if (d.timeline_source) {
+      lines.push(`> Native timeline attached (${d.timeline_source.schema || 'wind.timeline.v1'}${d.timeline_source.since ? ` · ${d.timeline_source.since}` : ''}): each beat reconstructs the scene at that time (mood, voices, quote, receipts).`);
+    }
     for (const ev of d.timeline) {
       const src = ev.source ? ` [${ev.source}]` : '';
       const act = ev.actor ? ` **${ev.actor}**:` : '';
       lines.push(`- \`${ev.time || '?'}\`${src}${act} ${ev.event || ''}${ev.note ? ` — _${ev.note}_` : ''}`);
+      const scene = [];
+      if (ev.mood_label || ev.mood) {
+        const label = ev.mood_label || ev.mood;
+        scene.push(`风向 ${label}${typeof ev.controversy_index === 'number' ? ` (争议 ${ev.controversy_index}/100)` : ''}`);
+      }
+      if (Array.isArray(ev.voices) && ev.voices.length) scene.push(`Voices: ${ev.voices.slice(0, 4).join(', ')}`);
+      if (scene.length) lines.push(`  - Scene: ${scene.join(' · ')}`);
+      const quote = ev.quote ? (typeof ev.quote === 'string' ? { text: ev.quote } : ev.quote) : null;
+      if (quote && quote.text) {
+        const qtext = String(quote.text).slice(0, 240);
+        lines.push(`  - Quote: "${qtext}"${quote.author ? ` — ${quote.author}` : ''}${quote.url ? ` (${quote.url})` : ''}`);
+      }
+      if (ev.url) lines.push(`  - Link: ${ev.url}`);
     }
     lines.push(``);
   }
@@ -336,7 +390,10 @@ export function compileDossierHtml(dossierInput) {
     </div>
   `).join('');
 
-  const timelineHtml = d.timeline.map((ev) => `
+  const timelineHtml = d.timeline.map((ev) => {
+    const quote = ev.quote ? (typeof ev.quote === 'string' ? { text: ev.quote } : ev.quote) : null;
+    const moodText = ev.mood_label || ev.mood || '';
+    return `
     <div class="tl-item">
       <div class="tl-time">${escapeHtml(ev.time || '')}</div>
       <div class="tl-dot"></div>
@@ -344,12 +401,17 @@ export function compileDossierHtml(dossierInput) {
         <div class="tl-meta">
           ${ev.actor ? `<span class="tl-actor">${escapeHtml(ev.actor)}</span>` : ''}
           ${ev.source ? `<span class="tl-src">${escapeHtml(ev.source)}</span>` : ''}
+          ${moodText ? `<span class="tl-mood">${escapeHtml(moodText)}${typeof ev.controversy_index === 'number' ? ` · 争议 ${escapeHtml(String(ev.controversy_index))}/100` : ''}</span>` : ''}
         </div>
         <div class="tl-event">${escapeHtml(ev.event)}</div>
         ${ev.note ? `<div class="tl-note">${escapeHtml(ev.note)}</div>` : ''}
+        ${quote && quote.text ? `<div class="tl-quote">“${escapeHtml(String(quote.text).slice(0, 260))}”${quote.author ? ` — ${escapeHtml(quote.author)}` : ''}${isSafeHttpUrl(quote.url) ? ` <a href="${escapeHtml(quote.url)}" target="_blank" rel="noopener">↗</a>` : ''}</div>` : ''}
+        ${Array.isArray(ev.voices) && ev.voices.length ? `<div class="tl-voices">Voices: ${escapeHtml(ev.voices.slice(0, 4).join(' · '))}</div>` : ''}
+        ${isSafeHttpUrl(ev.url) ? `<div class="tl-link"><a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener">${escapeHtml(ev.url)}</a></div>` : ''}
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 
   const whoisHtml = d.whois.map((w) => `
     <div class="whois-card">
@@ -695,6 +757,11 @@ export function compileDossierHtml(dossierInput) {
   .tl-src { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
   .tl-event { font-size: 14px; }
   .tl-note { font-size: 12px; color: var(--gold); margin-top: 6px; }
+  .tl-mood { font-family: var(--mono); font-size: 10px; color: var(--gold); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-quote { font-size: 13px; color: var(--muted); margin-top: 7px; font-style: italic; border-left: 2px solid var(--border); padding-left: 9px; }
+  .tl-quote a, .tl-link a { color: var(--accent); text-decoration: none; font-style: normal; }
+  .tl-voices { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .tl-link { font-family: var(--mono); font-size: 11px; margin-top: 5px; word-break: break-all; }
   .whois-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
   .whois-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
   .whois-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; margin-bottom: 8px; }

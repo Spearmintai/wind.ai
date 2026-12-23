@@ -82,7 +82,26 @@ export function buildArxivQuery(rawQuery) {
   };
 }
 
-function parseArxivAtom(xml) {
+function arxivYmdHm(ms, endOfDay = false) {
+  const d = new Date(ms);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  return `${y}${m}${day}${endOfDay ? '2359' : '0000'}`;
+}
+
+/**
+ * Time-truncated ArXiv query: `submittedDate:[YYYYMMDDHHMM TO YYYYMMDDHHMM]` (UTC).
+ */
+export function buildArxivDateFilter(range) {
+  if (!range) return '';
+  const startMs = range.start_ms ?? Date.parse(range.start_iso || range.start || '');
+  const endMs = range.end_ms ?? Date.parse(range.end_iso || range.end || '');
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs)) return '';
+  return `submittedDate:[${arxivYmdHm(startMs)} TO ${arxivYmdHm(endMs, true)}]`;
+}
+
+export function parseArxivAtom(xml) {
   const entries = String(xml || '').split(/<entry>/i).slice(1);
   const items = [];
   for (const raw of entries) {
@@ -151,25 +170,27 @@ export async function search(query, opts = {}) {
   if (!built) return [];
 
   const arxivMax = Math.ceil(limit * 0.75);
+  const dateFilter = buildArxivDateFilter(opts.dateRange);
+  const withDate = (q) => (dateFilter ? `${q} AND ${dateFilter}` : q);
   const arxivTask = (async () => {
     if (built.mode === 'id') {
       return fetchArxivFeed(`https://export.arxiv.org/api/query?id_list=${encodeURIComponent(built.id)}`);
     }
     const primary = await fetchArxivFeed(
-      `https://export.arxiv.org/api/query?search_query=${encodeURIComponent(built.query)}&start=0&max_results=${arxivMax}&sortBy=submittedDate&sortOrder=descending`
+      `https://export.arxiv.org/api/query?search_query=${encodeURIComponent(withDate(built.query))}&start=0&max_results=${arxivMax}&sortBy=submittedDate&sortOrder=descending`
     );
     if (primary.length > 0 || !built.fallbackQuery) {
       return filterArxivRelevance(primary, built.tokens);
     }
     // Fallback to primary technical token (e.g. "JEPA") if full AND was too strict
     const fallback = await fetchArxivFeed(
-      `https://export.arxiv.org/api/query?search_query=${encodeURIComponent(built.fallbackQuery)}&start=0&max_results=${arxivMax}&sortBy=submittedDate&sortOrder=descending`
+      `https://export.arxiv.org/api/query?search_query=${encodeURIComponent(withDate(built.fallbackQuery))}&start=0&max_results=${arxivMax}&sortBy=submittedDate&sortOrder=descending`
     );
     return filterArxivRelevance(fallback, [built.tokens[0]]);
   })();
 
-  const s2Query = built.mode === 'id' ? built.id : (built.tokens ? built.tokens.join(' ') : query);
-  const s2Task = fetchJson(
+  // Semantic Scholar has no submittedDate range operator → skip it for time-truncated queries.
+  const s2Task = dateFilter ? Promise.resolve(null) : fetchJson(
     `https://api.semanticscholar.org/graph/v1/paper/search?query=${encodeURIComponent(s2Query)}&limit=${Math.ceil(limit * 0.5)}&fields=title,authors,year,citationCount,publicationDate,url,abstract,venue`,
     { timeoutMs: 7000 }
   );

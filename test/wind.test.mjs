@@ -22,7 +22,20 @@ import {
   extractHtmlMeta,
 } from '../src/providers/web.mjs';
 import * as redditProvider from '../src/providers/reddit.mjs';
-import { buildArxivQuery, filterArxivRelevance } from '../src/providers/arxiv.mjs';
+import { buildArxivQuery, filterArxivRelevance, buildArxivDateFilter } from '../src/providers/arxiv.mjs';
+import { buildXTimeQuery } from '../src/providers/x.mjs';
+import {
+  parseTimelineDays,
+  buildTimelineWindows,
+  timeTruncatedQuery,
+  runTimeline,
+  compactTimeline,
+  buildWindowScene,
+  timelineToChronicleBeats,
+  compileTimelineMarkdown,
+  extractTimelineUrls,
+  engagementScore,
+} from '../src/timeline.mjs';
 import { canonicalUrl, scoreSignal, rankAndDedupeSignals } from '../src/sweep.mjs';
 import { scoreHnControversy } from '../src/hot.mjs';
 import { handleJsonRpcMessage, MCP_TOOLS } from '../src/mcp.mjs';
@@ -597,19 +610,23 @@ test('web provider parsers: Bing RSS/HTML, Baidu HTML, Chinese pubDate, relevanc
   assert.ok(!extracted.text.includes('bad()'));
 });
 
-test('MCP JSON-RPC handler (15 tools) & live stdio handshake', async () => {
+test('MCP JSON-RPC handler (16 tools) & live stdio handshake', async () => {
   const initRes = await handleJsonRpcMessage({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05' } });
   assert.equal(initRes.result.serverInfo.version, WIND_VERSION);
 
   const listRes = await handleJsonRpcMessage({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-  assert.equal(listRes.result.tools.length, 15);
-  assert.equal(MCP_TOOLS.length, 15);
-  for (const required of ['wind_research', 'wind_hot', 'wind_feed', 'wind_sweep', 'wind_thread', 'wind_read', 'wind_palette', 'wind_diff', 'wind_ledger', 'wind_whois', 'wind_rep', 'wind_watch_once', 'wind_catchup', 'wind_compile']) {
+  assert.equal(listRes.result.tools.length, 16);
+  assert.equal(MCP_TOOLS.length, 16);
+  for (const required of ['wind_research', 'wind_timeline', 'wind_hot', 'wind_feed', 'wind_sweep', 'wind_thread', 'wind_read', 'wind_palette', 'wind_diff', 'wind_ledger', 'wind_whois', 'wind_rep', 'wind_watch_once', 'wind_catchup', 'wind_compile']) {
     assert.ok(listRes.result.tools.some((t) => t.name === required), `Missing MCP tool ${required}`);
   }
   const researchTool = listRes.result.tools.find((t) => t.name === 'wind_research');
   assert.ok(/DEFAULT FIRST CALL/i.test(researchTool.description));
   assert.equal(listRes.result.tools[0].name, 'wind_research');
+  assert.equal(listRes.result.tools[1].name, 'wind_timeline');
+  const timelineTool = listRes.result.tools.find((t) => t.name === 'wind_timeline');
+  assert.ok(/time-truncated/i.test(timelineTool.description));
+  assert.ok(/scene/i.test(timelineTool.description));
 
   const child = spawn(process.execPath, [CLI, 'mcp'], { stdio: ['pipe', 'pipe', 'pipe'] });
   const stdoutPromise = new Promise((resolve, reject) => {
@@ -623,7 +640,7 @@ test('MCP JSON-RPC handler (15 tools) & live stdio handshake', async () => {
   child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'tools/list' }) + '\n');
   const parsed = JSON.parse(await stdoutPromise);
   assert.equal(parsed.id, 9);
-  assert.equal(parsed.result.tools.length, 15);
+  assert.equal(parsed.result.tools.length, 16);
 });
 
 test('WeChat Official Account parser, RSS parser & offline catch-up engine', () => {
@@ -1251,7 +1268,7 @@ test('wind_research: one-shot orchestrator (sweep + pulse + 风评 + identity + 
   assert.equal(looksLikeEntity('how did hypit go viral'), false);
   assert.equal(looksLikeEntity(''), false);
 
-  const calls = { sweep: null, rep: null, whois: null };
+  const calls = { sweep: null, rep: null, whois: null, timeline: null };
   const impl = {
     sweep: async (q, opts) => {
       calls.sweep = { q, opts };
@@ -1279,6 +1296,27 @@ test('wind_research: one-shot orchestrator (sweep + pulse + 风评 + identity + 
       calls.whois = q;
       return { target: q, github: { profile: { login: q } }, academic: null, hn_mentions: [] };
     },
+    timeline: async (q, opts) => {
+      calls.timeline = { q, opts };
+      return {
+        schema: 'wind.timeline.v1',
+        query: q,
+        since: opts.since,
+        days: 30,
+        window_count: 2,
+        total_signals: 4,
+        native: true,
+        truncation: { per_window: ['hn', 'github', 'x'] },
+        summary_zh: '原生时间序列：30 天切成 2 个时间窗口',
+        anchors: { day0: { published_at: '2026-09-15T00:00:00Z', source: 'hn', title: 'early', url: 'https://hn/1' }, peak: { window: 'W1', count: 3, engagement: 99, mood: 'skepticism_critique', mood_label_zh: '高度质疑与拆台主导' }, latest: { published_at: '2026-09-20T00:00:00Z', source: 'hn', title: 'late', url: 'https://hn/2' } },
+        inflections: [{ window: 'W2', index: 1, reason: 'mood_shift', detail: '风向从 A 转为 B' }],
+        windows: [
+          { window: 'W1', start: '2026-09-01T00:00:00.000Z', end: '2026-09-15T00:00:00.000Z', count: 3, engagement: 99, mood: { dominant_mood: 'skepticism_critique', label_zh: '高度质疑与拆台主导', label_en: 'Skepticism', controversy_index: 60 }, scene_summary_zh: 's1', top_voices: [{ author: 'pg', sources: ['hn'], count: 1, engagement: 10 }], top_signals: [{ source: 'hn', kind: 'story', title: 'early', url: 'https://hn/1' }], quotes: [{ quote: 'q1', url: 'https://hn/1', author: 'pg', source: 'hn' }], mood_shift: null },
+          { window: 'W2', start: '2026-09-15T00:00:00.000Z', end: '2026-09-30T00:00:00.000Z', count: 1, engagement: 5, mood: { dominant_mood: 'excitement_support', label_zh: '积极看好与赞叹突破', label_en: 'Excitement', controversy_index: 10 }, scene_summary_zh: 's2', top_voices: [], top_signals: [], quotes: [], mood_shift: { changed: true, from: 'skepticism_critique', to: 'excitement_support', controversy_delta: -50 } },
+        ],
+        undated_count: 0,
+      };
+    },
   };
 
   const r = await runResearch('karpathy', { impl });
@@ -1298,6 +1336,18 @@ test('wind_research: one-shot orchestrator (sweep + pulse + 风评 + identity + 
   assert.deepEqual(r.sources_unconfigured.sort(), ['x', 'xhs']);
   assert.ok(r.summary_lines.some((l) => l.includes('风评')));
   assert.ok(r.summary_lines.some((l) => l.includes('舆论剧烈撕裂')));
+  // Native timeline is on by default and compacted into the research pack
+  assert.equal(calls.timeline.q, 'karpathy');
+  assert.equal(calls.timeline.opts.since, '30d');
+  assert.equal(r.timeline.schema, 'wind.timeline.v1');
+  assert.equal(r.timeline.window_count, 2);
+  assert.equal(r.timeline.windows.length, 2);
+  assert.equal(r.timeline.windows[0].mood.label_zh, '高度质疑与拆台主导');
+  assert.equal(r.timeline.anchors.peak.window, 'W1');
+  assert.equal(r.timeline.inflections.length, 1);
+  assert.ok(r.summary_lines.some((l) => l.includes('原生时间线')));
+  assert.ok(r.next_steps.some((s) => s.includes('wind timeline')));
+  assert.equal(r.timeline.windows[0].signals, undefined, 'research embeds the compact timeline, not full window signals');
   assert.ok(r.next_steps.some((s) => /twitterApiIoKey/.test(s)));
   assert.deepEqual(r.errors, []);
 
@@ -1326,6 +1376,15 @@ test('wind_research: one-shot orchestrator (sweep + pulse + 风评 + identity + 
   });
   assert.equal(calls3.rep, 0);
   assert.equal(calls3.whois, 0);
+
+  // Opt-out: timeline: false → timeline block is null and the timeline impl is never called
+  const calls4 = { timeline: 0 };
+  const r3b = await runResearch('karpathy', {
+    impl: { ...impl, timeline: async () => { calls4.timeline += 1; return null; } },
+    timeline: false,
+  });
+  assert.equal(calls4.timeline, 0);
+  assert.equal(r3b.timeline, null);
 
   // Failures are isolated, not thrown
   const r4 = await runResearch('x', {
@@ -1546,4 +1605,300 @@ test('CLI smoke: --version, doctor & strict compile all 3 public showcases', () 
   } finally {
     fs.rmSync(tmpOut, { recursive: true, force: true });
   }
+});
+
+test('native timeline: time-truncated search per window + scene reconstruction (wind.timeline.v1)', async () => {
+  // --- Window math ---
+  assert.equal(parseTimelineDays('30d'), 30);
+  assert.equal(parseTimelineDays('12w'), 84);
+  assert.equal(parseTimelineDays('24h'), 1);
+  assert.equal(parseTimelineDays(''), 30);
+  assert.equal(parseTimelineDays('garbage'), 30);
+
+  const now = Date.parse('2026-12-24T00:00:00.000Z');
+  const daily = buildTimelineWindows(7, { nowMs: now });
+  assert.equal(daily.length, 7);
+  assert.equal(daily[0].label, '2026-12-17');
+  assert.equal(daily[6].label, '2026-12-23');
+  assert.equal(daily[0].start_ms, now - 7 * 86400000);
+  assert.equal(daily[6].end_ms, now);
+  for (let i = 1; i < daily.length; i++) assert.equal(daily[i].start_ms, daily[i - 1].end_ms, 'windows must be contiguous, oldest first');
+
+  const monthly = buildTimelineWindows(30, { nowMs: now });
+  assert.equal(monthly.length, 10);
+  assert.ok(monthly[0].label.includes('→'));
+  assert.equal(buildTimelineWindows(90, { nowMs: now }).length, 12);
+  assert.equal(buildTimelineWindows(30, { nowMs: now, buckets: 4 }).length, 4);
+  assert.equal(buildTimelineWindows(3, { nowMs: now, buckets: 40 }).length, 3, 'never finer than 1 day');
+  assert.equal(buildTimelineWindows(365, { nowMs: now, buckets: 12 }).length, 12);
+
+  // --- Time-truncation clauses (native date operators) ---
+  const win = monthly[0];
+  const startSec = Math.floor(win.start_ms / 1000);
+  const endSec = Math.floor(win.end_ms / 1000);
+  const hn = timeTruncatedQuery('hn', 'Hypit', win);
+  assert.equal(hn.numeric_filters, `created_at_i>${startSec},created_at_i<${endSec}`);
+  assert.ok(hn.url.includes('tags=story'));
+  const gh = timeTruncatedQuery('github', 'Hypit', win);
+  assert.ok(/^Hypit created:\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2}$/.test(gh.q));
+  assert.ok(gh.q.includes(`created:${win.start_iso.slice(0, 10)}..${win.end_iso.slice(0, 10)}`));
+  const ax = timeTruncatedQuery('arxiv', 'JEPA', win);
+  assert.ok(/^submittedDate:\[\d{12} TO \d{12}\]$/.test(ax.date_filter));
+  assert.equal(ax.date_filter, buildArxivDateFilter(win));
+  const xq = timeTruncatedQuery('x', 'Hypit', win);
+  assert.ok(/^Hypit since:\d{4}-\d{2}-\d{2} until:\d{4}-\d{2}-\d{2}$/.test(xq.query));
+  assert.equal(xq.query, buildXTimeQuery('Hypit', win));
+  const rd = timeTruncatedQuery('reddit', 'Hypit', win);
+  assert.deepEqual(rd.post_filter, { min_created_utc: startSec, max_created_utc: endSec });
+
+  // --- Per-window fetch + scene reconstruction (native: each window is fetched with its own bounds) ---
+  const w20 = buildTimelineWindows(20, { nowMs: now, buckets: 4 });
+  const fetchCalls = [];
+  const fetchedWindows = [];
+  const mk = (source, title, url, author, ms, snippet, metrics) => ({ source, kind: 'story', title, url, author, published_at: new Date(ms).toISOString(), snippet, metrics });
+  const r = await runTimeline('Hypit', {
+    since: '20d',
+    buckets: 4,
+    nowMs: now,
+    noLedger: true,
+    impl: {
+      fetchWindow: async (q, w) => {
+        fetchCalls.push(q);
+        fetchedWindows.push(w);
+        // Window-local data only — proves the chronicle is native, not a flat post-hoc sort.
+        if (w.index === 0) {
+          return [
+            mk('hn', 'Hypit launches', 'https://news.ycombinator.com/item?id=1', 'pg', w.start_ms + 1000, 'this is a scam and unacceptable license violation', { points: 300, comments: 80 }),
+            mk('hn', 'Hypit pushback', 'https://news.ycombinator.com/item?id=2', 'dang', w.start_ms + 2000, 'overhyped wrapper, does not reproduce', { points: 40, comments: 25 }),
+          ];
+        }
+        if (w.index === 2) {
+          return [
+            mk('github', 'hypit-ai/hypit — video DSL', 'https://github.com/hypit-ai/hypit', 'hypit-ai', w.start_ms + 5000, 'open sourced', { stars: 13936, forks: 4005 }),
+            mk('x', '@founder: breakthrough launch', 'https://x.com/founder/status/1', '@founder', w.start_ms + 6000, 'amazing breakthrough game-changer', { likes: 5000, retweets: 800 }),
+          ];
+        }
+        return [];
+      },
+      fetchGlobal: async () => [
+        // Web article published inside window 1 (index 1) → must land in window 1, not the latest one
+        { source: 'web', kind: 'article', title: 'Hypit analysis', url: 'https://example.com/a', author: 'web', published_at: new Date(w20[1].start_ms + 10).toISOString(), snippet: 'hype hype', metrics: {} },
+        { source: 'web', kind: 'article', title: 'undated page', url: 'https://example.com/undated', author: 'web', snippet: 'no date', metrics: {} },
+        { source: 'web', kind: 'article', title: 'ancient page', url: 'https://example.com/ancient', author: 'web', published_at: '2020-01-01T00:00:00Z', snippet: 'too old', metrics: {} },
+      ],
+    },
+  });
+
+  assert.equal(r.schema, 'wind.timeline.v1');
+  assert.equal(r.native, true);
+  assert.equal(r.days, 20);
+  assert.equal(r.window_count, 4);
+  assert.equal(r.windows.length, 4);
+  assert.equal(fetchCalls.length, 4);
+  assert.deepEqual(fetchedWindows.map((w) => w.index), [0, 1, 2, 3], 'fetchWindow receives each window with its own start/end');
+  for (const w of fetchedWindows) {
+    assert.ok(w.start_ms < w.end_ms);
+    assert.ok(w.start_iso && w.end_iso);
+  }
+
+  // Window 0 scene: anger/skepticism mood computed from window-0 signals only
+  const w0 = r.windows[0];
+  assert.equal(w0.count, 2);
+  assert.ok(['anger_backlash', 'skepticism_critique'].includes(w0.mood.dominant_mood));
+  assert.ok(w0.mood.controversy_index > 0);
+  assert.equal(w0.top_voices[0].author, 'pg');
+  assert.ok(w0.scene_summary_zh.includes(w0.mood.label_zh));
+  assert.ok(w0.receipts.includes('https://news.ycombinator.com/item?id=1'));
+  assert.ok(w0.quotes.length >= 1);
+  assert.equal(w0.mood_shift, null);
+
+  // Window 1 got the global web item bucketed by published_at (not dropped into the latest window)
+  assert.equal(r.windows[1].count, 1);
+  assert.equal(r.windows[1].top_signals[0].url, 'https://example.com/a');
+  // Window 2 scene: excitement mood, GitHub repo top voice
+  const w2 = r.windows[2];
+  assert.equal(w2.count, 2);
+  assert.equal(w2.mood.dominant_mood, 'excitement_support');
+  assert.ok(w2.mood_shift.changed, 'mood shift detected vs window 1');
+  assert.ok(w2.top_voices.some((v) => v.author === '@founder'));
+  // Window 3: empty window is reported as silence, not invented
+  assert.equal(r.windows[3].count, 0);
+  assert.ok(r.windows[3].scene_summary_zh.includes('0 条'));
+  // Undated + pre-window items are not placed into any scene
+  assert.equal(r.undated_count, 1);
+  assert.equal(r.before_window_count, 1);
+  assert.equal(r.total_signals, 5);
+
+  // Anchors & inflections
+  assert.equal(r.anchors.day0.url, 'https://news.ycombinator.com/item?id=1');
+  assert.equal(r.anchors.day0.window, w0.window);
+  assert.equal(r.anchors.peak.window, w2.window, 'window 2 has the highest engagement (GitHub stars/forks + X likes/retweets)');
+  assert.equal(r.anchors.peak.mood, 'excitement_support');
+  assert.equal(r.anchors.latest.url, 'https://x.com/founder/status/1');
+  assert.ok(r.inflections.some((i) => i.reason === 'mood_shift' && i.window === w2.window));
+  assert.ok(r.summary_zh.includes('原生时间序列'));
+  assert.equal(r.truncation.clauses.hn, 'numericFilters=created_at_i>start,created_at_i<end');
+  assert.deepEqual(r.truncation.per_window, ['hn', 'github', 'x']);
+
+  // Markdown pack
+  assert.ok(r.markdown.includes('schema: wind.timeline-pack.v1'));
+  assert.ok(r.markdown.includes('## 3. WINDOW SCENES'));
+  assert.ok(r.markdown.includes('Hypit launches'));
+  assert.ok(r.markdown.includes('风向'));
+  assert.equal(compileTimelineMarkdown(r), r.markdown);
+
+  // Compact form for wind_research strips full window signals
+  const c = compactTimeline(r);
+  assert.equal(c.windows.length, 4);
+  assert.equal(c.windows[0].signals, undefined);
+  assert.equal(c.windows[0].mood.label_zh, w0.mood.label_zh);
+  assert.equal(c.native, true);
+
+  // Native Chronicle beats (scene-preserving)
+  const beats = timelineToChronicleBeats(r);
+  assert.equal(beats.length, 3, 'empty windows produce no beats');
+  assert.equal(beats[0].mood_label, w0.mood.label_zh);
+  assert.equal(beats[0].controversy_index, w0.mood.controversy_index);
+  assert.ok(beats[0].quote && beats[0].quote.text);
+  assert.ok(beats[0].voices.includes('pg'));
+  assert.ok(beats[0].receipts.includes('https://news.ycombinator.com/item?id=1'));
+  assert.ok(beats[1].event.includes('https://example.com/a'));
+
+  // URL extraction
+  const urls = extractTimelineUrls(r);
+  assert.ok(urls.includes('https://github.com/hypit-ai/hypit'));
+  assert.ok(urls.includes('https://example.com/a'));
+  assert.ok(urls.includes('https://example.com/undated'), 'undated signals are kept in undated_signals (verifiable but not placed into any window scene)');
+  assert.ok(!urls.includes('https://example.com/ancient'), 'signals older than the span are outside the timeline');
+  assert.ok(!r.windows.some((w) => w.top_signals.some((s) => s.url === 'https://example.com/undated')));
+
+  // engagementScore sanity
+  assert.ok(engagementScore({ metrics: { points: 100, comments: 10 } }) > engagementScore({ metrics: { points: 10 } }));
+
+  // buildWindowScene with empty input
+  const empty = buildWindowScene(win, [], {});
+  assert.equal(empty.count, 0);
+  assert.equal(empty.mood.dominant_mood, 'neutral_factual');
+
+  // GitHub Search budget: >6 windows without a token → GitHub falls back to one whole-span range query
+  const rMany = await runTimeline('Hypit', {
+    since: '30d',
+    nowMs: now,
+    noLedger: true,
+    impl: { fetchWindow: async () => [], fetchGlobal: async () => [] },
+  });
+  assert.equal(rMany.window_count, 10);
+  assert.deepEqual(rMany.truncation.per_window, ['hn', 'x']);
+  assert.deepEqual(rMany.truncation.range_then_bucketed, ['github', 'arxiv']);
+  const rSmall = await runTimeline('Hypit', {
+    since: '10d',
+    buckets: 4,
+    nowMs: now,
+    noLedger: true,
+    impl: { fetchWindow: async () => [], fetchGlobal: async () => [] },
+  });
+  assert.deepEqual(rSmall.truncation.per_window, ['hn', 'github', 'x']);
+
+  await assert.rejects(() => runTimeline('   '), /non-empty/);
+});
+
+test('native timeline in compile: scene fields rendered in .wind.md + dossier.html, strict timeline URL verification, CLI --timeline', () => {
+  const timelineSource = {
+    schema: 'wind.timeline.v1',
+    query: 'Hypit',
+    since: '10d',
+    windows: [
+      {
+        window: '2026-12-10 → 2026-12-14',
+        start: '2026-12-10T00:00:00.000Z',
+        end: '2026-12-14T00:00:00.000Z',
+        count: 2,
+        mood: { dominant_mood: 'skepticism_critique', label_zh: '高度质疑与拆台主导', label_en: 'Skepticism', controversy_index: 64 },
+        top_signals: [{ source: 'hn', title: 'Hypit pushback', url: 'https://news.ycombinator.com/item?id=2' }],
+        quotes: [{ quote: 'overhyped wrapper', author: 'dang', source: 'hn', url: 'https://news.ycombinator.com/item?id=2' }],
+        receipts: ['https://news.ycombinator.com/item?id=2'],
+        signals: [{ source: 'hn', title: 'Hypit pushback', url: 'https://news.ycombinator.com/item?id=2' }],
+      },
+    ],
+  };
+  const dossier = {
+    schema: 'wind.dossier.v1',
+    slug: 'hypit-native-timeline-check',
+    title: 'Hypit: Native Timeline Check',
+    tldr_facts: 'Facts only.',
+    tldr_narrative: 'Narrative only.',
+    roast_verdict: 'Short verdict.',
+    timeline_source: timelineSource,
+    timeline: [
+      {
+        time: '2026-12-10',
+        window: '2026-12-10 → 2026-12-14',
+        source: 'hn',
+        event: 'Hypit pushback',
+        note: '当时风向：高度质疑与拆台主导',
+        mood: 'skepticism_critique',
+        mood_label: '高度质疑与拆台主导',
+        controversy_index: 64,
+        quote: { text: 'overhyped wrapper', author: 'dang', url: 'https://news.ycombinator.com/item?id=2' },
+        voices: ['dang', 'pg'],
+        url: 'https://news.ycombinator.com/item?id=2',
+        receipts: ['https://news.ycombinator.com/item?id=2'],
+      },
+    ],
+    receipts: [{ source: 'hn', title: 'Hypit pushback', url: 'https://news.ycombinator.com/item?id=2', quote: 'overhyped wrapper' }],
+    open_unknowns: ['Whether the launch was paid.'],
+    sources_used: ['hn'],
+    sweep_urls: ['https://news.ycombinator.com/item?id=2'],
+  };
+
+  // .wind.md renders the scene (mood, voices, quote, link)
+  const md = compileContextPackMarkdown(dossier);
+  assert.ok(md.includes('Native timeline attached (wind.timeline.v1 · 10d)'));
+  assert.ok(md.includes('Scene: 风向 高度质疑与拆台主导 (争议 64/100) · Voices: dang, pg'));
+  assert.ok(md.includes('Quote: "overhyped wrapper" — dang (https://news.ycombinator.com/item?id=2)'));
+  assert.ok(md.includes('Link: https://news.ycombinator.com/item?id=2'));
+
+  // HTML renders mood chip, quote, voices, link
+  const html = compileDossierHtml(dossier);
+  assert.ok(html.includes('tl-mood'));
+  assert.ok(html.includes('高度质疑与拆台主导 · 争议 64/100'));
+  assert.ok(html.includes('tl-quote'));
+  assert.ok(html.includes('“overhyped wrapper”'));
+  assert.ok(html.includes('Voices: dang · pg'));
+
+  // Strict verification: beat URLs exist in the native timeline → ok
+  const okCheck = validateDossier(dossier, { strict: true });
+  assert.equal(okCheck.ok, true, okCheck.errors.join('; '));
+  assert.equal(okCheck.timeline_verification.checked, 3, 'beat url + quote.url + receipt url counted');
+  assert.ok(okCheck.timeline_verification.verified >= 2);
+  assert.deepEqual(okCheck.timeline_verification.unverified, []);
+
+  // Hallucinated timeline URL → rejected in strict mode
+  const bad = {
+    ...dossier,
+    timeline: [{ ...dossier.timeline[0], url: 'https://hallucinated.example/beat', quote: { text: 'fake', url: 'https://hallucinated.example/quote' } }],
+  };
+  const badCheck = validateDossier(bad, { strict: true });
+  assert.equal(badCheck.ok, false);
+  assert.ok(badCheck.errors.some((e) => e.includes('Unverified timeline URL (not found in native timeline): https://hallucinated.example/beat')));
+  assert.ok(badCheck.errors.some((e) => e.includes('Unverified timeline URL (not found in native timeline): https://hallucinated.example/quote')));
+  assert.deepEqual(badCheck.timeline_verification.unverified.sort(), ['https://hallucinated.example/beat', 'https://hallucinated.example/quote']);
+
+  // Non-strict mode does not run timeline verification
+  const soft = validateDossier(bad, { strict: false });
+  assert.equal(soft.timeline_verification, null);
+
+  // MCP wind_compile accepts timeline arg + returns timeline_verification
+  // (exercised via handleJsonRpcMessage without touching disk packs by failing verification first)
+  return (async () => {
+    const res = await handleJsonRpcMessage({
+      jsonrpc: '2.0',
+      id: 77,
+      method: 'tools/call',
+      params: { name: 'wind_compile', arguments: { dossier: bad, timeline: timelineSource, strict: true } },
+    });
+    const payload = JSON.parse(res.result.content[0].text);
+    assert.equal(payload.ok, false);
+    assert.ok(payload.timeline_verification.unverified.length === 2);
+  })();
 });

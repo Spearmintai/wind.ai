@@ -2,8 +2,8 @@
   <img alt="Wind.ai — The First Real-World Super Input Engine for AI Agents" src="./assets/wind-hero.svg" width="100%">
 </p>
 
-<h3 align="center">The First Real-World Super Input Engine for AI Agents (v2.2)</h3>
-<p align="center"><em>ByteDance-style personalized live feed · 7×24 Watch Clock &amp; multi-channel push · Public Reputation / 风评 engine · SQLite FTS5 World Ledger · AST code clone Palette · Deep comment-tree &amp; OpenReview crawler · WeChat Official Accounts &amp; RSS · 90-day Offline Catch-Up · Wind Studio workbench · 15 native MCP tools · Hosted accounts &amp; credits gateway.</em></p>
+<h3 align="center">The First Real-World Super Input Engine for AI Agents (v2.4)</h3>
+<p align="center"><em>ByteDance-style personalized live feed · 7×24 Watch Clock &amp; multi-channel push · Native time-truncated timeline (per-window scenes: mood, voices, quotes) · Public Reputation / 风评 engine · SQLite FTS5 World Ledger · AST code clone Palette · Deep comment-tree &amp; OpenReview crawler · WeChat Official Accounts &amp; RSS · 90-day Offline Catch-Up · Wind Studio workbench · 16 native MCP tools · Hosted accounts &amp; credits gateway.</em></p>
 
 <p align="center">
   <a href="https://spearmintai.github.io/wind.ai/"><strong>Live Homepage</strong></a>
@@ -16,7 +16,7 @@
   &nbsp;&bull;&nbsp;
   <a href="#public-reputation--风评-engine-wind-rep"><strong>风评 Reputation</strong></a>
   &nbsp;&bull;&nbsp;
-  <a href="#mcp-server-setup-15-native-tools"><strong>15 MCP Tools</strong></a>
+  <a href="#mcp-server-setup-16-native-tools"><strong>16 MCP Tools</strong></a>
   &nbsp;&bull;&nbsp;
   <a href="#optional-keys--cloud-gateway-accounts--credits"><strong>Cloud &amp; Credits</strong></a>
   &nbsp;&bull;&nbsp;
@@ -24,10 +24,10 @@
 </p>
 
 <p align="center">
-  <img alt="Version 2.2.0" src="https://img.shields.io/badge/Version-2.3.1-FF8A2B?style=flat-square">
+  <img alt="Version 2.4.0" src="https://img.shields.io/badge/Version-2.4.0-FF8A2B?style=flat-square">
   <img alt="Node.js 20+" src="https://img.shields.io/badge/Node.js-20%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white">
   <img alt="Zero Dependencies" src="https://img.shields.io/badge/Dependencies-0-00C7B7?style=flat-square">
-  <img alt="15 Native MCP Tools" src="https://img.shields.io/badge/MCP-15%20Native%20Tools-6E40C9?style=flat-square">
+  <img alt="16 Native MCP Tools" src="https://img.shields.io/badge/MCP-16%20Native%20Tools-6E40C9?style=flat-square">
   <img alt="License Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-E3B341?style=flat-square">
 </p>
 
@@ -60,7 +60,7 @@ Naked AI agents (and static SEO search APIs like Exa/Perplexity) are blind to:
 | **4** | **Stealth-Edit Snapshot Diff (`wind diff`)** | Snapshots any URL or GitHub `owner/repo` (README, description, license, latest commit SHA) in the World Ledger and computes line-by-line diffs whenever someone stealth-edits claims or force-pushes. | `wind diff <url-or-owner/repo>` |
 | **5** | **AST Variable-Agnostic Code Clone Palette** | Strips comments/literals, normalizes identifiers while preserving control-flow k-gram fingerprints — catching **renamed code clones** (`structural_similarity` vs `raw_token_similarity`), recursive 400-path overlap, dependency Jaccard, and license swaps. | `wind palette <repoA> <repoB> --deep` |
 | **6** | **Wind Studio Local Web Workbench** | Bloomberg-terminal-style dark web UI on `127.0.0.1:3399`: For You Feed (live 👍/👎 weight training), Hot Radar, Deep Sweep + Sentiment Pulse, World Ledger FTS5 + Snapshot Diff, Watch Clock & Push panel, and Dossier Gallery. | `wind studio --open` |
-| **7** | **Chronicle-First Dual-Payload Compiler + 7 Playbooks** | Strictly enforces **Chronicle (`timeline[]`)** + **Facts vs. Narrative/Sentiment (`事实像 vs 风向/媒体向`)** + anti-RLHF-slop validation + **receipt-URL verification** (every cited receipt must exist in the sweep result set: `dossier.sweep_urls`, `--sweep <sweep.json>`, or the World Ledger) → outputs `.wind.md` AI Context Pack + offline `dossier.html` with **1200×630 X PNG** & **900×1400 WeChat/XHS Poster PNG**, guided by 7 playbooks (`skills/wind/playbooks/`, starting with `general-investigation.md` — anything that needs search/investigate). | `wind compile <file.json> --strict --open` |
+| **7** | **Native Time-Series Timeline (`wind timeline`) + Chronicle-First Dual-Payload Compiler + 7 Playbooks** | Time-truncated search like a search engine's date filter — but **per window** (HN Algolia `created_at_i` range, GitHub `created:start..end`, X `since:/until:`, ArXiv `submittedDate:[…]`; Reddit/web/公众号 bucketed by `published_at`). Each window reconstructs the **real scene at that time**: mood/sentiment then, controversy index, top voices, top signals, pushback quotes, receipts — plus anchors (Day 0 / Peak / Latest) and inflections (mood shifts, spikes). The Chronicle is **native, not post-hoc sorted**: `--strict` enforces **Chronicle (`timeline[]`)** + **Facts vs. Narrative/Sentiment (`事实像 vs 风向/媒体向`)** + anti-RLHF-slop + **receipt-URL verification** (`dossier.sweep_urls`, `--sweep <sweep.json>`, World Ledger) + **native timeline verification** (`--timeline <timeline.json>`; beat URLs must exist in the timeline) → `.wind.md` AI Context Pack + offline `dossier.html` with **1200×630 X PNG** & **900×1400 WeChat/XHS Poster PNG**, guided by playbooks (`skills/wind/playbooks/`, starting with `general-investigation.md`). | `wind timeline "<q>" --since 90d --beats --pretty`<br>`wind compile <file.json> --strict --timeline <timeline.json> --open` |
 | **8** | **Public Reputation / 风评 Engine + Hosted Accounts Gateway** | During any research, `wind rep "<name>"` (and `wind whois`, which embeds it) reads how the public actually receives a person/project across HN, Web (CN+EN), 微信公众号, Reddit (+ X / 小红书 / 微博 with keys): **reputation score 0–100**, verdict badge (口碑良好 / 褒贬不一 / 争议巨大 / 风评受损), platform breakdown, representative quotes, clickable receipts & evidence caveats. The bundled gateway adds **hosted accounts**: `POST /api/signup` → `wind_live_…` key + free credits, per-call credit deduction, `X-Wind-Credits-Remaining`, HTTP **402 + top-up wall**, redeem codes and an HMAC-signed top-up webhook. | `wind rep "<name>"`<br>`wind whois "<name>"`<br>`npm run gateway` |
 
 ---
@@ -146,9 +146,9 @@ wind doctor
 
 ---
 
-## MCP Server Setup (15 Native Tools)
+## MCP Server Setup (16 Native Tools)
 
-Wind ships a **zero-dependency stdio MCP server** exposing **15 tools**: `wind_research` (one-shot default for anything), `wind_hot`, `wind_feed`, `wind_sweep`, `wind_thread`, `wind_read`, `wind_palette`, `wind_diff`, `wind_ledger`, `wind_whois`, `wind_rep`, `wind_recent`, `wind_watch_once`, `wind_catchup`, and `wind_compile`.
+Wind ships a **zero-dependency stdio MCP server** exposing **16 tools**: `wind_research` (one-shot default for anything, now including a native time-truncated timeline), `wind_timeline` (time-truncated search per window + scene reconstruction, optional Chronicle beats), `wind_hot`, `wind_feed`, `wind_sweep`, `wind_thread`, `wind_read`, `wind_palette`, `wind_diff`, `wind_ledger`, `wind_whois`, `wind_rep`, `wind_recent`, `wind_watch_once`, `wind_catchup`, and `wind_compile`.
 
 Add to Claude Code, Cursor (`.cursor/mcp.json`), Codex, or Claude Desktop:
 ```json

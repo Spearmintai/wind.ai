@@ -22,6 +22,7 @@ import path from 'node:path';
 import { runSweep } from './sweep.mjs';
 import { runReputation } from './reputation.mjs';
 import { runWhois } from './whois.mjs';
+import { runTimeline, compactTimeline, parseTimelineDays } from './timeline.mjs';
 
 export const RESEARCH_PLAYBOOK = 'playbooks/general-investigation.md';
 
@@ -63,19 +64,30 @@ export async function runResearch(query, opts = {}) {
   if (!q) throw new Error('runResearch requires a non-empty query');
 
   const limit = Math.min(Number(opts.limit) || 8, 20);
-  const impl = opts.impl || { sweep: runSweep, rep: runReputation, whois: runWhois };
+  const impl = opts.impl || { sweep: runSweep, rep: runReputation, whois: runWhois, timeline: runTimeline };
   const includeRep = opts.reputation !== false && opts.rep !== false;
   const includeWhois = opts.whois === true || (opts.whois !== false && looksLikeEntity(q));
+  const includeTimeline = opts.timeline !== false;
+  // Injected test impls without a `timeline` hook skip the network-bound native timeline.
+  const timelineImpl = impl.timeline || (opts.impl ? null : runTimeline);
+  // Native timeline defaults to a 30d time-truncated chronicle; honour a wider --since when given.
+  const tlSinceRaw = opts.timelineSince || opts.since || '30d';
+  const tlSince = parseTimelineDays(tlSinceRaw) >= 3 ? tlSinceRaw : '30d';
 
-  const [sweepRes, repRes, whoisRes] = await Promise.allSettled([
+  const [sweepRes, repRes, whoisRes, timelineRes] = await Promise.allSettled([
     impl.sweep(q, { deep: opts.deep !== false, since: opts.since, sources: opts.sources, limit }),
     includeRep ? impl.rep(q, { limit }) : Promise.resolve(null),
     includeWhois ? impl.whois(q, { reputation: false }) : Promise.resolve(null),
+    includeTimeline && timelineImpl
+      ? timelineImpl(q, { since: tlSince, buckets: opts.buckets, limit, sources: opts.sources, noLedger: opts.noLedger })
+      : Promise.resolve(null),
   ]);
 
   const sweep = sweepRes.status === 'fulfilled' ? sweepRes.value : null;
   const reputation = repRes.status === 'fulfilled' ? repRes.value : null;
   const identity = whoisRes.status === 'fulfilled' ? whoisRes.value : null;
+  const timelineFull = timelineRes.status === 'fulfilled' ? timelineRes.value : null;
+  const timeline = timelineFull ? compactTimeline(timelineFull) : null;
 
   const allItems = Array.isArray(sweep?.items) ? sweep.items : [];
   const topSignals = allItems.slice(0, 15).map(compactSignal);
@@ -119,12 +131,19 @@ export async function runResearch(query, opts = {}) {
   if (latest && latest !== earliest) {
     summary_lines.push(`最新信号：${latest.published_at} · [${latest.source}] ${String(latest.title || '').slice(0, 90)}`);
   }
+  if (timeline) {
+    const peak = timeline.anchors?.peak;
+    summary_lines.push(
+      `原生时间线：${timeline.days} 天 · ${timeline.window_count} 个时间截断窗口 · 峰值 ${peak?.window || '—'}（${peak?.count ?? 0} 条 · ${peak?.mood_label_zh || '—'}）· 风向转折/突变 ${timeline.inflections?.length || 0} 次`
+    );
+  }
 
   const next_steps = [];
   if (unconfigured.has('x') || unconfigured.has('xhs')) {
     next_steps.push('Unlock X / 小红书 / 微博 coverage: wind config set twitterApiIoKey <key> · wind config set tikhubApiKey <key>');
   }
   next_steps.push(`Read ${RESEARCH_PLAYBOOK} for the full workflow (growth forensics, thread drill-down, compile --strict).`);
+  next_steps.push('Native timeline: use timeline.windows[] as your Chronicle beats (each window carries the mood, top voices, quotes and receipts of that time slice — never hand-sort dates). Deeper slices: wind timeline <q> --since 90d --buckets 12 --pretty');
   next_steps.push('Drill deeper: wind thread <top-url> · wind read <url> · wind diff <url> · wind palette <A> <B> --deep');
   if (pulse && (pulse.dominant_mood === 'fear_despair' || pulse.dominant_mood === 'polarized' || pulse.dominant_mood === 'anger_backlash')) {
     next_steps.push('Lead your Narrative lens with the sentiment_pulse mood above (the room is not neutral).');
@@ -143,6 +162,7 @@ export async function runResearch(query, opts = {}) {
     signal_breakdown: sweep?.signal_breakdown || null,
     top_signals: topSignals,
     chronology,
+    timeline,
     deep: { threads: sweep?.deep_threads?.length || 0, pages: sweep?.deep_pages?.length || 0 },
     reputation: reputation || null,
     identity: identity
@@ -158,6 +178,7 @@ export async function runResearch(query, opts = {}) {
       sweepRes.status === 'rejected' ? `sweep: ${sweepRes.reason?.message || sweepRes.reason}` : null,
       repRes.status === 'rejected' ? `reputation: ${repRes.reason?.message || repRes.reason}` : null,
       whoisRes.status === 'rejected' ? `whois: ${whoisRes.reason?.message || whoisRes.reason}` : null,
+      timelineRes.status === 'rejected' ? `timeline: ${timelineRes.reason?.message || timelineRes.reason}` : null,
     ].filter(Boolean),
     next_steps,
   };
@@ -179,7 +200,8 @@ Whenever a task needs live information — research, investigate, 调研, 调查
 a bare web search or guessing from memory:
 
 - CLI: \`wind research "<question or entity>" --pretty\`  (or \`npx -y wind-ai research ...\`)
-- MCP: \`wind_research\` (one-shot deep sweep + sentiment pulse + 风评 reputation + identity)
+- MCP: \`wind_research\` (one-shot deep sweep + sentiment pulse + 风评 reputation + identity + native time-truncated timeline)
+- Timeline: \`wind timeline "<query>" --since 90d --buckets 12 --pretty\` — native time-truncated search per window (each window reconstructs the real scene at that time: mood, top voices, quotes, receipts). Use its windows as Chronicle beats; never hand-sort dates.
 - Deeper: \`wind thread <url>\`, \`wind read <url>\`, \`wind diff <url>\`, \`wind palette <A> <B> --deep\`, \`wind compile <dossier.json> --strict\`
 
 Then answer with Facts (事实像) vs Narrative/Sentiment (风向/媒体向), a dated timeline,

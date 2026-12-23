@@ -2,8 +2,8 @@
   <img alt="Wind.ai — 全球首个面向 AI Agent 的现实世界超级输入引擎" src="./assets/wind-hero.svg" width="100%">
 </p>
 
-<h3 align="center">全球首个面向 AI Agent 的现实世界超级输入引擎 · Wind v2.2</h3>
-<p align="center"><em>字节跳动式个性推荐情报流 · 7×24 挂钟自动推送 · 公开风评引擎（`wind rep`）· SQLite FTS5 持久化世界账本 · AST 代码鉴抄调色盘 · 评论树与 OpenReview 深抓 · 微信公众号全文与 RSS 订阅 · 90 天掉线补课 · 本地 Wind Studio 控制台 · 14 个原生 MCP 工具 · 云托管账号与额度网关。</em></p>
+<h3 align="center">全球首个面向 AI Agent 的现实世界超级输入引擎 · Wind v2.4</h3>
+<p align="center"><em>字节跳动式个性推荐情报流 · 7×24 挂钟自动推送 · 原生时间序列时间线（时间截断检索 + 逐窗还原当时场景）· 公开风评引擎（`wind rep`）· SQLite FTS5 持久化世界账本 · AST 代码鉴抄调色盘 · 评论树与 OpenReview 深抓 · 微信公众号全文与 RSS 订阅 · 90 天掉线补课 · 本地 Wind Studio 控制台 · 16 个原生 MCP 工具 · 云托管账号与额度网关。</em></p>
 
 <p align="center">
   <a href="https://spearmintai.github.io/wind.ai/"><strong>在线主页</strong></a>
@@ -16,7 +16,7 @@
   &nbsp;&bull;&nbsp;
   <a href="#公开风评引擎风评--wind-rep"><strong>风评引擎</strong></a>
   &nbsp;&bull;&nbsp;
-  <a href="#14-个原生-mcp-工具"><strong>MCP 接入</strong></a>
+  <a href="#16-个原生-mcp-工具"><strong>MCP 接入</strong></a>
   &nbsp;&bull;&nbsp;
   <a href="#云托管网关账号--额度"><strong>云托管与计费</strong></a>
   &nbsp;&bull;&nbsp;
@@ -59,8 +59,10 @@
    - 剥离注释与字面量、归一化用户标识符后比对控制流 k-gram 指纹——**即使把变量名全改了，也能通过高结构相似度 + 低原始词面相似度精准标出 Renamed Clone 实锤**。
 6. **🖥️ 本地 Wind Studio 暗黑控制台（`wind studio --open`）**
    - 彭博终端风格本地 Web 工作台：For You 推荐流（支持点 👍/👎 实时训权重）、热瓜雷达、深度扫瓜与情绪脉冲、世界账本 FTS5 + Snapshot Diff、挂钟推送管理、锤锤包陈列馆。
-7. **🔨 编年史主干 + 事实像/风向双镜编译器 + 6 大专项 Playbooks（`wind compile --strict`）**
-   - `--strict` 强制要求 **编年史时间线（`timeline[]`）** + **事实像 vs. 风向/媒体向** + 反端水校验 + **回执 URL 校验**（每条回执必须真实存在于 sweep 结果集：`dossier.sweep_urls`、`--sweep <sweep.json>` 或 World Ledger），同步输出 `.wind.md` AI 状态包与离线 `dossier.html`（一键导出 1200×630 X 横卡 + 900×1400 微信/小红书竖版海报）。
+7. **🕰 原生时间序列时间线（`wind timeline`）+ 编年史主干 + 事实像/风向双镜编译器（`wind compile --strict`）**
+   - **时间截断检索**（类似搜索引擎的日期范围筛选，但逐窗口原生执行）：HN Algolia `created_at_i` 区间、GitHub `created:start..end`、X `since:/until:`、ArXiv `submittedDate:[…]`；Reddit / Web / 公众号 / 小红书按 `published_at` 归桶。
+   - **编年史是原生还原的，不是后置排序**：每个时间窗口独立重建「当时的现场」——当时的风向/情绪、争议指数、头部声音、头部信号、反噬原话、回执与互动量；跨窗口给出锚点（Day 0 / 峰值 / 最新）与转折点（风向变化、量级突变）。`wind research` 默认自带 `timeline` 块；`wind timeline "<q>" --beats` 直接产出编年史节拍。
+   - `--strict` 强制要求 **编年史时间线（`timeline[]`）** + **事实像 vs. 风向/媒体向** + 反端水校验 + **回执 URL 校验**（每条回执必须真实存在于 sweep 结果集：`dossier.sweep_urls`、`--sweep <sweep.json>` 或 World Ledger）+ **原生时间线校验**（`--timeline <timeline.json>`，节拍里的 URL 必须真实存在于该时间线），同步输出 `.wind.md` AI 状态包与离线 `dossier.html`（一键导出 1200×630 X 横卡 + 900×1400 微信/小红书竖版海报）。
    - `wind ingest` 原生解析 **微信合并转发/导出文本、Slack、Discord、Telegram、ChatGPT、Claude** 聊天记录。
 8. **🧭 公开风评引擎 + 云托管账号额度网关（`wind rep` / `npm run gateway`）**
    - 调研任何人/项目时，直接给出 **公开风评**：口碑分 0–100、结论徽章（🟢 口碑良好 / 🟡 褒贬不一 / 🟠 争议巨大·两极分化 / 🔴 风评受损 / ⚪ 样本不足）、各平台情绪分布（HN / Web / 微信公众号 / Reddit / X / 小红书·微博）、代表性原话与可点击回执、证据强度与免责声明。
@@ -130,9 +132,9 @@ wind doctor
 
 ---
 
-## 14 个原生 MCP 工具
+## 16 个原生 MCP 工具
 
-通过 `wind mcp` 暴露 `wind_hot`、`wind_feed`、`wind_sweep`、`wind_thread`、`wind_read`、`wind_palette`、`wind_diff`、`wind_ledger`、`wind_whois`、`wind_rep`、`wind_recent`、`wind_watch_once`、`wind_catchup`、`wind_compile`：
+通过 `wind mcp` 暴露 `wind_research`（⭐ 任何调研的默认首选：深扫 + 情绪脉冲 + 风评 + 身份 + 原生时间线）、`wind_timeline`（逐窗时间截断检索 + 现场还原）、`wind_hot`、`wind_feed`、`wind_sweep`、`wind_thread`、`wind_read`、`wind_palette`、`wind_diff`、`wind_ledger`、`wind_whois`、`wind_rep`、`wind_recent`、`wind_watch_once`、`wind_catchup`、`wind_compile`：
 
 ```json
 {

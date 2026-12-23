@@ -71,15 +71,30 @@ function normalizeSocialDataTweet(t, roleOverride = null) {
   };
 }
 
+/**
+ * Time-truncated X search: Twitter's native `since:YYYY-MM-DD until:YYYY-MM-DD` operators
+ * (UTC dates; `until:` is exclusive, so we add one day to the window end).
+ */
+export function buildXTimeQuery(query, dateRange) {
+  const q = String(query || '').trim();
+  if (!dateRange) return q;
+  const startMs = dateRange.start_ms ?? Date.parse(dateRange.start_iso || dateRange.start || '');
+  const endMs = dateRange.end_ms ?? Date.parse(dateRange.end_iso || dateRange.end || '');
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs)) return q;
+  const ymd = (ms) => new Date(ms).toISOString().slice(0, 10);
+  return `${q} since:${ymd(startMs)} until:${ymd(endMs + 86_400_000)}`;
+}
+
 export async function search(query, opts = {}) {
   const limit = Math.min(Number(opts.limit) || 12, 25);
   const twitterApiIoKey = getSetting('TWITTERAPI_IO_KEY', 'twitterApiIoKey');
   const socialDataKey = getSetting('SOCIALDATA_API_KEY', 'socialDataApiKey');
+  const timedQuery = buildXTimeQuery(query, opts.dateRange);
 
   if (twitterApiIoKey) {
     const queryType = opts.mode === 'top' ? 'Top' : 'Latest';
     const data = await fetchJson(
-      `https://api.twitterapi.io/twitter/tweet/advanced_search?query=${encodeURIComponent(query)}&queryType=${queryType}`,
+      `https://api.twitterapi.io/twitter/tweet/advanced_search?query=${encodeURIComponent(timedQuery)}&queryType=${queryType}`,
       { headers: { 'X-API-Key': twitterApiIoKey }, timeoutMs: 10_000 }
     );
     const tweets = Array.isArray(data?.tweets) ? data.tweets : [];
@@ -89,7 +104,7 @@ export async function search(query, opts = {}) {
   if (socialDataKey) {
     const type = opts.mode === 'top' ? 'Top' : 'Latest';
     const data = await fetchJson(
-      `https://api.socialdata.tools/twitter/search?query=${encodeURIComponent(query)}&type=${type}`,
+      `https://api.socialdata.tools/twitter/search?query=${encodeURIComponent(timedQuery)}&type=${type}`,
       { headers: { Authorization: `Bearer ${socialDataKey}`, Accept: 'application/json' }, timeoutMs: 10_000 }
     );
     const tweets = Array.isArray(data?.tweets) ? data.tweets : [];

@@ -31,12 +31,20 @@ Pass a JSON file matching this structure to `wind compile <file.json>` (or pipe 
   "timeline": [
     {
       "time": "2026-12-21 14:00",
+      "window": "2026-12-18 → 2026-12-21",
       "actor": "Subject / Critic / Media",
       "source": "X | HN | GitHub | ArXiv | Zhihu | Weibo",
       "event": "Chronological beat (MANDATORY in --strict mode).",
-      "note": "Optional sharp editorial annotation"
+      "note": "Scene summary from the native timeline window (scene_summary_zh) — what the room was like THEN.",
+      "mood_label": "高度质疑与拆台主导",
+      "controversy_index": 62,
+      "quote": { "text": "Exact pushback quote from that window", "author": "@critic", "source": "x", "url": "https://..." },
+      "voices": ["@karpathy", "pg"],
+      "url": "https://lead-signal-url",
+      "receipts": ["https://..."]
     }
   ],
+  "timeline_source": { "schema": "wind.timeline.v1", "windows": ["...native `wind timeline` payload (alias: native_timeline); with --strict every beat url / quote.url / receipts[] must exist inside it..."] },
   "whois": [
     {
       "name": "Person or Org Name",

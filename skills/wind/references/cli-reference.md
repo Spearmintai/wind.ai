@@ -1,4 +1,4 @@
-# Wind v2.2 — Complete CLI Reference
+# Wind v2.4 — Complete CLI Reference
 
 Quick exact command/flag reference for agents (so you never guess flags).
 
@@ -10,6 +10,8 @@ Quick exact command/flag reference for agents (so you never guess flags).
 - `wind watch [--interval 15] [--daily "09:00,21:00"] [--desktop] [--once] [--force-brief] [--dry-run] [--hours 24]`
 
 ## Deep Investigation & Forensics
+- `wind research <query> [--since 30d] [--limit 8] [--no-rep] [--no-whois] [--no-timeline] [--timeline-since 90d] [--buckets 12] [--pretty]` — ⭐ one-shot default: sweep + pulse + 风评 + identity + native timeline
+- `wind timeline <query> [--since 30d] [--buckets 12] [--sources hn,github,x,arxiv,reddit,web,wechat,xhs,openreview] [--limit 8] [--save] [--beats] [--pretty]` — native time-truncated search per window + scene reconstruction (mood/voices/quotes/receipts at that time); `--beats` emits Chronicle beats for `wind compile --timeline`
 - `wind sweep <query> [--deep] [--sources hn,github,arxiv,openreview,reddit,local,x,xhs,wechat,web] [--since 72h] [--limit 8] [--save] [--pretty]`
 - `wind thread <url-or-hn-id> [--limit 20] [--pretty]`
 - `wind read <url>` — supports WeChat Official Accounts (`mp.weixin.qq.com`) with clean title/account/date/body extraction
@@ -26,7 +28,7 @@ Quick exact command/flag reference for agents (so you never guess flags).
 - `wind ingest <file-or-url> [--source wechat|slack|discord|telegram|chat] [--title <title>]`
 
 ## Compile & Agent Integration
-- `wind compile <dossier.json|-> [--strict] [--out-dir <dir>] [--global] [--open]`
+- `wind compile <dossier.json|-> [--strict] [--sweep <sweep.json>] [--timeline <timeline.json>] [--out-dir <dir>] [--global] [--open]`
 - `wind render <dossier.json> [--out <file.html>] [--md] [--open]`
 - `wind packs [list | show <slug>] [--global]`
 - `wind studio [--port 3399] [--open]`

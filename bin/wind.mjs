@@ -47,6 +47,7 @@ import { runWatchTick, startWatchDaemon } from '../src/watch.mjs';
 import { listConfiguredChannels } from '../src/notifier.mjs';
 import { runSweep, PROVIDERS } from '../src/sweep.mjs';
 import { runCatchup, saveCatchup } from '../src/catchup.mjs';
+import { runTimeline, saveTimeline, extractTimelineUrls, timelineToChronicleBeats } from '../src/timeline.mjs';
 import { addFeed, removeFeed, loadFeeds, fetchFeed, fetchWechatMpArticle } from '../src/providers/wechat-mp.mjs';
 import { fetchThread } from '../src/thread.mjs';
 import { runPalette } from '../src/palette.mjs';
@@ -115,11 +116,22 @@ PROACTIVE DISCOVERY & WATCH CLOCK (ByteDance-style Feed + 7x24 Push)
     --hours <n> --top <n> --pretty
 
 DEEP INVESTIGATION & FORENSICS
-  research <query>            ⭐ DEFAULT for ANY search/investigation: one-shot deep sweep + Sentiment Pulse + 风评 + identity
+  research <query>            ⭐ DEFAULT for ANY search/investigation: one-shot deep sweep + Sentiment Pulse + 风评 + identity + native timeline
     --since <window>          Recency filter (24h, 72h, 7d, 30d, 180d)
     --limit <n>               Max items per source (default: 8)
     --no-rep --no-whois       Skip the reputation block / identity probe
+    --no-timeline             Skip the native time-truncated timeline (30d default)
+    --timeline-since <window> Timeline span (default: --since if ≥3d, else 30d)
+    --buckets <n>             Timeline window count (default auto)
     --pretty                  Human-readable research pack
+  timeline <query>            🕰  Native Time-Series Timeline: time-truncated search PER WINDOW + scene reconstruction
+    --since <window>          Span to slice (default 30d; 7d→daily, 30d→10 windows, 90d→12 windows)
+    --buckets <n>             Force window count (1-48)
+    --sources <list>          Comma-separated sources (hn,github,x,arxiv,reddit,web,wechat,xhs,openreview)
+    --limit <n>               Max signals kept per window (default: 8)
+    --save                    Also write timeline.wind.md + timeline.json to ~/.wind/timelines
+    --beats                   Emit Chronicle beats (for 'wind compile --timeline') instead of the full report
+    --pretty                  Human-readable window-by-window scenes
   sweep <query>               Federated live sweep (+ automatic Sentiment Pulse & World Ledger storage)
     --deep                    Auto-drill into top HN/GitHub/OpenReview comment trees & full articles!
     --sources <list>          Comma-separated sources (hn,github,arxiv,openreview,reddit,local,x,xhs,web)
@@ -157,10 +169,12 @@ DUAL-PAYLOAD COMPILER & AGENT INTEGRATION
                               AND verify every receipt URL exists in the sweep result set
     --sweep <sweep.json>      Sweep output whose item URLs form the evidence set for --strict receipt verification
                               (defaults to dossier.sweep_urls + the World Ledger)
+    --timeline <timeline.json> Attach a native 'wind timeline' payload: renders scene fields (mood, quote, voices)
+                              in each beat and verifies beat URLs against the native timeline in --strict mode
     --out-dir <dir> --global --open
   render <dossier.json>       Render standalone dossier.html (or --md for .wind.md)
   packs [list | show <slug>]  List compiled Wind Packs or print a pack's .wind.md
-  mcp                         Start zero-dependency stdio MCP server (15 native tools)
+  mcp                         Start zero-dependency stdio MCP server (16 native tools)
   init [--write] [--global]   Make Wind the default research route: prints/writes the CLAUDE.md / AGENTS.md routing rule + MCP config
     --write                   Write ./AGENTS.md (or --global → ~/.claude/CLAUDE.md, or --target <file>)
   doctor                      Check runtime, browsers, World Ledger, push channels & API keys
@@ -268,9 +282,47 @@ function printResearchPretty(r) {
     if (r.chronology.earliest) console.log(`     earliest: ${r.chronology.earliest.published_at} [${r.chronology.earliest.source}] ${r.chronology.earliest.title}`);
     if (r.chronology.latest) console.log(`     latest  : ${r.chronology.latest.published_at} [${r.chronology.latest.source}] ${r.chronology.latest.title}`);
   }
+  if (r.timeline?.windows?.length) {
+    console.log(`\n  🕰  Native timeline (${r.timeline.since} · ${r.timeline.window_count} time-truncated windows):`);
+    for (const w of r.timeline.windows) {
+      console.log(`     ── ${w.window} · ${w.count} sig · 风向 ${w.mood.label_zh} (争议 ${w.mood.controversy_index}/100)`);
+      const lead = w.top_signals?.[0];
+      if (lead) console.log(`        lead: [${lead.source}] ${String(lead.title || '').slice(0, 110)}`);
+      if (w.quotes?.[0]) console.log(`        💬 "${String(w.quotes[0].quote || '').slice(0, 110)}"`);
+    }
+  }
   if (r.sources_unconfigured?.length) console.log(`\n  🔑 Unconfigured sources: ${r.sources_unconfigured.join(', ')} (see next_steps)`);
   if (r.errors?.length) console.log(`  ⚠️  Errors: ${r.errors.join(' | ')}`);
   console.log('');
+}
+
+function printTimelinePretty(r) {
+  console.log(`\n🕰  WIND NATIVE TIMELINE :: "${r.query}" (${r.since} · ${r.window_count} time-truncated windows · ${r.total_signals} signals · ${r.duration_ms}ms)\n`);
+  console.log(`  ${r.summary_zh}`);
+  if (r.anchors?.day0) console.log(`  🚩 Day 0 : ${r.anchors.day0.published_at} [${r.anchors.day0.source}] ${r.anchors.day0.title}`);
+  if (r.anchors?.peak) console.log(`  🔥 Peak  : ${r.anchors.peak.window} · ${r.anchors.peak.count} signals · ${r.anchors.peak.mood_label_zh}`);
+  if (r.anchors?.latest) console.log(`  🕒 Latest: ${r.anchors.latest.published_at} [${r.anchors.latest.source}] ${r.anchors.latest.title}`);
+  if (r.inflections?.length) {
+    console.log('\n  ⚡ Inflections:');
+    for (const inf of r.inflections) console.log(`     - ${inf.window} [${inf.reason}] ${inf.detail}`);
+  }
+  console.log('');
+  for (const w of r.windows) {
+    console.log(`  ── ${w.window} · ${w.count} signals · 风向: ${w.mood.label_zh} (争议 ${w.mood.controversy_index}/100) · engagement ${w.engagement}`);
+    console.log(`     ${w.scene_summary_zh}`);
+    if (w.top_voices?.length) {
+      console.log(`     Voices: ${w.top_voices.map((v) => `${v.author}${v.sources?.length ? ` (${v.sources.join('/')})` : ''}`).join(' · ')}`);
+    }
+    for (const s of (w.top_signals || []).slice(0, 4)) {
+      console.log(`     • [${String(s.source).toUpperCase()}/${s.kind || 'item'}] ${s.title}`);
+      if (s.url) console.log(`       ↳ ${s.url}`);
+    }
+    for (const qq of (w.quotes || []).slice(0, 1)) {
+      console.log(`     💬 "${String(qq.quote || '').slice(0, 140)}" — ${qq.author || 'anon'} ${qq.url || ''}`);
+    }
+    console.log('');
+  }
+  if (r.saved?.mdPath) console.log(`  📝 Saved: ${r.saved.mdPath}\n`);
 }
 
 function printThreadPretty(t) {
@@ -394,8 +446,42 @@ async function main() {
       deep: !flags['no-deep'],
       reputation: !flags['no-rep'],
       whois: flags['no-whois'] ? false : flags.whois ? true : undefined,
+      timeline: !flags['no-timeline'],
+      timelineSince: flags['timeline-since'],
+      buckets: flags.buckets ? Number(flags.buckets) : undefined,
     });
     if (flags.pretty) printResearchPretty(report);
+    else console.log(JSON.stringify(report, null, 2));
+    return;
+  }
+
+  if (cmd === 'timeline') {
+    const query = positionals.slice(1).join(' ').trim();
+    if (!query) {
+      console.error('Error: `wind timeline <query> [--since 30d]` requires a query.');
+      process.exit(1);
+    }
+    const report = await runTimeline(query, {
+      since: flags.since || flags.days || '30d',
+      buckets: flags.buckets ? Number(flags.buckets) : undefined,
+      limit: flags.limit ? Number(flags.limit) : undefined,
+      sources: flags.sources,
+      github: !flags['no-github'],
+    });
+    if (flags.save) {
+      report.saved = saveTimeline(report, { outDir: flags['out-dir'] || null });
+    }
+    if (flags.beats) {
+      console.log(JSON.stringify({
+        schema: 'wind.chronicle-beats.v1',
+        query,
+        beats: timelineToChronicleBeats(report),
+        saved: report.saved || null,
+        timeline_source: { ...report, markdown: undefined },
+      }, null, 2));
+      return;
+    }
+    if (flags.pretty) printTimelinePretty(report);
     else console.log(JSON.stringify(report, null, 2));
     return;
   }
@@ -421,7 +507,7 @@ async function main() {
         '',
         ROUTING_BLOCK,
         '',
-        '## 2) Mount the MCP server (15 tools, incl. wind_research):',
+        '## 2) Mount the MCP server (16 tools, incl. wind_research + wind_timeline):',
         JSON.stringify(mcp, null, 2),
         '',
         '## 3) Or install the Skill:',
@@ -730,12 +816,24 @@ async function main() {
       ? JSON.parse(fs.readFileSync(0, 'utf8').replace(/^\uFEFF/, ''))
       : readJsonFile(path.resolve(input));
     const strict = Boolean(flags.strict);
+    // Native timeline attach: `--timeline <timeline.json>` (or dossier.timeline_source / native_timeline)
+    if (flags.timeline) {
+      try {
+        const tl = readJsonFile(path.resolve(String(flags.timeline)));
+        if (!raw.timeline_source && !raw.native_timeline) raw.timeline_source = tl;
+      } catch (err) {
+        console.error(JSON.stringify({ ok: false, errors: [`Could not read --timeline file: ${err.message}`] }, null, 2));
+        process.exit(1);
+      }
+    }
     // Strict receipt verification: every cited receipt URL must exist in the sweep result set.
-    // Evidence set = dossier.sweep_urls/evidence_urls ∪ --sweep <sweep.json> ∪ World Ledger URLs.
+    // Evidence set = dossier.sweep_urls/evidence_urls ∪ --sweep <sweep.json> ∪ native timeline URLs ∪ World Ledger URLs.
     let sweepUrls = [];
     if (strict) {
       if (Array.isArray(raw.sweep_urls)) sweepUrls.push(...raw.sweep_urls);
       if (Array.isArray(raw.evidence_urls)) sweepUrls.push(...raw.evidence_urls);
+      const tlSource = raw.timeline_source || raw.native_timeline;
+      if (tlSource && typeof tlSource === 'object') sweepUrls.push(...extractTimelineUrls(tlSource));
       if (flags.sweep) {
         try {
           sweepUrls.push(...extractSweepUrls(readJsonFile(path.resolve(String(flags.sweep)))));
@@ -756,7 +854,7 @@ async function main() {
     }
     const check = validateDossier(raw, { strict, sweepUrls });
     if (!check.ok) {
-      console.error(JSON.stringify({ ok: false, errors: check.errors, warnings: check.warnings, receipt_verification: check.receipt_verification }, null, 2));
+      console.error(JSON.stringify({ ok: false, errors: check.errors, warnings: check.warnings, receipt_verification: check.receipt_verification, timeline_verification: check.timeline_verification }, null, 2));
       process.exit(1);
     }
     const saved = saveCompiledPack(raw, {
@@ -772,6 +870,7 @@ async function main() {
       human_dossier_html: saved.htmlPath,
       dossier_json: saved.jsonPath,
       receipt_verification: check.receipt_verification,
+      timeline_verification: check.timeline_verification,
       warnings: check.warnings,
     }, null, 2));
     return;

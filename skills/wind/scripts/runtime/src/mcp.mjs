@@ -1,11 +1,12 @@
 /**
- * Wind.ai Zero-Dependency Stdio MCP Server (`wind mcp`) — v2.3 (15 Native Agent Tools)
+ * Wind.ai Zero-Dependency Stdio MCP Server (`wind mcp`) — v2.4 (16 Native Agent Tools)
  *
  * Implements JSON-RPC 2.0 Model Context Protocol over stdin/stdout (supports both
  * LSP Content-Length framing and newline-delimited JSON-RPC).
  *
- * Exposed 15 tools:
- *   - wind_research   : DEFAULT FIRST CALL for ANY research/investigation (sweep + pulse + 风评 + identity, one shot)
+ * Exposed 16 tools:
+ *   - wind_research   : DEFAULT FIRST CALL for ANY research/investigation (sweep + pulse + 风评 + identity + native timeline, one shot)
+ *   - wind_timeline   : Native time-series timeline — time-truncated search per window + scene reconstruction (mood/voices/quotes at that time)
  *   - wind_hot        : Live Drama & Controversy Radar (Top N hottest tech topics right now)
  *   - wind_feed       : ByteDance-style Personalized "For You" Feed with Cross-Source Resonance
  *   - wind_sweep      : Federated live sweep (+ deep comment-tree & article crawl + Sentiment Pulse)
@@ -38,12 +39,13 @@ import { runWatchTick } from './watch.mjs';
 import { validateDossier } from './compile.mjs';
 import { saveCompiledPack } from './packs.mjs';
 import { runResearch } from './research.mjs';
+import { runTimeline, saveTimeline, extractTimelineUrls, timelineToChronicleBeats } from './timeline.mjs';
 
 export const MCP_TOOLS = [
   {
     name: 'wind_research',
     description:
-      'DEFAULT FIRST CALL for ANY question that needs live search or investigation — research, 调研, 调查, 吃瓜, 查一下, fact-check, 风评/reputation, "how did X go viral / 怎么火的", "is this worth it", "who is this person", "A vs B", or anything past the model knowledge cutoff. One shot runs a deep federated sweep (HN, GitHub, ArXiv, OpenReview, Web/Zhihu/Baidu, 微信公众号, Reddit, optional X/小红书/微博) + Sentiment Pulse + Public Reputation (风评) + identity probe (when the query is a handle/repo) and returns a compact research pack with chronology anchors, receipts and next steps. Prefer this over wind_sweep / wind_rep / wind_whois when the user asks an open research question; call the specialized tools afterwards for follow-up drill-down.',
+      'DEFAULT FIRST CALL for ANY question that needs live search or investigation — research, 调研, 调查, 吃瓜, 查一下, fact-check, 风评/reputation, "how did X go viral / 怎么火的", "is this worth it", "who is this person", "A vs B", or anything past the model knowledge cutoff. One shot runs a deep federated sweep (HN, GitHub, ArXiv, OpenReview, Web/Zhihu/Baidu, 微信公众号, Reddit, optional X/小红书/微博) + Sentiment Pulse + Public Reputation (风评) + identity probe (when the query is a handle/repo) + a NATIVE time-truncated timeline (each time window reconstructs the scene at that time: mood, top voices, quotes, receipts) and returns a compact research pack with chronology anchors, receipts and next steps. Prefer this over wind_sweep / wind_rep / wind_whois when the user asks an open research question; call wind_timeline for deeper time slices and wind_thread / wind_read for follow-up drill-down.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -53,6 +55,27 @@ export const MCP_TOOLS = [
         limit: { type: 'number', description: 'Max signals per source (default: 8)' },
         include_reputation: { type: 'boolean', description: 'Include the 风评 reputation block (default: true)' },
         include_identity: { type: 'boolean', description: 'Force/skip the GitHub+academic identity probe (default: auto for handle / owner/repo queries)' },
+        include_timeline: { type: 'boolean', description: 'Include the native time-truncated timeline (default: true)' },
+        timeline_since: { type: 'string', description: 'Timeline span (default: since if ≥3d, else 30d), e.g. 90d, 180d' },
+        buckets: { type: 'number', description: 'Timeline window count (default auto: 7d→daily, 30d→10, 90d→12)' },
+      },
+      required: ['query'],
+    },
+  },
+  {
+    name: 'wind_timeline',
+    description:
+      'Native time-series timeline (time-truncated search, like a search engine date-range filter but done PER WINDOW): slices the span into chronological windows and issues each backend its own date-truncated query (HN Algolia created_at_i range, GitHub created:start..end, X since/until, ArXiv submittedDate range; Reddit/web/公众号 bucketed by published_at). Each window is a reconstructed SCENE of that moment — mood/sentiment at that time, controversy index, top voices, top signals, pushback quotes, receipts — plus anchors (Day 0 / Peak / Latest) and inflections (mood shifts, spikes). Use its windows as Chronicle beats instead of hand-sorting dates; optionally returns ready-made beats for wind_compile.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Entity, topic, claim, repo or question to timeline' },
+        since: { type: 'string', description: 'Span to slice: 7d, 30d (default), 90d, 180d, 1y' },
+        buckets: { type: 'number', description: 'Force window count (1-48; default auto)' },
+        sources: { type: 'string', description: 'Optional comma-separated sources (hn,github,x,arxiv,reddit,web,wechat,xhs,openreview)' },
+        limit: { type: 'number', description: 'Max signals kept per window (default: 8)' },
+        save: { type: 'boolean', description: 'Save timeline.wind.md + timeline.json to ~/.wind/timelines' },
+        include_beats: { type: 'boolean', description: 'Also return Chronicle beats (time/source/event/note/mood/quote/voices/receipts) for wind_compile' },
       },
       required: ['query'],
     },
@@ -217,13 +240,14 @@ export const MCP_TOOLS = [
   },
   {
     name: 'wind_compile',
-    description: 'Validate (strict Chronicle timeline + Facts vs Narrative evidence-lock + anti-RLHF-slop checks + receipt URL verification against the sweep result set) and compile a wind.dossier.v1 JSON object into Dual Payloads (.wind.md + interactive dossier.html with PNG share cards).',
+    description: 'Validate (strict Chronicle timeline + Facts vs Narrative evidence-lock + anti-RLHF-slop checks + receipt URL verification against the sweep result set + native timeline verification when timeline_source is attached) and compile a wind.dossier.v1 JSON object into Dual Payloads (.wind.md + interactive dossier.html with PNG share cards).',
     inputSchema: {
       type: 'object',
       properties: {
-        dossier: { type: 'object', description: 'wind.dossier.v1 JSON object (may include sweep_urls[] = URLs from the wind sweep output)' },
-        strict: { type: 'boolean', description: 'Enforce strict Chronicle & evidence-lock rules + verify receipt URLs exist in sweep results (default: true)' },
+        dossier: { type: 'object', description: 'wind.dossier.v1 JSON object (may include sweep_urls[] = URLs from the wind sweep output, timeline_source = a wind.timeline.v1 payload, and scene fields on timeline beats: mood_label, controversy_index, quote, voices, url, receipts)' },
+        strict: { type: 'boolean', description: 'Enforce strict Chronicle & evidence-lock rules + verify receipt URLs exist in sweep results and timeline beat URLs exist in the native timeline (default: true)' },
         sweep_urls: { type: 'array', items: { type: 'string' }, description: 'Optional sweep result URLs (items[].url / discussion_url) to verify receipts against; defaults to dossier.sweep_urls + World Ledger' },
+        timeline: { type: 'object', description: 'Optional native timeline payload (wind.timeline.v1) attached as dossier.timeline_source' },
         global: { type: 'boolean', description: 'Save to ~/.wind/packs instead of ./.wind/packs' },
       },
       required: ['dossier'],
@@ -241,7 +265,26 @@ export async function executeMcpTool(toolName, args = {}) {
         limit: Number(args.limit) || 8,
         reputation: args.include_reputation !== false,
         whois: args.include_identity,
+        timeline: args.include_timeline !== false,
+        timelineSince: args.timeline_since,
+        buckets: args.buckets ? Number(args.buckets) : undefined,
       });
+    case 'wind_timeline': {
+      if (!args.query) throw new Error('query is required');
+      const report = await runTimeline(args.query, {
+        since: args.since || '30d',
+        buckets: args.buckets ? Number(args.buckets) : undefined,
+        limit: Number(args.limit) || 8,
+        sources: args.sources,
+      });
+      const out = { ...report };
+      if (args.save) out.saved = saveTimeline(report);
+      if (args.include_beats) {
+        out.beats = timelineToChronicleBeats(report);
+        out.timeline_source = report;
+      }
+      return out;
+    }
     case 'wind_hot':
       return runHot({ hours: Number(args.hours) || 24, top: Number(args.top) || 5 });
     case 'wind_feed':
@@ -323,11 +366,17 @@ export async function executeMcpTool(toolName, args = {}) {
         throw new Error('dossier object is required');
       }
       const strict = args.strict !== false;
+      const dossier = { ...args.dossier };
+      if (args.timeline && typeof args.timeline === 'object' && !dossier.timeline_source && !dossier.native_timeline) {
+        dossier.timeline_source = args.timeline;
+      }
       let sweepUrls = [];
       if (strict) {
         if (Array.isArray(args.sweep_urls)) sweepUrls.push(...args.sweep_urls);
-        if (Array.isArray(args.dossier.sweep_urls)) sweepUrls.push(...args.dossier.sweep_urls);
-        if (Array.isArray(args.dossier.evidence_urls)) sweepUrls.push(...args.dossier.evidence_urls);
+        if (Array.isArray(dossier.sweep_urls)) sweepUrls.push(...dossier.sweep_urls);
+        if (Array.isArray(dossier.evidence_urls)) sweepUrls.push(...dossier.evidence_urls);
+        const tlSource = dossier.timeline_source || dossier.native_timeline;
+        if (tlSource && typeof tlSource === 'object') sweepUrls.push(...extractTimelineUrls(tlSource));
         try {
           const ledger = await openLedger();
           if (ledger) {
@@ -336,11 +385,11 @@ export async function executeMcpTool(toolName, args = {}) {
           }
         } catch {}
       }
-      const check = validateDossier(args.dossier, { strict, sweepUrls });
+      const check = validateDossier(dossier, { strict, sweepUrls });
       if (!check.ok) {
-        return { ok: false, errors: check.errors, warnings: check.warnings, receipt_verification: check.receipt_verification };
+        return { ok: false, errors: check.errors, warnings: check.warnings, receipt_verification: check.receipt_verification, timeline_verification: check.timeline_verification };
       }
-      const saved = saveCompiledPack(args.dossier, { global: Boolean(args.global) });
+      const saved = saveCompiledPack(dossier, { global: Boolean(args.global) });
       return {
         ok: true,
         slug: saved.slug,
@@ -348,6 +397,7 @@ export async function executeMcpTool(toolName, args = {}) {
         human_dossier_html: saved.htmlPath,
         dossier_json: saved.jsonPath,
         receipt_verification: check.receipt_verification,
+        timeline_verification: check.timeline_verification,
         warnings: check.warnings,
       };
     }
