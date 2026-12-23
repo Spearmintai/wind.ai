@@ -29,6 +29,8 @@
 
 **你不需要再换一个 Agent，你的 Agent 缺的是接入现实世界的超级输入操作系统。**
 
+**任何需要搜索或调研的事都可以交给 Wind**——不只是突发新闻：某人/某产品怎么火的？这家公司/创始人/项目的真实风评如何？这个工具或仓库值不值得换？这个市场现在谁在赢？这个人是谁？这篇论文的结论是真的吗？只要 Google / Exa / RAG 裸搜索会给你一堆 SEO 通稿和空口感觉，Wind 就是更好的默认引擎：直接扫实时一手信源**和围绕它的争论**，每条结论都锁定回执。
+
 裸 Agent 与传统静态 AI 搜索（Exa / Perplexity）永远抓不到：
 - **20 分钟前刚在 3 个平台同时引爆的突发大瓜**（你甚至还不知道该搜什么关键词！）
 - **评论区里的真实情绪风向**（恐惧、绝望、群嘲、撕裂、OpenReview 审稿人差评）
@@ -165,8 +167,11 @@ npm run gateway   # 自托管加固网关：LRU 缓存 + 每 IP 限流 + Dockerf
 | `GET /api/rep?target=…` | 2 | 公开风评报告 |
 | `GET /api/me` | 免费 | 账号信息、余额、近期用量账本 |
 | `POST /api/redeem` `{ code }` | 免费 | 兑换手动充值码（`WIND_REDEEM_CODES="CODE:CREDITS,…"`） |
-| `POST /api/topup` | 支付回调 | Stripe / LemonSqueezy / 爱发电 / 微信支付回调（HMAC-SHA256 `X-Wind-Signature`，按 `external_id` 幂等） |
-| `GET /api/pricing` | 免费 | 免费额度、各接口单价、充值链接 |
+| `POST /api/checkout` `{ pack_id }` | 免费 | 创建 **Stripe Checkout** 支付会话 → `{ checkout_url, session_id }`（需 `WIND_STRIPE_SECRET_KEY`；默认三档：starter 1,000 额度 / $9、pro 6,000 / $49、max 30,000 / $199，可用 `WIND_CREDIT_PACKS` 覆盖） |
+| `POST /api/topup` | 支付回调 | **Stripe** `checkout.session.completed`（校验 `stripe-signature`，`WIND_STRIPE_WEBHOOK_SECRET`），或 LemonSqueezy / 爱发电 / 微信支付通用回调（HMAC-SHA256 `X-Wind-Signature`），按 `external_id` 幂等 |
+| `GET /api/pricing` | 免费 | 免费额度、各接口单价、充值包、`checkout_enabled`、充值链接 |
+
+- **支付只需 3 个环境变量**：`WIND_STRIPE_SECRET_KEY`、`WIND_STRIPE_WEBHOOK_SECRET`，并在 Stripe 后台把 webhook 指向 `POST /api/topup`（事件 `checkout.session.completed`）。付款成功即自动到账，重放幂等。
 
 - 响应头带 `X-Wind-Credits-Remaining` / `X-Wind-Credits-Charged`；额度耗尽返回 **HTTP 402** 与 `{ code: "insufficient_credits", topup_url }`。
 - `WIND_REQUIRE_ACCOUNT=1` 可关闭匿名访问；`WIND_GATEWAY_KEYS` 静态 Key 仍供站长无限额度使用。
