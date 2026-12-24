@@ -3,7 +3,7 @@
 </p>
 
 <h3 align="center">全球首个面向 AI Agent 的现实世界超级输入引擎 · Wind v2.4</h3>
-<p align="center"><em>字节跳动式个性推荐情报流 · 7×24 挂钟自动推送 · 原生时间序列时间线（时间截断检索 + 逐窗还原当时场景）· 公开风评引擎（`wind rep`）· SQLite FTS5 持久化世界账本 · AST 代码鉴抄调色盘 · 评论树与 OpenReview 深抓 · 微信公众号全文与 RSS 订阅 · 90 天掉线补课 · 本地 Wind Studio 控制台 · 16 个原生 MCP 工具 · 云托管账号与额度网关。</em></p>
+<p align="center"><em>字节跳动式个性推荐情报流 · 7×24 挂钟自动推送 · 原生时间序列时间线（时间截断检索 + 逐窗还原当时场景）· 公开风评引擎（`wind rep`）· SQLite FTS5 持久化世界账本 · AST 代码鉴抄调色盘 · 评论树与 OpenReview 深抓 · 微信公众号全文与 RSS 订阅 · 90 天掉线补课 · 本地 Wind Studio 控制台 · 17 个原生 MCP 工具 · 云托管账号与额度网关。</em></p>
 
 <p align="center">
   <a href="https://spearmintai.github.io/wind.ai/"><strong>在线主页</strong></a>
@@ -39,6 +39,7 @@
 | **吃瓜查真伪** — 这条爆款宣称是真的吗？（[示例](./examples/compiled/junhan-sun-jepa-live-check.dossier.html)）· [**吃瓜名人堂：20 个历史名瓜**](./examples/compiled/hall-of-fame.html) | `wind sweep "<claim>" --deep` → `wind compile --strict` |
 | **补齐网速** — 模型停在知识截止日？把过去 90 天压成一份「世界增量」上下文包 | `wind catchup "AI agents" --since 90d` |
 | **查人 / 风评** — 身份溯源 + 公开风评口碑分，句句带收据 | `wind whois "<name>"` · `wind rep "<name>"` |
+| **这玩意到底啥水平？圈内人怎么评价** — 深挖 HN / GitHub Issue / OpenReview 讨论串 → 看好 vs 质疑占比 + 风评 → 定级结论 + 还差什么才能定论 | `wind level "<thing>" --pretty` |
 | **鉴抄** — 是 fork 还是原创？AST 变量无关的克隆检测（[示例](./examples/compiled/pearai-vs-continue-palette.dossier.html)） | `wind palette <A> <B> --deep` |
 | **盯偷改** — 先快照后 diff，或者挂上开钟一有动静就推送 | `wind diff <url>` · `wind watch --interval 15` |
 | **任意主题调研** — 一次跑完：扫描 + 情绪 + 风评 + 身份 + 原生时间线 | `wind research "<query>"` |
@@ -144,9 +145,9 @@ wind doctor
 
 ---
 
-## 16 个原生 MCP 工具
+## 17 个原生 MCP 工具
 
-通过 `wind mcp` 暴露 `wind_research`（⭐ 任何调研的默认首选：深扫 + 情绪脉冲 + 风评 + 身份 + 原生时间线）、`wind_timeline`（逐窗时间截断检索 + 现场还原）、`wind_hot`、`wind_feed`、`wind_sweep`、`wind_thread`、`wind_read`、`wind_palette`、`wind_diff`、`wind_ledger`、`wind_whois`、`wind_rep`、`wind_recent`、`wind_watch_once`、`wind_catchup`、`wind_compile`：
+通过 `wind mcp` 暴露 `wind_research`（⭐ 任何调研的默认首选：深扫 + 情绪脉冲 + 风评 + 身份 + 原生时间线）、`wind_timeline`（逐窗时间截断检索 + 现场还原）、`wind_hot`、`wind_feed`、`wind_sweep`、`wind_thread`、`wind_read`、`wind_palette`、`wind_diff`、`wind_ledger`、`wind_whois`、`wind_rep`、`wind_level`（圈内人怎么评价 / 这玩意到底啥水平：深挖讨论串 + 看好/质疑占比 + 风评 → 定级结论 + 还差什么才能定论）、`wind_recent`、`wind_watch_once`、`wind_catchup`、`wind_compile`：
 
 ```json
 {

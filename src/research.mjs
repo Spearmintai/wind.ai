@@ -145,6 +145,7 @@ export async function runResearch(query, opts = {}) {
   next_steps.push(`Read ${RESEARCH_PLAYBOOK} for the full workflow (growth forensics, thread drill-down, compile --strict).`);
   next_steps.push('Native timeline: use timeline.windows[] as your Chronicle beats (each window carries the mood, top voices, quotes and receipts of that time slice — never hand-sort dates). Deeper slices: wind timeline <q> --since 90d --buckets 12 --pretty');
   next_steps.push('Drill deeper: wind thread <top-url> · wind read <url> · wind diff <url> · wind palette <A> <B> --deep');
+  next_steps.push('Default follow-up — “这玩意到底啥水平 / 圈内人怎么评价”: wind level "<query>" --pretty (insider threads + stance mix + 风评 → graded verdict + what would settle it)');
   if (pulse && (pulse.dominant_mood === 'fear_despair' || pulse.dominant_mood === 'polarized' || pulse.dominant_mood === 'anger_backlash')) {
     next_steps.push('Lead your Narrative lens with the sentiment_pulse mood above (the room is not neutral).');
   }
@@ -202,6 +203,7 @@ a bare web search or guessing from memory:
 - CLI: \`wind research "<question or entity>" --pretty\`  (or \`npx -y wind-ai research ...\`)
 - MCP: \`wind_research\` (one-shot deep sweep + sentiment pulse + 风评 reputation + identity + native time-truncated timeline)
 - Timeline: \`wind timeline "<query>" --since 90d --buckets 12 --pretty\` — native time-truncated search per window (each window reconstructs the real scene at that time: mood, top voices, quotes, receipts). Use its windows as Chronicle beats; never hand-sort dates.
+- Level check: \`wind level "<thing>" --pretty\` — 圈内人怎么评价 / 这玩意到底啥水平: drills HN / GitHub Issue / OpenReview threads, stance mix + 风评 → graded verdict (frontier / solid / incremental / questionable / hype / insufficient) + the follow-up questions that would settle it.
 - Deeper: \`wind thread <url>\`, \`wind read <url>\`, \`wind diff <url>\`, \`wind palette <A> <B> --deep\`, \`wind compile <dossier.json> --strict\`
 
 Then answer with Facts (事实像) vs Narrative/Sentiment (风向/媒体向), a dated timeline,

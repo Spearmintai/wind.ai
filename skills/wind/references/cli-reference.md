@@ -20,6 +20,7 @@ Quick exact command/flag reference for agents (so you never guess flags).
 - `wind diff <url-or-owner/repo>`
 - `wind ledger [search <q> | graph | stats] [--limit 25] [--source hn]`
 - `wind whois <handle-or-repo-or-name> [--no-rep]` — GitHub + Academic + HN + embedded `reputation` (风评) block
+- `wind level <thing> [--threads 6] [--limit 8] [--no-rep] [--pretty]` — Insider Level Check (这玩意到底啥水平 / 圈内人怎么评价): `wind.level.v1` with `verdict` (`grade`: `frontier|solid|incremental|questionable|hype|insufficient`, `score` 0–100, `confidence`, `one_liner_zh/en`, `rationale`), `insider_take` (`threads_scanned`, `voices_total`, `stance_counts` support/skeptical/mixed/neutral, `consensus_zh/en`), `insider_voices` (pushback first, each with quote + receipt URL), `what_would_settle_it` (default follow-up questions), `follow_ups`, `caveats`. Drills HN / GitHub Issue / OpenReview threads picked from the sweep.
 - `wind rep <name-or-handle-or-org> [--limit 8]` — Public Reputation (风评): `reputation_score` 0–100, `verdict` (`positive|mixed|polarized|negative|neutral|insufficient`), `verdict_badge`, `dominant_label_zh`, `controversy_index`, `evidence_strength`, `platform_breakdown`, `representative_quotes`, `receipts`, `caveats`, `summary_zh/en`. Sources: HN, Web (CN+EN), 微信公众号, Reddit (+ X / 小红书 / 微博 when keys configured).
 
 ## Feeds & Local Memory

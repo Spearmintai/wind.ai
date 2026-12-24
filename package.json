@@ -1,7 +1,7 @@
 {
   "name": "wind-ai",
   "version": "2.4.0",
-  "description": "The First Real-World Super Input Engine for AI Agents — ByteDance-style personalized news feed, 7x24 watch clock & multi-channel push, native time-truncated timeline (wind timeline), SQLite FTS5 World Ledger, AST code clone palette, OpenReview/HN/GitHub/X/XHS deep threads, Public Reputation (风评) engine, Wind Studio web workbench, 16 MCP tools, hosted accounts & credits gateway, and Dual-Payload compiler.",
+  "description": "The First Real-World Super Input Engine for AI Agents — ByteDance-style personalized news feed, 7x24 watch clock & multi-channel push, native time-truncated timeline (wind timeline), SQLite FTS5 World Ledger, AST code clone palette, OpenReview/HN/GitHub/X/XHS deep threads, Public Reputation (风评) engine, Insider Level Check (wind level), Wind Studio web workbench, 17 MCP tools, hosted accounts & credits gateway, and Dual-Payload compiler.",
   "type": "module",
   "license": "Apache-2.0",
   "homepage": "https://spearmintai.github.io/wind.ai/",

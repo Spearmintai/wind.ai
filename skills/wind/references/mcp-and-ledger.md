@@ -29,6 +29,7 @@ Mount Wind as a zero-dependency stdio MCP server (`wind mcp`) in Claude Code, Cu
 | `wind_ledger` | Search persistent SQLite FTS5 World Ledger (`search` / `graph` / `stats`) |
 | `wind_whois` | Public track-record probe (GitHub repos/masked provenance, Semantic Scholar, ArXiv, HN) + embedded `reputation` (风评) block |
 | `wind_rep` | Public Reputation (风评) engine: score 0–100, verdict badge, dominant mood, platform breakdown, representative quotes, receipts & caveats |
+| `wind_level` | Insider Level Check (这玩意到底啥水平 / 圈内人怎么评价): deep sweep → HN / GitHub Issue / OpenReview threads → support vs skeptical stance mix + 风评 → graded verdict (`frontier|solid|incremental|questionable|hype|insufficient`) with quotes, receipts, `what_would_settle_it` follow-ups |
 | `wind_recent` | Read local Chrome/Edge/Brave recent history + `~/.wind/recent.jsonl` |
 | `wind_watch_once` | Run one 7×24 Sentinel tick + optional daily briefing dispatch |
 | `wind_catchup` | Offline Catch-Up Engine: 90-day chronological world-delta pack (`catchup.wind.md`) |

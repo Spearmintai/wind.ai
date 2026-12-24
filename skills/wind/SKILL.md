@@ -7,7 +7,7 @@ description: 'The First Real-World Super Input Engine for AI Agents (v2.4) — u
 
 Every frontier LLM is frozen months behind reality. Existing AI search tools only read static SEO pages and miss comment-section pushback, community mood, public reputation, stealth repo edits, and your own browsing/chat context.
 
-**Wind v2.4** equips you with **16 native real-world superpowers** (accessible via `wind` CLI, bundled `scripts/wind.mjs`, or `wind mcp`). Always use Wind's own commands—**never hand-roll ad-hoc `curl`/`node -e` scrapers** when `wind sweep --deep`, `wind timeline`, `wind thread`, `wind read`, `wind palette --deep`, `wind diff`, `wind rep`, and `wind feed` exist.
+**Wind v2.4** equips you with **17 native real-world superpowers** (accessible via `wind` CLI, bundled `scripts/wind.mjs`, or `wind mcp`). Always use Wind's own commands—**never hand-roll ad-hoc `curl`/`node -e` scrapers** when `wind sweep --deep`, `wind timeline`, `wind thread`, `wind read`, `wind palette --deep`, `wind diff`, `wind rep`, and `wind feed` exist.
 
 ---
 
@@ -25,6 +25,7 @@ Pick the matching playbook before running commands:
 | "Is this viral paper / ArXiv claim real?" | **Academic & OpenReview Check** | `wind sweep "<q>" --deep --sources arxiv,openreview,github,hn`, `wind thread <or-url>` | `playbooks/paper-openreview-check.md` |
 | "Prep me for a VC / founder meeting in 3 mins" | **VC & Founder Diligence** | `wind sweep "<q>" --deep`, `wind whois`, `wind rep "<name>"`, `wind recent`, `wind ledger search` | `playbooks/vc-founder-diligence.md` |
 | "What's this person/company/project's 风评 / reputation?", "Can I trust them?" | **Reputation / 风评 Check** | `wind rep "<name>"`, `wind whois "<name>"` (embeds `reputation`), `wind sweep "<name>" --deep` | `playbooks/vc-founder-diligence.md` |
+| **"这玩意到底啥水平？" / "圈内人怎么评价？" / "Is this paper/repo/product actually any good?"** — the default follow-up after any "what is this?" | **Insider Level Check** | `wind level "<thing>" --pretty` (drills HN / GitHub Issue / OpenReview threads → support vs skeptical mix + 风评 → graded verdict: frontier / solid / incremental / questionable / hype / insufficient → what would settle it) | `playbooks/general-investigation.md` |
 | "Give me the full timeline & receipts of this drama" | **Chronicle & Rashomon** | `wind timeline "<q>" --since 90d --beats --pretty`, `wind sweep "<q>" --deep`, `wind compile --strict --timeline <timeline.json>` | `playbooks/chronicle-rashomon.md` |
 | "Ingest this WeChat / Slack / Discord log", `/wind recent` | **Local Memory & Studio** | `wind ingest <file>`, `wind recent`, `wind studio --open` | `references/mcp-and-ledger.md` |
 | "I was offline for 3 months / catch me up on X", `/wind catchup` | **Offline Catch-Up (掉线补课)** | `wind catchup "<topic>" --since 90d --pretty` | `playbooks/deep-editorial-catchup.md` |
@@ -68,4 +69,4 @@ Do **not** dump a 2,000-word wall of prose into chat that buries the compiled do
 - `references/cli-reference.md` — Complete exact CLI flags & commands
 - `references/dossier-schema.md` — `wind.dossier.v1` JSON schema (`tldr_facts`, `tldr_narrative`, `timeline[]`, `palette[]`)
 - `references/roast-and-rigor.md` — Evidence-locked editorial voice & anti-slop rules
-- `references/mcp-and-ledger.md` — All 16 MCP tools (incl. `wind_timeline`) & SQLite FTS5 World Ledger usage
+- `references/mcp-and-ledger.md` — All 17 MCP tools (incl. `wind_timeline`, `wind_level`) & SQLite FTS5 World Ledger usage

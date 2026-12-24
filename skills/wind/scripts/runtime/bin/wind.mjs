@@ -15,6 +15,7 @@
  *   wind ledger [search <q> | graph | stats]
  *   wind whois <handle-or-repo-or-name> [--no-rep]
  *   wind rep <name-or-handle-or-org> [--limit 8]   (public reputation / 风评 with receipts)
+ *   wind level <thing> [--threads 6] [--limit 8]   (insider level check: 圈内人怎么评价 / 这玩意到底啥水平)
  *   wind recent [--query <q>] [--hours 72] [--limit 30] [--pretty]
  *   wind ingest <file-or-url> [--source wechat|slack|discord|telegram|chat] [--title <title>]
  *   wind studio [--port 3399] [--open]
@@ -55,6 +56,7 @@ import { snapshotAndDiff } from '../src/snapshot.mjs';
 import { openLedger } from '../src/ledger.mjs';
 import { runWhois } from '../src/whois.mjs';
 import { runReputation } from '../src/reputation.mjs';
+import { runLevel } from '../src/level.mjs';
 import {
   runResearch,
   installRoutingRule,
@@ -158,6 +160,14 @@ DEEP INVESTIGATION & FORENSICS
     --limit <n>               Max signals per source (default 8)
                               Gathers HN, Web (CN+EN), 微信公众号, Reddit (+ X / 小红书 / 微博 when keys set)
                               and returns evidence-locked quotes + clickable receipts + caveats
+  level <thing>               Insider Level Check (圈内人怎么评价 / 这玩意到底啥水平): deep sweep → drills into
+                              HN / GitHub Issue / OpenReview threads → support vs skeptical stance mix + 风评
+                              → graded verdict (frontier / solid / incremental / questionable / hype / insufficient)
+                              with quotes, receipts and the follow-up questions that would settle it
+    --threads <n>             Max insider threads to drill (default 6; 0 disables)
+    --limit <n>               Max signals per source (default 8)
+    --no-rep                  Skip the 风评 reputation block
+    --pretty                  Human-readable level check
 
 LOCAL MEMORY & WORKBENCH
   recent [--query <q>]        Read local Chrome/Edge/Brave recent history + ~/.wind/recent.jsonl
@@ -175,7 +185,7 @@ DUAL-PAYLOAD COMPILER & AGENT INTEGRATION
     --out-dir <dir> --global --open
   render <dossier.json>       Render standalone dossier.html (or --md for .wind.md)
   packs [list | show <slug>]  List compiled Wind Packs or print a pack's .wind.md
-  mcp                         Start zero-dependency stdio MCP server (16 native tools)
+  mcp                         Start zero-dependency stdio MCP server (17 native tools)
   init [--write] [--global]   Make Wind the default research route: prints/writes the CLAUDE.md / AGENTS.md routing rule + MCP config
     --write                   Write ./AGENTS.md (or --global → ~/.claude/CLAUDE.md, or --target <file>)
   doctor                      Check runtime, browsers, World Ledger, push channels & API keys
@@ -334,6 +344,32 @@ function printThreadPretty(t) {
     console.log(`  @${c.author || 'anon'} [${c.kind}]:`);
     console.log(`    ${String(c.snippet || '').slice(0, 300)}\n`);
   }
+}
+
+function printLevelPretty(r) {
+  const v = r.verdict;
+  const t = r.insider_take;
+  console.log(`\n🎚️  WIND LEVEL CHECK :: "${r.query}" — ${v.label_zh} (${v.score === null ? '—' : v.score + '/100'} · confidence ${v.confidence})\n`);
+  console.log(`  ${v.one_liner_zh}`);
+  console.log(`  ${v.one_liner_en}`);
+  console.log('\n  🧾 Why:');
+  for (const line of v.rationale || []) console.log(`     - ${line}`);
+  console.log(`\n  💬 Insider voices (${t.voices_total} comments from ${t.threads_scanned} threads · support ${t.stance_counts.support} / skeptical ${t.stance_counts.skeptical} / mixed ${t.stance_counts.mixed} / neutral ${t.stance_counts.neutral}):`);
+  for (const voice of (r.insider_voices || []).slice(0, 12)) {
+    console.log(`     [${voice.stance.toUpperCase()}] @${voice.author} (${voice.source}): "${String(voice.quote || '').slice(0, 160)}"`);
+    if (voice.url) console.log(`        ↳ ${voice.url}`);
+  }
+  if (r.what_would_settle_it?.length) {
+    console.log('\n  ❓ What would settle it (default follow-ups):');
+    for (const q of r.what_would_settle_it) console.log(`     - ${q.zh}`);
+  }
+  if (r.follow_ups?.length) {
+    console.log('\n  🛠  Drill deeper:');
+    for (const c of r.follow_ups) console.log(`     $ ${c}`);
+  }
+  if (r.sources_unconfigured?.length) console.log(`\n  🔑 Unconfigured sources: ${r.sources_unconfigured.join(', ')} (see next_steps)`);
+  if (r.errors?.length) console.log(`  ⚠️  Errors: ${r.errors.join(' | ')}`);
+  console.log('');
 }
 
 async function main() {
@@ -510,7 +546,7 @@ async function main() {
         '',
         ROUTING_BLOCK,
         '',
-        '## 2) Mount the MCP server (16 tools, incl. wind_research + wind_timeline):',
+        '## 2) Mount the MCP server (17 tools, incl. wind_research + wind_timeline + wind_level):',
         JSON.stringify(mcp, null, 2),
         '',
         '## 3) Or install the Skill:',
@@ -714,6 +750,25 @@ async function main() {
     }
     const res = await runReputation(target, { limit: flags.limit ? Number(flags.limit) : undefined });
     console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+
+  if (cmd === 'level') {
+    const target = positionals.slice(1).join(' ').trim();
+    if (!target) {
+      console.error('Error: `wind level <thing>` requires a target (repo, paper, product, person or claim).');
+      process.exit(1);
+    }
+    const report = await runLevel(target, {
+      since: flags.since,
+      sources: flags.sources,
+      limit: Number(flags.limit) || 8,
+      threads: flags.threads === undefined ? undefined : Number(flags.threads),
+      reputation: !flags['no-rep'],
+      deep: !flags['no-deep'],
+    });
+    if (flags.pretty) printLevelPretty(report);
+    else console.log(JSON.stringify(report, null, 2));
     return;
   }
 

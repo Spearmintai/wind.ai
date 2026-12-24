@@ -59,6 +59,7 @@ import {
   ROUTING_START,
   ROUTING_END,
 } from '../src/research.mjs';
+import { runLevel, pickThreadTargets, gradeForScore, LEVEL_GRADES } from '../src/level.mjs';
 import { openLedger } from '../src/ledger.mjs';
 import { analyzeSentimentPulse, classifyMood } from '../src/sentiment.mjs';
 import { computeLineDiff, snapshotAndDiff } from '../src/snapshot.mjs';
@@ -610,14 +611,14 @@ test('web provider parsers: Bing RSS/HTML, Baidu HTML, Chinese pubDate, relevanc
   assert.ok(!extracted.text.includes('bad()'));
 });
 
-test('MCP JSON-RPC handler (16 tools) & live stdio handshake', async () => {
+test('MCP JSON-RPC handler (17 tools) & live stdio handshake', async () => {
   const initRes = await handleJsonRpcMessage({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05' } });
   assert.equal(initRes.result.serverInfo.version, WIND_VERSION);
 
   const listRes = await handleJsonRpcMessage({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-  assert.equal(listRes.result.tools.length, 16);
-  assert.equal(MCP_TOOLS.length, 16);
-  for (const required of ['wind_research', 'wind_timeline', 'wind_hot', 'wind_feed', 'wind_sweep', 'wind_thread', 'wind_read', 'wind_palette', 'wind_diff', 'wind_ledger', 'wind_whois', 'wind_rep', 'wind_watch_once', 'wind_catchup', 'wind_compile']) {
+  assert.equal(listRes.result.tools.length, 17);
+  assert.equal(MCP_TOOLS.length, 17);
+  for (const required of ['wind_research', 'wind_timeline', 'wind_hot', 'wind_feed', 'wind_sweep', 'wind_thread', 'wind_read', 'wind_palette', 'wind_diff', 'wind_ledger', 'wind_whois', 'wind_rep', 'wind_level', 'wind_watch_once', 'wind_catchup', 'wind_compile']) {
     assert.ok(listRes.result.tools.some((t) => t.name === required), `Missing MCP tool ${required}`);
   }
   const researchTool = listRes.result.tools.find((t) => t.name === 'wind_research');
@@ -640,7 +641,11 @@ test('MCP JSON-RPC handler (16 tools) & live stdio handshake', async () => {
   child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'tools/list' }) + '\n');
   const parsed = JSON.parse(await stdoutPromise);
   assert.equal(parsed.id, 9);
-  assert.equal(parsed.result.tools.length, 16);
+  assert.equal(parsed.result.tools.length, 17);
+  const levelTool = listRes.result.tools.find((t) => t.name === 'wind_level');
+  assert.ok(/这玩意到底啥水平/.test(levelTool.description));
+  assert.ok(/insider/i.test(levelTool.description));
+  assert.deepEqual(levelTool.inputSchema.required, ['query']);
 });
 
 test('WeChat Official Account parser, RSS parser & offline catch-up engine', () => {
@@ -1347,6 +1352,7 @@ test('wind_research: one-shot orchestrator (sweep + pulse + 风评 + identity + 
   assert.equal(r.timeline.inflections.length, 1);
   assert.ok(r.summary_lines.some((l) => l.includes('原生时间线')));
   assert.ok(r.next_steps.some((s) => s.includes('wind timeline')));
+  assert.ok(r.next_steps.some((s) => s.includes('wind level')));
   assert.equal(r.timeline.windows[0].signals, undefined, 'research embeds the compact timeline, not full window signals');
   assert.ok(r.next_steps.some((s) => /twitterApiIoKey/.test(s)));
   assert.deepEqual(r.errors, []);
@@ -1922,4 +1928,227 @@ test('native timeline in compile: scene fields rendered in .wind.md + dossier.ht
     assert.equal(payload.ok, false);
     assert.ok(payload.timeline_verification.unverified.length === 2);
   })();
+});
+
+test('wind_level: insider level check (这玩意到底啥水平 / 圈内人怎么评价) — threads, stance, grade, follow-ups', async () => {
+  // Thread target picker: HN / GitHub issues+PRs / OpenReview only, deduped, capped
+  const items = [
+    { url: 'https://news.ycombinator.com/item?id=111', title: 'hn a' },
+    { url: 'https://news.ycombinator.com/item?id=111', title: 'hn a dup' },
+    { url: 'https://github.com/acme/tool/issues/7', title: 'gh issue' },
+    { url: 'https://github.com/acme/tool/pull/9', title: 'gh pr' },
+    { url: 'https://openreview.net/forum?id=abc123', title: 'or' },
+    { url: 'https://example.com/blog', title: 'blog' },
+  ];
+  assert.deepEqual(pickThreadTargets(items, [], 3), [
+    'https://news.ycombinator.com/item?id=111',
+    'https://github.com/acme/tool/issues/7',
+    'https://github.com/acme/tool/pull/9',
+  ]);
+  assert.equal(pickThreadTargets(items, [], 10).length, 4);
+  // deep_threads already fetched by the sweep can seed targets too (deduped against items)
+  const seeded = pickThreadTargets([], [{ url: 'https://openreview.net/forum?id=zzz' }], 5);
+  assert.deepEqual(seeded, ['https://openreview.net/forum?id=zzz']);
+
+  // Grade table is monotonic and covers the full 0-100 range
+  assert.equal(gradeForScore(85).grade, 'frontier');
+  assert.equal(gradeForScore(70).grade, 'solid');
+  assert.equal(gradeForScore(55).grade, 'incremental');
+  assert.equal(gradeForScore(40).grade, 'questionable');
+  assert.equal(gradeForScore(10).grade, 'hype');
+  assert.equal(gradeForScore(null).grade, 'insufficient');
+  assert.equal(LEVEL_GRADES.frontier.grade, 'frontier');
+  assert.ok(LEVEL_GRADES.insufficient.zh.includes('无法定级'));
+
+  const calls = { sweep: null, threads: [], rep: 0 };
+  const impl = {
+    sweep: async (q, opts) => {
+      calls.sweep = { q, opts };
+      return {
+        schema: 'wind.sweep.v2',
+        query: q,
+        total_items: 4,
+        sources: { hn: { status: 'ok', count: 1 }, github: { status: 'ok', count: 1 }, openreview: { status: 'ok', count: 1 }, x: { status: 'unconfigured', count: 0 } },
+        signal_breakdown: { primary_or_launch: 2, comment_pushback: 2, user_browsing_memory: 0 },
+        sentiment_pulse: { dominant_mood: 'skepticism_critique', dominant_label_zh: '高度质疑与拆台主导', controversy_index: 58 },
+        deep_threads: [],
+        deep_pages: [],
+        items: [
+          { source: 'hn', kind: 'story', title: 'Show HN: Acme', url: 'https://news.ycombinator.com/item?id=111', published_at: '2026-12-01T00:00:00Z', score: 9 },
+          { source: 'github', kind: 'issue', title: 'Reproduction issue', url: 'https://github.com/acme/tool/issues/7', score: 7 },
+          { source: 'openreview', kind: 'paper', title: 'Acme paper', url: 'https://openreview.net/forum?id=abc123', score: 6 },
+          { source: 'web', kind: 'page', title: 'Blog take', url: 'https://example.com/blog' },
+        ],
+      };
+    },
+    thread: async (url, opts) => {
+      calls.threads.push(url);
+      const map = {
+        'https://news.ycombinator.com/item?id=111': {
+          source: 'hn', title: 'Show HN: Acme', url,
+          comments: [
+            { author: 'pg', kind: 'comment', url: 'https://news.ycombinator.com/item?id=1', snippet: 'This is solid work, impressive and thoughtful. I love it.' },
+            { author: 'tptacek', kind: 'comment', url: 'https://news.ycombinator.com/item?id=2', snippet: 'Overrated marketing fluff, misleading and fake benchmarks.' },
+          ],
+        },
+        'https://github.com/acme/tool/issues/7': {
+          source: 'github', title: 'Reproduction issue', url,
+          comments: [
+            { author: 'dev1', kind: 'comment', url: 'https://github.com/acme/tool/issues/7#issuecomment-1', snippet: '水货，名不副实，差评。' },
+            { author: 'dev2', kind: 'comment', url: 'https://github.com/acme/tool/issues/7#issuecomment-2', snippet: 'Works great, excellent docs.' },
+          ],
+        },
+        'https://openreview.net/forum?id=abc123': {
+          source: 'openreview', title: 'Acme paper', url,
+          comments: [
+            { author: 'Reviewer A', kind: 'review', url: 'https://openreview.net/forum?id=abc123&noteId=r1', snippet: 'The paper is solid and insightful.' },
+            { author: 'Reviewer B', kind: 'review', url: 'https://openreview.net/forum?id=abc123&noteId=r2', snippet: '牛逼但是失望。' },
+          ],
+        },
+      };
+      return map[url] || { source: 'web', title: url, url, comments: [] };
+    },
+    rep: async (q) => {
+      calls.rep += 1;
+      return { reputation_score: 62, verdict: 'neutral', verdict_badge: '🔵 中性信息为主', evidence_strength: 'medium', total_signals: 12, sources_unconfigured: ['x', 'xhs'], representative_quotes: [] };
+    },
+  };
+
+  const r = await runLevel('Acme tool', { impl });
+  assert.equal(r.schema, 'wind.level.v1');
+  assert.equal(r.query, 'Acme tool');
+  assert.equal(calls.sweep.q, 'Acme tool');
+  assert.equal(calls.sweep.opts.deep, true);
+  assert.equal(calls.rep, 1);
+  assert.deepEqual(calls.threads, [
+    'https://news.ycombinator.com/item?id=111',
+    'https://github.com/acme/tool/issues/7',
+    'https://openreview.net/forum?id=abc123',
+  ]);
+  // 6 voices: 3 support, 2 skeptical, 1 mixed
+  assert.equal(r.insider_take.threads_scanned, 3);
+  assert.equal(r.insider_take.voices_total, 6);
+  assert.deepEqual(r.insider_take.stance_counts, { support: 3, skeptical: 2, mixed: 1, neutral: 0 });
+  assert.equal(r.insider_take.room_mood, 'skepticism_critique');
+  assert.equal(r.insider_take.controversy_index, 58);
+  // insider score = 50 + 40*(3-2)/6 = 56.67 → blend 0.65*56.67 + 0.35*62 = 58.53 → 59
+  assert.equal(r.verdict.score, 59);
+  assert.equal(r.verdict.grade, 'incremental');
+  assert.ok(r.verdict.label_zh.includes('增量'));
+  assert.equal(r.verdict.confidence, 'medium');
+  assert.ok(r.verdict.rationale.some((l) => l.includes('看好')));
+  assert.ok(r.verdict.rationale.some((l) => l.includes('风评')));
+  // Every voice carries a stance + clickable receipt
+  assert.equal(r.insider_voices.length, 6);
+  const pg = r.insider_voices.find((v) => v.author === 'pg');
+  assert.equal(pg.stance, 'support');
+  assert.equal(pg.source, 'hn');
+  assert.equal(pg.url, 'https://news.ycombinator.com/item?id=1');
+  assert.equal(pg.thread_url, 'https://news.ycombinator.com/item?id=111');
+  assert.ok(pg.quote.includes('solid work'));
+  assert.equal(r.insider_voices.find((v) => v.author === 'tptacek').stance, 'skeptical');
+  assert.equal(r.insider_voices.find((v) => v.author === 'Reviewer B').stance, 'mixed');
+  // Skeptical voices are surfaced first so the pushback isn't buried
+  assert.equal(r.insider_voices[0].stance, 'skeptical');
+  assert.ok(r.receipts.includes('https://news.ycombinator.com/item?id=2'));
+  assert.ok(r.receipts.includes('https://github.com/acme/tool/issues/7#issuecomment-1'));
+  // "What would settle it" default follow-up questions + drill-down commands
+  assert.ok(r.what_would_settle_it.length >= 3);
+  assert.ok(r.what_would_settle_it.every((q) => q.zh && q.en));
+  assert.ok(r.follow_ups.some((c) => c.includes('wind thread https://news.ycombinator.com/item?id=111')));
+  assert.ok(r.follow_ups.some((c) => c.startsWith('wind rep "Acme tool"')));
+  assert.ok(r.caveats.some((c) => c.includes('不等于事实定性')));
+  assert.deepEqual(r.sources_unconfigured.sort(), ['x', 'xhs']);
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.evidence.top_signals.length, 4);
+  assert.equal(r.reputation.reputation_score, 62);
+
+  // No threads / no reputation → honest "insufficient" grade, still returns follow-ups
+  const empty = await runLevel('obscure thing', {
+    impl: {
+      sweep: async (q) => ({ schema: 'wind.sweep.v2', query: q, total_items: 0, sources: {}, sentiment_pulse: null, deep_threads: [], deep_pages: [], items: [] }),
+      thread: async () => { throw new Error('should not be called'); },
+      rep: async () => null,
+    },
+  });
+  assert.equal(empty.verdict.grade, 'insufficient');
+  assert.equal(empty.verdict.score, null);
+  assert.equal(empty.verdict.confidence, 'low');
+  assert.equal(empty.insider_take.voices_total, 0);
+  assert.ok(empty.what_would_settle_it.length >= 1);
+  assert.ok(empty.next_steps.some((s) => s.includes('wind thread')));
+
+  // Opt-outs + failure isolation
+  const calls2 = { thread: 0, rep: 0 };
+  const r2 = await runLevel('Acme tool', {
+    impl: {
+      ...impl,
+      thread: async () => { calls2.thread += 1; return { source: 'hn', title: 'x', url: 'x', comments: [] }; },
+      rep: async () => { calls2.rep += 1; return null; },
+    },
+    threads: 0,
+    reputation: false,
+  });
+  assert.equal(calls2.thread, 0);
+  assert.equal(calls2.rep, 0);
+  assert.equal(r2.insider_take.threads_scanned, 0);
+
+  const r3 = await runLevel('x', {
+    impl: {
+      sweep: async () => { throw new Error('boom'); },
+      thread: async () => { throw new Error('thread boom'); },
+      rep: async () => { throw new Error('rep boom'); },
+    },
+  });
+  assert.equal(r3.verdict.grade, 'insufficient');
+  assert.ok(r3.errors.some((e) => e.includes('sweep: boom')));
+  assert.ok(r3.errors.some((e) => e.includes('reputation: rep boom')));
+  await assert.rejects(() => runLevel('   ', { impl }), /non-empty/);
+
+  // A single failing thread is isolated; the rest still count
+  const r4 = await runLevel('Acme tool', {
+    impl: {
+      ...impl,
+      thread: async (url, opts) => {
+        if (url.includes('issues/7')) throw new Error('gh 403');
+        return impl.thread(url, opts);
+      },
+    },
+  });
+  assert.equal(r4.insider_take.threads_scanned, 2);
+  assert.equal(r4.insider_take.voices_total, 4);
+  assert.ok(r4.errors.some((e) => e.includes('thread https://github.com/acme/tool/issues/7: gh 403')));
+  // 4 voices: 2 support (pg, Reviewer A), 1 skeptical (tptacek), 1 mixed → 50 + 40*(1/4) = 60 → blend 0.65*60+0.35*62 = 60.7 → 61
+  assert.equal(r4.verdict.score, 61);
+  assert.equal(r4.verdict.grade, 'incremental');
+
+  // Low-evidence 风评 alone must NOT grade something: 0 voices + rep evidence "low" → insufficient, never "hype"
+  const lowRep = await runLevel('obscure thing', {
+    impl: {
+      sweep: async (q) => ({ schema: 'wind.sweep.v2', query: q, total_items: 0, sources: {}, sentiment_pulse: null, deep_threads: [], deep_pages: [], items: [] }),
+      rep: async () => ({ reputation_score: 33, verdict: 'neutral', verdict_badge: '🔵 中性信息为主', evidence_strength: 'low', total_signals: 4, sources_unconfigured: [] }),
+    },
+  });
+  assert.equal(lowRep.verdict.grade, 'insufficient');
+  assert.equal(lowRep.verdict.score, null);
+  assert.ok(lowRep.verdict.rationale.some((l) => l.includes('不计入定级')));
+
+  // Voices present + rep evidence low → grade from the insider voices alone (no 35% rep blend)
+  const voLow = await runLevel('Acme tool', {
+    impl: { ...impl, rep: async () => ({ reputation_score: 20, verdict: 'neutral', verdict_badge: 'x', evidence_strength: 'low', total_signals: 2, sources_unconfigured: [] }) },
+  });
+  assert.equal(voLow.verdict.score, 57);
+  assert.equal(voLow.verdict.grade, 'incremental');
+  assert.ok(!voLow.verdict.rationale.some((l) => l.includes('风评权重')));
+
+  // No voices + strong rep evidence → grade from 风评 alone, confidence stays low
+  const repOnly = await runLevel('Acme tool', {
+    impl: {
+      sweep: async (q) => ({ schema: 'wind.sweep.v2', query: q, total_items: 0, sources: {}, sentiment_pulse: null, deep_threads: [], deep_pages: [], items: [] }),
+      rep: async () => ({ reputation_score: 78, verdict: 'positive', verdict_badge: '🟢 口碑良好', evidence_strength: 'high', total_signals: 40, sources_unconfigured: [] }),
+    },
+  });
+  assert.equal(repOnly.verdict.score, 78);
+  assert.equal(repOnly.verdict.grade, 'solid');
+  assert.equal(repOnly.verdict.confidence, 'low');
 });

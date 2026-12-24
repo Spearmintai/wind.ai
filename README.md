@@ -3,7 +3,7 @@
 </p>
 
 <h3 align="center">The First Real-World Super Input Engine for AI Agents (v2.4)</h3>
-<p align="center"><em>ByteDance-style personalized live feed · 7×24 Watch Clock &amp; multi-channel push · Native time-truncated timeline (per-window scenes: mood, voices, quotes) · Public Reputation / 风评 engine · SQLite FTS5 World Ledger · AST code clone Palette · Deep comment-tree &amp; OpenReview crawler · WeChat Official Accounts &amp; RSS · 90-day Offline Catch-Up · Wind Studio workbench · 16 native MCP tools · Hosted accounts &amp; credits gateway.</em></p>
+<p align="center"><em>ByteDance-style personalized live feed · 7×24 Watch Clock &amp; multi-channel push · Native time-truncated timeline (per-window scenes: mood, voices, quotes) · Public Reputation / 风评 engine · SQLite FTS5 World Ledger · AST code clone Palette · Deep comment-tree &amp; OpenReview crawler · WeChat Official Accounts &amp; RSS · 90-day Offline Catch-Up · Wind Studio workbench · 17 native MCP tools · Hosted accounts &amp; credits gateway.</em></p>
 
 <p align="center">
   <a href="https://spearmintai.github.io/wind.ai/"><strong>Live Homepage</strong></a>
@@ -16,7 +16,7 @@
   &nbsp;&bull;&nbsp;
   <a href="#public-reputation--风评-engine-wind-rep"><strong>风评 Reputation</strong></a>
   &nbsp;&bull;&nbsp;
-  <a href="#mcp-server-setup-16-native-tools"><strong>16 MCP Tools</strong></a>
+  <a href="#mcp-server-setup-17-native-tools"><strong>17 MCP Tools</strong></a>
   &nbsp;&bull;&nbsp;
   <a href="#optional-keys--cloud-gateway-accounts--credits"><strong>Cloud &amp; Credits</strong></a>
   &nbsp;&bull;&nbsp;
@@ -47,6 +47,7 @@
 | **Drama check / 吃瓜** — is the viral claim real? ([example](./examples/compiled/junhan-sun-jepa-live-check.dossier.html)) · [**Drama Hall of Fame: 20 famous cases**](./examples/compiled/hall-of-fame.html) | `wind sweep "<claim>" --deep` → `wind compile --strict` |
 | **Catch up / 补齐网速** — your model stopped at its cutoff; pack the last 90 days into a world-delta context pack | `wind catchup "AI agents" --since 90d` |
 | **Who is this person? 风评?** — identity + public-reputation score with receipts | `wind whois "<name>"` · `wind rep "<name>"` |
+| **What level is this really? 圈内人怎么评价** — drills HN / GitHub Issue / OpenReview threads → support vs skeptical mix + 风评 → graded verdict + what would settle it | `wind level "<thing>" --pretty` |
 | **Clone check / 鉴抄** — fork or original? AST variable-agnostic clone detection ([example](./examples/compiled/pearai-vs-continue-palette.dossier.html)) | `wind palette <A> <B> --deep` |
 | **Stealth edits / 盯偷改** — snapshot now, diff later, or get pushed when it moves | `wind diff <url>` · `wind watch --interval 15` |
 | **Anything that needs search** — one shot: sweep + sentiment + 风评 + whois + native timeline | `wind research "<query>"` |
@@ -158,9 +159,9 @@ wind doctor
 
 ---
 
-## MCP Server Setup (16 Native Tools)
+## MCP Server Setup (17 Native Tools)
 
-Wind ships a **zero-dependency stdio MCP server** exposing **16 tools**: `wind_research` (one-shot default for anything, now including a native time-truncated timeline), `wind_timeline` (time-truncated search per window + scene reconstruction, optional Chronicle beats), `wind_hot`, `wind_feed`, `wind_sweep`, `wind_thread`, `wind_read`, `wind_palette`, `wind_diff`, `wind_ledger`, `wind_whois`, `wind_rep`, `wind_recent`, `wind_watch_once`, `wind_catchup`, and `wind_compile`.
+Wind ships a **zero-dependency stdio MCP server** exposing **17 tools**: `wind_research` (one-shot default for anything, now including a native time-truncated timeline), `wind_timeline` (time-truncated search per window + scene reconstruction, optional Chronicle beats), `wind_hot`, `wind_feed`, `wind_sweep`, `wind_thread`, `wind_read`, `wind_palette`, `wind_diff`, `wind_ledger`, `wind_whois`, `wind_rep`, `wind_level` (insider level check — 这玩意到底啥水平 / 圈内人怎么评价), `wind_recent`, `wind_watch_once`, `wind_catchup`, and `wind_compile`.
 
 Add to Claude Code, Cursor (`.cursor/mcp.json`), Codex, or Claude Desktop:
 ```json

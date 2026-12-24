@@ -1,10 +1,10 @@
 /**
- * Wind.ai Zero-Dependency Stdio MCP Server (`wind mcp`) — v2.4 (16 Native Agent Tools)
+ * Wind.ai Zero-Dependency Stdio MCP Server (`wind mcp`) — v2.4 (17 Native Agent Tools)
  *
  * Implements JSON-RPC 2.0 Model Context Protocol over stdin/stdout (supports both
  * LSP Content-Length framing and newline-delimited JSON-RPC).
  *
- * Exposed 16 tools:
+ * Exposed 17 tools:
  *   - wind_research   : DEFAULT FIRST CALL for ANY research/investigation (sweep + pulse + 风评 + identity + native timeline, one shot)
  *   - wind_timeline   : Native time-series timeline — time-truncated search per window + scene reconstruction (mood/voices/quotes at that time)
  *   - wind_hot        : Live Drama & Controversy Radar (Top N hottest tech topics right now)
@@ -17,6 +17,7 @@
  *   - wind_ledger     : Search persistent SQLite FTS5 World Ledger & Entity Graph across sessions
  *   - wind_whois      : GitHub (masked commit metadata) + Semantic Scholar + ArXiv + HN + Reputation (风评) probe
  *   - wind_rep        : Public Reputation (风评) engine — score, verdict badge, platform breakdown, quotes & receipts
+ *   - wind_level      : Insider Level Check (圈内人怎么评价 / 这玩意到底啥水平) — drills HN/GitHub/OpenReview threads, stance mix + 风评 → graded verdict + follow-ups
  *   - wind_recent     : Read local Chrome/Edge/Brave browsing history + ~/.wind/recent.jsonl
  *   - wind_watch_once : Run one 7x24 Sentinel tick (check breaking resonance + optional daily briefing)
  *   - wind_compile    : Validate (--strict Chronicle + Facts vs Narrative) and compile Dual Payloads
@@ -34,6 +35,7 @@ import { snapshotAndDiff } from './snapshot.mjs';
 import { openLedger } from './ledger.mjs';
 import { runWhois } from './whois.mjs';
 import { runReputation } from './reputation.mjs';
+import { runLevel } from './level.mjs';
 import { readBrowserHistory, readPassiveFeed } from './providers/local.mjs';
 import { runWatchTick } from './watch.mjs';
 import { validateDossier } from './compile.mjs';
@@ -204,6 +206,22 @@ export const MCP_TOOLS = [
     },
   },
   {
+    name: 'wind_level',
+    description: 'Insider Level Check — the default follow-up to any "what is this?" question: "这玩意到底啥水平？" / "圈内人怎么评价？" / "Is this actually any good?" / "Is this paper/repo/product legit or overhyped?" One shot runs a deep sweep, drills into the actual insider threads (HackerNews comment trees, GitHub issues/PRs, OpenReview reviews), classifies every voice as support / skeptical / mixed / neutral, blends the stance mix with the 风评 reputation score into a 0-100 level score and a graded verdict (frontier / solid / incremental / questionable / hype / insufficient), surfaces the pushback first with quotes + receipts, and returns the follow-up questions that would settle it ("what would settle it"). Use after wind_research when the user wants a verdict on quality/level, or directly when they ask "what level is this really?".',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'The thing to grade: repo, paper, product, model, person or claim' },
+        limit: { type: 'number', description: 'Max signals per source (default: 8)' },
+        threads: { type: 'number', description: 'Max insider threads to drill (default: 6; 0 disables)' },
+        since: { type: 'string', description: 'Optional recency filter like 24h, 72h, 7d, 30d, 180d' },
+        sources: { type: 'string', description: 'Optional comma-separated sources (hn,github,arxiv,openreview,reddit,web,x,xhs)' },
+        include_reputation: { type: 'boolean', description: 'Include the 风评 reputation block in the blend (default: true)' },
+      },
+      required: ['query'],
+    },
+  },
+  {
     name: 'wind_recent',
     description: 'Read the user’s local Chrome/Edge/Brave recent browsing history (safe read-only temp copy) and passive capture feed (~/.wind/recent.jsonl).',
     inputSchema: {
@@ -335,6 +353,15 @@ export async function executeMcpTool(toolName, args = {}) {
     case 'wind_rep':
       if (!args.target) throw new Error('target is required');
       return runReputation(args.target, { limit: Number(args.limit) || undefined });
+    case 'wind_level':
+      if (!args.query) throw new Error('query is required');
+      return runLevel(args.query, {
+        since: args.since,
+        sources: args.sources,
+        limit: Number(args.limit) || 8,
+        threads: args.threads === undefined ? undefined : Number(args.threads),
+        reputation: args.include_reputation !== false,
+      });
     case 'wind_recent': {
       const query = args.query || '';
       const hours = Number(args.hours) || 72;
