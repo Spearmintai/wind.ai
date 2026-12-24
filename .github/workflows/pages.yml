@@ -1,6 +1,13 @@
 name: Deploy Homepage to GitHub Pages
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - 'examples/compiled/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:

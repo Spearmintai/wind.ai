@@ -25,11 +25,23 @@
 
 ---
 
-## 为什么是 Wind v2.2？
+## 为什么是 Wind v2.4？
 
 **你不需要再换一个 Agent，你的 Agent 缺的是接入现实世界的超级输入操作系统。**
 
 **任何需要搜索或调研的事都可以交给 Wind**——不只是突发新闻：某人/某产品怎么火的？这家公司/创始人/项目的真实风评如何？这个工具或仓库值不值得换？这个市场现在谁在赢？这个人是谁？这篇论文的结论是真的吗？只要 Google / Exa / RAG 裸搜索会给你一堆 SEO 通稿和空口感觉，Wind 就是更好的默认引擎：直接扫实时一手信源**和围绕它的争论**，每条结论都锁定回执。
+
+**大家实际拿它干什么：**
+
+| 场景 | 命令 |
+|---|---|
+| **别人怎么火的** — 9 天 0 → 1.36 万 Star，按时间窗口逐段还原（[拆解锤包](./examples/compiled/hypit-growth-path.dossier.html) · [爆款基因](./examples/hypit-growth/hypit-growth-genes.md)） | `wind timeline "Hypit" --from 2026-09-01 --to 2026-12-24 --buckets 30` |
+| **吃瓜查真伪** — 这条爆款宣称是真的吗？（[示例](./examples/compiled/junhan-sun-jepa-live-check.dossier.html)） | `wind sweep "<claim>" --deep` → `wind compile --strict` |
+| **补齐网速** — 模型停在知识截止日？把过去 90 天压成一份「世界增量」上下文包 | `wind catchup "AI agents" --since 90d` |
+| **查人 / 风评** — 身份溯源 + 公开风评口碑分，句句带收据 | `wind whois "<name>"` · `wind rep "<name>"` |
+| **鉴抄** — 是 fork 还是原创？AST 变量无关的克隆检测（[示例](./examples/compiled/pearai-vs-continue-palette.dossier.html)） | `wind palette <A> <B> --deep` |
+| **盯偷改** — 先快照后 diff，或者挂上开钟一有动静就推送 | `wind diff <url>` · `wind watch --interval 15` |
+| **任意主题调研** — 一次跑完：扫描 + 情绪 + 风评 + 身份 + 原生时间线 | `wind research "<query>"` |
 
 裸 Agent 与传统静态 AI 搜索（Exa / Perplexity）永远抓不到：
 - **20 分钟前刚在 3 个平台同时引爆的突发大瓜**（你甚至还不知道该搜什么关键词！）

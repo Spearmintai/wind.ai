@@ -33,11 +33,23 @@
 
 ---
 
-## Why Wind v2.2?
+## Why Wind v2.4?
 
 **You don't need another agent. Your coding agent needs a full Real-World Input OS.**
 
 **Use Wind for anything that needs search or investigation** — not just breaking news. How did X go viral? What do people really think of this founder / company / product? Is this repo or tool worth switching to? Who's winning in a market right now? Who is this person? Is this paper's claim real? If a bare Google / Exa / RAG lookup would give you SEO pages and vibes, Wind is the better default engine: it sweeps live primary sources *and the argument around them*, then locks every claim to a receipt.
+
+**What people actually reach for it for:**
+
+| Situation | Command |
+|---|---|
+| **How did it go viral?** — 0 → 13.6K stars in 9 days, rebuilt window by window ([teardown](./examples/compiled/hypit-growth-path.dossier.html) · [gene extraction](./examples/hypit-growth/hypit-growth-genes.md)) | `wind timeline "Hypit" --from 2026-09-01 --to 2026-12-24 --buckets 30` |
+| **Drama check / 吃瓜** — is the viral claim real? ([example](./examples/compiled/junhan-sun-jepa-live-check.dossier.html)) | `wind sweep "<claim>" --deep` → `wind compile --strict` |
+| **Catch up / 补齐网速** — your model stopped at its cutoff; pack the last 90 days into a world-delta context pack | `wind catchup "AI agents" --since 90d` |
+| **Who is this person? 风评?** — identity + public-reputation score with receipts | `wind whois "<name>"` · `wind rep "<name>"` |
+| **Clone check / 鉴抄** — fork or original? AST variable-agnostic clone detection ([example](./examples/compiled/pearai-vs-continue-palette.dossier.html)) | `wind palette <A> <B> --deep` |
+| **Stealth edits / 盯偷改** — snapshot now, diff later, or get pushed when it moves | `wind diff <url>` · `wind watch --interval 15` |
+| **Anything that needs search** — one shot: sweep + sentiment + 风评 + whois + native timeline | `wind research "<query>"` |
 
 Naked AI agents (and static SEO search APIs like Exa/Perplexity) are blind to:
 - **What just exploded across 3 platforms 20 minutes ago** (before you even know what keyword to search!)
