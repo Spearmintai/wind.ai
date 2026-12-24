@@ -165,6 +165,59 @@ function hasCjk(str) {
   return /[\u4e00-\u9fff]/.test(String(str || ''));
 }
 
+// ---- Source quality: prefer clean English/tech sources over CSDN/Douyin-style SEO farms ----
+
+// Primary / clean sources for technical & English queries (docs, repos, papers, HN, real tech press)
+const CLEAN_TECH_HOST_RE = /(?:^|\.)(github\.com|github\.io|gitlab\.com|arxiv\.org|openreview\.net|huggingface\.co|paperswithcode\.com|stackoverflow\.com|stackexchange\.com|news\.ycombinator\.com|reddit\.com|wikipedia\.org|pytorch\.org|tensorflow\.org|npmjs\.com|pypi\.org|crates\.io|nodejs\.org|python\.org|mozilla\.org|w3\.org|openai\.com|anthropic\.com|deepmind\.google|blog\.google|research\.google|learn\.microsoft\.com|readthedocs\.io|dev\.to|substack\.com|medium\.com|theverge\.com|techcrunch\.com|arstechnica\.com|theregister\.com|venturebeat\.com|cnbc\.com|reuters\.com|bloomberg\.com|nytimes\.com|ft\.com|wsj\.com|apnews\.com|bbc\.com|bbc\.co\.uk|theguardian\.com|wired\.com|nature\.com|science\.org|acm\.org|ieee\.org|semanticscholar\.org|papers\.nips\.cc|proceedings\.neurips\.cc|openaccess\.thecvf\.com|aclanthology\.org|dl\.acm\.org|link\.springer\.com|sciencedirect\.com|v2ex\.com|phoronix\.com|lwn\.net|infoq\.com|thenewstack\.io|producthunt\.com|crunchbase\.com|hackernews\.com|rust-lang\.org|go\.dev|kubernetes\.io|docker\.com|peps\.python\.org)$/i;
+
+// Noisy content farms / repost mills / short-video SEO pages
+const SEO_FARM_HOST_RE = /(?:^|\.)(csdn\.net|douyin\.com|iesdouyin\.com|kuaishou\.com|ixigua\.com|haokan\.baidu\.com|360doc\.com|docin\.com|doc88\.com|book118\.com|jb51\.net|51cto\.com|baijiahao\.baidu\.com|toutiao\.com|bilibili\.com|zhidao\.baidu\.com|wenku\.baidu\.com|taobao\.com|tmall\.com|jd\.com|pinduoduo\.com|sohu\.com|163\.com|sina\.com\.cn|qq\.com|ifeng\.com|eastmoney\.com)$/i;
+
+const TECH_QUERY_RE = /\b(api|sdk|cli|npm|pip|pypi|github|gitlab|repo|repository|python|javascript|typescript|node(?:\.?js)?|react|rust|golang|java|kotlin|swift|linux|docker|kubernetes|k8s|cuda|gpu|llm|llms|ai|ml|model|models|agent|agents|rag|mcp|vla|jepa|transformer|diffusion|benchmark|framework|library|compiler|kernel|open[- ]?source|arxiv|paper|papers|dataset|weights|finetune|fine[- ]?tuning|inference|training|tokenizer|embedding|vector|database|sql|http|https|json|yaml|wasm|webgpu|vllm|ollama|huggingface|deepseek|openai|claude|gemini|gpt|code|bug|error|install|config|release|version)\b/i;
+
+/** True for English / technical queries where clean docs, repos, papers and tech press should outrank SEO farms. */
+export function isTechnicalQuery(query) {
+  const q = String(query || '').trim();
+  if (!q) return false;
+  if (!hasCjk(q)) return true;
+  return TECH_QUERY_RE.test(q);
+}
+
+function hostOf(url) {
+  try { return new URL(url).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; }
+}
+
+/**
+ * Host quality multiplier: 1.0 clean/primary sources, 0.35 SEO farms (technical queries),
+ * 0.7 everything else. Non-technical (e.g. Chinese news) queries only mildly demote farms.
+ */
+export function hostQuality(url, { technical = false } = {}) {
+  const host = hostOf(url);
+  if (!host) return 0.5;
+  if (SEO_FARM_HOST_RE.test(host)) return technical ? 0.35 : 0.8;
+  if (CLEAN_TECH_HOST_RE.test(host) || /^(docs|developer|learn)\./.test(host)) return 1;
+  return 0.7;
+}
+
+/**
+ * Rank web search candidates by relevance × host quality. For technical queries, SEO farms
+ * are pushed to the bottom and dropped entirely once at least 3 clean sources are available.
+ * entries: [{ item, rel }] → returns ranked items (max `limit`).
+ */
+export function rankWebResults(entries = [], { query = '', limit = 8 } = {}) {
+  const technical = isTechnicalQuery(query);
+  const scored = (Array.isArray(entries) ? entries : [])
+    .filter((e) => e && e.item && Number(e.rel) >= 0.3)
+    .map((e) => {
+      const quality = hostQuality(e.item.url, { technical });
+      return { item: e.item, rel: Number(e.rel), quality, score: Number(e.rel) * quality };
+    });
+  const clean = scored.filter((e) => e.quality >= 0.7);
+  const kept = technical && clean.length >= 3 ? clean : scored;
+  kept.sort((a, b) => b.score - a.score || b.rel - a.rel);
+  return kept.slice(0, Math.max(1, Number(limit) || 8)).map((e) => e.item);
+}
+
 /**
  * Score how well a result matches the user's query terms (eliminates Bing's occasional
  * partial-character fallbacks like "张（汉语汉字）" or "Jun Han K-pop" for "Junhan Sun JEPA").
@@ -290,13 +343,9 @@ export async function search(query, opts = {}) {
     }
   }
 
-  // Drop 0-relevance noise (cn.bing.com occasionally returns cached unrelated pages when rate-throttled)
-  const relevant = rawCombined
-    .filter((x) => x.rel >= 0.3)
-    .sort((a, b) => b.rel - a.rel)
-    .map((x) => x.item);
-
-  const combined = relevant;
+  // Drop 0-relevance noise (cn.bing.com occasionally returns cached unrelated pages when rate-throttled),
+  // then rank by relevance × host quality so clean docs/repos/papers outrank CSDN/Douyin SEO farms.
+  let combined = rankWebResults(rawCombined, { query, limit });
 
   // If still 0 results, try Baidu (for EN) + DDG Instant Answer
   if (combined.length === 0) {
@@ -307,9 +356,12 @@ export async function search(query, opts = {}) {
         { timeoutMs: 4000 }
       ),
     ]);
-    if (baiduRes.status === 'fulfilled') combined.push(...baiduRes.value);
+    const fallback = [];
+    if (baiduRes.status === 'fulfilled') {
+      for (const item of baiduRes.value) fallback.push({ item, rel: scoreQueryRelevance(item, query) });
+    }
     if (ddgRes.status === 'fulfilled' && ddgRes.value?.AbstractText) {
-      combined.push({
+      fallback.push({ rel: 1, item: {
         source: 'web',
         kind: 'instant_answer',
         id: 'web-ddg-abstract',
@@ -320,8 +372,9 @@ export async function search(query, opts = {}) {
         snippet: clipText(ddgRes.value.AbstractText, 600),
         metrics: { engine: 'ddg' },
         signal_role: 'web_context',
-      });
+      } });
     }
+    combined = rankWebResults(fallback, { query, limit });
   }
 
   return combined.slice(0, limit);

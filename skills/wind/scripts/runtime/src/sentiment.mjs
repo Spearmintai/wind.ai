@@ -56,10 +56,19 @@ const MOOD_RULES = {
     patterns: [
       /\bbreakthrough\b/i, /\blegit\b/i, /\bimpressive\b/i, /\bcracked\b/i, /\bamazing\b/i,
       /\blove this\b/i, /\bgame[- ]?changer\b/i, /\btransformative\b/i, /\bincredible\b/i,
-      /真香|牛逼|实至名归|里程碑|强悍|突破|开源万岁|神作|惊艳|太强了|值得敬佩/,
+      // Ordinary positive reactions (e.g. "Very interesting idea!", "Great idea", "nice work")
+      /\binteresting\b/i, /\bfascinating\b/i, /\bexciting\b/i, /\bexcited\b/i,
+      /\b(?:great|cool|good|nice|brilliant|awesome|excellent|wonderful|promising|solid)\s+(?:idea|work|project|paper|tool|demo|release|write[- ]?up|post)\b/i,
+      /\b(?:very|really|super|genuinely)\s+(?:interesting|impressive|cool|exciting|promising)\b/i,
+      /\bcan'?t wait\b/i, /\bwell done\b/i, /\bnice work\b/i, /\bgreat work\b/i,
+      /真香|牛逼|实至名归|里程碑|强悍|突破|开源万岁|神作|惊艳|太强了|值得敬佩|有趣|有意思|很棒|不错|期待|精彩|厉害|看好/,
     ],
   },
 };
+
+// Praise idioms that contain a "scary" word: "scary good", "terrifyingly impressive",
+// "scary how fast this is" — these are hype, not fear/despair. Neutralize them before scoring.
+const POSITIVE_FEAR_IDIOM_RE = /\b(?:scary|scarily|terrifying(?:ly)?|insanely|absurdly|ridiculously)\s+(?:good|great|fast|quick(?:ly)?|impressive|well|smart|capable|accurate|cheap|strong|powerful|talented)\b|\bscary\s+how\s+(?:good|fast|well|impressive|smart)\b/gi;
 
 const NEGATIVE_MOODS = new Set(['fear_despair', 'skepticism_critique', 'anger_backlash', 'mockery_meme']);
 
@@ -81,7 +90,7 @@ export function moodLabelEn(mood) {
  * Classify a single text/signal across mood dimensions.
  */
 export function classifyMood(text) {
-  const s = String(text || '');
+  const s = String(text || '').replace(POSITIVE_FEAR_IDIOM_RE, ' ');
   const scores = {
     fear_despair: 0,
     skepticism_critique: 0,

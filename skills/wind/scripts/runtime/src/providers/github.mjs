@@ -27,20 +27,88 @@ function ghHeaders() {
   return headers;
 }
 
+// Automated accounts that drown out human discussion in issue search
+// (dependabot / renovate / github-actions / CI bots, plus any GitHub App with type "Bot").
+const BOT_LOGIN_RE = /(?:^|[-_\[])bot(?:$|\]|[-_])|dependabot|renovate|github-actions|pre-commit-ci|codecov|netlify|vercel|snyk-bot|imgbot|deepsource|mergify|stale\b|allcontributors|greenkeeper|semantic-release|changeset-bot|\bbors\b|wip-bot|pull-request-bot|autofix|dependabot-preview/i;
+
+export function isBotAuthor(user) {
+  if (!user) return false;
+  if (String(user.type || '').toLowerCase() === 'bot') return true;
+  const login = String(user.login || '');
+  return /\[bot\]$/i.test(login) || BOT_LOGIN_RE.test(login);
+}
+
+const AUTOMATED_ISSUE_TITLE_RE = /^(?:bump\s+\S+\s+(?:from|to)\s|chore\(deps\)|update\s+\S+\s+(?:to|from)\s+v?\d|\[?deps\]?\s*:|new issue from|weekly digest)/i;
+
+export function isAutomatedIssue(it) {
+  if (!it) return false;
+  if (isBotAuthor(it.user)) return true;
+  if (AUTOMATED_ISSUE_TITLE_RE.test(String(it.title || '').trim())) return true;
+  return false;
+}
+
+// Broad / generic queries ("AI agent", "open source llm") match thousands of
+// freshly-updated 0-star repos when sorted by `updated`. Best-match + a `stars:>10`
+// floor surfaces the projects people actually use. Exact repo specs (owner/repo,
+// github.com URLs) and single-token brand queries are left unfiltered.
+const GENERIC_SINGLE_TOKENS = new Set([
+  'ai', 'llm', 'llms', 'agent', 'agents', 'rag', 'mcp', 'vla', 'model', 'models',
+  'framework', 'library', 'tool', 'tools', 'cli', 'api', 'sdk', 'python', 'javascript',
+  'typescript', 'rust', 'golang', 'docker', 'kubernetes', 'database', 'server', 'web', 'app',
+]);
+
+export function isBroadRepoQuery(query) {
+  const q = String(query || '').trim();
+  if (!q) return false;
+  if (/github\.com\//i.test(q)) return false;
+  if (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(q)) return false; // owner/repo
+  const words = q.split(/\s+/).filter(Boolean);
+  if (words.length >= 2) return true;
+  return GENERIC_SINGLE_TOKENS.has(q.toLowerCase());
+}
+
+export function buildRepoSearchQuery(query) {
+  const q = String(query || '').trim();
+  if (!q) return '';
+  return isBroadRepoQuery(q) ? `${q} stars:>10` : q;
+}
+
+// Issue search: only human issues — no PRs, no dependabot/renovate/CI bots.
+const ISSUE_EXCLUDE_QUALS = '-is:pr -author:app/dependabot -author:app/renovate -author:app/github-actions';
+
+export function buildIssueSearchQuery(query) {
+  const q = String(query || '').trim();
+  return `${q} ${ISSUE_EXCLUDE_QUALS}`.trim();
+}
+
 export async function search(query, opts = {}) {
   const limit = Math.min(Number(opts.limit) || 10, 20);
-  const enc = encodeURIComponent(query);
+  const perPage = Math.ceil(limit / 2);
   const headers = ghHeaders();
+  const repoQuery = buildRepoSearchQuery(query);
+  const repoUrl = (q) => `https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&per_page=${perPage}`;
+  const issueUrl = `https://api.github.com/search/issues?q=${encodeURIComponent(buildIssueSearchQuery(query))}&sort=comments&order=desc&per_page=${perPage}`;
 
   const [reposRes, issuesRes] = await Promise.allSettled([
-    fetchJson(`https://api.github.com/search/repositories?q=${enc}&sort=updated&per_page=${Math.ceil(limit / 2)}`, { headers }),
-    fetchJson(`https://api.github.com/search/issues?q=${enc}&sort=comments&per_page=${Math.ceil(limit / 2)}`, { headers }),
+    // No `sort` param → GitHub best-match relevance (weights stars/forks/recency)
+    fetchJson(repoUrl(repoQuery), { headers }),
+    fetchJson(issueUrl, { headers }),
   ]);
+
+  // Broad query with the stars:>10 floor came back empty → retry unfiltered (e.g. a brand-new project)
+  let reposValue = reposRes.status === 'fulfilled' ? reposRes.value : null;
+  if (reposValue && Array.isArray(reposValue.items) && reposValue.items.length === 0 && repoQuery !== query) {
+    try {
+      reposValue = await fetchJson(repoUrl(query), { headers });
+    } catch {
+      // keep the empty result
+    }
+  }
 
   const items = [];
 
-  if (reposRes.status === 'fulfilled' && Array.isArray(reposRes.value?.items)) {
-    for (const r of reposRes.value.items) {
+  if (reposValue && Array.isArray(reposValue.items)) {
+    for (const r of reposValue.items) {
       items.push({
         source: 'github',
         kind: 'repo',
@@ -65,6 +133,8 @@ export async function search(query, opts = {}) {
 
   if (issuesRes.status === 'fulfilled' && Array.isArray(issuesRes.value?.items)) {
     for (const it of issuesRes.value.items) {
+      if (it.pull_request) continue;            // -is:pr qualifier + belt-and-braces
+      if (isAutomatedIssue(it)) continue;       // dependabot / renovate / bot accounts
       items.push({
         source: 'github',
         kind: it.pull_request ? 'pr' : 'issue',

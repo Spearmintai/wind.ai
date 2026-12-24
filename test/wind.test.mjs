@@ -49,7 +49,7 @@ import {
   signStripeWebhook,
   verifyStripeSignature,
 } from '../gateway/payments.mjs';
-import { runReputation, summarizeReputation } from '../src/reputation.mjs';
+import { runReputation, summarizeReputation, classifyValence } from '../src/reputation.mjs';
 import {
   runResearch,
   looksLikeEntity,
@@ -2151,4 +2151,244 @@ test('wind_level: insider level check (这玩意到底啥水平 / 圈内人怎�
   assert.equal(repOnly.verdict.score, 78);
   assert.equal(repOnly.verdict.grade, 'solid');
   assert.equal(repOnly.verdict.confidence, 'low');
+});
+
+test('github provider: best-match repo search (stars:>10 for broad queries) + human-only issue search', async () => {
+  const gh = await import('../src/providers/github.mjs');
+  assert.equal(gh.isBroadRepoQuery('AI agent'), true);
+  assert.equal(gh.isBroadRepoQuery('open source llm'), true);
+  assert.equal(gh.isBroadRepoQuery('rag'), true);
+  assert.equal(gh.isBroadRepoQuery('hypit'), false);
+  assert.equal(gh.isBroadRepoQuery('hypit-ai/hypit'), false);
+  assert.equal(gh.isBroadRepoQuery('https://github.com/hypit-ai/hypit'), false);
+  assert.equal(gh.buildRepoSearchQuery('AI agent'), 'AI agent stars:>10');
+  assert.equal(gh.buildRepoSearchQuery('hypit'), 'hypit');
+  assert.match(gh.buildIssueSearchQuery('DeepSeek R1'), /-is:pr/);
+  assert.match(gh.buildIssueSearchQuery('DeepSeek R1'), /-author:app\/dependabot/);
+  assert.equal(gh.isBotAuthor({ login: 'dependabot[bot]', type: 'Bot' }), true);
+  assert.equal(gh.isBotAuthor({ login: 'renovate[bot]' }), true);
+  assert.equal(gh.isBotAuthor({ login: 'github-actions[bot]', type: 'Bot' }), true);
+  assert.equal(gh.isBotAuthor({ login: 'some-bot' }), true);
+  assert.equal(gh.isBotAuthor({ login: 'karpathy', type: 'User' }), false);
+  assert.equal(gh.isBotAuthor({ login: 'botanist', type: 'User' }), false);
+
+  const origFetch = globalThis.fetch;
+  const urls = [];
+  try {
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      urls.push(u);
+      if (u.includes('/search/repositories')) {
+        return { ok: true, status: 200, json: async () => ({ items: [{ id: 1, full_name: 'acme/agent', html_url: 'https://github.com/acme/agent', description: 'agent framework', stargazers_count: 500, forks_count: 20, owner: { login: 'acme' }, pushed_at: '2026-12-01T00:00:00Z', created_at: '2026-01-01T00:00:00Z' }] }) };
+      }
+      return { ok: true, status: 200, json: async () => ({ items: [
+        { id: 10, title: 'Agent crashes on empty input', html_url: 'https://github.com/acme/agent/issues/10', body: 'steps to reproduce', user: { login: 'human', type: 'User' }, comments: 12, state: 'open', updated_at: '2026-12-02T00:00:00Z' },
+        { id: 11, title: 'Bump lodash from 4.17.20 to 4.17.21', html_url: 'https://github.com/acme/agent/pull/11', body: 'deps', user: { login: 'dependabot[bot]', type: 'Bot' }, pull_request: {}, comments: 0, state: 'open' },
+        { id: 12, title: 'chore(deps): update deps', html_url: 'https://github.com/acme/agent/issues/12', body: 'auto', user: { login: 'renovate[bot]', type: 'Bot' }, comments: 1, state: 'open' },
+        { id: 13, title: 'Weekly digest', html_url: 'https://github.com/acme/agent/issues/13', body: 'auto', user: { login: 'ci-runner', type: 'Bot' }, comments: 0, state: 'open' },
+        { id: 14, title: 'Bump foo from 1.0.0 to 2.0.0', html_url: 'https://github.com/acme/agent/issues/14', body: 'auto', user: { login: 'human', type: 'User' }, comments: 0, state: 'open' },
+      ] }) };
+    };
+    const items = await gh.search('AI agent', { limit: 6 });
+    const repoUrl = urls.find((u) => u.includes('/search/repositories'));
+    assert.ok(repoUrl && !repoUrl.includes('sort=updated'), 'repo search must not sort by updated');
+    assert.ok(repoUrl.includes('stars%3A%3E10'), 'broad repo query gets stars:>10 floor');
+    const issueUrl = urls.find((u) => u.includes('/search/issues'));
+    assert.ok(issueUrl.includes('-is%3Apr') && issueUrl.includes('dependabot'), 'issue search excludes PRs and bots');
+    assert.equal(items.filter((i) => i.kind === 'repo').length, 1);
+    assert.equal(items.filter((i) => i.kind === 'issue').length, 1);
+    assert.equal(items.find((i) => i.kind === 'issue').author, 'human');
+    assert.ok(!items.some((i) => /Bump lodash|chore\(deps\)|Weekly digest/.test(i.title)));
+
+    // Brand-new project: stars:>10 floor returns 0 → retried unfiltered
+    urls.length = 0;
+    let repoCalls = 0;
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      urls.push(u);
+      if (u.includes('/search/repositories')) {
+        repoCalls += 1;
+        const filtered = u.includes('stars%3A%3E10');
+        return { ok: true, status: 200, json: async () => ({ items: filtered ? [] : [{ id: 2, full_name: 'new/hypit', html_url: 'https://github.com/new/hypit', description: 'brand new', stargazers_count: 3, owner: { login: 'new' }, pushed_at: '2026-12-10T00:00:00Z' }] }) };
+      }
+      return { ok: true, status: 200, json: async () => ({ items: [] }) };
+    };
+    const fresh = await gh.search('new hypit tool', { limit: 4 });
+    assert.equal(repoCalls, 2);
+    assert.ok(urls[0].includes('stars%3A%3E10') && !urls[1].includes('stars%3A%3E10'));
+    assert.equal(fresh.length, 1);
+    assert.equal(fresh[0].title, 'new/hypit');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('arxiv + Semantic Scholar: search runs cleanly (defined s2Query, paperId field, date-filter skips S2)', async () => {
+  const arxiv = await import('../src/providers/arxiv.mjs');
+  const origFetch = globalThis.fetch;
+  const urls = [];
+  const atom = '<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/abs/2612.00001v1</id><title>JEPA World Models</title><summary>We study JEPA world models.</summary><published>2026-12-01T00:00:00Z</published><author><name>A. Author</name></author><category term="cs.LG"/></entry></feed>';
+  try {
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      urls.push(u);
+      if (u.includes('export.arxiv.org')) return { ok: true, status: 200, text: async () => atom };
+      if (u.includes('semanticscholar.org')) {
+        return { ok: true, status: 200, json: async () => ({ data: [
+          { paperId: 'abc123', title: 'JEPA World Models', authors: [{ name: 'A. Author' }], year: 2026, citationCount: 5, publicationDate: '2026-12-01', url: 'https://www.semanticscholar.org/paper/abc123', abstract: 'dup', venue: 'NeurIPS' },
+          { paperId: 'def456', title: 'A Survey of JEPA World Models', authors: [{ name: 'B. Author' }], year: 2026, citationCount: 9, publicationDate: '2026-11-20', url: '', abstract: 'survey', venue: 'ICLR' },
+        ] }) };
+      }
+      return { ok: false, status: 404, text: async () => 'nope' };
+    };
+    const items = await arxiv.search('JEPA world models', { limit: 6 });
+    const s2Url = urls.find((u) => u.includes('semanticscholar.org'));
+    assert.ok(s2Url, 'Semantic Scholar should be queried');
+    assert.ok(!/query=undefined/.test(s2Url), 's2Query must be defined');
+    assert.ok(s2Url.includes('query=JEPA%20world%20models'));
+    assert.ok(s2Url.includes('paperId'), 'S2 fields must include paperId');
+    assert.ok(items.some((i) => i.source === 'arxiv'));
+    const s2 = items.filter((i) => i.source === 'semantic_scholar');
+    assert.equal(s2.length, 1, 'duplicate title deduped against arXiv; survey kept');
+    assert.equal(s2[0].id, 's2-def456');
+    assert.equal(s2[0].url, 'https://www.semanticscholar.org/paper/def456', 'falls back to paperId URL when S2 omits url');
+
+    // Time-truncated query: submittedDate filter added, Semantic Scholar skipped (no date operator)
+    urls.length = 0;
+    const dated = await arxiv.search('JEPA world models', { limit: 4, dateRange: { start_ms: Date.parse('2026-12-01T00:00:00Z'), end_ms: Date.parse('2026-12-10T00:00:00Z') } });
+    assert.ok(urls.some((u) => u.includes('submittedDate')));
+    assert.ok(!urls.some((u) => u.includes('semanticscholar.org')));
+    assert.ok(dated.some((i) => i.source === 'arxiv'));
+
+    // Raw field-prefixed query (whois author probe) → S2 query is stripped of au: prefix
+    urls.length = 0;
+    await arxiv.search('au:"Junhan Sun"', { limit: 4 });
+    const s2AuthorUrl = urls.find((u) => u.includes('semanticscholar.org'));
+    assert.ok(s2AuthorUrl && !s2AuthorUrl.includes('au%3A'));
+    assert.ok(s2AuthorUrl.includes('query=Junhan%20Sun'));
+
+    // Semantic Scholar down → ArXiv results still returned, no throw
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      if (u.includes('export.arxiv.org')) return { ok: true, status: 200, text: async () => atom };
+      throw new Error('s2 503');
+    };
+    const fallback = await arxiv.search('JEPA world models', { limit: 4 });
+    assert.equal(fallback.length, 1);
+    assert.equal(fallback[0].source, 'arxiv');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('web search ranking: clean English/tech sources outrank CSDN/Douyin SEO farms for technical queries', async () => {
+  const web = await import('../src/providers/web.mjs');
+  assert.equal(web.isTechnicalQuery('DeepSeek R1 benchmark'), true);
+  assert.equal(web.isTechnicalQuery('how to use the MCP SDK in Python'), true);
+  assert.equal(web.isTechnicalQuery('三只羊 香港美诚月饼'), false);
+  assert.equal(web.isTechnicalQuery('如何用 Python 调用 API'), true);
+  assert.ok(web.hostQuality('https://blog.csdn.net/x/article/details/1', { technical: true }) < 0.5);
+  assert.ok(web.hostQuality('https://www.douyin.com/video/123', { technical: true }) < 0.5);
+  assert.ok(web.hostQuality('https://github.com/acme/agent', { technical: true }) >= 1);
+  assert.ok(web.hostQuality('https://news.ycombinator.com/item?id=1', { technical: true }) >= 1);
+  assert.ok(web.hostQuality('https://docs.python.org/3/library/asyncio.html', { technical: true }) >= 1);
+
+  // CSDN has higher raw relevance but loses to clean sources; farms dropped once ≥3 clean exist
+  const entries = [
+    { rel: 1, item: { source: 'web', title: 'CSDN', url: 'https://blog.csdn.net/a/article/details/1' } },
+    { rel: 1, item: { source: 'web', title: 'Douyin', url: 'https://www.douyin.com/video/9' } },
+    { rel: 0.8, item: { source: 'web', title: 'GitHub', url: 'https://github.com/acme/agent' } },
+    { rel: 0.8, item: { source: 'web', title: 'HN', url: 'https://news.ycombinator.com/item?id=1' } },
+    { rel: 0.8, item: { source: 'web', title: 'Docs', url: 'https://docs.python.org/3/library/asyncio.html' } },
+    { rel: 0.1, item: { source: 'web', title: 'noise', url: 'https://example.com/noise' } },
+  ];
+  const ranked = web.rankWebResults(entries, { query: 'python asyncio api', limit: 5 });
+  assert.equal(ranked.length, 3, 'SEO farms dropped when ≥3 clean sources exist');
+  assert.ok(ranked.every((i) => !/csdn|douyin/.test(i.url)));
+  assert.ok(ranked.every((i) => i.url !== 'https://example.com/noise'));
+
+  // Non-technical (Chinese news) query: farms are not dropped, just ranked below clean sources
+  const zh = web.rankWebResults([
+    { rel: 1, item: { source: 'web', title: 'sohu', url: 'https://www.sohu.com/a/1' } },
+    { rel: 0.9, item: { source: 'web', title: 'github', url: 'https://github.com/a/b' } },
+  ], { query: '三只羊 月饼 处罚', limit: 5 });
+  assert.equal(zh.length, 2);
+  assert.equal(zh[0].url, 'https://github.com/a/b');
+
+  // End-to-end search() through a mocked Bing RSS feed
+  const origFetch = globalThis.fetch;
+  try {
+    const rss = (items) => '<rss><channel>' + items.map((i) => `<item><title>${i.t}</title><link>${i.u}</link><description>${i.d}</description></item>`).join('') + '</channel></rss>';
+    globalThis.fetch = async () => ({ ok: true, status: 200, text: async () => rss([
+      { t: 'python asyncio api 教程', u: 'https://blog.csdn.net/x/article/details/1', d: 'python asyncio api' },
+      { t: 'python asyncio api 视频', u: 'https://www.douyin.com/video/1', d: 'python asyncio api' },
+      { t: 'acme/agent: python asyncio api', u: 'https://github.com/acme/agent', d: 'python asyncio api' },
+      { t: 'python asyncio api - Stack Overflow', u: 'https://stackoverflow.com/questions/1/python-asyncio-api', d: 'python asyncio api' },
+      { t: 'asyncio — python api docs', u: 'https://docs.python.org/3/library/asyncio.html', d: 'python asyncio api' },
+    ]) });
+    const results = await web.search('python asyncio api', { limit: 8 });
+    assert.equal(results.length, 3, 'CSDN + Douyin dropped; 3 clean sources kept');
+    assert.ok(results.every((r) => !/csdn|douyin/.test(r.url)));
+    assert.ok(results.some((r) => r.url.includes('github.com/acme/agent')));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('reddit provider: all-time default, browser UA, raw_json and mirror fallbacks', async () => {
+  const reddit = await import('../src/providers/reddit.mjs');
+  assert.equal(reddit.redditTimeRange(undefined), 'all');
+  assert.equal(reddit.redditTimeRange('24h'), 'day');
+  assert.equal(reddit.redditTimeRange('7d'), 'week');
+  assert.equal(reddit.redditTimeRange('30d'), 'month');
+  assert.equal(reddit.redditTimeRange('90d'), 'year');
+  const urls = reddit.buildRedditSearchUrls('DeepSeek R1', { limit: 5 });
+  assert.equal(urls.length, 3);
+  assert.ok(urls[0].startsWith('https://www.reddit.com/search.json?'));
+  assert.ok(urls[0].includes('t=all') && urls[0].includes('sort=relevance') && urls[0].includes('raw_json=1'));
+  assert.ok(urls[1].startsWith('https://old.reddit.com/search.json?'));
+  assert.ok(urls[2].startsWith('https://api.reddit.com/search?'));
+  const recent = reddit.buildRedditSearchUrls('DeepSeek R1', { limit: 5, since: '7d' });
+  assert.ok(recent[0].includes('t=week') && recent[0].includes('sort=new'));
+
+  const origFetch = globalThis.fetch;
+  const seen = [];
+  try {
+    globalThis.fetch = async (url, init) => {
+      seen.push({ url: String(url), ua: init?.headers?.['User-Agent'] });
+      if (String(url).startsWith('https://api.reddit.com/search')) {
+        return { ok: true, status: 200, json: async () => ({ data: { children: [{ data: { id: 'z9', title: 'DeepSeek R1 discussion', author: 'u2', created_utc: 1700000000, permalink: '/r/LocalLLaMA/comments/z9/x/', selftext: '', subreddit: 'LocalLLaMA', score: 42, num_comments: 7 } }] } }) };
+      }
+      return { ok: false, status: 403, text: async () => 'Forbidden' };
+    };
+    const items = await reddit.search('DeepSeek R1', { limit: 5 });
+    assert.equal(items.length, 1);
+    assert.equal(items[0].id, 'reddit-z9');
+    assert.equal(items[0].url, 'https://www.reddit.com/r/LocalLLaMA/comments/z9/x/');
+    assert.ok(seen[0].url.includes('t=all'), 'default search is all-time, not month');
+    assert.ok(/Mozilla\/5\.0/.test(seen[0].ua), 'browser-like UA is sent');
+    assert.equal(seen.length, 3, 'tried www → old → api.reddit.com');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('sentiment: positive phrases like "Very interesting idea!" are excitement, not fear/despair', () => {
+  assert.equal(classifyMood('Very interesting idea!').mood, 'excitement_support');
+  assert.equal(classifyMood('Interesting idea!').mood, 'excitement_support');
+  assert.equal(classifyMood('Great idea!').mood, 'excitement_support');
+  assert.equal(classifyMood('Very interesting idea! Scary how good it is.').mood, 'excitement_support');
+  assert.equal(classifyMood('Scarily good demo — impressive.').mood, 'excitement_support');
+  assert.ok(classifyValence('Very interesting idea!').pos > 0, 'positive valence recognized');
+
+  // Genuine fear still wins when it is the stronger signal
+  assert.equal(classifyMood('Very interesting idea! I am shook, doomed and terrified of being replaced.').mood, 'fear_despair');
+
+  const pulse = analyzeSentimentPulse([
+    { source: 'hn', kind: 'comment', author: 'a', snippet: 'Very interesting idea!' },
+    { source: 'hn', kind: 'comment', author: 'b', snippet: 'Great idea, really interesting work.' },
+  ]);
+  assert.equal(pulse.dominant_mood, 'excitement_support');
+  assert.ok(pulse.distribution.fear_despair === 0);
+  assert.ok(pulse.controversy_index < 20);
 });

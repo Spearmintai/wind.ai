@@ -158,7 +158,7 @@ export function filterArxivRelevance(items, tokens = []) {
 
 async function fetchArxivFeed(url) {
   const xml = await fetchText(url, {
-    timeoutMs: 8000,
+    timeoutMs: 15000, // export.arxiv.org is routinely slow (5–13s) from CN/global networks
     headers: { Accept: 'application/atom+xml, application/xml, text/xml' },
   });
   return parseArxivAtom(xml);
@@ -189,9 +189,16 @@ export async function search(query, opts = {}) {
     return filterArxivRelevance(fallback, [built.tokens[0]]);
   })();
 
-  // Semantic Scholar has no submittedDate range operator → skip it for time-truncated queries.
-  const s2Task = dateFilter ? Promise.resolve(null) : fetchJson(
-    `https://api.semanticscholar.org/graph/v1/paper/search?query=${encodeURIComponent(s2Query)}&limit=${Math.ceil(limit * 0.5)}&fields=title,authors,year,citationCount,publicationDate,url,abstract,venue`,
+  // Semantic Scholar free-text query: strip arXiv field prefixes / CJK / quotes (S2 has no
+  // submittedDate range operator → skip it for time-truncated queries).
+  const s2Query = String(query || '')
+    .replace(/\b(?:au|ti|abs|cat|all):/gi, ' ')
+    .replace(/[\u4e00-\u9fff]+/g, ' ')
+    .replace(/["'“”‘’()]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const s2Task = dateFilter || !s2Query ? Promise.resolve(null) : fetchJson(
+    `https://api.semanticscholar.org/graph/v1/paper/search?query=${encodeURIComponent(s2Query)}&limit=${Math.ceil(limit * 0.5)}&fields=paperId,title,authors,year,citationCount,publicationDate,url,abstract,venue`,
     { timeoutMs: 7000 }
   );
 
@@ -210,11 +217,11 @@ export async function search(query, opts = {}) {
       items.push({
         source: 'semantic_scholar',
         kind: 'paper',
-        id: `s2-${p.paperId}`,
+        id: `s2-${p.paperId || p.title}`,
         title: p.title,
         author: (p.authors || []).slice(0, 5).map((a) => a.name).join(', '),
         published_at: toIsoTime(p.publicationDate || (p.year ? `${p.year}-01-01` : null)),
-        url: p.url || `https://www.semanticscholar.org/paper/${p.paperId}`,
+        url: p.url || (p.paperId ? `https://www.semanticscholar.org/paper/${p.paperId}` : `https://www.semanticscholar.org/search?q=${encodeURIComponent(p.title)}`),
         snippet: clipText(p.abstract || '', 550),
         metrics: {
           citations: p.citationCount ?? 0,

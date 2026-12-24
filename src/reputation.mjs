@@ -58,8 +58,8 @@ export const VERDICTS = {
  * Kept separate from the Sentiment Pulse mood rules so news-drama reading is not diluted.
  */
 const POSITIVE_VALENCE = [
-  /\b(great|excellent|awesome|amazing|fantastic|brilliant|talented|genius|legend(ary)?|best|good|solid|helpful|insightful|valuable|honest|humble|respect(ed)?|recommend(ed)?|love[sd]?|impressive|incredible|outstanding|superb|stellar|top[- ]tier|goat|sharp|thoughtful|generous|prolific|beloved|admire[sd]?|favorite|favourite)\b/gi,
-  /牛逼|厉害|优秀|干货|好评|推荐|值得|良心|靠谱|太强|很强|真强|大佬|顶尖|出色|喜欢|支持|感谢|有用|宝藏|神仙|膜拜|认可|尊敬|佩服|传奇|天才|大神|高质量|真诚|谦逊|高产|点赞|好感/,
+  /\b(great|excellent|awesome|amazing|fantastic|brilliant|talented|genius|legend(ary)?|best|good|solid|helpful|insightful|valuable|honest|humble|respect(ed)?|recommend(ed)?|love[sd]?|impressive|incredible|outstanding|superb|stellar|top[- ]tier|goat|sharp|thoughtful|generous|prolific|beloved|admire[sd]?|favorite|favourite|interesting|fascinating|promising|exciting|excited|cool|wonderful|enjoyable|neat)\b/gi,
+  /牛逼|厉害|优秀|干货|好评|推荐|值得|良心|靠谱|太强|很强|真强|大佬|顶尖|出色|喜欢|支持|感谢|有用|宝藏|神仙|膜拜|认可|尊敬|佩服|传奇|天才|大神|高质量|真诚|谦逊|高产|点赞|好感|有趣|有意思|看好|期待|精彩|很棒|不错|惊艳/,
 ];
 const NEGATIVE_VALENCE = [
   /\b(terrible|awful|worst|bad|boring|disappoint(ing|ed)?|overrated|fraud|grift(er)?|controversial|toxic|dishonest|arrogant|cringe|sellout|hypocrit(e|ical)|narcissis(t|tic)|self[- ]promot(ing|er)|racist|sexist|scam(mer)?|liar|shill|mediocre|underwhelming|lazy|wrong|misleading|hype[d]?|pump(ing)?|backlash|banned|jail|convicted|lawsuit|sued|steal(s|ing)?|plagiar\w*|fake|hoax|dumb|stupid|idiot|grifter)\b/gi,
