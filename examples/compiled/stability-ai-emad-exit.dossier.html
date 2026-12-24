@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="reality" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';" />
+<title>WIND DOSSIER · Stability AI：Emad 辞职、月烧 800 万美元与「去中心化」的离场</title>
+<style>
+  :root {
+    --bg: #090a0f;
+    --bg-elev: #11131c;
+    --bg-card: #151824;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #eef1f7;
+    --muted: #939bb0;
+    --accent: #f5c542;
+    --accent-bg: rgba(245,197,66,0.14);
+    --accent-border: rgba(245,197,66,0.45);
+    --dream: #a78bfa;
+    --dream-bg: rgba(167, 139, 250, 0.13);
+    --reality: #38bdf8;
+    --reality-bg: rgba(56, 189, 248, 0.10);
+    --gold: #f5c542;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  html[data-theme="light"] {
+    --bg: #f6f7fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: rgba(15, 23, 42, 0.10);
+    --text: #0f172a;
+    --muted: #475569;
+    --dream-bg: rgba(124, 58, 237, 0.07);
+    --reality-bg: rgba(2, 132, 199, 0.07);
+  }
+  html[data-lang="zh"] .l-en { display: none; }
+  html[data-lang="en"] .l-zh { display: none; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand strong { color: var(--text); font-weight: 700; }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .mode-btn.active[data-set-mode="dream"] { background: var(--dream); color: #0b0714; }
+  .mode-btn.active[data-set-mode="reality"] { background: var(--accent); color: #0b0a0d; }
+  .mode-btn.active[data-set-mode="split"] { background: var(--text); color: var(--bg); }
+  .action-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .action-btn:hover { border-color: var(--accent); }
+  .action-btn.primary {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .kbd-hint {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+  }
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+  }
+  .hero {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 30px;
+    background: radial-gradient(120% 100% at 100% 0%, var(--accent-bg), transparent 55%), var(--bg-elev);
+    margin-bottom: 24px;
+    transition: background 0.3s ease;
+  }
+  html[data-mode="dream"] .hero {
+    background: radial-gradient(120% 100% at 0% 0%, rgba(167,139,250,0.22), transparent 60%), var(--bg-elev);
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .cat-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .subtitle { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+  .lens-box {
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  html[data-mode="dream"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="dream"] .lens-reality { display: none; }
+  html[data-mode="reality"] .lens-dream { display: none; }
+  html[data-mode="reality"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  html[data-mode="split"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="split"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  .lens-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-card {
+    border-left: 4px solid var(--gold);
+    background: linear-gradient(90deg, rgba(245,197,66,0.12), transparent 72%);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 14px;
+  }
+  html[data-mode="dream"] .roast-card { opacity: 0.3; filter: blur(3px); }
+  .roast-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-text { font-size: 16px; font-weight: 600; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 20px 0 34px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-value { font-size: 24px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+  .stat-delta { font-size: 12px; color: var(--accent); margin-top: 4px; font-family: var(--mono); }
+  section { margin-bottom: 38px; }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .sec-title h2 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+  .sec-title span { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .palette-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .palette-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .palette-aspect { font-weight: 700; font-size: 14px; }
+  .palette-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .palette-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .palette-grid { grid-template-columns: 1fr; } }
+  .palette-col { padding: 15px 18px; transition: opacity 0.2s ease, filter 0.2s ease; }
+  .dream-col { background: var(--dream-bg); border-right: 1px solid var(--border); }
+  .reality-col { background: var(--reality-bg); }
+  html[data-mode="dream"] .reality-col { opacity: 0.22; filter: blur(1.5px); }
+  html[data-mode="reality"] .dream-col { opacity: 0.6; }
+  .col-eyebrow { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+  .col-body { font-size: 14px; }
+  .col-ref { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .timeline { position: relative; padding-left: 16px; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 115px 18px 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .tl-item { grid-template-columns: 1fr; } .tl-dot { display: none; } }
+  .tl-time { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 12px; text-align: right; }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin: 16px auto 0;
+    box-shadow: 0 0 0 4px var(--accent-bg);
+  }
+  .tl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+  .tl-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+  .tl-actor { font-weight: 700; font-size: 13px; }
+  .tl-src { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-event { font-size: 14px; }
+  .tl-note { font-size: 12px; color: var(--gold); margin-top: 6px; }
+  .tl-mood { font-family: var(--mono); font-size: 10px; color: var(--gold); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-quote { font-size: 13px; color: var(--muted); margin-top: 7px; font-style: italic; border-left: 2px solid var(--border); padding-left: 9px; }
+  .tl-quote a, .tl-link a { color: var(--accent); text-decoration: none; font-style: normal; }
+  .tl-voices { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .tl-link { font-family: var(--mono); font-size: 11px; margin-top: 5px; word-break: break-all; }
+  .whois-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .whois-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .whois-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; margin-bottom: 8px; }
+  .whois-name { font-weight: 800; font-size: 16px; }
+  .whois-role { font-size: 12px; color: var(--muted); }
+  .whois-handle { font-family: var(--mono); font-size: 11px; color: var(--reality); }
+  .whois-summary { font-size: 13px; margin-bottom: 10px; }
+  .whois-signals { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sig-chip { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+  .receipt-item { display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+  .receipt-src { font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); flex-shrink: 0; }
+  .receipt-link { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .receipt-link:hover { color: var(--accent); text-decoration: underline; }
+  .receipt-quote { font-size: 13px; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .unknowns { padding-left: 20px; color: var(--muted); font-size: 14px; }
+  footer {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; }
+  @media print {
+    .topbar, .toast { display: none !important; }
+    body { background: #fff !important; color: #111 !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <strong>WIND.AI</strong>
+        <span>// stability-ai-emad-exit</span>
+        <span class="kbd-hint" title="Press D to flip Dream vs. Reality">D</span>
+      </div>
+      <div class="controls">
+        <div class="mode-switch" role="group" aria-label="Facts vs Narrative lens toggle">
+          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">风向/媒体向</span><span class="l-en">Narrative</span></button>
+          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">事实像</span><span class="l-en">Facts</span></button>
+          <button class="mode-btn" data-set-mode="split"><span class="l-zh">双镜对照</span><span class="l-en">Split</span></button>
+        </div>
+        <button class="action-btn primary" id="png-x-btn" title="1200×630 Landscape Share Card for X & GitHub"><span class="l-zh">存横图 PNG</span><span class="l-en">PNG 1200×630</span></button>
+        <button class="action-btn primary" id="png-poster-btn" title="900×1400 Vertical Long Poster for WeChat & Xiaohongshu"><span class="l-zh">存长图海报</span><span class="l-en">Poster PNG</span></button>
+        <button class="action-btn" id="copy-social-btn"><span class="l-zh">复制发群/X</span><span class="l-en">Copy for X</span></button>
+        <button class="action-btn" id="copy-pack-btn"><span class="l-zh">复制 AI 包</span><span class="l-en">Copy .wind.md</span></button>
+        <button class="action-btn" id="lang-btn">EN/中</button>
+        <button class="action-btn" id="theme-btn">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-eyebrow">
+        <span class="badge">UNICORN IN TROUBLE · 月烧约 800 万美元，创始人「去中心化」离场</span>
+        <span class="cat-pill">OPEN-SOURCE UNICORN · 开源明星的账本与治理</span>
+        <span class="cat-pill">CONFIDENCE: HIGH</span>
+        <span class="cat-pill">2026-12-24 09:00 UTC</span>
+      </div>
+      <h1>Stability AI：Emad 辞职、月烧 800 万美元与「去中心化」的离场</h1>
+      <p class="subtitle">Wind Live Check · 2026-12-24 · Stability AI 官方公告（2024-03-23 / 2024-06-25）+ TechCrunch + The Verge</p>
+
+      <div class="lens-box lens-dream">
+        <div class="lens-label"><span class="l-zh">🌊 风向 / 媒体向 — 主流舆论怎么看、情绪往哪走</span><span class="l-en">🌊 NARRATIVE / SENTIMENT — HOW THE CROWD &amp; MEDIA FRAME IT</span></div>
+        <div>Stable Diffusion 背后的开源旗手：Emad Mostaque 高喊「让 AI 民主化」「开源开放」，Stability AI 成为生成式 AI 独角兽代表，Stable Diffusion 被下载了「数亿次」，模型覆盖图像、音频、视频、3D。</div>
+      </div>
+
+      <div class="lens-box lens-reality">
+        <div class="lens-label"><span class="l-zh">📌 事实像 — 纯粹发生了什么（去情绪化实锤）</span><span class="l-en">📌 FACTUAL GROUND TRUTH — WHAT ACTUALLY HAPPENED</span></div>
+        <div>2024-03-22，Stability AI 公告：Emad Mostaque 辞去 CEO 及董事职务，去「追求去中心化的 AI」；COO Shan Shan Wong 与 CTO Christian Laforte 任临时联席 CEO。TechCrunch 援引 Bloomberg：截至 2023 年 10 月公司每月烧钱约 800 万美元，并曾试图以 40 亿美元估值融资未果。The Verge 指出，最初五位研究者中已有三位离开。2024-04 公司裁员；2024-06-25 新投资方（Greycroft、Coatue、Sound Ventures、Lightspeed、Sean Parker、Eric Schmidt 等）入局，前 Weta Digital CEO Prem Akkaraju 出任 CEO，Sean Parker 任执行董事长。</div>
+      </div>
+
+      
+      <div class="roast-card">
+        <div class="roast-label"><span class="l-zh">⚡ WIND 一针见血 // EVIDENCE-LOCKED VERDICT</span><span class="l-en">⚡ WIND VERDICT // EVIDENCE-LOCKED</span></div>
+        <div class="roast-text">Mostaque 的辞职信写得很体面：「是时候确保 AI 保持开放与去中心化」。只是这句理想主义的下一行，是 Bloomberg 的 800 万美元月烧钱、40 亿美元估值融资未果，以及五位 Stable Diffusion 原创研究者里走了三位。一家把「开源」写进名字的公司，最后靠换 CEO、请来 Sean Parker 和一座好莱坞特效公司的前掌门来证明自己会做企业生意——开放的是权重，紧张的是现金流。</div>
+      </div>
+      
+    </div>
+
+    <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">月烧钱</div>
+      <div class="stat-value">约 $8M/月</div>
+      <div class="stat-delta">截至 2023-10（Bloomberg，经 TechCrunch 转述）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">融资受挫</div>
+      <div class="stat-value">以 $4B 估值融资未果</div>
+      <div class="stat-delta">据 Bloomberg（TechCrunch 转述）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">原创团队流失</div>
+      <div class="stat-value">5 位中走了 3 位</div>
+      <div class="stat-delta">The Verge：Stable Diffusion 最初的五位研究者</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">临时联席 CEO</div>
+      <div class="stat-value">Shan Shan Wong + Christian Laforte</div>
+      <div class="stat-delta">2024-03-23 公告</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">新 CEO</div>
+      <div class="stat-value">Prem Akkaraju（前 Weta Digital CEO）</div>
+      <div class="stat-delta">2024-06-25，Sean Parker 任执行董事长</div>
+    </div>
+  </div>
+
+    
+    <section id="timeline">
+      <div class="sec-title">
+        <h2><span class="l-zh">编年史 · 事件时间线（核心主干）</span><span class="l-en">Chronicle · Verified Timeline</span></h2>
+        <span>5 chronological beats</span>
+      </div>
+      <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">2023-10 ~ 2023-11</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Bloomberg 报道</span>
+          <span class="tl-src">TechCrunch（援引 Bloomberg）</span>
+          
+        </div>
+        <div class="tl-event">Bloomberg 报道称 Stability AI 截至 2023 年 10 月每月烧钱约 800 万美元，并曾试图以 40 亿美元估值融资但未成功；2023-11-29 Bloomberg 又称公司曾探索出售、并有投资人敦促 CEO 辞职。</div>
+        <div class="tl-note">Stability AI 未公开确认月烧钱数字。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-03 下旬</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Forbes</span>
+          <span class="tl-src">The Verge</span>
+          
+        </div>
+        <div class="tl-event">Forbes 报道 Stability AI 在关键开发者相继辞职后「陷入困境」；The Verge 称最初五位研究者中已有三位离开。</div>
+        <div class="tl-note">同一周，Inflection AI 的两位联合创始人及多数员工转投微软。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-03-22 晚 / 03-23</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Emad Mostaque / Stability AI 董事会</span>
+          <span class="tl-src">Stability AI 公告 / TechCrunch / The Verge</span>
+          
+        </div>
+        <div class="tl-event">Mostaque 辞去 CEO 及董事职务，去「追求去中心化的 AI」；董事会任命 COO Shan Shan Wong 与 CTO Christian Laforte 为临时联席 CEO，并启动寻找正式 CEO。</div>
+        <div class="tl-note">Mostaque 在 X 上写道：「The concentration of power in AI is bad for us all. I decided to step down to fix this at Stability &amp; elsewhere.」</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-04-18</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Reuters</span>
+          <span class="tl-src">Reuters</span>
+          
+        </div>
+        <div class="tl-event">路透社报道：Stability AI 在创始人 Mostaque 辞任 CEO 数周后裁员。</div>
+        
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-06-25</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Stability AI</span>
+          <span class="tl-src">Stability AI 公告</span>
+          
+        </div>
+        <div class="tl-event">宣布完成一轮来自新投资方的初始投资；前 Weta Digital CEO Prem Akkaraju 即日就任 CEO，Sean Parker 出任执行董事长，Eric Schmidt、Robert Nelsen 等加入投资人行列。</div>
+        <div class="tl-note">公告称资金用于加速增长、把生成式 AI 产品推向消费级与企业市场。</div>
+        
+        
+        
+      </div>
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="palette">
+      <div class="sec-title">
+        <h2><span class="l-zh">调色盘 · 风向/宣称 vs. 事实像</span><span class="l-en">Palette · Narrative vs. Facts</span></h2>
+        <span>4 aligned contrasts</span>
+      </div>
+      
+    <div class="palette-row" data-idx="0">
+      <div class="palette-head">
+        <span class="palette-aspect">「Emad 主动离开，去追求去中心化的 AI」</span>
+        <span class="palette-tag">OFFICIAL LINE</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">董事长 Jim O&#39;Shaughnessy 致谢「感谢 Emad 的领导和对开源运动的承诺」；Mostaque：「是时候确保 AI 保持开放与去中心化」。</div>
+          <div class="col-ref">Stability AI 公告 2024-03-23</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">辞职发生在 Forbes 报道公司陷入困境、关键开发者出走之后（The Verge）；Mostaque 本人在 X 上说「不能靠更中心化的 AI 打败中心化 AI」「The concentration of power in AI is bad for us all. I decided to step down to fix this at Stability &amp; elsewhere.」（TechCrunch 转引）。</div>
+          <div class="col-ref">The Verge 2024-03-23；TechCrunch 2024-03-22</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="1">
+      <div class="palette-head">
+        <span class="palette-aspect">「Stability 是稳健的开源独角兽」</span>
+        <span class="palette-tag">BURN RATE</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">开源旗手、下载量数亿、估值数十亿美元。</div>
+          <div class="col-ref">Stability AI 公告中 Mostaque 的离任感言</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">TechCrunch 援引 Bloomberg：截至 2023 年 10 月公司每月烧钱约 800 万美元，并曾试图以 40 亿美元估值融资未果；TechCrunch 另称公司「最近几个季度流失了超过六位关键人才」。</div>
+          <div class="col-ref">TechCrunch 2024-03-22</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="2">
+      <div class="palette-head">
+        <span class="palette-aspect">「Stable Diffusion 的核心研究者都还在」</span>
+        <span class="palette-tag">TALENT EXODUS</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">原创团队继续在公司领导研究。</div>
+          <div class="col-ref">开源社区的一般印象</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">The Verge：最初创造 Stable Diffusion 背后技术的五位研究者中，已有三位在近期离开公司。</div>
+          <div class="col-ref">The Verge 2024-03-23</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="3">
+      <div class="palette-head">
+        <span class="palette-aspect">「换了 CEO 就能重新出发？」</span>
+        <span class="palette-tag">REBOOT</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">新资本 + 新高管，重回正轨。</div>
+          <div class="col-ref">Stability AI 公告 2024-06-25</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">2024-06-25 公告：完成一轮新投资（投资方包括 Greycroft、Coatue Management、Sound Ventures、Lightspeed Venture Partners、O&#39;Shaughnessy Ventures、Sean Parker、Eric Schmidt、Robert Nelsen 等），前 Weta Digital CEO Prem Akkaraju 即日就任 CEO，Sean Parker 出任执行董事长。公告未披露金额与估值。</div>
+          <div class="col-ref">Stability AI 公告 2024-06-25</div>
+        </div>
+      </div>
+    </div>
+  
+    </section>
+    
+
+    
+    <section id="whois">
+      <div class="sec-title">
+        <h2><span class="l-zh">实体档案 · 公开履历</span><span class="l-en">Whois · Public Track Record</span></h2>
+        <span>3 entities</span>
+      </div>
+      <div class="whois-grid">
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">Emad Mostaque</div>
+          <div class="whois-role">Stability AI 创始人、前 CEO（2024-03 离任）</div>
+        </div>
+        <span class="whois-handle">@EMostaque</span>
+      </div>
+      <div class="whois-summary">Stable Diffusion 背后的公司创始人。2024-03-22 辞去 CEO 与董事职务，称要去「追求去中心化的 AI」；此前 Bloomberg 报道公司月烧约 800 万美元、以 40 亿美元估值融资未果。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">2024-03-22 辞职</span><span class="sig-chip">月烧约 $8M（Bloomberg）</span><span class="sig-chip">原创研究者 5 去 3（The Verge）</span>
+        </div>
+      
+    </div>
+  
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">Stability AI</div>
+          <div class="whois-role">生成式 AI 公司（Stable Diffusion 背后）</div>
+        </div>
+        <span class="whois-handle">stability.ai</span>
+      </div>
+      <div class="whois-summary">以开源开放模型闻名的生成式 AI 独角兽，产品覆盖图像、语言、代码、音频、3D。2024-03 创始人离任、由 COO/CTO 临时联席执政；2024-04 裁员；2024-06-25 新投资方入局并任命 Prem Akkaraju 为 CEO。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">Stable Diffusion</span><span class="sig-chip">2024-06-25 新投资</span><span class="sig-chip">Sean Parker 任执行董事长</span>
+        </div>
+      
+    </div>
+  
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">Prem Akkaraju</div>
+          <div class="whois-role">Stability AI 现任 CEO（2024-06-25 起）</div>
+        </div>
+        <span class="whois-handle">前 Weta Digital CEO</span>
+      </div>
+      <div class="whois-summary">媒体、娱乐与科技行业高管，曾任《阿凡达》特效公司 Weta Digital 的 CEO；2024-06-25 被任命为 Stability AI CEO，称 Stability 是「视觉 AI 生态的骨干」。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">前 Weta Digital CEO</span><span class="sig-chip">2024-06-25 上任</span>
+        </div>
+      
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="receipts">
+      <div class="sec-title">
+        <h2><span class="l-zh">一手实锤 · 原始信源</span><span class="l-en">Receipts · Primary Anchors</span></h2>
+        <span>4 anchored sources</span>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        
+    <div class="receipt-item">
+      <span class="receipt-src">stability</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://stability.ai/news/stabilityai-announcement" target="_blank" rel="noopener noreferrer">Stability AI Announcement（Stability AI 官方公告，2024-03-23）</a>
+        <div class="receipt-quote">“Earlier today, Emad Mostaque resigned from his role as CEO of Stability AI and from his position on the Board of Directors of the company to pursue decentralized AI. The Board of Directors has appointed Shan Shan Wong, our Chief Operating Officer, and Christian Laforte, our Chief Technology Officer, as the interim co-CEOs of Stability AI.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">techcrunch</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://techcrunch.com/2024/03/22/stability-ai-ceo-resigns-because-youre-not-going-to-beat-centralized-ai-with-more-centralized-ai/" target="_blank" rel="noopener noreferrer">Stability AI CEO resigns because you&#39;re &#39;not going to beat centralized AI with more centralized AI&#39;（TechCrunch，2024-03-22）</a>
+        <div class="receipt-quote">“Stability AI, which has been spending a reported estimate of $8 million a month as of October 2023, according to Bloomberg, which also noted that the startup had unsuccessfully attempted to raise new funding at a $4 billion valuation.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">theverge</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.theverge.com/2024/3/23/24109511/stability-ai-ceo-emad-mostaque-resignation-decentralized-ai" target="_blank" rel="noopener noreferrer">Stability AI CEO resigns to &#39;pursue decentralized AI&#39;（The Verge，2024-03-23）</a>
+        <div class="receipt-quote">“Three out of the five researchers who originally created the technology behind Stable Diffusion have left the company recently.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">stability</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://stability.ai/news/stability-ai-secures-significant-new-investment" target="_blank" rel="noopener noreferrer">Stability AI Secures Significant New Investment from World-Class Investor Group and Appoints Prem Akkaraju as CEO（Stability AI 官方公告，2024-06-25）</a>
+        <div class="receipt-quote">“Prem Akkaraju, former CEO of visual effects company Weta Digital, an Academy Award-winning film production and visual effects powerhouse, will assume the role of CEO effective immediately”</div>
+      </div>
+    </div>
+  
+      </div>
+    </section>
+    
+
+    
+    <section id="unknowns">
+      <div class="sec-title">
+        <h2><span class="l-zh">未证实边界 · Open Unknowns</span><span class="l-en">Open Unknowns · Epistemic Boundary</span></h2>
+        <span>verify everything yourself</span>
+      </div>
+      <ul class="unknowns"><li>Stability AI 未披露 2024-06-25 那轮融资的金额与估值；公告只称「an initial round of investment」。</li><li>「月烧约 800 万美元」「以 40 亿美元估值融资未果」来自 Bloomberg 报道（经 TechCrunch 转述），Stability AI 未正式确认。</li><li>The Verge 提到 Getty Images 在英国对 Stability AI 的诉讼当时仍在走向开庭，其结果不在本锤包覆盖范围内。</li><li>Mostaque 所称「去中心化的 AI」具体计划在公开渠道没有可验证的落地细节。</li></ul>
+    </section>
+    
+
+    <footer>
+      <div>Compiled by <strong>Wind.ai</strong> · Your agent is 6 months behind reality. Give it your live internet speed.</div>
+      <div><code>npx skills add Spearmintai/wind.ai -g</code></div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Done</div>
+
+<script type="application/json" id="wind-data">{"dossier":{"schema":"wind.dossier.v1","slug":"stability-ai-emad-exit","title":"Stability AI：Emad 辞职、月烧 800 万美元与「去中心化」的离场","subtitle":"Wind Live Check · 2026-12-24 · Stability AI 官方公告（2024-03-23 / 2024-06-25）+ TechCrunch + The Verge","category":"OPEN-SOURCE UNICORN · 开源明星的账本与治理","generated_at":"2026-12-24T09:00:00.000Z","verdict_badge":"UNICORN IN TROUBLE · 月烧约 800 万美元，创始人「去中心化」离场","verdict_tone":"caution","confidence":"HIGH","roast_verdict":"Mostaque 的辞职信写得很体面：「是时候确保 AI 保持开放与去中心化」。只是这句理想主义的下一行，是 Bloomberg 的 800 万美元月烧钱、40 亿美元估值融资未果，以及五位 Stable Diffusion 原创研究者里走了三位。一家把「开源」写进名字的公司，最后靠换 CEO、请来 Sean Parker 和一座好莱坞特效公司的前掌门来证明自己会做企业生意——开放的是权重，紧张的是现金流。","tldr_narrative":"Stable Diffusion 背后的开源旗手：Emad Mostaque 高喊「让 AI 民主化」「开源开放」，Stability AI 成为生成式 AI 独角兽代表，Stable Diffusion 被下载了「数亿次」，模型覆盖图像、音频、视频、3D。","tldr_facts":"2024-03-22，Stability AI 公告：Emad Mostaque 辞去 CEO 及董事职务，去「追求去中心化的 AI」；COO Shan Shan Wong 与 CTO Christian Laforte 任临时联席 CEO。TechCrunch 援引 Bloomberg：截至 2023 年 10 月公司每月烧钱约 800 万美元，并曾试图以 40 亿美元估值融资未果。The Verge 指出，最初五位研究者中已有三位离开。2024-04 公司裁员；2024-06-25 新投资方（Greycroft、Coatue、Sound Ventures、Lightspeed、Sean Parker、Eric Schmidt 等）入局，前 Weta Digital CEO Prem Akkaraju 出任 CEO，Sean Parker 任执行董事长。","tldr_dream":"Stable Diffusion 背后的开源旗手：Emad Mostaque 高喊「让 AI 民主化」「开源开放」，Stability AI 成为生成式 AI 独角兽代表，Stable Diffusion 被下载了「数亿次」，模型覆盖图像、音频、视频、3D。","tldr_reality":"2024-03-22，Stability AI 公告：Emad Mostaque 辞去 CEO 及董事职务，去「追求去中心化的 AI」；COO Shan Shan Wong 与 CTO Christian Laforte 任临时联席 CEO。TechCrunch 援引 Bloomberg：截至 2023 年 10 月公司每月烧钱约 800 万美元，并曾试图以 40 亿美元估值融资未果。The Verge 指出，最初五位研究者中已有三位离开。2024-04 公司裁员；2024-06-25 新投资方（Greycroft、Coatue、Sound Ventures、Lightspeed、Sean Parker、Eric Schmidt 等）入局，前 Weta Digital CEO Prem Akkaraju 出任 CEO，Sean Parker 任执行董事长。","stats":[{"label":"月烧钱","value":"约 $8M/月","delta":"截至 2023-10（Bloomberg，经 TechCrunch 转述）"},{"label":"融资受挫","value":"以 $4B 估值融资未果","delta":"据 Bloomberg（TechCrunch 转述）"},{"label":"原创团队流失","value":"5 位中走了 3 位","delta":"The Verge：Stable Diffusion 最初的五位研究者"},{"label":"临时联席 CEO","value":"Shan Shan Wong + Christian Laforte","delta":"2024-03-23 公告"},{"label":"新 CEO","value":"Prem Akkaraju（前 Weta Digital CEO）","delta":"2024-06-25，Sean Parker 任执行董事长"}],"palette":[{"aspect":"「Emad 主动离开，去追求去中心化的 AI」","tag":"OFFICIAL LINE","dream":"董事长 Jim O'Shaughnessy 致谢「感谢 Emad 的领导和对开源运动的承诺」；Mostaque：「是时候确保 AI 保持开放与去中心化」。","dream_ref":"Stability AI 公告 2024-03-23","reality":"辞职发生在 Forbes 报道公司陷入困境、关键开发者出走之后（The Verge）；Mostaque 本人在 X 上说「不能靠更中心化的 AI 打败中心化 AI」「The concentration of power in AI is bad for us all. I decided to step down to fix this at Stability \u0026 elsewhere.」（TechCrunch 转引）。","reality_ref":"The Verge 2024-03-23；TechCrunch 2024-03-22"},{"aspect":"「Stability 是稳健的开源独角兽」","tag":"BURN RATE","dream":"开源旗手、下载量数亿、估值数十亿美元。","dream_ref":"Stability AI 公告中 Mostaque 的离任感言","reality":"TechCrunch 援引 Bloomberg：截至 2023 年 10 月公司每月烧钱约 800 万美元，并曾试图以 40 亿美元估值融资未果；TechCrunch 另称公司「最近几个季度流失了超过六位关键人才」。","reality_ref":"TechCrunch 2024-03-22"},{"aspect":"「Stable Diffusion 的核心研究者都还在」","tag":"TALENT EXODUS","dream":"原创团队继续在公司领导研究。","dream_ref":"开源社区的一般印象","reality":"The Verge：最初创造 Stable Diffusion 背后技术的五位研究者中，已有三位在近期离开公司。","reality_ref":"The Verge 2024-03-23"},{"aspect":"「换了 CEO 就能重新出发？」","tag":"REBOOT","dream":"新资本 + 新高管，重回正轨。","dream_ref":"Stability AI 公告 2024-06-25","reality":"2024-06-25 公告：完成一轮新投资（投资方包括 Greycroft、Coatue Management、Sound Ventures、Lightspeed Venture Partners、O'Shaughnessy Ventures、Sean Parker、Eric Schmidt、Robert Nelsen 等），前 Weta Digital CEO Prem Akkaraju 即日就任 CEO，Sean Parker 出任执行董事长。公告未披露金额与估值。","reality_ref":"Stability AI 公告 2024-06-25"}],"timeline":[{"time":"2023-10 ~ 2023-11","actor":"Bloomberg 报道","source":"TechCrunch（援引 Bloomberg）","event":"Bloomberg 报道称 Stability AI 截至 2023 年 10 月每月烧钱约 800 万美元，并曾试图以 40 亿美元估值融资但未成功；2023-11-29 Bloomberg 又称公司曾探索出售、并有投资人敦促 CEO 辞职。","note":"Stability AI 未公开确认月烧钱数字。"},{"time":"2024-03 下旬","actor":"Forbes","source":"The Verge","event":"Forbes 报道 Stability AI 在关键开发者相继辞职后「陷入困境」；The Verge 称最初五位研究者中已有三位离开。","note":"同一周，Inflection AI 的两位联合创始人及多数员工转投微软。"},{"time":"2024-03-22 晚 / 03-23","actor":"Emad Mostaque / Stability AI 董事会","source":"Stability AI 公告 / TechCrunch / The Verge","event":"Mostaque 辞去 CEO 及董事职务，去「追求去中心化的 AI」；董事会任命 COO Shan Shan Wong 与 CTO Christian Laforte 为临时联席 CEO，并启动寻找正式 CEO。","note":"Mostaque 在 X 上写道：「The concentration of power in AI is bad for us all. I decided to step down to fix this at Stability \u0026 elsewhere.」"},{"time":"2024-04-18","actor":"Reuters","source":"Reuters","event":"路透社报道：Stability AI 在创始人 Mostaque 辞任 CEO 数周后裁员。","note":""},{"time":"2024-06-25","actor":"Stability AI","source":"Stability AI 公告","event":"宣布完成一轮来自新投资方的初始投资；前 Weta Digital CEO Prem Akkaraju 即日就任 CEO，Sean Parker 出任执行董事长，Eric Schmidt、Robert Nelsen 等加入投资人行列。","note":"公告称资金用于加速增长、把生成式 AI 产品推向消费级与企业市场。"}],"timeline_source":null,"whois":[{"name":"Emad Mostaque","role":"Stability AI 创始人、前 CEO（2024-03 离任）","handle":"@EMostaque","summary":"Stable Diffusion 背后的公司创始人。2024-03-22 辞去 CEO 与董事职务，称要去「追求去中心化的 AI」；此前 Bloomberg 报道公司月烧约 800 万美元、以 40 亿美元估值融资未果。","signals":["2024-03-22 辞职","月烧约 $8M（Bloomberg）","原创研究者 5 去 3（The Verge）"]},{"name":"Stability AI","role":"生成式 AI 公司（Stable Diffusion 背后）","handle":"stability.ai","summary":"以开源开放模型闻名的生成式 AI 独角兽，产品覆盖图像、语言、代码、音频、3D。2024-03 创始人离任、由 COO/CTO 临时联席执政；2024-04 裁员；2024-06-25 新投资方入局并任命 Prem Akkaraju 为 CEO。","signals":["Stable Diffusion","2024-06-25 新投资","Sean Parker 任执行董事长"]},{"name":"Prem Akkaraju","role":"Stability AI 现任 CEO（2024-06-25 起）","handle":"前 Weta Digital CEO","summary":"媒体、娱乐与科技行业高管，曾任《阿凡达》特效公司 Weta Digital 的 CEO；2024-06-25 被任命为 Stability AI CEO，称 Stability 是「视觉 AI 生态的骨干」。","signals":["前 Weta Digital CEO","2024-06-25 上任"]}],"receipts":[{"source":"stability","title":"Stability AI Announcement（Stability AI 官方公告，2024-03-23）","url":"https://stability.ai/news/stabilityai-announcement","quote":"Earlier today, Emad Mostaque resigned from his role as CEO of Stability AI and from his position on the Board of Directors of the company to pursue decentralized AI. The Board of Directors has appointed Shan Shan Wong, our Chief Operating Officer, and Christian Laforte, our Chief Technology Officer, as the interim co-CEOs of Stability AI."},{"source":"techcrunch","title":"Stability AI CEO resigns because you're 'not going to beat centralized AI with more centralized AI'（TechCrunch，2024-03-22）","url":"https://techcrunch.com/2024/03/22/stability-ai-ceo-resigns-because-youre-not-going-to-beat-centralized-ai-with-more-centralized-ai/","quote":"Stability AI, which has been spending a reported estimate of $8 million a month as of October 2023, according to Bloomberg, which also noted that the startup had unsuccessfully attempted to raise new funding at a $4 billion valuation."},{"source":"theverge","title":"Stability AI CEO resigns to 'pursue decentralized AI'（The Verge，2024-03-23）","url":"https://www.theverge.com/2024/3/23/24109511/stability-ai-ceo-emad-mostaque-resignation-decentralized-ai","quote":"Three out of the five researchers who originally created the technology behind Stable Diffusion have left the company recently."},{"source":"stability","title":"Stability AI Secures Significant New Investment from World-Class Investor Group and Appoints Prem Akkaraju as CEO（Stability AI 官方公告，2024-06-25）","url":"https://stability.ai/news/stability-ai-secures-significant-new-investment","quote":"Prem Akkaraju, former CEO of visual effects company Weta Digital, an Academy Award-winning film production and visual effects powerhouse, will assume the role of CEO effective immediately"}],"sweep_urls":["https://stability.ai/news/stabilityai-announcement","https://techcrunch.com/2024/03/22/stability-ai-ceo-resigns-because-youre-not-going-to-beat-centralized-ai-with-more-centralized-ai/","https://www.theverge.com/2024/3/23/24109511/stability-ai-ceo-emad-mostaque-resignation-decentralized-ai","https://stability.ai/news/stability-ai-secures-significant-new-investment"],"open_unknowns":["Stability AI 未披露 2024-06-25 那轮融资的金额与估值；公告只称「an initial round of investment」。","「月烧约 800 万美元」「以 40 亿美元估值融资未果」来自 Bloomberg 报道（经 TechCrunch 转述），Stability AI 未正式确认。","The Verge 提到 Getty Images 在英国对 Stability AI 的诉讼当时仍在走向开庭，其结果不在本锤包覆盖范围内。","Mostaque 所称「去中心化的 AI」具体计划在公开渠道没有可验证的落地细节。"],"sources_used":["web"]},"accent":"#f5c542","packMarkdown":"---\nschema: wind.context-pack.v1\nslug: stability-ai-emad-exit\ngenerated_at: 2026-12-24T09:00:00.000Z\nverdict: UNICORN IN TROUBLE · 月烧约 800 万美元，创始人「去中心化」离场\nconfidence: HIGH\nsources: [web]\n---\n\n# WIND CONTEXT PACK :: Stability AI：Emad 辞职、月烧 800 万美元与「去中心化」的离场\n\u003e Wind Live Check · 2026-12-24 · Stability AI 官方公告（2024-03-23 / 2024-06-25）+ TechCrunch + The Verge\n\n## 1. FACTUAL REALITY vs. PUBLIC NARRATIVE (事实像 vs. 风向/媒体向)\n- **FACTS (事实像 — What Actually Happened):** 2024-03-22，Stability AI 公告：Emad Mostaque 辞去 CEO 及董事职务，去「追求去中心化的 AI」；COO Shan Shan Wong 与 CTO Christian Laforte 任临时联席 CEO。TechCrunch 援引 Bloomberg：截至 2023 年 10 月公司每月烧钱约 800 万美元，并曾试图以 40 亿美元估值融资未果。The Verge 指出，最初五位研究者中已有三位离开。2024-04 公司裁员；2024-06-25 新投资方（Greycroft、Coatue、Sound Ventures、Lightspeed、Sean Parker、Eric Schmidt 等）入局，前 Weta Digital CEO Prem Akkaraju 出任 CEO，Sean Parker 任执行董事长。\n- **NARRATIVE / SENTIMENT (风向/媒体向 — Mainstream Framing \u0026 Mood):** Stable Diffusion 背后的开源旗手：Emad Mostaque 高喊「让 AI 民主化」「开源开放」，Stability AI 成为生成式 AI 独角兽代表，Stable Diffusion 被下载了「数亿次」，模型覆盖图像、音频、视频、3D。\n- **BOTTOM LINE:** Mostaque 的辞职信写得很体面：「是时候确保 AI 保持开放与去中心化」。只是这句理想主义的下一行，是 Bloomberg 的 800 万美元月烧钱、40 亿美元估值融资未果，以及五位 Stable Diffusion 原创研究者里走了三位。一家把「开源」写进名字的公司，最后靠换 CEO、请来 Sean Parker 和一座好莱坞特效公司的前掌门来证明自己会做企业生意——开放的是权重，紧张的是现金流。\n\n## 2. VERIFIED CHRONICLE (编年史时间线)\n- `2023-10 ~ 2023-11` [TechCrunch（援引 Bloomberg）] **Bloomberg 报道**: Bloomberg 报道称 Stability AI 截至 2023 年 10 月每月烧钱约 800 万美元，并曾试图以 40 亿美元估值融资但未成功；2023-11-29 Bloomberg 又称公司曾探索出售、并有投资人敦促 CEO 辞职。 — _Stability AI 未公开确认月烧钱数字。_\n- `2024-03 下旬` [The Verge] **Forbes**: Forbes 报道 Stability AI 在关键开发者相继辞职后「陷入困境」；The Verge 称最初五位研究者中已有三位离开。 — _同一周，Inflection AI 的两位联合创始人及多数员工转投微软。_\n- `2024-03-22 晚 / 03-23` [Stability AI 公告 / TechCrunch / The Verge] **Emad Mostaque / Stability AI 董事会**: Mostaque 辞去 CEO 及董事职务，去「追求去中心化的 AI」；董事会任命 COO Shan Shan Wong 与 CTO Christian Laforte 为临时联席 CEO，并启动寻找正式 CEO。 — _Mostaque 在 X 上写道：「The concentration of power in AI is bad for us all. I decided to step down to fix this at Stability \u0026 elsewhere.」_\n- `2024-04-18` [Reuters] **Reuters**: 路透社报道：Stability AI 在创始人 Mostaque 辞任 CEO 数周后裁员。\n- `2024-06-25` [Stability AI 公告] **Stability AI**: 宣布完成一轮来自新投资方的初始投资；前 Weta Digital CEO Prem Akkaraju 即日就任 CEO，Sean Parker 出任执行董事长，Eric Schmidt、Robert Nelsen 等加入投资人行列。 — _公告称资金用于加速增长、把生成式 AI 产品推向消费级与企业市场。_\n\n## 3. KEY METRICS\n- **月烧钱:** 约 $8M/月 (截至 2023-10（Bloomberg，经 TechCrunch 转述）)\n- **融资受挫:** 以 $4B 估值融资未果 (据 Bloomberg（TechCrunch 转述）)\n- **原创团队流失:** 5 位中走了 3 位 (The Verge：Stable Diffusion 最初的五位研究者)\n- **临时联席 CEO:** Shan Shan Wong + Christian Laforte (2024-03-23 公告)\n- **新 CEO:** Prem Akkaraju（前 Weta Digital CEO） (2024-06-25，Sean Parker 任执行董事长)\n\n## 4. CONTRADICTION PALETTE (风向/宣称 \u003c-\u003e 事实/实锤)\n| Aspect | Narrative / Media (风向/媒体向) | Facts / Receipts (事实像) | Verdict |\n| --- | --- | --- | --- |\n| 「Emad 主动离开，去追求去中心化的 AI」 | 董事长 Jim O'Shaughnessy 致谢「感谢 Emad 的领导和对开源运动的承诺」；Mostaque：「是时候确保 AI 保持开放与去中心化」。 | 辞职发生在 Forbes 报道公司陷入困境、关键开发者出走之后（The Verge）；Mostaque 本人在 X 上说「不能靠更中心化的 AI 打败中心化 AI」「The concentration of power in AI is bad for us all. I decided to step down to fix this at Stability \u0026 elsewhere.」（TechCrunch 转引）。 | OFFICIAL LINE |\n| 「Stability 是稳健的开源独角兽」 | 开源旗手、下载量数亿、估值数十亿美元。 | TechCrunch 援引 Bloomberg：截至 2023 年 10 月公司每月烧钱约 800 万美元，并曾试图以 40 亿美元估值融资未果；TechCrunch 另称公司「最近几个季度流失了超过六位关键人才」。 | BURN RATE |\n| 「Stable Diffusion 的核心研究者都还在」 | 原创团队继续在公司领导研究。 | The Verge：最初创造 Stable Diffusion 背后技术的五位研究者中，已有三位在近期离开公司。 | TALENT EXODUS |\n| 「换了 CEO 就能重新出发？」 | 新资本 + 新高管，重回正轨。 | 2024-06-25 公告：完成一轮新投资（投资方包括 Greycroft、Coatue Management、Sound Ventures、Lightspeed Venture Partners、O'Shaughnessy Ventures、Sean Parker、Eric Schmidt、Robert Nelsen 等），前 Weta Digital CEO Prem Akkaraju 即日就任 CEO，Sean Parker 出任执行董事长。公告未披露金额与估值。 | REBOOT |\n\n## 5. ENTITY GRAPH (WHOIS)\n- **Emad Mostaque** (Stability AI 创始人、前 CEO（2024-03 离任）): Stable Diffusion 背后的公司创始人。2024-03-22 辞去 CEO 与董事职务，称要去「追求去中心化的 AI」；此前 Bloomberg 报道公司月烧约 800 万美元、以 40 亿美元估值融资未果。\n  - Signals: 2024-03-22 辞职 | 月烧约 $8M（Bloomberg） | 原创研究者 5 去 3（The Verge）\n- **Stability AI** (生成式 AI 公司（Stable Diffusion 背后）): 以开源开放模型闻名的生成式 AI 独角兽，产品覆盖图像、语言、代码、音频、3D。2024-03 创始人离任、由 COO/CTO 临时联席执政；2024-04 裁员；2024-06-25 新投资方入局并任命 Prem Akkaraju 为 CEO。\n  - Signals: Stable Diffusion | 2024-06-25 新投资 | Sean Parker 任执行董事长\n- **Prem Akkaraju** (Stability AI 现任 CEO（2024-06-25 起）): 媒体、娱乐与科技行业高管，曾任《阿凡达》特效公司 Weta Digital 的 CEO；2024-06-25 被任命为 Stability AI CEO，称 Stability 是「视觉 AI 生态的骨干」。\n  - Signals: 前 Weta Digital CEO | 2024-06-25 上任\n\n## 6. HARD RECEIPTS (PRIMARY ANCHORS)\n- **[stability]** [Stability AI Announcement（Stability AI 官方公告，2024-03-23）](https://stability.ai/news/stabilityai-announcement) — \"Earlier today, Emad Mostaque resigned from his role as CEO of Stability AI and from his position on the Board of Directors of the company to pursue decentralized AI. The Board of Directors has appointed Shan Shan Wong, our Chief Operating Officer, and Christian Laforte, our Chief Technology Officer, as the interim co-CEOs of Stability AI.\"\n- **[techcrunch]** [Stability AI CEO resigns because you're 'not going to beat centralized AI with more centralized AI'（TechCrunch，2024-03-22）](https://techcrunch.com/2024/03/22/stability-ai-ceo-resigns-because-youre-not-going-to-beat-centralized-ai-with-more-centralized-ai/) — \"Stability AI, which has been spending a reported estimate of $8 million a month as of October 2023, according to Bloomberg, which also noted that the startup had unsuccessfully attempted to raise new funding at a $4 billion valuation.\"\n- **[theverge]** [Stability AI CEO resigns to 'pursue decentralized AI'（The Verge，2024-03-23）](https://www.theverge.com/2024/3/23/24109511/stability-ai-ceo-emad-mostaque-resignation-decentralized-ai) — \"Three out of the five researchers who originally created the technology behind Stable Diffusion have left the company recently.\"\n- **[stability]** [Stability AI Secures Significant New Investment from World-Class Investor Group and Appoints Prem Akkaraju as CEO（Stability AI 官方公告，2024-06-25）](https://stability.ai/news/stability-ai-secures-significant-new-investment) — \"Prem Akkaraju, former CEO of visual effects company Weta Digital, an Academy Award-winning film production and visual effects powerhouse, will assume the role of CEO effective immediately\"\n\n## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)\n- Stability AI 未披露 2024-06-25 那轮融资的金额与估值；公告只称「an initial round of investment」。\n- 「月烧约 800 万美元」「以 40 亿美元估值融资未果」来自 Bloomberg 报道（经 TechCrunch 转述），Stability AI 未正式确认。\n- The Verge 提到 Getty Images 在英国对 Stability AI 的诉讼当时仍在走向开庭，其结果不在本锤包覆盖范围内。\n- Mostaque 所称「去中心化的 AI」具体计划在公开渠道没有可验证的落地细节。\n\n\u003c!-- Mounted via Wind.ai (https://wind.ai) · Bridge the cutoff gap. --\u003e"}</script>
+<script>
+(() => {
+  const payload = JSON.parse(document.getElementById('wind-data').textContent);
+  const D = payload.dossier;
+  const ACCENT = payload.accent || '#ff8a2b';
+  const AI_PACK_MD = payload.packMarkdown || '';
+  const root = document.documentElement;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  function setMode(mode) {
+    root.setAttribute('data-mode', mode);
+    document.querySelectorAll('[data-set-mode]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-set-mode') === mode);
+    });
+  }
+
+  document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.getAttribute('data-set-mode')));
+  });
+
+  // Keyboard shortcut: press D to flip Dream <-> Reality
+  document.addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'd' || e.key === 'D') {
+      const cur = root.getAttribute('data-mode');
+      setMode(cur === 'dream' ? 'reality' : 'dream');
+      showToast(cur === 'dream' ? 'Switched to REALITY mode' : 'Switched to DREAM mode');
+    }
+  });
+
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  document.getElementById('lang-btn').addEventListener('click', () => {
+    const next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', next);
+    showToast(next === 'zh' ? '界面已切至中文' : 'UI switched to English');
+  });
+
+  document.getElementById('copy-pack-btn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(AI_PACK_MD);
+      showToast('Copied AI Context Pack (.wind.md)');
+    } catch {
+      prompt('Copy AI Context Pack (.wind.md):', AI_PACK_MD);
+    }
+  });
+
+  document.getElementById('copy-social-btn').addEventListener('click', async () => {
+    const topReceipt = D.receipts && D.receipts[0] && D.receipts[0].url ? D.receipts[0].url : '';
+    const text = [
+      '⚡ [' + D.verdict_badge + '] ' + D.title,
+      '',
+      '🔨 ' + (D.roast_verdict || D.tldr_reality),
+      topReceipt ? ('📎 Receipt: ' + topReceipt) : '',
+      '#WindAI — npx skills add Spearmintai/wind.ai -g',
+    ].filter(Boolean).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied share summary for X / WeChat');
+    } catch {
+      prompt('Copy share summary:', text);
+    }
+  });
+
+  // --- Client-side Zero-Dep Canvas Share Card Generator ---
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const chars = Array.from(String(text || ''));
+    const lines = [];
+    let line = '';
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (ch === '\n') {
+        lines.push(line);
+        line = '';
+        continue;
+      }
+      const test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+        lines.push(line);
+        line = ch;
+        if (lines.length >= maxLines) {
+          lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+          return lines;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function downloadCanvas(canvas, filename) {
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('Saved ' + filename);
+  }
+
+  // 1) Landscape 1200x630 Card for X / GitHub
+  function renderLandscapePng() {
+    const W = 1200, H = 630;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle accent glow top right
+    const g = ctx.createRadialGradient(W, 0, 40, W, 0, 620);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.22)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // HAMMER DOSSIER', 48, 48);
+
+    // Verdict pill
+    const badgeText = String(D.verdict_badge || '').slice(0, 44);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    const bw = Math.min(ctx.measureText(badgeText).width + 28, 520);
+    roundRect(ctx, W - bw - 48, 26, bw, 32, 16);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(badgeText, W - bw - 34, 47);
+
+    // Title
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 34px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const titleLines = wrapCanvasText(ctx, D.title, W - 96, 2);
+    titleLines.forEach((ln, i) => ctx.fillText(ln, 48, 104 + i * 44));
+
+    // Split Dream vs Reality panels
+    const panelY = 186, panelH = 228, panelW = (W - 116) / 2;
+    // Dream (left)
+    roundRect(ctx, 48, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(167, 139, 250, 0.14)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+    ctx.stroke();
+    ctx.fillStyle = '#c4b5fd';
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🌊 NARRATIVE · 风向 / 媒体向', 68, panelY + 32);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const dreamLines = wrapCanvasText(ctx, D.tldr_narrative || D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
+    dreamLines.forEach((ln, i) => ctx.fillText(ln, 68, panelY + 66 + i * 26));
+
+    // Facts (right)
+    const rx = 48 + panelW + 20;
+    roundRect(ctx, rx, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(255, 59, 92, 0.13)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('📌 FACTS · 事实像（实际发生了什么）', rx + 20, panelY + 32);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const realLines = wrapCanvasText(ctx, D.tldr_facts || D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
+    realLines.forEach((ln, i) => ctx.fillText(ln, rx + 20, panelY + 66 + i * 26));
+
+    // Roast Verdict box
+    const roastY = 434;
+    roundRect(ctx, 48, roastY, W - 96, 122, 14);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.10)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, roastY, 6, 122);
+    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ SAVAGE VERDICT // 毒舌判词', 70, roastY + 28);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 19px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || '', W - 140, 3);
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 70, roastY + 58 + i * 26));
+
+    // Footer watermark
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('wind.ai · npx skills add Spearmintai/wind.ai -g', 48, H - 26);
+    ctx.fillText((D.generated_at || '').slice(0, 10) + ' · ' + D.slug, W - 340, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-card-1200x630.png');
+  }
+
+  // 2) Vertical Poster 900x1400 for WeChat Groups & Xiaohongshu
+  function renderPosterPng() {
+    const W = 900, H = 1400;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    const g = ctx.createRadialGradient(W / 2, 0, 40, W / 2, 0, 720);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.24)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    let y = 58;
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 18px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // 锤锤包 HAMMER POSTER', 48, y);
+
+    y += 28;
+    roundRect(ctx, 48, y, W - 96, 40, 20);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(String(D.verdict_badge || ''), 68, y + 26);
+
+    y += 88;
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 38px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const tLines = wrapCanvasText(ctx, D.title, W - 96, 3);
+    tLines.forEach((ln) => { ctx.fillText(ln, 48, y); y += 50; });
+
+    // Roast card first on poster (highest screenshot punch!)
+    y += 8;
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || D.tldr_reality, W - 140, 5);
+    const roastH = 54 + roastLines.length * 30;
+    roundRect(ctx, 48, y, W - 96, roastH, 16);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.12)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, y, 7, roastH);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ 毒舌判词 // SAVAGE VERDICT', 72, y + 30);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 21px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 72, y + 64 + i * 30));
+    y += roastH + 26;
+
+    // Top 3 Palette Rows
+    ctx.fillStyle = '#939bb0';
+    ctx.font = 'bold 15px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🎨 调色盘 // 风向/媒体向 vs. 事实像', 48, y);
+    y += 20;
+
+    const rows = (D.palette || []).slice(0, 3);
+    for (const row of rows) {
+      if (y > H - 180) break;
+      const dLines = wrapCanvasText(ctx, '🌊 风向: ' + (row.narrative || row.dream || ''), W - 136, 3);
+      const rLines = wrapCanvasText(ctx, '📌 事实: ' + (row.facts || row.reality || ''), W - 136, 4);
+      const boxH = 58 + (dLines.length + rLines.length) * 26 + 16;
+      roundRect(ctx, 48, y, W - 96, boxH, 14);
+      ctx.fillStyle = '#151824';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#eef1f7';
+      ctx.font = 'bold 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(String(row.aspect || '').slice(0, 36), 68, y + 32);
+
+      if (row.tag) {
+        ctx.fillStyle = ACCENT;
+        ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+        ctx.fillText('[' + row.tag + ']', W - 210, y + 32);
+      }
+
+      let cy = y + 64;
+      ctx.fillStyle = '#c4b5fd';
+      ctx.font = '17px "PingFang SC", "Microsoft YaHei", sans-serif';
+      dLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+      cy += 6;
+      ctx.fillStyle = '#f1f5f9';
+      rLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+
+      y += boxH + 16;
+    }
+
+    // Footer bar
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath();
+    ctx.moveTo(48, H - 84);
+    ctx.lineTo(W - 48, H - 84);
+    ctx.stroke();
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('WIND.AI — Give your AI your live internet speed.', 48, H - 52);
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('npx skills add Spearmintai/wind.ai -g  ·  ' + (D.generated_at || '').slice(0, 10), 48, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-poster-900x1400.png');
+  }
+
+  document.getElementById('png-x-btn').addEventListener('click', renderLandscapePng);
+  document.getElementById('png-poster-btn').addEventListener('click', renderPosterPng);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="reality" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';" />
+<title>WIND DOSSIER · Manus：从 5 万元一个邀请码，到 20 亿美元收购被叫停</title>
+<style>
+  :root {
+    --bg: #090a0f;
+    --bg-elev: #11131c;
+    --bg-card: #151824;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #eef1f7;
+    --muted: #939bb0;
+    --accent: #ff8a2b;
+    --accent-bg: rgba(255,138,43,0.14);
+    --accent-border: rgba(255,138,43,0.45);
+    --dream: #a78bfa;
+    --dream-bg: rgba(167, 139, 250, 0.13);
+    --reality: #38bdf8;
+    --reality-bg: rgba(56, 189, 248, 0.10);
+    --gold: #f5c542;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  html[data-theme="light"] {
+    --bg: #f6f7fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: rgba(15, 23, 42, 0.10);
+    --text: #0f172a;
+    --muted: #475569;
+    --dream-bg: rgba(124, 58, 237, 0.07);
+    --reality-bg: rgba(2, 132, 199, 0.07);
+  }
+  html[data-lang="zh"] .l-en { display: none; }
+  html[data-lang="en"] .l-zh { display: none; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand strong { color: var(--text); font-weight: 700; }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .mode-btn.active[data-set-mode="dream"] { background: var(--dream); color: #0b0714; }
+  .mode-btn.active[data-set-mode="reality"] { background: var(--accent); color: #0b0a0d; }
+  .mode-btn.active[data-set-mode="split"] { background: var(--text); color: var(--bg); }
+  .action-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .action-btn:hover { border-color: var(--accent); }
+  .action-btn.primary {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .kbd-hint {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+  }
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+  }
+  .hero {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 30px;
+    background: radial-gradient(120% 100% at 100% 0%, var(--accent-bg), transparent 55%), var(--bg-elev);
+    margin-bottom: 24px;
+    transition: background 0.3s ease;
+  }
+  html[data-mode="dream"] .hero {
+    background: radial-gradient(120% 100% at 0% 0%, rgba(167,139,250,0.22), transparent 60%), var(--bg-elev);
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .cat-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .subtitle { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+  .lens-box {
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  html[data-mode="dream"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="dream"] .lens-reality { display: none; }
+  html[data-mode="reality"] .lens-dream { display: none; }
+  html[data-mode="reality"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  html[data-mode="split"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="split"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  .lens-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-card {
+    border-left: 4px solid var(--gold);
+    background: linear-gradient(90deg, rgba(245,197,66,0.12), transparent 72%);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 14px;
+  }
+  html[data-mode="dream"] .roast-card { opacity: 0.3; filter: blur(3px); }
+  .roast-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-text { font-size: 16px; font-weight: 600; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 20px 0 34px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-value { font-size: 24px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+  .stat-delta { font-size: 12px; color: var(--accent); margin-top: 4px; font-family: var(--mono); }
+  section { margin-bottom: 38px; }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .sec-title h2 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+  .sec-title span { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .palette-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .palette-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .palette-aspect { font-weight: 700; font-size: 14px; }
+  .palette-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .palette-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .palette-grid { grid-template-columns: 1fr; } }
+  .palette-col { padding: 15px 18px; transition: opacity 0.2s ease, filter 0.2s ease; }
+  .dream-col { background: var(--dream-bg); border-right: 1px solid var(--border); }
+  .reality-col { background: var(--reality-bg); }
+  html[data-mode="dream"] .reality-col { opacity: 0.22; filter: blur(1.5px); }
+  html[data-mode="reality"] .dream-col { opacity: 0.6; }
+  .col-eyebrow { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+  .col-body { font-size: 14px; }
+  .col-ref { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .timeline { position: relative; padding-left: 16px; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 115px 18px 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .tl-item { grid-template-columns: 1fr; } .tl-dot { display: none; } }
+  .tl-time { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 12px; text-align: right; }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin: 16px auto 0;
+    box-shadow: 0 0 0 4px var(--accent-bg);
+  }
+  .tl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+  .tl-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+  .tl-actor { font-weight: 700; font-size: 13px; }
+  .tl-src { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-event { font-size: 14px; }
+  .tl-note { font-size: 12px; color: var(--gold); margin-top: 6px; }
+  .tl-mood { font-family: var(--mono); font-size: 10px; color: var(--gold); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-quote { font-size: 13px; color: var(--muted); margin-top: 7px; font-style: italic; border-left: 2px solid var(--border); padding-left: 9px; }
+  .tl-quote a, .tl-link a { color: var(--accent); text-decoration: none; font-style: normal; }
+  .tl-voices { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .tl-link { font-family: var(--mono); font-size: 11px; margin-top: 5px; word-break: break-all; }
+  .whois-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .whois-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .whois-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; margin-bottom: 8px; }
+  .whois-name { font-weight: 800; font-size: 16px; }
+  .whois-role { font-size: 12px; color: var(--muted); }
+  .whois-handle { font-family: var(--mono); font-size: 11px; color: var(--reality); }
+  .whois-summary { font-size: 13px; margin-bottom: 10px; }
+  .whois-signals { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sig-chip { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+  .receipt-item { display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+  .receipt-src { font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); flex-shrink: 0; }
+  .receipt-link { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .receipt-link:hover { color: var(--accent); text-decoration: underline; }
+  .receipt-quote { font-size: 13px; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .unknowns { padding-left: 20px; color: var(--muted); font-size: 14px; }
+  footer {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; }
+  @media print {
+    .topbar, .toast { display: none !important; }
+    body { background: #fff !important; color: #111 !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <strong>WIND.AI</strong>
+        <span>// manus-ai-invite-code-hype</span>
+        <span class="kbd-hint" title="Press D to flip Dream vs. Reality">D</span>
+      </div>
+      <div class="controls">
+        <div class="mode-switch" role="group" aria-label="Facts vs Narrative lens toggle">
+          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">风向/媒体向</span><span class="l-en">Narrative</span></button>
+          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">事实像</span><span class="l-en">Facts</span></button>
+          <button class="mode-btn" data-set-mode="split"><span class="l-zh">双镜对照</span><span class="l-en">Split</span></button>
+        </div>
+        <button class="action-btn primary" id="png-x-btn" title="1200×630 Landscape Share Card for X & GitHub"><span class="l-zh">存横图 PNG</span><span class="l-en">PNG 1200×630</span></button>
+        <button class="action-btn primary" id="png-poster-btn" title="900×1400 Vertical Long Poster for WeChat & Xiaohongshu"><span class="l-zh">存长图海报</span><span class="l-en">Poster PNG</span></button>
+        <button class="action-btn" id="copy-social-btn"><span class="l-zh">复制发群/X</span><span class="l-en">Copy for X</span></button>
+        <button class="action-btn" id="copy-pack-btn"><span class="l-zh">复制 AI 包</span><span class="l-en">Copy .wind.md</span></button>
+        <button class="action-btn" id="lang-btn">EN/中</button>
+        <button class="action-btn" id="theme-btn">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-eyebrow">
+        <span class="badge">HYPE → $2B → VETOED · 邀请码炒到 5 万，收购被发改委叫停</span>
+        <span class="cat-pill">HYPE → $2B → VETOED · 通用 Agent 的 13 个月</span>
+        <span class="cat-pill">CONFIDENCE: HIGH</span>
+        <span class="cat-pill">2026-12-24 08:45 UTC</span>
+      </div>
+      <h1>Manus：从 5 万元一个邀请码，到 20 亿美元收购被叫停</h1>
+      <p class="subtitle">Wind Live Check · 2026-12-24 · 新浪财经 + 九派新闻（搜狐）+ 腾讯新闻 + 钛媒体 + CNBC（2025-12-30 / 2026-04-27）</p>
+
+      <div class="lens-box lens-dream">
+        <div class="lens-label"><span class="l-zh">🌊 风向 / 媒体向 — 主流舆论怎么看、情绪往哪走</span><span class="l-en">🌊 NARRATIVE / SENTIMENT — HOW THE CROWD &amp; MEDIA FRAME IT</span></div>
+        <div>2025 年 3 月 6 日凌晨，Monica.im 团队发布「全球首款通用 AI Agent」Manus：四分钟演示里它自己筛简历、选房、分析股票并交付网站，官方称在 GAIA 基准三个难度级别全部达到 SOTA、超过 OpenAI 的 Deep Research；邀请码在二手平台被炒到 5 万元一个，网友彻夜蹲守，创始人肖弘发帖「高潮来临」。</div>
+      </div>
+
+      <div class="lens-box lens-reality">
+        <div class="lens-label"><span class="l-zh">📌 事实像 — 纯粹发生了什么（去情绪化实锤）</span><span class="l-en">📌 FACTUAL GROUND TRUTH — WHAT ACTUALLY HAPPENED</span></div>
+        <div>邀请码被炒到 5 万元是事实，「全球首款」「全面超越」是官方自述：GAIA 成绩由 Manus 自测，未见第三方复现。合伙人张涛当天两次澄清——从未开设任何付费获取邀请码的渠道、从未投入任何市场推广预算，邀请码机制是因为「服务器容量确实有限」。此后 13 个月：2025-04 Benchmark 领投 7500 万美元 B 轮；2025-07 裁撤北京大部分员工、总部迁往新加坡；2025-12-29 Meta 宣布收购 Manus（条款未披露，WSJ 称成交价超过 20 亿美元）；2026-01 中国启动审查；2026-04-27 国家发改委要求当事方撤回这笔 20 亿美元的交易。</div>
+      </div>
+
+      
+      <div class="roast-card">
+        <div class="roast-label"><span class="l-zh">⚡ WIND 一针见血 // EVIDENCE-LOCKED VERDICT</span><span class="l-en">⚡ WIND VERDICT // EVIDENCE-LOCKED</span></div>
+        <div class="roast-text">Manus 没有卖假货：邀请码真被炒到了 5 万元，Meta 真报了超过 20 亿美元的价，发改委也是真把交易叫停了。被高估的是那句「全球首款通用 Agent」——GAIA 三个级别 SOTA 是官方自测，「超越 OpenAI Deep Research」是媒体替它转述的；而说「从未投入任何市场推广预算」的团队，创始人前一天刚在即刻写下「高潮来临」。几十人的公司用四分钟视频点燃 2025 年最热的 AI 词条，再用 13 个月证明：爆红可以靠演示，出海可以靠搬家，卖身要看监管。</div>
+      </div>
+      
+    </div>
+
+    <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">邀请码炒价</div>
+      <div class="stat-value">999 元 → 5 万元</div>
+      <div class="stat-delta">二手平台（新浪财经 2025-03-06）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">B 轮</div>
+      <div class="stat-value">$75M · Benchmark 领投</div>
+      <div class="stat-delta">2025-04（CNBC 援引 Tracxn）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">Meta 收购</div>
+      <div class="stat-value">超 $20 亿</div>
+      <div class="stat-delta">2025-12-29 宣布；金额据 WSJ，条款未披露</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">中国监管</div>
+      <div class="stat-value">2026-04-27 要求撤回</div>
+      <div class="stat-delta">国家发改委：禁止外资投资 Manus</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">自称营收</div>
+      <div class="stat-value">年化 &gt;$1 亿</div>
+      <div class="stat-delta">上线 8 个月后；run rate &gt;$1.25 亿（CNBC）</div>
+    </div>
+  </div>
+
+    
+    <section id="timeline">
+      <div class="sec-title">
+        <h2><span class="l-zh">编年史 · 事件时间线（核心主干）</span><span class="l-en">Chronicle · Verified Timeline</span></h2>
+        <span>8 chronological beats</span>
+      </div>
+      <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">2025-03-06 凌晨</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Manus（Monica.im / 蝴蝶效应团队）</span>
+          <span class="tl-src">腾讯新闻 / 九派新闻</span>
+          
+        </div>
+        <div class="tl-event">发布「全球首款通用 AI Agent」Manus：四分钟演示，展示简历筛选、纽约选房、英伟达/迈威尔/台积电股价相关性分析并交付网站；官方称 GAIA 三个难度级别全部 SOTA，超过 OpenAI Deep Research。</div>
+        <div class="tl-note">创始人肖弘（华中科技大学软件工程）曾创办夜莺科技；联合创始人兼首席科学家为季逸超（Peak Ji）。演示前数小时肖弘在即刻发文「高潮来临」。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2025-03-06 白天</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">二手平台买家 / 网友</span>
+          <span class="tl-src">新浪财经 / 九派新闻</span>
+          
+        </div>
+        <div class="tl-event">邀请码在二手平台被炒卖：价格从 999 元被炒至高达 5 万元一个，网友彻夜蹲守。</div>
+        <div class="tl-note">Manus 国内关联公司工作人员回应：闲鱼等平台发布的邀请码为虚假信息。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2025-03-06 下午~晚间</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Manus AI 合伙人 张涛</span>
+          <span class="tl-src">新浪财经 / 钛媒体 / 九派新闻</span>
+          
+        </div>
+        <div class="tl-event">两次公开澄清：从未开设任何付费获取邀请码的渠道；从未投入任何市场推广预算；内测期间系统容量有限，优先保障现有用户，逐步有序释放邀请。</div>
+        <div class="tl-note">张涛同时表示「服务器容量确实有限，不得已而为之」，请大家对一家几十人的创业公司多一点包容。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2025-04</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Benchmark（领投方）</span>
+          <span class="tl-src">CNBC 2025-12-30</span>
+          
+        </div>
+        <div class="tl-event">Manus 完成 7500 万美元 B 轮融资，由美国风投 Benchmark 领投；腾讯、红杉中国（HSG）此前已投资。</div>
+        <div class="tl-note">CNBC 援引 Tracxn 数据。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2025-07</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Manus</span>
+          <span class="tl-src">CNBC 2025-12-30</span>
+          
+        </div>
+        <div class="tl-event">据报道裁撤北京大部分员工，随后将总部迁往新加坡。</div>
+        <div class="tl-note">从「国产 AI 之光」到新加坡公司，用时约四个月。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2025-12-29</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Meta / Manus</span>
+          <span class="tl-src">CNBC 2025-12-30</span>
+          
+        </div>
+        <div class="tl-event">Meta 宣布收购 Manus，称将把自动化能力整合进消费级与企业产品（含 Meta AI 助手）；Manus 订阅服务继续运营。条款未披露，WSJ 援引知情人士称成交价超过 20 亿美元。Meta 称将结束 Manus 在中国剩余的业务，交易后不再有持续的中国所有权权益。</div>
+        <div class="tl-note">CNBC 称 Manus 自称上线八个月后年化平均营收超过 1 亿美元，run rate 超过 1.25 亿美元。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2026-01 ~ 2026-03</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">中国监管部门 / Meta</span>
+          <span class="tl-src">CNBC 2026-04-27</span>
+          
+        </div>
+        <div class="tl-event">北京对这笔交易启动调查；2026 年 3 月 Meta 对 CNBC 表示该收购「完全符合适用法律」。</div>
+        
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2026-04-27</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">国家发展和改革委员会</span>
+          <span class="tl-src">CNBC 2026-04-27</span>
+          
+        </div>
+        <div class="tl-event">国家发改委表示，依据法律法规决定禁止外资投资 Manus，并已要求当事方撤回这笔 20 亿美元的收购交易。</div>
+        <div class="tl-note">CNBC 称这惊动了希望走「新加坡洗白」路径的中国创始人与投资人。</div>
+        
+        
+        
+      </div>
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="palette">
+      <div class="sec-title">
+        <h2><span class="l-zh">调色盘 · 风向/宣称 vs. 事实像</span><span class="l-en">Palette · Narrative vs. Facts</span></h2>
+        <span>4 aligned contrasts</span>
+      </div>
+      
+    <div class="palette-row" data-idx="0">
+      <div class="palette-head">
+        <span class="palette-aspect">「全球首款通用 AI Agent，GAIA 三级全 SOTA」</span>
+        <span class="palette-tag">SELF-REPORTED</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">官方演示：Manus 独立思考、规划并执行，在 GAIA 基准所有三个难度级别达到 SOTA，表现超过 OpenAI 的 Deep Research。</div>
+          <div class="col-ref">Manus 官方发布与演示视频（2025-03-06）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">GAIA 成绩由 Manus 自测，官方称使用与正式版本完全一致的配置，但未见第三方复现或评测日志；「全球首款通用 Agent」是营销定位。CNBC 的措辞是「after claiming its chatbot offered superior performance to OpenAI&#39;s Deep Research agent」。</div>
+          <div class="col-ref">腾讯新闻 2025-03-06；CNBC 2025-12-30</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="1">
+      <div class="palette-head">
+        <span class="palette-aspect">「闲鱼上一个邀请码 5 万元」</span>
+        <span class="palette-tag">SCALPED, NOT OFFICIAL</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">邀请码稀缺到被炒至天价，是产品火爆的最好证明，甚至有人怀疑官方在卖码。</div>
+          <div class="col-ref">二手平台挂价与网络传言（2025-03-06）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">张涛两次澄清：从未开设任何付费获取邀请码的渠道，从未投入任何市场推广预算，内测期间系统容量有限。九派新闻咨询 Manus 国内关联公司，工作人员称闲鱼等平台的邀请码为虚假信息。</div>
+          <div class="col-ref">新浪财经 2025-03-06；九派新闻（搜狐）2025-03-06；钛媒体 2025-03-06</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="2">
+      <div class="palette-head">
+        <span class="palette-aspect">「Manus 是国产 AI 之光」</span>
+        <span class="palette-tag">RE-DOMICILED</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">「中国第二个 DeepSeek」「国产通用 Agent 震惊海外」。</div>
+          <div class="col-ref">2025 年 3 月中文媒体标题</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">Manus 起步于中国公司蝴蝶效应（Monica.im），后成为独立实体；2025-07 裁撤北京大部分员工、总部迁往新加坡。Meta 宣布收购时称将结束 Manus 在中国剩余的业务，交易后「不再有持续的中国所有权权益」。</div>
+          <div class="col-ref">CNBC 2025-12-30</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="3">
+      <div class="palette-head">
+        <span class="palette-aspect">「Meta 20 亿美元收购 Manus，落袋为安」</span>
+        <span class="palette-tag">BLOCKED BY REGULATOR</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">2025-12-29 Meta 宣布收购，WSJ 称成交价超过 20 亿美元；Manus 订阅服务照常运营。</div>
+          <div class="col-ref">CNBC 2025-12-30</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">2026-01 中国对交易启动审查；2026-03 Meta 仍对 CNBC 表示交易「完全符合适用法律」；2026-04-27 国家发改委宣布禁止外资投资 Manus，要求当事方撤回这笔 20 亿美元的收购交易。</div>
+          <div class="col-ref">CNBC 2026-04-27</div>
+        </div>
+      </div>
+    </div>
+  
+    </section>
+    
+
+    
+    <section id="whois">
+      <div class="sec-title">
+        <h2><span class="l-zh">实体档案 · 公开履历</span><span class="l-en">Whois · Public Track Record</span></h2>
+        <span>3 entities</span>
+      </div>
+      <div class="whois-grid">
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">Manus（蝴蝶效应 / Butterfly Effect，Monica.im）</div>
+          <div class="whois-role">通用 AI Agent 产品与公司</div>
+        </div>
+        <span class="whois-handle">manus.im</span>
+      </div>
+      <div class="whois-summary">起步于中国团队蝴蝶效应（Monica.im），创始人肖弘，联合创始人兼首席科学家季逸超，合伙人张涛。2025-03-06 发布 Manus 一夜刷屏，2025-04 获 Benchmark 领投 7500 万美元 B 轮，2025-07 总部迁往新加坡，2025-12-29 被 Meta 宣布收购，2026-04-27 交易被中国国家发改委要求撤回。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">2025-03-06 发布</span><span class="sig-chip">邀请码炒至 5 万元</span><span class="sig-chip">总部迁往新加坡</span><span class="sig-chip">Meta 收购被叫停</span>
+        </div>
+      
+    </div>
+  
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">Meta Platforms</div>
+          <div class="whois-role">收购方</div>
+        </div>
+        <span class="whois-handle">NASDAQ: META</span>
+      </div>
+      <div class="whois-summary">2025-12-29 宣布收购 Manus，称旨在把自动化整合进消费级与企业产品；2026-03 称交易完全符合适用法律；2026-04-27 被中国国家发改委要求撤回交易。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">2025-12-29 宣布收购</span><span class="sig-chip">WSJ：成交价超 20 亿美元</span><span class="sig-chip">2026-04-27 被要求撤回</span>
+        </div>
+      
+    </div>
+  
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">国家发展和改革委员会</div>
+          <div class="whois-role">中国监管机构（外商投资安全审查）</div>
+        </div>
+        <span class="whois-handle">NDRC</span>
+      </div>
+      <div class="whois-summary">2026-04-27 表示依据法律法规决定禁止外资投资 Manus，并要求当事方撤回收购交易。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">2026-01 启动调查</span><span class="sig-chip">2026-04-27 要求撤回交易</span>
+        </div>
+      
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="receipts">
+      <div class="sec-title">
+        <h2><span class="l-zh">一手实锤 · 原始信源</span><span class="l-en">Receipts · Primary Anchors</span></h2>
+        <span>6 anchored sources</span>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        
+    <div class="receipt-item">
+      <span class="receipt-src">sina</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://finance.sina.cn/tech/2025-03-06/detail-inentarp0846056.d.html" target="_blank" rel="noopener noreferrer">Manus AI合伙人澄清：未开设任何付费获取邀请码的渠道，从未投入任何市场推广预算（新浪财经）</a>
+        <div class="receipt-quote">“因其邀请码稀缺，有消息称，在某二手交易平台上，Manus邀请码的价格从999元被炒至高达5万元。……我们从未开设任何付费获取邀请码的渠道；2、我们从未投入任何市场推广预算；3、内测期间系统容量有限，我们将优先保障现有用户的核心体验，并逐步有序释放邀请。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">sohu</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://m.sohu.com/a/867741384_162522" target="_blank" rel="noopener noreferrer">Manus AI 回应爆火：低估了大家的热情（九派新闻，搜狐转载）</a>
+        <div class="receipt-quote">“6日下午，Manus AI合伙人张涛发文回应称：“目前采取邀请码机制，是因为此刻服务器容量确实有限，不得已而为之，团队也熬夜搞了一整天了。””</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">qqnews</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://news.qq.com/rain/a/20250306A01HDA00" target="_blank" rel="noopener noreferrer">这个中国 AI 产品一夜刷屏！全网都在要邀请码，可能是 DeepSeek 后最大惊喜（腾讯新闻）</a>
+        <div class="receipt-quote">“在用于评估通用 AI 助手在解决现实世界问题方面的能力的 GAIA 基准测试中，Manus 在所有三个难度级别上都达到了 SOTA 水平。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">tmtpost</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://m.tmtpost.com/nictation/7483343.html" target="_blank" rel="noopener noreferrer">ManusAI 合伙人张涛澄清邀请码及推广，短期内专注产品构建（钛媒体）</a>
+        <div class="receipt-quote">“感谢大家对 Manus 的关注，特此澄清：1.我们从未开设任何付费获取邀请码的渠道；2.我们从未投入任何市场推广预算；3.内测期间系统容量有限”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">cnbc</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.cnbc.com/2025/12/30/meta-acquires-singapore-ai-agent-firm-manus-china-butterfly-effect-monicai.html" target="_blank" rel="noopener noreferrer">Meta acquires intelligent agent firm Manus, capping year of aggressive AI moves（CNBC，2025-12-30）</a>
+        <div class="receipt-quote">“While further terms of the acquisition were not disclosed, the Wall Street Journal reported that the deal closed at an amount over $2 billion, according to sources familiar with the acquisition.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">cnbc</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.cnbc.com/2026/04/27/meta-manus-china-blocks-acquisition-ai-startup.html" target="_blank" rel="noopener noreferrer">China blocks Meta&#39;s $2 billion takeover of AI startup Manus（CNBC，2026-04-27）</a>
+        <div class="receipt-quote">“China&#39;s state planner on Monday called for Meta to unwind its $2 billion acquisition of Manus, a Singaporean artificial intelligence startup with Chinese roots. … It added that it has asked the parties involved to withdraw the acquisition transaction.”</div>
+      </div>
+    </div>
+  
+      </div>
+    </section>
+    
+
+    
+    <section id="unknowns">
+      <div class="sec-title">
+        <h2><span class="l-zh">未证实边界 · Open Unknowns</span><span class="l-en">Open Unknowns · Epistemic Boundary</span></h2>
+        <span>verify everything yourself</span>
+      </div>
+      <ul class="unknowns"><li>Manus 未公开 GAIA 评测的完整方法、原始日志或第三方复现结果；「三个难度级别全部 SOTA」「超越 OpenAI Deep Research」为官方及媒体转述。</li><li>Meta 未正式披露交易金额；「超过 20 亿美元」来自《华尔街日报》援引知情人士，CNBC 后续报道沿用「$2 billion」的说法。</li><li>交易被要求撤回后，Meta 与 Manus 的股权处置、员工与订阅业务的最终安排尚未公开。</li><li>「2025-07 裁撤北京大部分员工、总部迁往新加坡」来自 CNBC 的「reportedly」表述，Manus 未发布正式公告。</li></ul>
+    </section>
+    
+
+    <footer>
+      <div>Compiled by <strong>Wind.ai</strong> · Your agent is 6 months behind reality. Give it your live internet speed.</div>
+      <div><code>npx skills add Spearmintai/wind.ai -g</code></div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Done</div>
+
+<script type="application/json" id="wind-data">{"dossier":{"schema":"wind.dossier.v1","slug":"manus-ai-invite-code-hype","title":"Manus：从 5 万元一个邀请码，到 20 亿美元收购被叫停","subtitle":"Wind Live Check · 2026-12-24 · 新浪财经 + 九派新闻（搜狐）+ 腾讯新闻 + 钛媒体 + CNBC（2025-12-30 / 2026-04-27）","category":"HYPE → $2B → VETOED · 通用 Agent 的 13 个月","generated_at":"2026-12-24T08:45:00.000Z","verdict_badge":"HYPE → $2B → VETOED · 邀请码炒到 5 万，收购被发改委叫停","verdict_tone":"hype","confidence":"HIGH","roast_verdict":"Manus 没有卖假货：邀请码真被炒到了 5 万元，Meta 真报了超过 20 亿美元的价，发改委也是真把交易叫停了。被高估的是那句「全球首款通用 Agent」——GAIA 三个级别 SOTA 是官方自测，「超越 OpenAI Deep Research」是媒体替它转述的；而说「从未投入任何市场推广预算」的团队，创始人前一天刚在即刻写下「高潮来临」。几十人的公司用四分钟视频点燃 2025 年最热的 AI 词条，再用 13 个月证明：爆红可以靠演示，出海可以靠搬家，卖身要看监管。","tldr_narrative":"2025 年 3 月 6 日凌晨，Monica.im 团队发布「全球首款通用 AI Agent」Manus：四分钟演示里它自己筛简历、选房、分析股票并交付网站，官方称在 GAIA 基准三个难度级别全部达到 SOTA、超过 OpenAI 的 Deep Research；邀请码在二手平台被炒到 5 万元一个，网友彻夜蹲守，创始人肖弘发帖「高潮来临」。","tldr_facts":"邀请码被炒到 5 万元是事实，「全球首款」「全面超越」是官方自述：GAIA 成绩由 Manus 自测，未见第三方复现。合伙人张涛当天两次澄清——从未开设任何付费获取邀请码的渠道、从未投入任何市场推广预算，邀请码机制是因为「服务器容量确实有限」。此后 13 个月：2025-04 Benchmark 领投 7500 万美元 B 轮；2025-07 裁撤北京大部分员工、总部迁往新加坡；2025-12-29 Meta 宣布收购 Manus（条款未披露，WSJ 称成交价超过 20 亿美元）；2026-01 中国启动审查；2026-04-27 国家发改委要求当事方撤回这笔 20 亿美元的交易。","tldr_dream":"2025 年 3 月 6 日凌晨，Monica.im 团队发布「全球首款通用 AI Agent」Manus：四分钟演示里它自己筛简历、选房、分析股票并交付网站，官方称在 GAIA 基准三个难度级别全部达到 SOTA、超过 OpenAI 的 Deep Research；邀请码在二手平台被炒到 5 万元一个，网友彻夜蹲守，创始人肖弘发帖「高潮来临」。","tldr_reality":"邀请码被炒到 5 万元是事实，「全球首款」「全面超越」是官方自述：GAIA 成绩由 Manus 自测，未见第三方复现。合伙人张涛当天两次澄清——从未开设任何付费获取邀请码的渠道、从未投入任何市场推广预算，邀请码机制是因为「服务器容量确实有限」。此后 13 个月：2025-04 Benchmark 领投 7500 万美元 B 轮；2025-07 裁撤北京大部分员工、总部迁往新加坡；2025-12-29 Meta 宣布收购 Manus（条款未披露，WSJ 称成交价超过 20 亿美元）；2026-01 中国启动审查；2026-04-27 国家发改委要求当事方撤回这笔 20 亿美元的交易。","stats":[{"label":"邀请码炒价","value":"999 元 → 5 万元","delta":"二手平台（新浪财经 2025-03-06）"},{"label":"B 轮","value":"$75M · Benchmark 领投","delta":"2025-04（CNBC 援引 Tracxn）"},{"label":"Meta 收购","value":"超 $20 亿","delta":"2025-12-29 宣布；金额据 WSJ，条款未披露"},{"label":"中国监管","value":"2026-04-27 要求撤回","delta":"国家发改委：禁止外资投资 Manus"},{"label":"自称营收","value":"年化 \u003e$1 亿","delta":"上线 8 个月后；run rate \u003e$1.25 亿（CNBC）"}],"palette":[{"aspect":"「全球首款通用 AI Agent，GAIA 三级全 SOTA」","tag":"SELF-REPORTED","dream":"官方演示：Manus 独立思考、规划并执行，在 GAIA 基准所有三个难度级别达到 SOTA，表现超过 OpenAI 的 Deep Research。","dream_ref":"Manus 官方发布与演示视频（2025-03-06）","reality":"GAIA 成绩由 Manus 自测，官方称使用与正式版本完全一致的配置，但未见第三方复现或评测日志；「全球首款通用 Agent」是营销定位。CNBC 的措辞是「after claiming its chatbot offered superior performance to OpenAI's Deep Research agent」。","reality_ref":"腾讯新闻 2025-03-06；CNBC 2025-12-30"},{"aspect":"「闲鱼上一个邀请码 5 万元」","tag":"SCALPED, NOT OFFICIAL","dream":"邀请码稀缺到被炒至天价，是产品火爆的最好证明，甚至有人怀疑官方在卖码。","dream_ref":"二手平台挂价与网络传言（2025-03-06）","reality":"张涛两次澄清：从未开设任何付费获取邀请码的渠道，从未投入任何市场推广预算，内测期间系统容量有限。九派新闻咨询 Manus 国内关联公司，工作人员称闲鱼等平台的邀请码为虚假信息。","reality_ref":"新浪财经 2025-03-06；九派新闻（搜狐）2025-03-06；钛媒体 2025-03-06"},{"aspect":"「Manus 是国产 AI 之光」","tag":"RE-DOMICILED","dream":"「中国第二个 DeepSeek」「国产通用 Agent 震惊海外」。","dream_ref":"2025 年 3 月中文媒体标题","reality":"Manus 起步于中国公司蝴蝶效应（Monica.im），后成为独立实体；2025-07 裁撤北京大部分员工、总部迁往新加坡。Meta 宣布收购时称将结束 Manus 在中国剩余的业务，交易后「不再有持续的中国所有权权益」。","reality_ref":"CNBC 2025-12-30"},{"aspect":"「Meta 20 亿美元收购 Manus，落袋为安」","tag":"BLOCKED BY REGULATOR","dream":"2025-12-29 Meta 宣布收购，WSJ 称成交价超过 20 亿美元；Manus 订阅服务照常运营。","dream_ref":"CNBC 2025-12-30","reality":"2026-01 中国对交易启动审查；2026-03 Meta 仍对 CNBC 表示交易「完全符合适用法律」；2026-04-27 国家发改委宣布禁止外资投资 Manus，要求当事方撤回这笔 20 亿美元的收购交易。","reality_ref":"CNBC 2026-04-27"}],"timeline":[{"time":"2025-03-06 凌晨","actor":"Manus（Monica.im / 蝴蝶效应团队）","source":"腾讯新闻 / 九派新闻","event":"发布「全球首款通用 AI Agent」Manus：四分钟演示，展示简历筛选、纽约选房、英伟达/迈威尔/台积电股价相关性分析并交付网站；官方称 GAIA 三个难度级别全部 SOTA，超过 OpenAI Deep Research。","note":"创始人肖弘（华中科技大学软件工程）曾创办夜莺科技；联合创始人兼首席科学家为季逸超（Peak Ji）。演示前数小时肖弘在即刻发文「高潮来临」。"},{"time":"2025-03-06 白天","actor":"二手平台买家 / 网友","source":"新浪财经 / 九派新闻","event":"邀请码在二手平台被炒卖：价格从 999 元被炒至高达 5 万元一个，网友彻夜蹲守。","note":"Manus 国内关联公司工作人员回应：闲鱼等平台发布的邀请码为虚假信息。"},{"time":"2025-03-06 下午~晚间","actor":"Manus AI 合伙人 张涛","source":"新浪财经 / 钛媒体 / 九派新闻","event":"两次公开澄清：从未开设任何付费获取邀请码的渠道；从未投入任何市场推广预算；内测期间系统容量有限，优先保障现有用户，逐步有序释放邀请。","note":"张涛同时表示「服务器容量确实有限，不得已而为之」，请大家对一家几十人的创业公司多一点包容。"},{"time":"2025-04","actor":"Benchmark（领投方）","source":"CNBC 2025-12-30","event":"Manus 完成 7500 万美元 B 轮融资，由美国风投 Benchmark 领投；腾讯、红杉中国（HSG）此前已投资。","note":"CNBC 援引 Tracxn 数据。"},{"time":"2025-07","actor":"Manus","source":"CNBC 2025-12-30","event":"据报道裁撤北京大部分员工，随后将总部迁往新加坡。","note":"从「国产 AI 之光」到新加坡公司，用时约四个月。"},{"time":"2025-12-29","actor":"Meta / Manus","source":"CNBC 2025-12-30","event":"Meta 宣布收购 Manus，称将把自动化能力整合进消费级与企业产品（含 Meta AI 助手）；Manus 订阅服务继续运营。条款未披露，WSJ 援引知情人士称成交价超过 20 亿美元。Meta 称将结束 Manus 在中国剩余的业务，交易后不再有持续的中国所有权权益。","note":"CNBC 称 Manus 自称上线八个月后年化平均营收超过 1 亿美元，run rate 超过 1.25 亿美元。"},{"time":"2026-01 ~ 2026-03","actor":"中国监管部门 / Meta","source":"CNBC 2026-04-27","event":"北京对这笔交易启动调查；2026 年 3 月 Meta 对 CNBC 表示该收购「完全符合适用法律」。","note":""},{"time":"2026-04-27","actor":"国家发展和改革委员会","source":"CNBC 2026-04-27","event":"国家发改委表示，依据法律法规决定禁止外资投资 Manus，并已要求当事方撤回这笔 20 亿美元的收购交易。","note":"CNBC 称这惊动了希望走「新加坡洗白」路径的中国创始人与投资人。"}],"timeline_source":null,"whois":[{"name":"Manus（蝴蝶效应 / Butterfly Effect，Monica.im）","role":"通用 AI Agent 产品与公司","handle":"manus.im","summary":"起步于中国团队蝴蝶效应（Monica.im），创始人肖弘，联合创始人兼首席科学家季逸超，合伙人张涛。2025-03-06 发布 Manus 一夜刷屏，2025-04 获 Benchmark 领投 7500 万美元 B 轮，2025-07 总部迁往新加坡，2025-12-29 被 Meta 宣布收购，2026-04-27 交易被中国国家发改委要求撤回。","signals":["2025-03-06 发布","邀请码炒至 5 万元","总部迁往新加坡","Meta 收购被叫停"]},{"name":"Meta Platforms","role":"收购方","handle":"NASDAQ: META","summary":"2025-12-29 宣布收购 Manus，称旨在把自动化整合进消费级与企业产品；2026-03 称交易完全符合适用法律；2026-04-27 被中国国家发改委要求撤回交易。","signals":["2025-12-29 宣布收购","WSJ：成交价超 20 亿美元","2026-04-27 被要求撤回"]},{"name":"国家发展和改革委员会","role":"中国监管机构（外商投资安全审查）","handle":"NDRC","summary":"2026-04-27 表示依据法律法规决定禁止外资投资 Manus，并要求当事方撤回收购交易。","signals":["2026-01 启动调查","2026-04-27 要求撤回交易"]}],"receipts":[{"source":"sina","title":"Manus AI合伙人澄清：未开设任何付费获取邀请码的渠道，从未投入任何市场推广预算（新浪财经）","url":"https://finance.sina.cn/tech/2025-03-06/detail-inentarp0846056.d.html","quote":"因其邀请码稀缺，有消息称，在某二手交易平台上，Manus邀请码的价格从999元被炒至高达5万元。……我们从未开设任何付费获取邀请码的渠道；2、我们从未投入任何市场推广预算；3、内测期间系统容量有限，我们将优先保障现有用户的核心体验，并逐步有序释放邀请。"},{"source":"sohu","title":"Manus AI 回应爆火：低估了大家的热情（九派新闻，搜狐转载）","url":"https://m.sohu.com/a/867741384_162522","quote":"6日下午，Manus AI合伙人张涛发文回应称：“目前采取邀请码机制，是因为此刻服务器容量确实有限，不得已而为之，团队也熬夜搞了一整天了。”"},{"source":"qqnews","title":"这个中国 AI 产品一夜刷屏！全网都在要邀请码，可能是 DeepSeek 后最大惊喜（腾讯新闻）","url":"https://news.qq.com/rain/a/20250306A01HDA00","quote":"在用于评估通用 AI 助手在解决现实世界问题方面的能力的 GAIA 基准测试中，Manus 在所有三个难度级别上都达到了 SOTA 水平。"},{"source":"tmtpost","title":"ManusAI 合伙人张涛澄清邀请码及推广，短期内专注产品构建（钛媒体）","url":"https://m.tmtpost.com/nictation/7483343.html","quote":"感谢大家对 Manus 的关注，特此澄清：1.我们从未开设任何付费获取邀请码的渠道；2.我们从未投入任何市场推广预算；3.内测期间系统容量有限"},{"source":"cnbc","title":"Meta acquires intelligent agent firm Manus, capping year of aggressive AI moves（CNBC，2025-12-30）","url":"https://www.cnbc.com/2025/12/30/meta-acquires-singapore-ai-agent-firm-manus-china-butterfly-effect-monicai.html","quote":"While further terms of the acquisition were not disclosed, the Wall Street Journal reported that the deal closed at an amount over $2 billion, according to sources familiar with the acquisition."},{"source":"cnbc","title":"China blocks Meta's $2 billion takeover of AI startup Manus（CNBC，2026-04-27）","url":"https://www.cnbc.com/2026/04/27/meta-manus-china-blocks-acquisition-ai-startup.html","quote":"China's state planner on Monday called for Meta to unwind its $2 billion acquisition of Manus, a Singaporean artificial intelligence startup with Chinese roots. … It added that it has asked the parties involved to withdraw the acquisition transaction."}],"sweep_urls":["https://finance.sina.cn/tech/2025-03-06/detail-inentarp0846056.d.html","https://m.sohu.com/a/867741384_162522","https://news.qq.com/rain/a/20250306A01HDA00","https://m.tmtpost.com/nictation/7483343.html","https://www.cnbc.com/2025/12/30/meta-acquires-singapore-ai-agent-firm-manus-china-butterfly-effect-monicai.html","https://www.cnbc.com/2026/04/27/meta-manus-china-blocks-acquisition-ai-startup.html"],"open_unknowns":["Manus 未公开 GAIA 评测的完整方法、原始日志或第三方复现结果；「三个难度级别全部 SOTA」「超越 OpenAI Deep Research」为官方及媒体转述。","Meta 未正式披露交易金额；「超过 20 亿美元」来自《华尔街日报》援引知情人士，CNBC 后续报道沿用「$2 billion」的说法。","交易被要求撤回后，Meta 与 Manus 的股权处置、员工与订阅业务的最终安排尚未公开。","「2025-07 裁撤北京大部分员工、总部迁往新加坡」来自 CNBC 的「reportedly」表述，Manus 未发布正式公告。"],"sources_used":["web"]},"accent":"#ff8a2b","packMarkdown":"---\nschema: wind.context-pack.v1\nslug: manus-ai-invite-code-hype\ngenerated_at: 2026-12-24T08:45:00.000Z\nverdict: HYPE → $2B → VETOED · 邀请码炒到 5 万，收购被发改委叫停\nconfidence: HIGH\nsources: [web]\n---\n\n# WIND CONTEXT PACK :: Manus：从 5 万元一个邀请码，到 20 亿美元收购被叫停\n\u003e Wind Live Check · 2026-12-24 · 新浪财经 + 九派新闻（搜狐）+ 腾讯新闻 + 钛媒体 + CNBC（2025-12-30 / 2026-04-27）\n\n## 1. FACTUAL REALITY vs. PUBLIC NARRATIVE (事实像 vs. 风向/媒体向)\n- **FACTS (事实像 — What Actually Happened):** 邀请码被炒到 5 万元是事实，「全球首款」「全面超越」是官方自述：GAIA 成绩由 Manus 自测，未见第三方复现。合伙人张涛当天两次澄清——从未开设任何付费获取邀请码的渠道、从未投入任何市场推广预算，邀请码机制是因为「服务器容量确实有限」。此后 13 个月：2025-04 Benchmark 领投 7500 万美元 B 轮；2025-07 裁撤北京大部分员工、总部迁往新加坡；2025-12-29 Meta 宣布收购 Manus（条款未披露，WSJ 称成交价超过 20 亿美元）；2026-01 中国启动审查；2026-04-27 国家发改委要求当事方撤回这笔 20 亿美元的交易。\n- **NARRATIVE / SENTIMENT (风向/媒体向 — Mainstream Framing \u0026 Mood):** 2025 年 3 月 6 日凌晨，Monica.im 团队发布「全球首款通用 AI Agent」Manus：四分钟演示里它自己筛简历、选房、分析股票并交付网站，官方称在 GAIA 基准三个难度级别全部达到 SOTA、超过 OpenAI 的 Deep Research；邀请码在二手平台被炒到 5 万元一个，网友彻夜蹲守，创始人肖弘发帖「高潮来临」。\n- **BOTTOM LINE:** Manus 没有卖假货：邀请码真被炒到了 5 万元，Meta 真报了超过 20 亿美元的价，发改委也是真把交易叫停了。被高估的是那句「全球首款通用 Agent」——GAIA 三个级别 SOTA 是官方自测，「超越 OpenAI Deep Research」是媒体替它转述的；而说「从未投入任何市场推广预算」的团队，创始人前一天刚在即刻写下「高潮来临」。几十人的公司用四分钟视频点燃 2025 年最热的 AI 词条，再用 13 个月证明：爆红可以靠演示，出海可以靠搬家，卖身要看监管。\n\n## 2. VERIFIED CHRONICLE (编年史时间线)\n- `2025-03-06 凌晨` [腾讯新闻 / 九派新闻] **Manus（Monica.im / 蝴蝶效应团队）**: 发布「全球首款通用 AI Agent」Manus：四分钟演示，展示简历筛选、纽约选房、英伟达/迈威尔/台积电股价相关性分析并交付网站；官方称 GAIA 三个难度级别全部 SOTA，超过 OpenAI Deep Research。 — _创始人肖弘（华中科技大学软件工程）曾创办夜莺科技；联合创始人兼首席科学家为季逸超（Peak Ji）。演示前数小时肖弘在即刻发文「高潮来临」。_\n- `2025-03-06 白天` [新浪财经 / 九派新闻] **二手平台买家 / 网友**: 邀请码在二手平台被炒卖：价格从 999 元被炒至高达 5 万元一个，网友彻夜蹲守。 — _Manus 国内关联公司工作人员回应：闲鱼等平台发布的邀请码为虚假信息。_\n- `2025-03-06 下午~晚间` [新浪财经 / 钛媒体 / 九派新闻] **Manus AI 合伙人 张涛**: 两次公开澄清：从未开设任何付费获取邀请码的渠道；从未投入任何市场推广预算；内测期间系统容量有限，优先保障现有用户，逐步有序释放邀请。 — _张涛同时表示「服务器容量确实有限，不得已而为之」，请大家对一家几十人的创业公司多一点包容。_\n- `2025-04` [CNBC 2025-12-30] **Benchmark（领投方）**: Manus 完成 7500 万美元 B 轮融资，由美国风投 Benchmark 领投；腾讯、红杉中国（HSG）此前已投资。 — _CNBC 援引 Tracxn 数据。_\n- `2025-07` [CNBC 2025-12-30] **Manus**: 据报道裁撤北京大部分员工，随后将总部迁往新加坡。 — _从「国产 AI 之光」到新加坡公司，用时约四个月。_\n- `2025-12-29` [CNBC 2025-12-30] **Meta / Manus**: Meta 宣布收购 Manus，称将把自动化能力整合进消费级与企业产品（含 Meta AI 助手）；Manus 订阅服务继续运营。条款未披露，WSJ 援引知情人士称成交价超过 20 亿美元。Meta 称将结束 Manus 在中国剩余的业务，交易后不再有持续的中国所有权权益。 — _CNBC 称 Manus 自称上线八个月后年化平均营收超过 1 亿美元，run rate 超过 1.25 亿美元。_\n- `2026-01 ~ 2026-03` [CNBC 2026-04-27] **中国监管部门 / Meta**: 北京对这笔交易启动调查；2026 年 3 月 Meta 对 CNBC 表示该收购「完全符合适用法律」。\n- `2026-04-27` [CNBC 2026-04-27] **国家发展和改革委员会**: 国家发改委表示，依据法律法规决定禁止外资投资 Manus，并已要求当事方撤回这笔 20 亿美元的收购交易。 — _CNBC 称这惊动了希望走「新加坡洗白」路径的中国创始人与投资人。_\n\n## 3. KEY METRICS\n- **邀请码炒价:** 999 元 → 5 万元 (二手平台（新浪财经 2025-03-06）)\n- **B 轮:** $75M · Benchmark 领投 (2025-04（CNBC 援引 Tracxn）)\n- **Meta 收购:** 超 $20 亿 (2025-12-29 宣布；金额据 WSJ，条款未披露)\n- **中国监管:** 2026-04-27 要求撤回 (国家发改委：禁止外资投资 Manus)\n- **自称营收:** 年化 \u003e$1 亿 (上线 8 个月后；run rate \u003e$1.25 亿（CNBC）)\n\n## 4. CONTRADICTION PALETTE (风向/宣称 \u003c-\u003e 事实/实锤)\n| Aspect | Narrative / Media (风向/媒体向) | Facts / Receipts (事实像) | Verdict |\n| --- | --- | --- | --- |\n| 「全球首款通用 AI Agent，GAIA 三级全 SOTA」 | 官方演示：Manus 独立思考、规划并执行，在 GAIA 基准所有三个难度级别达到 SOTA，表现超过 OpenAI 的 Deep Research。 | GAIA 成绩由 Manus 自测，官方称使用与正式版本完全一致的配置，但未见第三方复现或评测日志；「全球首款通用 Agent」是营销定位。CNBC 的措辞是「after claiming its chatbot offered superior performance to OpenAI's Deep Research agent」。 | SELF-REPORTED |\n| 「闲鱼上一个邀请码 5 万元」 | 邀请码稀缺到被炒至天价，是产品火爆的最好证明，甚至有人怀疑官方在卖码。 | 张涛两次澄清：从未开设任何付费获取邀请码的渠道，从未投入任何市场推广预算，内测期间系统容量有限。九派新闻咨询 Manus 国内关联公司，工作人员称闲鱼等平台的邀请码为虚假信息。 | SCALPED, NOT OFFICIAL |\n| 「Manus 是国产 AI 之光」 | 「中国第二个 DeepSeek」「国产通用 Agent 震惊海外」。 | Manus 起步于中国公司蝴蝶效应（Monica.im），后成为独立实体；2025-07 裁撤北京大部分员工、总部迁往新加坡。Meta 宣布收购时称将结束 Manus 在中国剩余的业务，交易后「不再有持续的中国所有权权益」。 | RE-DOMICILED |\n| 「Meta 20 亿美元收购 Manus，落袋为安」 | 2025-12-29 Meta 宣布收购，WSJ 称成交价超过 20 亿美元；Manus 订阅服务照常运营。 | 2026-01 中国对交易启动审查；2026-03 Meta 仍对 CNBC 表示交易「完全符合适用法律」；2026-04-27 国家发改委宣布禁止外资投资 Manus，要求当事方撤回这笔 20 亿美元的收购交易。 | BLOCKED BY REGULATOR |\n\n## 5. ENTITY GRAPH (WHOIS)\n- **Manus（蝴蝶效应 / Butterfly Effect，Monica.im）** (通用 AI Agent 产品与公司): 起步于中国团队蝴蝶效应（Monica.im），创始人肖弘，联合创始人兼首席科学家季逸超，合伙人张涛。2025-03-06 发布 Manus 一夜刷屏，2025-04 获 Benchmark 领投 7500 万美元 B 轮，2025-07 总部迁往新加坡，2025-12-29 被 Meta 宣布收购，2026-04-27 交易被中国国家发改委要求撤回。\n  - Signals: 2025-03-06 发布 | 邀请码炒至 5 万元 | 总部迁往新加坡 | Meta 收购被叫停\n- **Meta Platforms** (收购方): 2025-12-29 宣布收购 Manus，称旨在把自动化整合进消费级与企业产品；2026-03 称交易完全符合适用法律；2026-04-27 被中国国家发改委要求撤回交易。\n  - Signals: 2025-12-29 宣布收购 | WSJ：成交价超 20 亿美元 | 2026-04-27 被要求撤回\n- **国家发展和改革委员会** (中国监管机构（外商投资安全审查）): 2026-04-27 表示依据法律法规决定禁止外资投资 Manus，并要求当事方撤回收购交易。\n  - Signals: 2026-01 启动调查 | 2026-04-27 要求撤回交易\n\n## 6. HARD RECEIPTS (PRIMARY ANCHORS)\n- **[sina]** [Manus AI合伙人澄清：未开设任何付费获取邀请码的渠道，从未投入任何市场推广预算（新浪财经）](https://finance.sina.cn/tech/2025-03-06/detail-inentarp0846056.d.html) — \"因其邀请码稀缺，有消息称，在某二手交易平台上，Manus邀请码的价格从999元被炒至高达5万元。……我们从未开设任何付费获取邀请码的渠道；2、我们从未投入任何市场推广预算；3、内测期间系统容量有限，我们将优先保障现有用户的核心体验，并逐步有序释放邀请。\"\n- **[sohu]** [Manus AI 回应爆火：低估了大家的热情（九派新闻，搜狐转载）](https://m.sohu.com/a/867741384_162522) — \"6日下午，Manus AI合伙人张涛发文回应称：“目前采取邀请码机制，是因为此刻服务器容量确实有限，不得已而为之，团队也熬夜搞了一整天了。”\"\n- **[qqnews]** [这个中国 AI 产品一夜刷屏！全网都在要邀请码，可能是 DeepSeek 后最大惊喜（腾讯新闻）](https://news.qq.com/rain/a/20250306A01HDA00) — \"在用于评估通用 AI 助手在解决现实世界问题方面的能力的 GAIA 基准测试中，Manus 在所有三个难度级别上都达到了 SOTA 水平。\"\n- **[tmtpost]** [ManusAI 合伙人张涛澄清邀请码及推广，短期内专注产品构建（钛媒体）](https://m.tmtpost.com/nictation/7483343.html) — \"感谢大家对 Manus 的关注，特此澄清：1.我们从未开设任何付费获取邀请码的渠道；2.我们从未投入任何市场推广预算；3.内测期间系统容量有限\"\n- **[cnbc]** [Meta acquires intelligent agent firm Manus, capping year of aggressive AI moves（CNBC，2025-12-30）](https://www.cnbc.com/2025/12/30/meta-acquires-singapore-ai-agent-firm-manus-china-butterfly-effect-monicai.html) — \"While further terms of the acquisition were not disclosed, the Wall Street Journal reported that the deal closed at an amount over $2 billion, according to sources familiar with the acquisition.\"\n- **[cnbc]** [China blocks Meta's $2 billion takeover of AI startup Manus（CNBC，2026-04-27）](https://www.cnbc.com/2026/04/27/meta-manus-china-blocks-acquisition-ai-startup.html) — \"China's state planner on Monday called for Meta to unwind its $2 billion acquisition of Manus, a Singaporean artificial intelligence startup with Chinese roots. … It added that it has asked the parties involved to withdraw the acquisition transaction.\"\n\n## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)\n- Manus 未公开 GAIA 评测的完整方法、原始日志或第三方复现结果；「三个难度级别全部 SOTA」「超越 OpenAI Deep Research」为官方及媒体转述。\n- Meta 未正式披露交易金额；「超过 20 亿美元」来自《华尔街日报》援引知情人士，CNBC 后续报道沿用「$2 billion」的说法。\n- 交易被要求撤回后，Meta 与 Manus 的股权处置、员工与订阅业务的最终安排尚未公开。\n- 「2025-07 裁撤北京大部分员工、总部迁往新加坡」来自 CNBC 的「reportedly」表述，Manus 未发布正式公告。\n\n\u003c!-- Mounted via Wind.ai (https://wind.ai) · Bridge the cutoff gap. --\u003e"}</script>
+<script>
+(() => {
+  const payload = JSON.parse(document.getElementById('wind-data').textContent);
+  const D = payload.dossier;
+  const ACCENT = payload.accent || '#ff8a2b';
+  const AI_PACK_MD = payload.packMarkdown || '';
+  const root = document.documentElement;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  function setMode(mode) {
+    root.setAttribute('data-mode', mode);
+    document.querySelectorAll('[data-set-mode]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-set-mode') === mode);
+    });
+  }
+
+  document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.getAttribute('data-set-mode')));
+  });
+
+  // Keyboard shortcut: press D to flip Dream <-> Reality
+  document.addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'd' || e.key === 'D') {
+      const cur = root.getAttribute('data-mode');
+      setMode(cur === 'dream' ? 'reality' : 'dream');
+      showToast(cur === 'dream' ? 'Switched to REALITY mode' : 'Switched to DREAM mode');
+    }
+  });
+
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  document.getElementById('lang-btn').addEventListener('click', () => {
+    const next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', next);
+    showToast(next === 'zh' ? '界面已切至中文' : 'UI switched to English');
+  });
+
+  document.getElementById('copy-pack-btn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(AI_PACK_MD);
+      showToast('Copied AI Context Pack (.wind.md)');
+    } catch {
+      prompt('Copy AI Context Pack (.wind.md):', AI_PACK_MD);
+    }
+  });
+
+  document.getElementById('copy-social-btn').addEventListener('click', async () => {
+    const topReceipt = D.receipts && D.receipts[0] && D.receipts[0].url ? D.receipts[0].url : '';
+    const text = [
+      '⚡ [' + D.verdict_badge + '] ' + D.title,
+      '',
+      '🔨 ' + (D.roast_verdict || D.tldr_reality),
+      topReceipt ? ('📎 Receipt: ' + topReceipt) : '',
+      '#WindAI — npx skills add Spearmintai/wind.ai -g',
+    ].filter(Boolean).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied share summary for X / WeChat');
+    } catch {
+      prompt('Copy share summary:', text);
+    }
+  });
+
+  // --- Client-side Zero-Dep Canvas Share Card Generator ---
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const chars = Array.from(String(text || ''));
+    const lines = [];
+    let line = '';
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (ch === '\n') {
+        lines.push(line);
+        line = '';
+        continue;
+      }
+      const test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+        lines.push(line);
+        line = ch;
+        if (lines.length >= maxLines) {
+          lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+          return lines;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function downloadCanvas(canvas, filename) {
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('Saved ' + filename);
+  }
+
+  // 1) Landscape 1200x630 Card for X / GitHub
+  function renderLandscapePng() {
+    const W = 1200, H = 630;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle accent glow top right
+    const g = ctx.createRadialGradient(W, 0, 40, W, 0, 620);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.22)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // HAMMER DOSSIER', 48, 48);
+
+    // Verdict pill
+    const badgeText = String(D.verdict_badge || '').slice(0, 44);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    const bw = Math.min(ctx.measureText(badgeText).width + 28, 520);
+    roundRect(ctx, W - bw - 48, 26, bw, 32, 16);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(badgeText, W - bw - 34, 47);
+
+    // Title
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 34px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const titleLines = wrapCanvasText(ctx, D.title, W - 96, 2);
+    titleLines.forEach((ln, i) => ctx.fillText(ln, 48, 104 + i * 44));
+
+    // Split Dream vs Reality panels
+    const panelY = 186, panelH = 228, panelW = (W - 116) / 2;
+    // Dream (left)
+    roundRect(ctx, 48, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(167, 139, 250, 0.14)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+    ctx.stroke();
+    ctx.fillStyle = '#c4b5fd';
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🌊 NARRATIVE · 风向 / 媒体向', 68, panelY + 32);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const dreamLines = wrapCanvasText(ctx, D.tldr_narrative || D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
+    dreamLines.forEach((ln, i) => ctx.fillText(ln, 68, panelY + 66 + i * 26));
+
+    // Facts (right)
+    const rx = 48 + panelW + 20;
+    roundRect(ctx, rx, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(255, 59, 92, 0.13)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('📌 FACTS · 事实像（实际发生了什么）', rx + 20, panelY + 32);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const realLines = wrapCanvasText(ctx, D.tldr_facts || D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
+    realLines.forEach((ln, i) => ctx.fillText(ln, rx + 20, panelY + 66 + i * 26));
+
+    // Roast Verdict box
+    const roastY = 434;
+    roundRect(ctx, 48, roastY, W - 96, 122, 14);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.10)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, roastY, 6, 122);
+    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ SAVAGE VERDICT // 毒舌判词', 70, roastY + 28);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 19px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || '', W - 140, 3);
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 70, roastY + 58 + i * 26));
+
+    // Footer watermark
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('wind.ai · npx skills add Spearmintai/wind.ai -g', 48, H - 26);
+    ctx.fillText((D.generated_at || '').slice(0, 10) + ' · ' + D.slug, W - 340, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-card-1200x630.png');
+  }
+
+  // 2) Vertical Poster 900x1400 for WeChat Groups & Xiaohongshu
+  function renderPosterPng() {
+    const W = 900, H = 1400;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    const g = ctx.createRadialGradient(W / 2, 0, 40, W / 2, 0, 720);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.24)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    let y = 58;
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 18px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // 锤锤包 HAMMER POSTER', 48, y);
+
+    y += 28;
+    roundRect(ctx, 48, y, W - 96, 40, 20);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(String(D.verdict_badge || ''), 68, y + 26);
+
+    y += 88;
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 38px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const tLines = wrapCanvasText(ctx, D.title, W - 96, 3);
+    tLines.forEach((ln) => { ctx.fillText(ln, 48, y); y += 50; });
+
+    // Roast card first on poster (highest screenshot punch!)
+    y += 8;
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || D.tldr_reality, W - 140, 5);
+    const roastH = 54 + roastLines.length * 30;
+    roundRect(ctx, 48, y, W - 96, roastH, 16);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.12)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, y, 7, roastH);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ 毒舌判词 // SAVAGE VERDICT', 72, y + 30);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 21px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 72, y + 64 + i * 30));
+    y += roastH + 26;
+
+    // Top 3 Palette Rows
+    ctx.fillStyle = '#939bb0';
+    ctx.font = 'bold 15px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🎨 调色盘 // 风向/媒体向 vs. 事实像', 48, y);
+    y += 20;
+
+    const rows = (D.palette || []).slice(0, 3);
+    for (const row of rows) {
+      if (y > H - 180) break;
+      const dLines = wrapCanvasText(ctx, '🌊 风向: ' + (row.narrative || row.dream || ''), W - 136, 3);
+      const rLines = wrapCanvasText(ctx, '📌 事实: ' + (row.facts || row.reality || ''), W - 136, 4);
+      const boxH = 58 + (dLines.length + rLines.length) * 26 + 16;
+      roundRect(ctx, 48, y, W - 96, boxH, 14);
+      ctx.fillStyle = '#151824';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#eef1f7';
+      ctx.font = 'bold 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(String(row.aspect || '').slice(0, 36), 68, y + 32);
+
+      if (row.tag) {
+        ctx.fillStyle = ACCENT;
+        ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+        ctx.fillText('[' + row.tag + ']', W - 210, y + 32);
+      }
+
+      let cy = y + 64;
+      ctx.fillStyle = '#c4b5fd';
+      ctx.font = '17px "PingFang SC", "Microsoft YaHei", sans-serif';
+      dLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+      cy += 6;
+      ctx.fillStyle = '#f1f5f9';
+      rLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+
+      y += boxH + 16;
+    }
+
+    // Footer bar
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath();
+    ctx.moveTo(48, H - 84);
+    ctx.lineTo(W - 48, H - 84);
+    ctx.stroke();
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('WIND.AI — Give your AI your live internet speed.', 48, H - 52);
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('npx skills add Spearmintai/wind.ai -g  ·  ' + (D.generated_at || '').slice(0, 10), 48, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-poster-900x1400.png');
+  }
+
+  document.getElementById('png-x-btn').addEventListener('click', renderLandscapePng);
+  document.getElementById('png-poster-btn').addEventListener('click', renderPosterPng);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="reality" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';" />
+<title>WIND DOSSIER · 瑞幸咖啡 22 亿虚假交易：最快 IPO 到最快自爆 (2020-01→04)</title>
+<style>
+  :root {
+    --bg: #090a0f;
+    --bg-elev: #11131c;
+    --bg-card: #151824;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #eef1f7;
+    --muted: #939bb0;
+    --accent: #ff3b5c;
+    --accent-bg: rgba(255,59,92,0.14);
+    --accent-border: rgba(255,59,92,0.45);
+    --dream: #a78bfa;
+    --dream-bg: rgba(167, 139, 250, 0.13);
+    --reality: #38bdf8;
+    --reality-bg: rgba(56, 189, 248, 0.10);
+    --gold: #f5c542;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  html[data-theme="light"] {
+    --bg: #f6f7fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: rgba(15, 23, 42, 0.10);
+    --text: #0f172a;
+    --muted: #475569;
+    --dream-bg: rgba(124, 58, 237, 0.07);
+    --reality-bg: rgba(2, 132, 199, 0.07);
+  }
+  html[data-lang="zh"] .l-en { display: none; }
+  html[data-lang="en"] .l-zh { display: none; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand strong { color: var(--text); font-weight: 700; }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .mode-btn.active[data-set-mode="dream"] { background: var(--dream); color: #0b0714; }
+  .mode-btn.active[data-set-mode="reality"] { background: var(--accent); color: #0b0a0d; }
+  .mode-btn.active[data-set-mode="split"] { background: var(--text); color: var(--bg); }
+  .action-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .action-btn:hover { border-color: var(--accent); }
+  .action-btn.primary {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .kbd-hint {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+  }
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+  }
+  .hero {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 30px;
+    background: radial-gradient(120% 100% at 100% 0%, var(--accent-bg), transparent 55%), var(--bg-elev);
+    margin-bottom: 24px;
+    transition: background 0.3s ease;
+  }
+  html[data-mode="dream"] .hero {
+    background: radial-gradient(120% 100% at 0% 0%, rgba(167,139,250,0.22), transparent 60%), var(--bg-elev);
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .cat-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .subtitle { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+  .lens-box {
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  html[data-mode="dream"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="dream"] .lens-reality { display: none; }
+  html[data-mode="reality"] .lens-dream { display: none; }
+  html[data-mode="reality"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  html[data-mode="split"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="split"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  .lens-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-card {
+    border-left: 4px solid var(--gold);
+    background: linear-gradient(90deg, rgba(245,197,66,0.12), transparent 72%);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 14px;
+  }
+  html[data-mode="dream"] .roast-card { opacity: 0.3; filter: blur(3px); }
+  .roast-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-text { font-size: 16px; font-weight: 600; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 20px 0 34px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-value { font-size: 24px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+  .stat-delta { font-size: 12px; color: var(--accent); margin-top: 4px; font-family: var(--mono); }
+  section { margin-bottom: 38px; }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .sec-title h2 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+  .sec-title span { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .palette-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .palette-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .palette-aspect { font-weight: 700; font-size: 14px; }
+  .palette-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .palette-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .palette-grid { grid-template-columns: 1fr; } }
+  .palette-col { padding: 15px 18px; transition: opacity 0.2s ease, filter 0.2s ease; }
+  .dream-col { background: var(--dream-bg); border-right: 1px solid var(--border); }
+  .reality-col { background: var(--reality-bg); }
+  html[data-mode="dream"] .reality-col { opacity: 0.22; filter: blur(1.5px); }
+  html[data-mode="reality"] .dream-col { opacity: 0.6; }
+  .col-eyebrow { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+  .col-body { font-size: 14px; }
+  .col-ref { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .timeline { position: relative; padding-left: 16px; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 115px 18px 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .tl-item { grid-template-columns: 1fr; } .tl-dot { display: none; } }
+  .tl-time { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 12px; text-align: right; }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin: 16px auto 0;
+    box-shadow: 0 0 0 4px var(--accent-bg);
+  }
+  .tl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+  .tl-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+  .tl-actor { font-weight: 700; font-size: 13px; }
+  .tl-src { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-event { font-size: 14px; }
+  .tl-note { font-size: 12px; color: var(--gold); margin-top: 6px; }
+  .tl-mood { font-family: var(--mono); font-size: 10px; color: var(--gold); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-quote { font-size: 13px; color: var(--muted); margin-top: 7px; font-style: italic; border-left: 2px solid var(--border); padding-left: 9px; }
+  .tl-quote a, .tl-link a { color: var(--accent); text-decoration: none; font-style: normal; }
+  .tl-voices { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .tl-link { font-family: var(--mono); font-size: 11px; margin-top: 5px; word-break: break-all; }
+  .whois-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .whois-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .whois-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; margin-bottom: 8px; }
+  .whois-name { font-weight: 800; font-size: 16px; }
+  .whois-role { font-size: 12px; color: var(--muted); }
+  .whois-handle { font-family: var(--mono); font-size: 11px; color: var(--reality); }
+  .whois-summary { font-size: 13px; margin-bottom: 10px; }
+  .whois-signals { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sig-chip { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+  .receipt-item { display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+  .receipt-src { font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); flex-shrink: 0; }
+  .receipt-link { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .receipt-link:hover { color: var(--accent); text-decoration: underline; }
+  .receipt-quote { font-size: 13px; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .unknowns { padding-left: 20px; color: var(--muted); font-size: 14px; }
+  footer {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; }
+  @media print {
+    .topbar, .toast { display: none !important; }
+    body { background: #fff !important; color: #111 !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <strong>WIND.AI</strong>
+        <span>// luckin-coffee-fraud-2020</span>
+        <span class="kbd-hint" title="Press D to flip Dream vs. Reality">D</span>
+      </div>
+      <div class="controls">
+        <div class="mode-switch" role="group" aria-label="Facts vs Narrative lens toggle">
+          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">风向/媒体向</span><span class="l-en">Narrative</span></button>
+          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">事实像</span><span class="l-en">Facts</span></button>
+          <button class="mode-btn" data-set-mode="split"><span class="l-zh">双镜对照</span><span class="l-en">Split</span></button>
+        </div>
+        <button class="action-btn primary" id="png-x-btn" title="1200×630 Landscape Share Card for X & GitHub"><span class="l-zh">存横图 PNG</span><span class="l-en">PNG 1200×630</span></button>
+        <button class="action-btn primary" id="png-poster-btn" title="900×1400 Vertical Long Poster for WeChat & Xiaohongshu"><span class="l-zh">存长图海报</span><span class="l-en">Poster PNG</span></button>
+        <button class="action-btn" id="copy-social-btn"><span class="l-zh">复制发群/X</span><span class="l-en">Copy for X</span></button>
+        <button class="action-btn" id="copy-pack-btn"><span class="l-zh">复制 AI 包</span><span class="l-en">Copy .wind.md</span></button>
+        <button class="action-btn" id="lang-btn">EN/中</button>
+        <button class="action-btn" id="theme-btn">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-eyebrow">
+        <span class="badge">SELF-DISCLOSED FRAUD · 22 亿元虚假交易，1.8 亿美元和解</span>
+        <span class="cat-pill">FRAUD CASE FILE · 中概股造假复盘</span>
+        <span class="cat-pill">CONFIDENCE: HIGH</span>
+        <span class="cat-pill">2026-12-24 08:00 UTC</span>
+      </div>
+      <h1>瑞幸咖啡 22 亿虚假交易：最快 IPO 到最快自爆 (2020-01→04)</h1>
+      <p class="subtitle">Wind Live Check · 2026-12-24 · SEC 2020-319 + 瑞幸 6-K（2020-04-02）+ 匿名做空报告 + 观察者网/21 财经 + 财政部 + 新华网 + CNBC</p>
+
+      <div class="lens-box lens-dream">
+        <div class="lens-label"><span class="l-zh">🌊 风向 / 媒体向 — 主流舆论怎么看、情绪往哪走</span><span class="l-en">🌊 NARRATIVE / SENTIMENT — HOW THE CROWD &amp; MEDIA FRAME IT</span></div>
+        <div>瑞幸咖啡以「中国版星巴克」的补贴扩张故事，在成立不到两年后的 2019 年 5 月 17 日登陆纳斯达克：IPO 定价 17 美元、募资 5.61 亿美元，首日收涨 20% 报 20.38 美元，市值 56 亿美元，门店已达 2,370 家；2020 年 1 月又募资约 11 亿美元（含老股转让），被资本市场当作中国咖啡消费增长的代表作。</div>
+      </div>
+
+      <div class="lens-box lens-reality">
+        <div class="lens-label"><span class="l-zh">📌 事实像 — 纯粹发生了什么（去情绪化实锤）</span><span class="l-en">📌 FACTUAL GROUND TRUTH — WHAT ACTUALLY HAPPENED</span></div>
+        <div>2020 年 1 月 31 日，浑水（Muddy Waters）在推特公布一份 89 页匿名做空报告，指控瑞幸 2019 年 Q3/Q4 单店日销量分别虚增至少 69% 与 88%；瑞幸 2 月 3 日全盘否认。4 月 2 日瑞幸 6-K 公告：内部调查初步发现 COO 刘剑及下属自 2019 年二季度起伪造交易，2019 年 Q2–Q4 涉及销售额约 22 亿元人民币，当日股价盘前一度跌超 80%。此后纳斯达克于 5 月 15 日通知拟退市；财政部认定 2019 年 4–12 月虚增交易额 22.46 亿元（7 月 31 日）；市场监管总局对 45 家涉案公司罚没 6100 万元（9 月）；SEC 于 12 月 16 日与瑞幸达成 1.8 亿美元罚款和解。</div>
+      </div>
+
+      
+      <div class="roast-card">
+        <div class="roast-label"><span class="l-zh">⚡ WIND 一针见血 // EVIDENCE-LOCKED VERDICT</span><span class="l-en">⚡ WIND VERDICT // EVIDENCE-LOCKED</span></div>
+        <div class="roast-text">做空报告说「每店日销量虚增至少 69%」，瑞幸的回应是「毫无根据的推测和对事件的恶意解释」——两个月后它自己交给 SEC 的 6-K 写着「伪造交易约 22 亿元人民币」，比做空报告还直白。从 2019 年 5 月 17 日敲钟到 2020 年 4 月 2 日自爆不到 11 个月，它用不到两年走完了别人十年的扩张路，也用 11 个月花光了资本市场的信任。SEC 的 1.8 亿美元罚单和财政部 22.46 亿元的虚增交易额，是这场「最快 IPO 到最快自爆」的官方注脚。</div>
+      </div>
+      
+    </div>
+
+    <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">IPO</div>
+      <div class="stat-value">$17 · $561M</div>
+      <div class="stat-delta">2019-05-17 纳斯达克 · 成立不到两年 · 首日 +20%</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">ANONYMOUS SHORT REPORT</div>
+      <div class="stat-value">89 pages</div>
+      <div class="stat-delta">2020-01-31 经浑水推特公开</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">SELF-DISCLOSED FABRICATED SALES</div>
+      <div class="stat-value">~RMB 2.2B</div>
+      <div class="stat-delta">2019 Q2–Q4 · 6-K（2020-04-02）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">MOF FINDING</div>
+      <div class="stat-value">RMB 22.46B</div>
+      <div class="stat-delta">2019-04 至 2019 年末虚增交易额 · 虚增收入 21.19 亿元</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">SEC PENALTY</div>
+      <div class="stat-value">$180M</div>
+      <div class="stat-delta">2020-12-16 和解 · 未承认亦未否认</div>
+    </div>
+  </div>
+
+    
+    <section id="timeline">
+      <div class="sec-title">
+        <h2><span class="l-zh">编年史 · 事件时间线（核心主干）</span><span class="l-en">Chronicle · Verified Timeline</span></h2>
+        <span>6 chronological beats</span>
+      </div>
+      <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">2019-05-17</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Luckin Coffee</span>
+          <span class="tl-src">CNBC</span>
+          
+        </div>
+        <div class="tl-event">瑞幸咖啡在纳斯达克上市，定价 17 美元/ADS，募资 5.61 亿美元；首日收涨 20% 报 20.38 美元，市值 56 亿美元；此时距成立不到两年，门店 2,370 家。</div>
+        <div class="tl-note">「最快 IPO」的叙事高点。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2020-01-31</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Muddy Waters / 匿名报告</span>
+          <span class="tl-src">观察者网 / 21 财经</span>
+          
+        </div>
+        <div class="tl-event">浑水在推特公布一份 89 页匿名做空报告《Luckin Coffee: Fraud + Fundamentally Broken Business》，称 2019 年 Q3/Q4 每店日销量虚增至少 69%/88%；瑞幸盘中一度跌超 26%，收跌 10.74%。</div>
+        <div class="tl-note">做空报告不是判决书，市场先跌为敬。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2020-02-03</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Luckin Coffee</span>
+          <span class="tl-src">21 财经/每日经济新闻</span>
+          
+        </div>
+        <div class="tl-event">瑞幸开盘前回应：报告「所谓证据无确凿事实依据」，指控「均基于毫无根据的推测和对事件的恶意解释」，并表示将采取必要行动追责。</div>
+        <div class="tl-note">全盘否认。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2020-04-02</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Luckin Coffee 特别委员会</span>
+          <span class="tl-src">瑞幸 6-K / CNBC</span>
+          
+        </div>
+        <div class="tl-event">瑞幸提交 6-K：内部调查初步发现 COO 刘剑及多名下属自 2019 年二季度起伪造交易，2019 年 Q2–Q4 涉及销售额约 22 亿元人民币；刘剑等被停职。股价盘前一度跌超 80%，收跌近 72%，市值蒸发近 50 亿美元。</div>
+        <div class="tl-note">自曝即引爆。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2020-05-12 → 05-19</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">董事会 / 纳斯达克</span>
+          <span class="tl-src">瑞幸 6-K / CNBC</span>
+          
+        </div>
+        <div class="tl-event">5 月 11 日董事会解雇 CEO 钱治亚与 COO 刘剑，郭谨一任代理 CEO；5 月 15 日纳斯达克通知拟退市，5 月 19 日瑞幸称将申请听证。</div>
+        <div class="tl-note">管理层切割 + 退市程序启动。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2020-07-31 → 2020-12-16</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">财政部 / 市场监管总局 / SEC</span>
+          <span class="tl-src">财政部 / 新华网 / SEC</span>
+          
+        </div>
+        <div class="tl-event">财政部认定 2019 年 4–12 月虚增交易额 22.46 亿元、虚增收入 21.19 亿元；市场监管总局对瑞幸等 45 家公司罚没 6100 万元；12 月 16 日 SEC 与瑞幸达成 1.8 亿美元罚款和解。</div>
+        <div class="tl-note">中美两地监管先后落槌。</div>
+        
+        
+        
+      </div>
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="palette">
+      <div class="sec-title">
+        <h2><span class="l-zh">调色盘 · 风向/宣称 vs. 事实像</span><span class="l-en">Palette · Narrative vs. Facts</span></h2>
+        <span>4 aligned contrasts</span>
+      </div>
+      
+    <div class="palette-row" data-idx="0">
+      <div class="palette-head">
+        <span class="palette-aspect">「中国版星巴克」的增长故事</span>
+        <span class="palette-tag">FABRICATED</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">瑞幸以补贴换规模，成立不到两年开出 2,370 家门店，2019 年 5 月登陆纳斯达克，被当作中国咖啡消费升级的样本。</div>
+          <div class="col-ref">CNBC（2019-05-17）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">SEC 诉状称，2019 年 4 月至 2020 年 1 月，瑞幸通过关联方虚构逾 3 亿美元零售销售，虚增费用逾 1.9 亿美元，并伪造运营数据库、篡改会计与银行记录。</div>
+          <div class="col-ref">SEC Press Release 2020-319</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="1">
+      <div class="palette-head">
+        <span class="palette-aspect">浑水 89 页匿名做空报告（2020-01-31）</span>
+        <span class="palette-tag">DENIED → CONFIRMED</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">报告指控：2019 Q3/Q4 每店每日商品数至少虚增 69% / 88%，单笔订单商品数下滑，单杯净售价被虚增至少 1.23 元。</div>
+          <div class="col-ref">匿名报告《Luckin Coffee: Fraud + Fundamentally Broken Business》</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">瑞幸 2 月 3 日回应称报告「毫无根据的推测和对事件的恶意解释」；4 月 2 日公司自曝内部调查发现伪造交易约 22 亿元，COO 刘剑被停职。</div>
+          <div class="col-ref">21 财经/每日经济新闻（2020-02-04）+ 瑞幸 6-K（2020-04-02）</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="2">
+      <div class="palette-head">
+        <span class="palette-aspect">「COO 个人行为」的切割叙事</span>
+        <span class="palette-tag">PARTIAL</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">4 月 2 日公告将伪造交易归因于 COO 刘剑及向其汇报的几名员工，董事会与 CEO 似乎并不知情。</div>
+          <div class="col-ref">瑞幸 6-K（2020-04-02）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">7 月 1 日内部调查结论：伪造交易始于 2019 年 4 月，2019 年净收入虚增约 21.2 亿元；证据显示前 CEO 钱治亚、前 COO 刘剑及下属参与其中。两人已于 5 月 11 日被董事会解职。</div>
+          <div class="col-ref">瑞幸 6-K（2020-05-12 / 2020-07-01）</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="3">
+      <div class="palette-head">
+        <span class="palette-aspect">退市之后：中美两地的监管落槌</span>
+        <span class="palette-tag">SANCTIONED</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">退市之后瑞幸在 OTC 市场以 LKNCY 继续交易，似乎只是「罚酒三杯」。</div>
+          <div class="col-ref">瑞幸 6-K（2020-07-01，OTC:LKNCY）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">财政部认定 2019 年 4–12 月虚增交易额 22.46 亿元；市场监管总局对 45 家涉案公司罚没 6100 万元；SEC 处以 1.8 亿美元罚款（瑞幸未承认亦未否认）。</div>
+          <div class="col-ref">财政部（2020-07-31）/ 新华网（2020-09-22）/ SEC 2020-319</div>
+        </div>
+      </div>
+    </div>
+  
+    </section>
+    
+
+    
+    <section id="whois">
+      <div class="sec-title">
+        <h2><span class="l-zh">实体档案 · 公开履历</span><span class="l-en">Whois · Public Track Record</span></h2>
+        <span>2 entities</span>
+      </div>
+      <div class="whois-grid">
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">陆正耀（Charles Zhengyao Lu）</div>
+          <div class="whois-role">Chairman, Luckin Coffee（至 2020-07）</div>
+        </div>
+        <span class="whois-handle">瑞幸咖啡董事长 · 神州优车创始人</span>
+      </div>
+      <div class="whois-summary">瑞幸咖啡董事长。2020 年 7 月 1 日公司内部调查结论公布后，董事会决议要求其辞去董事及董事长职务；7 月 5 日特别股东大会后，其与另三名董事一同退出董事会（7 月 13 日 6-K 公告）。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">2020-07-01 董事会要求辞职</span><span class="sig-chip">2020-07-05 股东大会后退出董事会</span><span class="sig-chip">神州优车（UCAR）创始人</span>
+        </div>
+      
+    </div>
+  
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">钱治亚（Jenny Zhiya Qian）</div>
+          <div class="whois-role">CEO &amp; co-founder, Luckin Coffee（至 2020-05-11）</div>
+        </div>
+        <span class="whois-handle">瑞幸咖啡创始人 · 前 CEO</span>
+      </div>
+      <div class="whois-summary">瑞幸咖啡创始人、前 CEO（曾任神州优车 COO）。2020 年 5 月 11 日被董事会解雇并辞去董事职务；7 月 1 日内部调查结论称证据显示其参与伪造交易。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">2020-05-11 被解雇</span><span class="sig-chip">内部调查认定参与伪造交易（2020-07-01）</span><span class="sig-chip">SEC 2020-319 仅对公司追责</span>
+        </div>
+      
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="receipts">
+      <div class="sec-title">
+        <h2><span class="l-zh">一手实锤 · 原始信源</span><span class="l-en">Receipts · Primary Anchors</span></h2>
+        <span>6 anchored sources</span>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        
+    <div class="receipt-item">
+      <span class="receipt-src">sec</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.sec.gov/newsroom/press-releases/2020-319" target="_blank" rel="noopener noreferrer">SEC Press Release 2020-319: Luckin Coffee Agrees to Pay $180 Million Penalty to Settle Accounting Fraud Charges</a>
+        <div class="receipt-quote">“The SEC’s complaint alleges that, from at least April 2019 through January 2020, Luckin intentionally fabricated more than $300 million in retail sales by using related parties to create false sales transactions through three separate purchasing schemes.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">sec</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.sec.gov/Archives/edgar/data/1767582/000110465920042189/a20-14831_1ex99d1.htm" target="_blank" rel="noopener noreferrer">Luckin Coffee Form 6-K, Exhibit 99.1 (filed 2020-04-02): Formation of Independent Special Committee and Internal Investigation Update</a>
+        <div class="receipt-quote">“The information identified at this preliminary stage of the Internal Investigation indicates that the aggregate sales amount associated with the fabricated transactions from the second quarter of 2019 to the fourth quarter of 2019 amount to around RMB2.2 billion.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">web</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://cdn.gmtresearch.com/public-ckfinder/Short-sellers/Unknown%20author/Luckin%20Coffee_Anonymous.pdf" target="_blank" rel="noopener noreferrer">Luckin Coffee: Fraud + Fundamentally Broken Business — 89 页匿名做空报告（GMT Research 镜像）</a>
+        <div class="receipt-quote">“Smoking Gun Evidence #1: Number of items per store per day was inflated by at least 69% in 2019 3Q and 88% in 2019 4Q, supported by 11,260 hours of store traffic video.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">web</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.guancha.cn/ChanJing/2020_02_01_534057.shtml" target="_blank" rel="noopener noreferrer">观察者网：浑水公开 89 页做空报告直指财务造假 瑞幸盘中大跌 25%（2020-02-01）</a>
+        <div class="receipt-quote">“1月31日，以做空中概股闻名的浑水（Muddy Waters）声称，收到了一份长达89页的匿名做空报告，直指国内互联网咖啡品牌瑞幸咖啡（Nasdaq：LK）数据造假”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">web</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://jdjc.mof.gov.cn/gongzuodongtai/202007/t20200731_3560072.htm" target="_blank" rel="noopener noreferrer">财政部：财政部完成对瑞幸咖啡公司境内运营主体会计信息质量检查（2020-07-31）</a>
+        <div class="receipt-quote">“检查发现，自2019年4月起至2019年末，瑞幸咖啡公司通过虚构商品券业务增加交易额22.46亿元（人民币，下同），虚增收入21.19亿元（占对外披露收入51.5亿元的41.16%），虚增成本费用12.11亿元，虚增利润9.08亿元。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">web</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.cnbc.com/2020/04/02/luckin-coffee-stock-plummets-after-investigation-finds-coo-fabricated-sales.html" target="_blank" rel="noopener noreferrer">CNBC: Luckin Coffee stock plummets after probe finds COO fabricated sales (2020-04-02)</a>
+        <div class="receipt-quote">“Shares cratered more than 80% in premarket trading after the release of the regulatory filing. Recently shares were down nearly 72%, wiping out nearly $5 billion from its market value.”</div>
+      </div>
+    </div>
+  
+      </div>
+    </section>
+    
+
+    
+    <section id="unknowns">
+      <div class="sec-title">
+        <h2><span class="l-zh">未证实边界 · Open Unknowns</span><span class="l-en">Open Unknowns · Epistemic Boundary</span></h2>
+        <span>verify everything yourself</span>
+      </div>
+      <ul class="unknowns"><li>瑞幸 2019 年虚增金额存在口径差异：4 月 2 日公告「约 22 亿元（RMB 2.2 billion）」、财政部「虚增交易额 22.46 亿元」、7 月 1 日内部调查「净收入虚增约 21.2 亿元」——分别对应交易额/收入/净收入，不可直接相加或互换。</li><li>中国境内对陆正耀、钱治亚、刘剑等个人的行政处罚与刑事责任结果（罚款、市场禁入、刑事移送），未在本次引用的页面中逐一确认。</li><li>美国司法部是否对涉案个人提起刑事指控，以及美国投资者集体诉讼的最终和解金额，本次未核验。</li></ul>
+    </section>
+    
+
+    <footer>
+      <div>Compiled by <strong>Wind.ai</strong> · Your agent is 6 months behind reality. Give it your live internet speed.</div>
+      <div><code>npx skills add Spearmintai/wind.ai -g</code></div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Done</div>
+
+<script type="application/json" id="wind-data">{"dossier":{"schema":"wind.dossier.v1","slug":"luckin-coffee-fraud-2020","title":"瑞幸咖啡 22 亿虚假交易：最快 IPO 到最快自爆 (2020-01→04)","subtitle":"Wind Live Check · 2026-12-24 · SEC 2020-319 + 瑞幸 6-K（2020-04-02）+ 匿名做空报告 + 观察者网/21 财经 + 财政部 + 新华网 + CNBC","category":"FRAUD CASE FILE · 中概股造假复盘","generated_at":"2026-12-24T08:00:00.000Z","verdict_badge":"SELF-DISCLOSED FRAUD · 22 亿元虚假交易，1.8 亿美元和解","verdict_tone":"fraud","confidence":"HIGH","roast_verdict":"做空报告说「每店日销量虚增至少 69%」，瑞幸的回应是「毫无根据的推测和对事件的恶意解释」——两个月后它自己交给 SEC 的 6-K 写着「伪造交易约 22 亿元人民币」，比做空报告还直白。从 2019 年 5 月 17 日敲钟到 2020 年 4 月 2 日自爆不到 11 个月，它用不到两年走完了别人十年的扩张路，也用 11 个月花光了资本市场的信任。SEC 的 1.8 亿美元罚单和财政部 22.46 亿元的虚增交易额，是这场「最快 IPO 到最快自爆」的官方注脚。","tldr_narrative":"瑞幸咖啡以「中国版星巴克」的补贴扩张故事，在成立不到两年后的 2019 年 5 月 17 日登陆纳斯达克：IPO 定价 17 美元、募资 5.61 亿美元，首日收涨 20% 报 20.38 美元，市值 56 亿美元，门店已达 2,370 家；2020 年 1 月又募资约 11 亿美元（含老股转让），被资本市场当作中国咖啡消费增长的代表作。","tldr_facts":"2020 年 1 月 31 日，浑水（Muddy Waters）在推特公布一份 89 页匿名做空报告，指控瑞幸 2019 年 Q3/Q4 单店日销量分别虚增至少 69% 与 88%；瑞幸 2 月 3 日全盘否认。4 月 2 日瑞幸 6-K 公告：内部调查初步发现 COO 刘剑及下属自 2019 年二季度起伪造交易，2019 年 Q2–Q4 涉及销售额约 22 亿元人民币，当日股价盘前一度跌超 80%。此后纳斯达克于 5 月 15 日通知拟退市；财政部认定 2019 年 4–12 月虚增交易额 22.46 亿元（7 月 31 日）；市场监管总局对 45 家涉案公司罚没 6100 万元（9 月）；SEC 于 12 月 16 日与瑞幸达成 1.8 亿美元罚款和解。","tldr_dream":"瑞幸咖啡以「中国版星巴克」的补贴扩张故事，在成立不到两年后的 2019 年 5 月 17 日登陆纳斯达克：IPO 定价 17 美元、募资 5.61 亿美元，首日收涨 20% 报 20.38 美元，市值 56 亿美元，门店已达 2,370 家；2020 年 1 月又募资约 11 亿美元（含老股转让），被资本市场当作中国咖啡消费增长的代表作。","tldr_reality":"2020 年 1 月 31 日，浑水（Muddy Waters）在推特公布一份 89 页匿名做空报告，指控瑞幸 2019 年 Q3/Q4 单店日销量分别虚增至少 69% 与 88%；瑞幸 2 月 3 日全盘否认。4 月 2 日瑞幸 6-K 公告：内部调查初步发现 COO 刘剑及下属自 2019 年二季度起伪造交易，2019 年 Q2–Q4 涉及销售额约 22 亿元人民币，当日股价盘前一度跌超 80%。此后纳斯达克于 5 月 15 日通知拟退市；财政部认定 2019 年 4–12 月虚增交易额 22.46 亿元（7 月 31 日）；市场监管总局对 45 家涉案公司罚没 6100 万元（9 月）；SEC 于 12 月 16 日与瑞幸达成 1.8 亿美元罚款和解。","stats":[{"label":"IPO","value":"$17 · $561M","delta":"2019-05-17 纳斯达克 · 成立不到两年 · 首日 +20%"},{"label":"ANONYMOUS SHORT REPORT","value":"89 pages","delta":"2020-01-31 经浑水推特公开"},{"label":"SELF-DISCLOSED FABRICATED SALES","value":"~RMB 2.2B","delta":"2019 Q2–Q4 · 6-K（2020-04-02）"},{"label":"MOF FINDING","value":"RMB 22.46B","delta":"2019-04 至 2019 年末虚增交易额 · 虚增收入 21.19 亿元"},{"label":"SEC PENALTY","value":"$180M","delta":"2020-12-16 和解 · 未承认亦未否认"}],"palette":[{"aspect":"「中国版星巴克」的增长故事","tag":"FABRICATED","dream":"瑞幸以补贴换规模，成立不到两年开出 2,370 家门店，2019 年 5 月登陆纳斯达克，被当作中国咖啡消费升级的样本。","dream_ref":"CNBC（2019-05-17）","reality":"SEC 诉状称，2019 年 4 月至 2020 年 1 月，瑞幸通过关联方虚构逾 3 亿美元零售销售，虚增费用逾 1.9 亿美元，并伪造运营数据库、篡改会计与银行记录。","reality_ref":"SEC Press Release 2020-319"},{"aspect":"浑水 89 页匿名做空报告（2020-01-31）","tag":"DENIED → CONFIRMED","dream":"报告指控：2019 Q3/Q4 每店每日商品数至少虚增 69% / 88%，单笔订单商品数下滑，单杯净售价被虚增至少 1.23 元。","dream_ref":"匿名报告《Luckin Coffee: Fraud + Fundamentally Broken Business》","reality":"瑞幸 2 月 3 日回应称报告「毫无根据的推测和对事件的恶意解释」；4 月 2 日公司自曝内部调查发现伪造交易约 22 亿元，COO 刘剑被停职。","reality_ref":"21 财经/每日经济新闻（2020-02-04）+ 瑞幸 6-K（2020-04-02）"},{"aspect":"「COO 个人行为」的切割叙事","tag":"PARTIAL","dream":"4 月 2 日公告将伪造交易归因于 COO 刘剑及向其汇报的几名员工，董事会与 CEO 似乎并不知情。","dream_ref":"瑞幸 6-K（2020-04-02）","reality":"7 月 1 日内部调查结论：伪造交易始于 2019 年 4 月，2019 年净收入虚增约 21.2 亿元；证据显示前 CEO 钱治亚、前 COO 刘剑及下属参与其中。两人已于 5 月 11 日被董事会解职。","reality_ref":"瑞幸 6-K（2020-05-12 / 2020-07-01）"},{"aspect":"退市之后：中美两地的监管落槌","tag":"SANCTIONED","dream":"退市之后瑞幸在 OTC 市场以 LKNCY 继续交易，似乎只是「罚酒三杯」。","dream_ref":"瑞幸 6-K（2020-07-01，OTC:LKNCY）","reality":"财政部认定 2019 年 4–12 月虚增交易额 22.46 亿元；市场监管总局对 45 家涉案公司罚没 6100 万元；SEC 处以 1.8 亿美元罚款（瑞幸未承认亦未否认）。","reality_ref":"财政部（2020-07-31）/ 新华网（2020-09-22）/ SEC 2020-319"}],"timeline":[{"time":"2019-05-17","actor":"Luckin Coffee","source":"CNBC","event":"瑞幸咖啡在纳斯达克上市，定价 17 美元/ADS，募资 5.61 亿美元；首日收涨 20% 报 20.38 美元，市值 56 亿美元；此时距成立不到两年，门店 2,370 家。","note":"「最快 IPO」的叙事高点。"},{"time":"2020-01-31","actor":"Muddy Waters / 匿名报告","source":"观察者网 / 21 财经","event":"浑水在推特公布一份 89 页匿名做空报告《Luckin Coffee: Fraud + Fundamentally Broken Business》，称 2019 年 Q3/Q4 每店日销量虚增至少 69%/88%；瑞幸盘中一度跌超 26%，收跌 10.74%。","note":"做空报告不是判决书，市场先跌为敬。"},{"time":"2020-02-03","actor":"Luckin Coffee","source":"21 财经/每日经济新闻","event":"瑞幸开盘前回应：报告「所谓证据无确凿事实依据」，指控「均基于毫无根据的推测和对事件的恶意解释」，并表示将采取必要行动追责。","note":"全盘否认。"},{"time":"2020-04-02","actor":"Luckin Coffee 特别委员会","source":"瑞幸 6-K / CNBC","event":"瑞幸提交 6-K：内部调查初步发现 COO 刘剑及多名下属自 2019 年二季度起伪造交易，2019 年 Q2–Q4 涉及销售额约 22 亿元人民币；刘剑等被停职。股价盘前一度跌超 80%，收跌近 72%，市值蒸发近 50 亿美元。","note":"自曝即引爆。"},{"time":"2020-05-12 → 05-19","actor":"董事会 / 纳斯达克","source":"瑞幸 6-K / CNBC","event":"5 月 11 日董事会解雇 CEO 钱治亚与 COO 刘剑，郭谨一任代理 CEO；5 月 15 日纳斯达克通知拟退市，5 月 19 日瑞幸称将申请听证。","note":"管理层切割 + 退市程序启动。"},{"time":"2020-07-31 → 2020-12-16","actor":"财政部 / 市场监管总局 / SEC","source":"财政部 / 新华网 / SEC","event":"财政部认定 2019 年 4–12 月虚增交易额 22.46 亿元、虚增收入 21.19 亿元；市场监管总局对瑞幸等 45 家公司罚没 6100 万元；12 月 16 日 SEC 与瑞幸达成 1.8 亿美元罚款和解。","note":"中美两地监管先后落槌。"}],"timeline_source":null,"whois":[{"name":"陆正耀（Charles Zhengyao Lu）","role":"Chairman, Luckin Coffee（至 2020-07）","handle":"瑞幸咖啡董事长 · 神州优车创始人","summary":"瑞幸咖啡董事长。2020 年 7 月 1 日公司内部调查结论公布后，董事会决议要求其辞去董事及董事长职务；7 月 5 日特别股东大会后，其与另三名董事一同退出董事会（7 月 13 日 6-K 公告）。","signals":["2020-07-01 董事会要求辞职","2020-07-05 股东大会后退出董事会","神州优车（UCAR）创始人"]},{"name":"钱治亚（Jenny Zhiya Qian）","role":"CEO \u0026 co-founder, Luckin Coffee（至 2020-05-11）","handle":"瑞幸咖啡创始人 · 前 CEO","summary":"瑞幸咖啡创始人、前 CEO（曾任神州优车 COO）。2020 年 5 月 11 日被董事会解雇并辞去董事职务；7 月 1 日内部调查结论称证据显示其参与伪造交易。","signals":["2020-05-11 被解雇","内部调查认定参与伪造交易（2020-07-01）","SEC 2020-319 仅对公司追责"]}],"receipts":[{"source":"sec","title":"SEC Press Release 2020-319: Luckin Coffee Agrees to Pay $180 Million Penalty to Settle Accounting Fraud Charges","url":"https://www.sec.gov/newsroom/press-releases/2020-319","quote":"The SEC’s complaint alleges that, from at least April 2019 through January 2020, Luckin intentionally fabricated more than $300 million in retail sales by using related parties to create false sales transactions through three separate purchasing schemes."},{"source":"sec","title":"Luckin Coffee Form 6-K, Exhibit 99.1 (filed 2020-04-02): Formation of Independent Special Committee and Internal Investigation Update","url":"https://www.sec.gov/Archives/edgar/data/1767582/000110465920042189/a20-14831_1ex99d1.htm","quote":"The information identified at this preliminary stage of the Internal Investigation indicates that the aggregate sales amount associated with the fabricated transactions from the second quarter of 2019 to the fourth quarter of 2019 amount to around RMB2.2 billion."},{"source":"web","title":"Luckin Coffee: Fraud + Fundamentally Broken Business — 89 页匿名做空报告（GMT Research 镜像）","url":"https://cdn.gmtresearch.com/public-ckfinder/Short-sellers/Unknown%20author/Luckin%20Coffee_Anonymous.pdf","quote":"Smoking Gun Evidence #1: Number of items per store per day was inflated by at least 69% in 2019 3Q and 88% in 2019 4Q, supported by 11,260 hours of store traffic video."},{"source":"web","title":"观察者网：浑水公开 89 页做空报告直指财务造假 瑞幸盘中大跌 25%（2020-02-01）","url":"https://www.guancha.cn/ChanJing/2020_02_01_534057.shtml","quote":"1月31日，以做空中概股闻名的浑水（Muddy Waters）声称，收到了一份长达89页的匿名做空报告，直指国内互联网咖啡品牌瑞幸咖啡（Nasdaq：LK）数据造假"},{"source":"web","title":"财政部：财政部完成对瑞幸咖啡公司境内运营主体会计信息质量检查（2020-07-31）","url":"https://jdjc.mof.gov.cn/gongzuodongtai/202007/t20200731_3560072.htm","quote":"检查发现，自2019年4月起至2019年末，瑞幸咖啡公司通过虚构商品券业务增加交易额22.46亿元（人民币，下同），虚增收入21.19亿元（占对外披露收入51.5亿元的41.16%），虚增成本费用12.11亿元，虚增利润9.08亿元。"},{"source":"web","title":"CNBC: Luckin Coffee stock plummets after probe finds COO fabricated sales (2020-04-02)","url":"https://www.cnbc.com/2020/04/02/luckin-coffee-stock-plummets-after-investigation-finds-coo-fabricated-sales.html","quote":"Shares cratered more than 80% in premarket trading after the release of the regulatory filing. Recently shares were down nearly 72%, wiping out nearly $5 billion from its market value."}],"sweep_urls":["https://www.sec.gov/newsroom/press-releases/2020-319","https://www.sec.gov/Archives/edgar/data/1767582/000110465920042189/a20-14831_1ex99d1.htm","https://cdn.gmtresearch.com/public-ckfinder/Short-sellers/Unknown%20author/Luckin%20Coffee_Anonymous.pdf","https://www.guancha.cn/ChanJing/2020_02_01_534057.shtml","https://jdjc.mof.gov.cn/gongzuodongtai/202007/t20200731_3560072.htm","https://www.cnbc.com/2020/04/02/luckin-coffee-stock-plummets-after-investigation-finds-coo-fabricated-sales.html"],"open_unknowns":["瑞幸 2019 年虚增金额存在口径差异：4 月 2 日公告「约 22 亿元（RMB 2.2 billion）」、财政部「虚增交易额 22.46 亿元」、7 月 1 日内部调查「净收入虚增约 21.2 亿元」——分别对应交易额/收入/净收入，不可直接相加或互换。","中国境内对陆正耀、钱治亚、刘剑等个人的行政处罚与刑事责任结果（罚款、市场禁入、刑事移送），未在本次引用的页面中逐一确认。","美国司法部是否对涉案个人提起刑事指控，以及美国投资者集体诉讼的最终和解金额，本次未核验。"],"sources_used":["web","sec","news"]},"accent":"#ff3b5c","packMarkdown":"---\nschema: wind.context-pack.v1\nslug: luckin-coffee-fraud-2020\ngenerated_at: 2026-12-24T08:00:00.000Z\nverdict: SELF-DISCLOSED FRAUD · 22 亿元虚假交易，1.8 亿美元和解\nconfidence: HIGH\nsources: [web, sec, news]\n---\n\n# WIND CONTEXT PACK :: 瑞幸咖啡 22 亿虚假交易：最快 IPO 到最快自爆 (2020-01→04)\n\u003e Wind Live Check · 2026-12-24 · SEC 2020-319 + 瑞幸 6-K（2020-04-02）+ 匿名做空报告 + 观察者网/21 财经 + 财政部 + 新华网 + CNBC\n\n## 1. FACTUAL REALITY vs. PUBLIC NARRATIVE (事实像 vs. 风向/媒体向)\n- **FACTS (事实像 — What Actually Happened):** 2020 年 1 月 31 日，浑水（Muddy Waters）在推特公布一份 89 页匿名做空报告，指控瑞幸 2019 年 Q3/Q4 单店日销量分别虚增至少 69% 与 88%；瑞幸 2 月 3 日全盘否认。4 月 2 日瑞幸 6-K 公告：内部调查初步发现 COO 刘剑及下属自 2019 年二季度起伪造交易，2019 年 Q2–Q4 涉及销售额约 22 亿元人民币，当日股价盘前一度跌超 80%。此后纳斯达克于 5 月 15 日通知拟退市；财政部认定 2019 年 4–12 月虚增交易额 22.46 亿元（7 月 31 日）；市场监管总局对 45 家涉案公司罚没 6100 万元（9 月）；SEC 于 12 月 16 日与瑞幸达成 1.8 亿美元罚款和解。\n- **NARRATIVE / SENTIMENT (风向/媒体向 — Mainstream Framing \u0026 Mood):** 瑞幸咖啡以「中国版星巴克」的补贴扩张故事，在成立不到两年后的 2019 年 5 月 17 日登陆纳斯达克：IPO 定价 17 美元、募资 5.61 亿美元，首日收涨 20% 报 20.38 美元，市值 56 亿美元，门店已达 2,370 家；2020 年 1 月又募资约 11 亿美元（含老股转让），被资本市场当作中国咖啡消费增长的代表作。\n- **BOTTOM LINE:** 做空报告说「每店日销量虚增至少 69%」，瑞幸的回应是「毫无根据的推测和对事件的恶意解释」——两个月后它自己交给 SEC 的 6-K 写着「伪造交易约 22 亿元人民币」，比做空报告还直白。从 2019 年 5 月 17 日敲钟到 2020 年 4 月 2 日自爆不到 11 个月，它用不到两年走完了别人十年的扩张路，也用 11 个月花光了资本市场的信任。SEC 的 1.8 亿美元罚单和财政部 22.46 亿元的虚增交易额，是这场「最快 IPO 到最快自爆」的官方注脚。\n\n## 2. VERIFIED CHRONICLE (编年史时间线)\n- `2019-05-17` [CNBC] **Luckin Coffee**: 瑞幸咖啡在纳斯达克上市，定价 17 美元/ADS，募资 5.61 亿美元；首日收涨 20% 报 20.38 美元，市值 56 亿美元；此时距成立不到两年，门店 2,370 家。 — _「最快 IPO」的叙事高点。_\n- `2020-01-31` [观察者网 / 21 财经] **Muddy Waters / 匿名报告**: 浑水在推特公布一份 89 页匿名做空报告《Luckin Coffee: Fraud + Fundamentally Broken Business》，称 2019 年 Q3/Q4 每店日销量虚增至少 69%/88%；瑞幸盘中一度跌超 26%，收跌 10.74%。 — _做空报告不是判决书，市场先跌为敬。_\n- `2020-02-03` [21 财经/每日经济新闻] **Luckin Coffee**: 瑞幸开盘前回应：报告「所谓证据无确凿事实依据」，指控「均基于毫无根据的推测和对事件的恶意解释」，并表示将采取必要行动追责。 — _全盘否认。_\n- `2020-04-02` [瑞幸 6-K / CNBC] **Luckin Coffee 特别委员会**: 瑞幸提交 6-K：内部调查初步发现 COO 刘剑及多名下属自 2019 年二季度起伪造交易，2019 年 Q2–Q4 涉及销售额约 22 亿元人民币；刘剑等被停职。股价盘前一度跌超 80%，收跌近 72%，市值蒸发近 50 亿美元。 — _自曝即引爆。_\n- `2020-05-12 → 05-19` [瑞幸 6-K / CNBC] **董事会 / 纳斯达克**: 5 月 11 日董事会解雇 CEO 钱治亚与 COO 刘剑，郭谨一任代理 CEO；5 月 15 日纳斯达克通知拟退市，5 月 19 日瑞幸称将申请听证。 — _管理层切割 + 退市程序启动。_\n- `2020-07-31 → 2020-12-16` [财政部 / 新华网 / SEC] **财政部 / 市场监管总局 / SEC**: 财政部认定 2019 年 4–12 月虚增交易额 22.46 亿元、虚增收入 21.19 亿元；市场监管总局对瑞幸等 45 家公司罚没 6100 万元；12 月 16 日 SEC 与瑞幸达成 1.8 亿美元罚款和解。 — _中美两地监管先后落槌。_\n\n## 3. KEY METRICS\n- **IPO:** $17 · $561M (2019-05-17 纳斯达克 · 成立不到两年 · 首日 +20%)\n- **ANONYMOUS SHORT REPORT:** 89 pages (2020-01-31 经浑水推特公开)\n- **SELF-DISCLOSED FABRICATED SALES:** ~RMB 2.2B (2019 Q2–Q4 · 6-K（2020-04-02）)\n- **MOF FINDING:** RMB 22.46B (2019-04 至 2019 年末虚增交易额 · 虚增收入 21.19 亿元)\n- **SEC PENALTY:** $180M (2020-12-16 和解 · 未承认亦未否认)\n\n## 4. CONTRADICTION PALETTE (风向/宣称 \u003c-\u003e 事实/实锤)\n| Aspect | Narrative / Media (风向/媒体向) | Facts / Receipts (事实像) | Verdict |\n| --- | --- | --- | --- |\n| 「中国版星巴克」的增长故事 | 瑞幸以补贴换规模，成立不到两年开出 2,370 家门店，2019 年 5 月登陆纳斯达克，被当作中国咖啡消费升级的样本。 | SEC 诉状称，2019 年 4 月至 2020 年 1 月，瑞幸通过关联方虚构逾 3 亿美元零售销售，虚增费用逾 1.9 亿美元，并伪造运营数据库、篡改会计与银行记录。 | FABRICATED |\n| 浑水 89 页匿名做空报告（2020-01-31） | 报告指控：2019 Q3/Q4 每店每日商品数至少虚增 69% / 88%，单笔订单商品数下滑，单杯净售价被虚增至少 1.23 元。 | 瑞幸 2 月 3 日回应称报告「毫无根据的推测和对事件的恶意解释」；4 月 2 日公司自曝内部调查发现伪造交易约 22 亿元，COO 刘剑被停职。 | DENIED → CONFIRMED |\n| 「COO 个人行为」的切割叙事 | 4 月 2 日公告将伪造交易归因于 COO 刘剑及向其汇报的几名员工，董事会与 CEO 似乎并不知情。 | 7 月 1 日内部调查结论：伪造交易始于 2019 年 4 月，2019 年净收入虚增约 21.2 亿元；证据显示前 CEO 钱治亚、前 COO 刘剑及下属参与其中。两人已于 5 月 11 日被董事会解职。 | PARTIAL |\n| 退市之后：中美两地的监管落槌 | 退市之后瑞幸在 OTC 市场以 LKNCY 继续交易，似乎只是「罚酒三杯」。 | 财政部认定 2019 年 4–12 月虚增交易额 22.46 亿元；市场监管总局对 45 家涉案公司罚没 6100 万元；SEC 处以 1.8 亿美元罚款（瑞幸未承认亦未否认）。 | SANCTIONED |\n\n## 5. ENTITY GRAPH (WHOIS)\n- **陆正耀（Charles Zhengyao Lu）** (Chairman, Luckin Coffee（至 2020-07）): 瑞幸咖啡董事长。2020 年 7 月 1 日公司内部调查结论公布后，董事会决议要求其辞去董事及董事长职务；7 月 5 日特别股东大会后，其与另三名董事一同退出董事会（7 月 13 日 6-K 公告）。\n  - Signals: 2020-07-01 董事会要求辞职 | 2020-07-05 股东大会后退出董事会 | 神州优车（UCAR）创始人\n- **钱治亚（Jenny Zhiya Qian）** (CEO \u0026 co-founder, Luckin Coffee（至 2020-05-11）): 瑞幸咖啡创始人、前 CEO（曾任神州优车 COO）。2020 年 5 月 11 日被董事会解雇并辞去董事职务；7 月 1 日内部调查结论称证据显示其参与伪造交易。\n  - Signals: 2020-05-11 被解雇 | 内部调查认定参与伪造交易（2020-07-01） | SEC 2020-319 仅对公司追责\n\n## 6. HARD RECEIPTS (PRIMARY ANCHORS)\n- **[sec]** [SEC Press Release 2020-319: Luckin Coffee Agrees to Pay $180 Million Penalty to Settle Accounting Fraud Charges](https://www.sec.gov/newsroom/press-releases/2020-319) — \"The SEC’s complaint alleges that, from at least April 2019 through January 2020, Luckin intentionally fabricated more than $300 million in retail sales by using related parties to create false sales transactions through three separate purchasing schemes.\"\n- **[sec]** [Luckin Coffee Form 6-K, Exhibit 99.1 (filed 2020-04-02): Formation of Independent Special Committee and Internal Investigation Update](https://www.sec.gov/Archives/edgar/data/1767582/000110465920042189/a20-14831_1ex99d1.htm) — \"The information identified at this preliminary stage of the Internal Investigation indicates that the aggregate sales amount associated with the fabricated transactions from the second quarter of 2019 to the fourth quarter of 2019 amount to around RMB2.2 billion.\"\n- **[web]** [Luckin Coffee: Fraud + Fundamentally Broken Business — 89 页匿名做空报告（GMT Research 镜像）](https://cdn.gmtresearch.com/public-ckfinder/Short-sellers/Unknown%20author/Luckin%20Coffee_Anonymous.pdf) — \"Smoking Gun Evidence #1: Number of items per store per day was inflated by at least 69% in 2019 3Q and 88% in 2019 4Q, supported by 11,260 hours of store traffic video.\"\n- **[web]** [观察者网：浑水公开 89 页做空报告直指财务造假 瑞幸盘中大跌 25%（2020-02-01）](https://www.guancha.cn/ChanJing/2020_02_01_534057.shtml) — \"1月31日，以做空中概股闻名的浑水（Muddy Waters）声称，收到了一份长达89页的匿名做空报告，直指国内互联网咖啡品牌瑞幸咖啡（Nasdaq：LK）数据造假\"\n- **[web]** [财政部：财政部完成对瑞幸咖啡公司境内运营主体会计信息质量检查（2020-07-31）](https://jdjc.mof.gov.cn/gongzuodongtai/202007/t20200731_3560072.htm) — \"检查发现，自2019年4月起至2019年末，瑞幸咖啡公司通过虚构商品券业务增加交易额22.46亿元（人民币，下同），虚增收入21.19亿元（占对外披露收入51.5亿元的41.16%），虚增成本费用12.11亿元，虚增利润9.08亿元。\"\n- **[web]** [CNBC: Luckin Coffee stock plummets after probe finds COO fabricated sales (2020-04-02)](https://www.cnbc.com/2020/04/02/luckin-coffee-stock-plummets-after-investigation-finds-coo-fabricated-sales.html) — \"Shares cratered more than 80% in premarket trading after the release of the regulatory filing. Recently shares were down nearly 72%, wiping out nearly $5 billion from its market value.\"\n\n## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)\n- 瑞幸 2019 年虚增金额存在口径差异：4 月 2 日公告「约 22 亿元（RMB 2.2 billion）」、财政部「虚增交易额 22.46 亿元」、7 月 1 日内部调查「净收入虚增约 21.2 亿元」——分别对应交易额/收入/净收入，不可直接相加或互换。\n- 中国境内对陆正耀、钱治亚、刘剑等个人的行政处罚与刑事责任结果（罚款、市场禁入、刑事移送），未在本次引用的页面中逐一确认。\n- 美国司法部是否对涉案个人提起刑事指控，以及美国投资者集体诉讼的最终和解金额，本次未核验。\n\n\u003c!-- Mounted via Wind.ai (https://wind.ai) · Bridge the cutoff gap. --\u003e"}</script>
+<script>
+(() => {
+  const payload = JSON.parse(document.getElementById('wind-data').textContent);
+  const D = payload.dossier;
+  const ACCENT = payload.accent || '#ff8a2b';
+  const AI_PACK_MD = payload.packMarkdown || '';
+  const root = document.documentElement;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  function setMode(mode) {
+    root.setAttribute('data-mode', mode);
+    document.querySelectorAll('[data-set-mode]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-set-mode') === mode);
+    });
+  }
+
+  document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.getAttribute('data-set-mode')));
+  });
+
+  // Keyboard shortcut: press D to flip Dream <-> Reality
+  document.addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'd' || e.key === 'D') {
+      const cur = root.getAttribute('data-mode');
+      setMode(cur === 'dream' ? 'reality' : 'dream');
+      showToast(cur === 'dream' ? 'Switched to REALITY mode' : 'Switched to DREAM mode');
+    }
+  });
+
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  document.getElementById('lang-btn').addEventListener('click', () => {
+    const next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', next);
+    showToast(next === 'zh' ? '界面已切至中文' : 'UI switched to English');
+  });
+
+  document.getElementById('copy-pack-btn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(AI_PACK_MD);
+      showToast('Copied AI Context Pack (.wind.md)');
+    } catch {
+      prompt('Copy AI Context Pack (.wind.md):', AI_PACK_MD);
+    }
+  });
+
+  document.getElementById('copy-social-btn').addEventListener('click', async () => {
+    const topReceipt = D.receipts && D.receipts[0] && D.receipts[0].url ? D.receipts[0].url : '';
+    const text = [
+      '⚡ [' + D.verdict_badge + '] ' + D.title,
+      '',
+      '🔨 ' + (D.roast_verdict || D.tldr_reality),
+      topReceipt ? ('📎 Receipt: ' + topReceipt) : '',
+      '#WindAI — npx skills add Spearmintai/wind.ai -g',
+    ].filter(Boolean).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied share summary for X / WeChat');
+    } catch {
+      prompt('Copy share summary:', text);
+    }
+  });
+
+  // --- Client-side Zero-Dep Canvas Share Card Generator ---
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const chars = Array.from(String(text || ''));
+    const lines = [];
+    let line = '';
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (ch === '\n') {
+        lines.push(line);
+        line = '';
+        continue;
+      }
+      const test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+        lines.push(line);
+        line = ch;
+        if (lines.length >= maxLines) {
+          lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+          return lines;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function downloadCanvas(canvas, filename) {
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('Saved ' + filename);
+  }
+
+  // 1) Landscape 1200x630 Card for X / GitHub
+  function renderLandscapePng() {
+    const W = 1200, H = 630;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle accent glow top right
+    const g = ctx.createRadialGradient(W, 0, 40, W, 0, 620);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.22)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // HAMMER DOSSIER', 48, 48);
+
+    // Verdict pill
+    const badgeText = String(D.verdict_badge || '').slice(0, 44);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    const bw = Math.min(ctx.measureText(badgeText).width + 28, 520);
+    roundRect(ctx, W - bw - 48, 26, bw, 32, 16);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(badgeText, W - bw - 34, 47);
+
+    // Title
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 34px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const titleLines = wrapCanvasText(ctx, D.title, W - 96, 2);
+    titleLines.forEach((ln, i) => ctx.fillText(ln, 48, 104 + i * 44));
+
+    // Split Dream vs Reality panels
+    const panelY = 186, panelH = 228, panelW = (W - 116) / 2;
+    // Dream (left)
+    roundRect(ctx, 48, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(167, 139, 250, 0.14)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+    ctx.stroke();
+    ctx.fillStyle = '#c4b5fd';
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🌊 NARRATIVE · 风向 / 媒体向', 68, panelY + 32);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const dreamLines = wrapCanvasText(ctx, D.tldr_narrative || D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
+    dreamLines.forEach((ln, i) => ctx.fillText(ln, 68, panelY + 66 + i * 26));
+
+    // Facts (right)
+    const rx = 48 + panelW + 20;
+    roundRect(ctx, rx, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(255, 59, 92, 0.13)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('📌 FACTS · 事实像（实际发生了什么）', rx + 20, panelY + 32);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const realLines = wrapCanvasText(ctx, D.tldr_facts || D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
+    realLines.forEach((ln, i) => ctx.fillText(ln, rx + 20, panelY + 66 + i * 26));
+
+    // Roast Verdict box
+    const roastY = 434;
+    roundRect(ctx, 48, roastY, W - 96, 122, 14);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.10)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, roastY, 6, 122);
+    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ SAVAGE VERDICT // 毒舌判词', 70, roastY + 28);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 19px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || '', W - 140, 3);
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 70, roastY + 58 + i * 26));
+
+    // Footer watermark
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('wind.ai · npx skills add Spearmintai/wind.ai -g', 48, H - 26);
+    ctx.fillText((D.generated_at || '').slice(0, 10) + ' · ' + D.slug, W - 340, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-card-1200x630.png');
+  }
+
+  // 2) Vertical Poster 900x1400 for WeChat Groups & Xiaohongshu
+  function renderPosterPng() {
+    const W = 900, H = 1400;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    const g = ctx.createRadialGradient(W / 2, 0, 40, W / 2, 0, 720);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.24)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    let y = 58;
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 18px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // 锤锤包 HAMMER POSTER', 48, y);
+
+    y += 28;
+    roundRect(ctx, 48, y, W - 96, 40, 20);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(String(D.verdict_badge || ''), 68, y + 26);
+
+    y += 88;
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 38px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const tLines = wrapCanvasText(ctx, D.title, W - 96, 3);
+    tLines.forEach((ln) => { ctx.fillText(ln, 48, y); y += 50; });
+
+    // Roast card first on poster (highest screenshot punch!)
+    y += 8;
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || D.tldr_reality, W - 140, 5);
+    const roastH = 54 + roastLines.length * 30;
+    roundRect(ctx, 48, y, W - 96, roastH, 16);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.12)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, y, 7, roastH);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ 毒舌判词 // SAVAGE VERDICT', 72, y + 30);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 21px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 72, y + 64 + i * 30));
+    y += roastH + 26;
+
+    // Top 3 Palette Rows
+    ctx.fillStyle = '#939bb0';
+    ctx.font = 'bold 15px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🎨 调色盘 // 风向/媒体向 vs. 事实像', 48, y);
+    y += 20;
+
+    const rows = (D.palette || []).slice(0, 3);
+    for (const row of rows) {
+      if (y > H - 180) break;
+      const dLines = wrapCanvasText(ctx, '🌊 风向: ' + (row.narrative || row.dream || ''), W - 136, 3);
+      const rLines = wrapCanvasText(ctx, '📌 事实: ' + (row.facts || row.reality || ''), W - 136, 4);
+      const boxH = 58 + (dLines.length + rLines.length) * 26 + 16;
+      roundRect(ctx, 48, y, W - 96, boxH, 14);
+      ctx.fillStyle = '#151824';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#eef1f7';
+      ctx.font = 'bold 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(String(row.aspect || '').slice(0, 36), 68, y + 32);
+
+      if (row.tag) {
+        ctx.fillStyle = ACCENT;
+        ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+        ctx.fillText('[' + row.tag + ']', W - 210, y + 32);
+      }
+
+      let cy = y + 64;
+      ctx.fillStyle = '#c4b5fd';
+      ctx.font = '17px "PingFang SC", "Microsoft YaHei", sans-serif';
+      dLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+      cy += 6;
+      ctx.fillStyle = '#f1f5f9';
+      rLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+
+      y += boxH + 16;
+    }
+
+    // Footer bar
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath();
+    ctx.moveTo(48, H - 84);
+    ctx.lineTo(W - 48, H - 84);
+    ctx.stroke();
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('WIND.AI — Give your AI your live internet speed.', 48, H - 52);
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('npx skills add Spearmintai/wind.ai -g  ·  ' + (D.generated_at || '').slice(0, 10), 48, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-poster-900x1400.png');
+  }
+
+  document.getElementById('png-x-btn').addEventListener('click', renderLandscapePng);
+  document.getElementById('png-poster-btn').addEventListener('click', renderPosterPng);
+})();
+</script>
+</body>
+</html>

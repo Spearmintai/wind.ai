@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="reality" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';" />
+<title>WIND DOSSIER · Devin「首个 AI 软件工程师」：一段 1 分 50 秒的演示，被逐帧拆成了 25 分钟的质疑</title>
+<style>
+  :root {
+    --bg: #090a0f;
+    --bg-elev: #11131c;
+    --bg-card: #151824;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #eef1f7;
+    --muted: #939bb0;
+    --accent: #ff8a2b;
+    --accent-bg: rgba(255,138,43,0.14);
+    --accent-border: rgba(255,138,43,0.45);
+    --dream: #a78bfa;
+    --dream-bg: rgba(167, 139, 250, 0.13);
+    --reality: #38bdf8;
+    --reality-bg: rgba(56, 189, 248, 0.10);
+    --gold: #f5c542;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  html[data-theme="light"] {
+    --bg: #f6f7fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: rgba(15, 23, 42, 0.10);
+    --text: #0f172a;
+    --muted: #475569;
+    --dream-bg: rgba(124, 58, 237, 0.07);
+    --reality-bg: rgba(2, 132, 199, 0.07);
+  }
+  html[data-lang="zh"] .l-en { display: none; }
+  html[data-lang="en"] .l-zh { display: none; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand strong { color: var(--text); font-weight: 700; }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .mode-btn.active[data-set-mode="dream"] { background: var(--dream); color: #0b0714; }
+  .mode-btn.active[data-set-mode="reality"] { background: var(--accent); color: #0b0a0d; }
+  .mode-btn.active[data-set-mode="split"] { background: var(--text); color: var(--bg); }
+  .action-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .action-btn:hover { border-color: var(--accent); }
+  .action-btn.primary {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .kbd-hint {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+  }
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+  }
+  .hero {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 30px;
+    background: radial-gradient(120% 100% at 100% 0%, var(--accent-bg), transparent 55%), var(--bg-elev);
+    margin-bottom: 24px;
+    transition: background 0.3s ease;
+  }
+  html[data-mode="dream"] .hero {
+    background: radial-gradient(120% 100% at 0% 0%, rgba(167,139,250,0.22), transparent 60%), var(--bg-elev);
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .cat-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .subtitle { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+  .lens-box {
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  html[data-mode="dream"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="dream"] .lens-reality { display: none; }
+  html[data-mode="reality"] .lens-dream { display: none; }
+  html[data-mode="reality"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  html[data-mode="split"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="split"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  .lens-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-card {
+    border-left: 4px solid var(--gold);
+    background: linear-gradient(90deg, rgba(245,197,66,0.12), transparent 72%);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 14px;
+  }
+  html[data-mode="dream"] .roast-card { opacity: 0.3; filter: blur(3px); }
+  .roast-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-text { font-size: 16px; font-weight: 600; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 20px 0 34px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-value { font-size: 24px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+  .stat-delta { font-size: 12px; color: var(--accent); margin-top: 4px; font-family: var(--mono); }
+  section { margin-bottom: 38px; }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .sec-title h2 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+  .sec-title span { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .palette-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .palette-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .palette-aspect { font-weight: 700; font-size: 14px; }
+  .palette-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .palette-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .palette-grid { grid-template-columns: 1fr; } }
+  .palette-col { padding: 15px 18px; transition: opacity 0.2s ease, filter 0.2s ease; }
+  .dream-col { background: var(--dream-bg); border-right: 1px solid var(--border); }
+  .reality-col { background: var(--reality-bg); }
+  html[data-mode="dream"] .reality-col { opacity: 0.22; filter: blur(1.5px); }
+  html[data-mode="reality"] .dream-col { opacity: 0.6; }
+  .col-eyebrow { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+  .col-body { font-size: 14px; }
+  .col-ref { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .timeline { position: relative; padding-left: 16px; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 115px 18px 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .tl-item { grid-template-columns: 1fr; } .tl-dot { display: none; } }
+  .tl-time { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 12px; text-align: right; }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin: 16px auto 0;
+    box-shadow: 0 0 0 4px var(--accent-bg);
+  }
+  .tl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+  .tl-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+  .tl-actor { font-weight: 700; font-size: 13px; }
+  .tl-src { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-event { font-size: 14px; }
+  .tl-note { font-size: 12px; color: var(--gold); margin-top: 6px; }
+  .tl-mood { font-family: var(--mono); font-size: 10px; color: var(--gold); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-quote { font-size: 13px; color: var(--muted); margin-top: 7px; font-style: italic; border-left: 2px solid var(--border); padding-left: 9px; }
+  .tl-quote a, .tl-link a { color: var(--accent); text-decoration: none; font-style: normal; }
+  .tl-voices { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .tl-link { font-family: var(--mono); font-size: 11px; margin-top: 5px; word-break: break-all; }
+  .whois-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .whois-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .whois-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; margin-bottom: 8px; }
+  .whois-name { font-weight: 800; font-size: 16px; }
+  .whois-role { font-size: 12px; color: var(--muted); }
+  .whois-handle { font-family: var(--mono); font-size: 11px; color: var(--reality); }
+  .whois-summary { font-size: 13px; margin-bottom: 10px; }
+  .whois-signals { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sig-chip { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+  .receipt-item { display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+  .receipt-src { font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); flex-shrink: 0; }
+  .receipt-link { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .receipt-link:hover { color: var(--accent); text-decoration: underline; }
+  .receipt-quote { font-size: 13px; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .unknowns { padding-left: 20px; color: var(--muted); font-size: 14px; }
+  footer {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; }
+  @media print {
+    .topbar, .toast { display: none !important; }
+    body { background: #fff !important; color: #111 !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <strong>WIND.AI</strong>
+        <span>// devin-ai-engineer-demo</span>
+        <span class="kbd-hint" title="Press D to flip Dream vs. Reality">D</span>
+      </div>
+      <div class="controls">
+        <div class="mode-switch" role="group" aria-label="Facts vs Narrative lens toggle">
+          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">风向/媒体向</span><span class="l-en">Narrative</span></button>
+          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">事实像</span><span class="l-en">Facts</span></button>
+          <button class="mode-btn" data-set-mode="split"><span class="l-zh">双镜对照</span><span class="l-en">Split</span></button>
+        </div>
+        <button class="action-btn primary" id="png-x-btn" title="1200×630 Landscape Share Card for X & GitHub"><span class="l-zh">存横图 PNG</span><span class="l-en">PNG 1200×630</span></button>
+        <button class="action-btn primary" id="png-poster-btn" title="900×1400 Vertical Long Poster for WeChat & Xiaohongshu"><span class="l-zh">存长图海报</span><span class="l-en">Poster PNG</span></button>
+        <button class="action-btn" id="copy-social-btn"><span class="l-zh">复制发群/X</span><span class="l-en">Copy for X</span></button>
+        <button class="action-btn" id="copy-pack-btn"><span class="l-zh">复制 AI 包</span><span class="l-en">Copy .wind.md</span></button>
+        <button class="action-btn" id="lang-btn">EN/中</button>
+        <button class="action-btn" id="theme-btn">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-eyebrow">
+        <span class="badge">SELECTIVE DEMO · 演示成立，产品能力存疑</span>
+        <span class="cat-pill">DEMO VS. REALITY · 演示与真实能力之争</span>
+        <span class="cat-pill">CONFIDENCE: MEDIUM</span>
+        <span class="cat-pill">2026-12-24 08:00 UTC</span>
+      </div>
+      <h1>Devin「首个 AI 软件工程师」：一段 1 分 50 秒的演示，被逐帧拆成了 25 分钟的质疑</h1>
+      <p class="subtitle">Wind Live Check · 2026-12-24 · Cognition Blog + Hacker News + IT之家/新智元 + 澎湃新闻 + The Register</p>
+
+      <div class="lens-box lens-dream">
+        <div class="lens-label"><span class="l-zh">🌊 风向 / 媒体向 — 主流舆论怎么看、情绪往哪走</span><span class="l-en">🌊 NARRATIVE / SENTIMENT — HOW THE CROWD &amp; MEDIA FRAME IT</span></div>
+        <div>2024-03-12，Cognition 发布 Devin，称其为「全球首个 AI 软件工程师」：能自主规划、写码、调试、部署，在 SWE-bench 上无辅助解决 13.86% 的 issue（此前 SOTA 1.96%），官方演示里还接了一单 Upwork 真实工作——「程序员要失业了」的恐慌瞬间刷屏。</div>
+      </div>
+
+      <div class="lens-box lens-reality">
+        <div class="lens-label"><span class="l-zh">📌 事实像 — 纯粹发生了什么（去情绪化实锤）</span><span class="l-en">📌 FACTUAL GROUND TRUTH — WHAT ACTUALLY HAPPENED</span></div>
+        <div>2024-04，拥有 35 年经验的 YouTuber Internet of Bugs（Carl Brown）逐帧复现官方演示后指出：那单 Upwork 任务并非客户原始要求（客户要的是 EC2 操作说明，Devin 交的是代码）、Devin 反复调试的是它自己新建文件里的错误、演示时间戳显示前后相隔约 6 小时 20 分钟，而博主 35 分 55 秒就复现了同样的工作；HN 讨论 302 分。Cognition 当时仍为邀请制、未公开逐条回应，SWE-bench 的 13.86% 也只在随机 25% 子集上测得。2025-01 The Register 报道测试者称其「bad at its job」，但 Devin 2.0 仍在 2025-04 上线并把入门价降到 $20/月。</div>
+      </div>
+
+      
+      <div class="roast-card">
+        <div class="roast-label"><span class="l-zh">⚡ WIND 一针见血 // EVIDENCE-LOCKED VERDICT</span><span class="l-en">⚡ WIND VERDICT // EVIDENCE-LOCKED</span></div>
+        <div class="roast-text">Cognition 的发布博客把「We even tried giving Devin real jobs on Upwork and it could do those too!」写成了卖点，结果被一位 35 年工龄的工程师逐帧拆穿：客户要的是 EC2 操作说明，Devin 交的是代码；它满头大汗修的 bug，是它自己刚写出来的；演示里被剪掉的 6 个多小时，人类 36 分钟就干完了。Devin 后来确实在迭代（2.0、$20/月），但那段被剪辑过的 1 分 50 秒，至今没有未经剪辑的原始素材来替它作证。</div>
+      </div>
+      
+    </div>
+
+    <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">SWE-BENCH (UNASSISTED)</div>
+      <div class="stat-value">13.86%</div>
+      <div class="stat-delta">随机 25% 子集；此前 SOTA 1.96%（Cognition 自报）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">DEMO WALL-CLOCK GAP</div>
+      <div class="stat-value">≈6h20m</div>
+      <div class="stat-delta">演示时间戳 03-09 15:25 → 21:41（澎湃新闻）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">HUMAN REPRO TIME</div>
+      <div class="stat-value">35:55</div>
+      <div class="stat-delta">Internet of Bugs 复现同一 Upwork 任务（澎湃新闻）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">ENTRY PRICE (2025-04)</div>
+      <div class="stat-value">$20/月</div>
+      <div class="stat-delta">Devin 2.0 新套餐起价（Cognition Blog）</div>
+    </div>
+  </div>
+
+    
+    <section id="timeline">
+      <div class="sec-title">
+        <h2><span class="l-zh">编年史 · 事件时间线（核心主干）</span><span class="l-en">Chronicle · Verified Timeline</span></h2>
+        <span>6 chronological beats</span>
+      </div>
+      <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">2024-03-12</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Cognition（Scott Wu）</span>
+          <span class="tl-src">Cognition Blog</span>
+          
+        </div>
+        <div class="tl-event">发布《Introducing Devin, the first AI software engineer》：SWE-bench 13.86%、多个演示（含 Upwork 接单）、$21M A 轮（Founders Fund 领投），Devin 处于 early access。</div>
+        <div class="tl-note">HN 讨论 530 分；当日即有评论质疑 Upwork 任务「过于具体」。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-03-16</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Hacker News 评论者</span>
+          <span class="tl-src">HN</span>
+          
+        </div>
+        <div class="tl-event">讨论中出现对 Upwork 演示的早期怀疑：「the client was asking for an unusually specific (for Upwork) ask… almost perfect example of a job to be given to an AI agent for testing purposes」。</div>
+        <div class="tl-note">此时距离逐帧打假还有近一个月。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-04-09~12</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Internet of Bugs（Carl Brown）</span>
+          <span class="tl-src">YouTube / HN</span>
+          
+        </div>
+        <div class="tl-event">发布约 25 分钟的逐帧分析《Debunking Devin: &quot;First AI Software Engineer&quot; Upwork Lie Exposed》，指出任务不匹配、自建文件自修、时间戳显示 6 小时以上耗时；HN 302 分，博主本人在帖中回应。</div>
+        <div class="tl-note">争议从「能力夸大」升级为「演示是否误导」。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-04-14~17</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">中文科技媒体 / 澎湃新闻</span>
+          <span class="tl-src">IT之家 / 澎湃新闻</span>
+          
+        </div>
+        <div class="tl-event">新智元、IT之家、澎湃新闻等跟进报道；业内人士称质疑「有理有据」，并指出 Devin 仍未开放、外界认知几乎全部来自官方演示。</div>
+        <div class="tl-note">此时 Devin 仍未开放注册，只能邮件申请。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2025-01-23</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">The Register</span>
+          <span class="tl-src">The Register</span>
+          
+        </div>
+        <div class="tl-event">报道《Tool touted as &#39;first AI software engineer&#39; is bad at its job, testers claim》，援引测试者对 Devin 的负面评价。</div>
+        <div class="tl-note">HN 讨论 119 分。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2025-04-03</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Cognition</span>
+          <span class="tl-src">Cognition Blog</span>
+          
+        </div>
+        <div class="tl-event">发布 Devin 2.0：agent-native IDE、可并行运行多个 Devin，新套餐起价 $20/月。</div>
+        <div class="tl-note">未回应旧演示争议，也未公布新的第三方评测。</div>
+        
+        
+        
+      </div>
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="palette">
+      <div class="sec-title">
+        <h2><span class="l-zh">调色盘 · 风向/宣称 vs. 事实像</span><span class="l-en">Palette · Narrative vs. Facts</span></h2>
+        <span>4 aligned contrasts</span>
+      </div>
+      
+    <div class="palette-row" data-idx="0">
+      <div class="palette-head">
+        <span class="palette-aspect">「Devin 独立完成了 Upwork 真实任务」</span>
+        <span class="palette-tag">SELECTIVELY EDITED</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">官方演示中，Devin 像人类工程师一样接下 Upwork 订单并端到端交付。</div>
+          <div class="col-ref">Cognition 发布博客与演示视频（2024-03-12）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">逐帧复现显示：客户原始要求是 AWS EC2 上的操作说明，Devin 并未按此交付；它调试的 visualize_detections.py、update_image_ids.py 等文件并不在客户仓库中，是 Devin 自己新建的；演示前后时间戳相隔约 6 小时 20 分，博主复现仅用 35 分 55 秒。</div>
+          <div class="col-ref">IT之家/新智元 2024-04-14；澎湃新闻 2024-04-17</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="1">
+      <div class="palette-head">
+        <span class="palette-aspect">「SWE-bench 13.86%，远超 SOTA」</span>
+        <span class="palette-tag">NEEDS CONTEXT</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">Devin 解决了 13.86% 的真实 GitHub issue，是此前最好模型的 7 倍。</div>
+          <div class="col-ref">Cognition Blog 2024-03-12</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">Cognition 自己注明：仅在随机 25% 子集上评估；Devin 是 unassisted，而其他模型是 assisted（被告知需修改哪些文件）；完整技术报告当时未发布，只称「we plan to publish a more detailed technical report soon」。</div>
+          <div class="col-ref">cognition.com/blog/introducing-devin</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="2">
+      <div class="palette-head">
+        <span class="palette-aspect">「Devin 演示是假的」</span>
+        <span class="palette-tag">ALLEGATION · 未决</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">Devin 的演示纯属造假，产品名不副实。</div>
+          <div class="col-ref">Internet of Bugs 视频（2024-04）；HN 302 分</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">这是博主基于逐帧复现的指控，不是监管或司法结论；Cognition 未公开逐条回应，也未放出未剪辑素材。2025-01 The Register 报道测试者称其表现不佳；但 Devin 2.0 于 2025-04 正常发布。</div>
+          <div class="col-ref">HN item 40008109；The Register 2025-01-23；Cognition Blog 2025-04-03</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="3">
+      <div class="palette-head">
+        <span class="palette-aspect">「首个 AI 软件工程师」</span>
+        <span class="palette-tag">MARKETING</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">Devin 是史上第一个能独立工作的 AI 软件工程师。</div>
+          <div class="col-ref">Cognition 标题：Introducing Devin, the first AI software engineer</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">发布时 Devin 仅处于 early access（需申请 waitlist）；HN 当日即有评论质疑「first」的措辞，并称 Upwork 演示任务「像是为测试专门设计的」。</div>
+          <div class="col-ref">Cognition Blog；HN item 39679787</div>
+        </div>
+      </div>
+    </div>
+  
+    </section>
+    
+
+    
+    <section id="whois">
+      <div class="sec-title">
+        <h2><span class="l-zh">实体档案 · 公开履历</span><span class="l-en">Whois · Public Track Record</span></h2>
+        <span>2 entities</span>
+      </div>
+      <div class="whois-grid">
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">Cognition（Cognition AI / Cognition Labs）</div>
+          <div class="whois-role">应用 AI 实验室，Devin 开发方</div>
+        </div>
+        <span class="whois-handle">cognition.com</span>
+      </div>
+      <div class="whois-summary">由 Scott Wu 等创立的 AI 编程公司，2024-03-12 发布 Devin 并获 Founders Fund 领投的 $21M A 轮；后推出 Devin 2.0，并于 2025-07 收购 Windsurf。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">Devin</span><span class="sig-chip">$21M Series A（Founders Fund）</span><span class="sig-chip">Scott Wu, CEO</span>
+        </div>
+      
+    </div>
+  
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">Internet of Bugs（Carl Brown）</div>
+          <div class="whois-role">YouTube 频道主 / 35 年经验软件工程师</div>
+        </div>
+        <span class="whois-handle">@internetofbugs</span>
+      </div>
+      <div class="whois-summary">以逐帧复现官方演示的方式质疑 Devin 宣传视频，视频在 HN 获 302 分；本人在 HN 讨论串（carlbrown）中称演示描述与视频内容不符是「a lie, pure and simple」。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">约 25 分钟逐帧分析</span><span class="sig-chip">HN 302 分</span><span class="sig-chip">carlbrown on HN</span>
+        </div>
+      
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="receipts">
+      <div class="sec-title">
+        <h2><span class="l-zh">一手实锤 · 原始信源</span><span class="l-en">Receipts · Primary Anchors</span></h2>
+        <span>6 anchored sources</span>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        
+    <div class="receipt-item">
+      <span class="receipt-src">cognition</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://cognition.com/blog/introducing-devin" target="_blank" rel="noopener noreferrer">Introducing Devin, the first AI software engineer</a>
+        <div class="receipt-quote">“We even tried giving Devin real jobs on Upwork and it could do those too!”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">hn</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://hn.algolia.com/api/v1/items/40008109" target="_blank" rel="noopener noreferrer">Debunking Devin: &quot;First AI Software Engineer&quot; Upwork Lie Exposed [video]（HN item 40008109，302 分）</a>
+        <div class="receipt-quote">“The company said in the description of the demo video that Devin did something in the demo video that Devin clearly did not do in the demo video. That&#39;s a lie, pure and simple, and no statements made elsewhere can make that lie any less a lie.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">ithome</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.ithome.com/0/761/728.htm" target="_blank" rel="noopener noreferrer">世界首个 AI 程序员 Devin 视频竟造假？博主逐帧解析，Devin 代码任务完成很糟糕（新智元）</a>
+        <div class="receipt-quote">“博主自己复制了 Devin 尝试做的任务，花费了大约 36 分钟。然而，Devin 用了至少 6 个小时，甚至可能超过一天。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">thepaper</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://baijiahao.baidu.com/s?id=1796537828913854686&amp;wfr=spider&amp;for=pc" target="_blank" rel="noopener noreferrer">澎湃新闻：全球首个AI程序员Devin造假？业内人士：质疑有理，但程序员已离不开AI</a>
+        <div class="receipt-quote">“演示视频的前部分显示是3月9日下午3时25分，但后半部分的时间段却显示的是9日21时41分，这意味着Devin处理工作前后有6个小时20分钟的间隔。而卡尔在自己实际操作的过程中，仅花了35分55秒就可以复现Devin的工作。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">cognition</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://cognition.com/blog/devin-2" target="_blank" rel="noopener noreferrer">Devin 2.0</a>
+        <div class="receipt-quote">“Today, we&#39;re excited to announce Devin 2.0: a new agent-native IDE experience for working with Devin, along with a flexible new plan starting at $20.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">theregister</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.theregister.com/2025/01/23/ai_developer_devin_poor_reviews/" target="_blank" rel="noopener noreferrer">Tool touted as &#39;first AI software engineer&#39; is bad at its job, testers claim</a>
+        <div class="receipt-quote">“Tool touted as &#39;first AI software engineer&#39; is bad at its job, testers claim”</div>
+      </div>
+    </div>
+  
+      </div>
+    </section>
+    
+
+    
+    <section id="unknowns">
+      <div class="sec-title">
+        <h2><span class="l-zh">未证实边界 · Open Unknowns</span><span class="l-en">Open Unknowns · Epistemic Boundary</span></h2>
+        <span>verify everything yourself</span>
+      </div>
+      <ul class="unknowns"><li>Cognition 未公开逐条回应 Internet of Bugs 的指控，也未发布演示视频的未剪辑原始素材或 SWE-bench 的完整技术报告（发布时称「we plan to publish a more detailed technical report soon」）。</li><li>Devin 发布时仍为邀请制，第三方无法独立复现官方演示；The Register 2025-01 测试者评价所依据的测试方法本档案未逐条核实。</li><li>部分二手转述把打假视频写作「Devin AI: The demo was fake?」；本档案核实到的原始视频标题为《Debunking Devin: &quot;First AI Software Engineer&quot; Upwork Lie Exposed》（YouTube ID tNmgmwEtoWE）。该视频所在平台在本环境不可直连，故以 HN 条目作为回执。</li></ul>
+    </section>
+    
+
+    <footer>
+      <div>Compiled by <strong>Wind.ai</strong> · Your agent is 6 months behind reality. Give it your live internet speed.</div>
+      <div><code>npx skills add Spearmintai/wind.ai -g</code></div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Done</div>
+
+<script type="application/json" id="wind-data">{"dossier":{"schema":"wind.dossier.v1","slug":"devin-ai-engineer-demo","title":"Devin「首个 AI 软件工程师」：一段 1 分 50 秒的演示，被逐帧拆成了 25 分钟的质疑","subtitle":"Wind Live Check · 2026-12-24 · Cognition Blog + Hacker News + IT之家/新智元 + 澎湃新闻 + The Register","category":"DEMO VS. REALITY · 演示与真实能力之争","generated_at":"2026-12-24T08:00:00.000Z","verdict_badge":"SELECTIVE DEMO · 演示成立，产品能力存疑","verdict_tone":"hype","confidence":"MEDIUM","roast_verdict":"Cognition 的发布博客把「We even tried giving Devin real jobs on Upwork and it could do those too!」写成了卖点，结果被一位 35 年工龄的工程师逐帧拆穿：客户要的是 EC2 操作说明，Devin 交的是代码；它满头大汗修的 bug，是它自己刚写出来的；演示里被剪掉的 6 个多小时，人类 36 分钟就干完了。Devin 后来确实在迭代（2.0、$20/月），但那段被剪辑过的 1 分 50 秒，至今没有未经剪辑的原始素材来替它作证。","tldr_narrative":"2024-03-12，Cognition 发布 Devin，称其为「全球首个 AI 软件工程师」：能自主规划、写码、调试、部署，在 SWE-bench 上无辅助解决 13.86% 的 issue（此前 SOTA 1.96%），官方演示里还接了一单 Upwork 真实工作——「程序员要失业了」的恐慌瞬间刷屏。","tldr_facts":"2024-04，拥有 35 年经验的 YouTuber Internet of Bugs（Carl Brown）逐帧复现官方演示后指出：那单 Upwork 任务并非客户原始要求（客户要的是 EC2 操作说明，Devin 交的是代码）、Devin 反复调试的是它自己新建文件里的错误、演示时间戳显示前后相隔约 6 小时 20 分钟，而博主 35 分 55 秒就复现了同样的工作；HN 讨论 302 分。Cognition 当时仍为邀请制、未公开逐条回应，SWE-bench 的 13.86% 也只在随机 25% 子集上测得。2025-01 The Register 报道测试者称其「bad at its job」，但 Devin 2.0 仍在 2025-04 上线并把入门价降到 $20/月。","tldr_dream":"2024-03-12，Cognition 发布 Devin，称其为「全球首个 AI 软件工程师」：能自主规划、写码、调试、部署，在 SWE-bench 上无辅助解决 13.86% 的 issue（此前 SOTA 1.96%），官方演示里还接了一单 Upwork 真实工作——「程序员要失业了」的恐慌瞬间刷屏。","tldr_reality":"2024-04，拥有 35 年经验的 YouTuber Internet of Bugs（Carl Brown）逐帧复现官方演示后指出：那单 Upwork 任务并非客户原始要求（客户要的是 EC2 操作说明，Devin 交的是代码）、Devin 反复调试的是它自己新建文件里的错误、演示时间戳显示前后相隔约 6 小时 20 分钟，而博主 35 分 55 秒就复现了同样的工作；HN 讨论 302 分。Cognition 当时仍为邀请制、未公开逐条回应，SWE-bench 的 13.86% 也只在随机 25% 子集上测得。2025-01 The Register 报道测试者称其「bad at its job」，但 Devin 2.0 仍在 2025-04 上线并把入门价降到 $20/月。","stats":[{"label":"SWE-BENCH (UNASSISTED)","value":"13.86%","delta":"随机 25% 子集；此前 SOTA 1.96%（Cognition 自报）"},{"label":"DEMO WALL-CLOCK GAP","value":"≈6h20m","delta":"演示时间戳 03-09 15:25 → 21:41（澎湃新闻）"},{"label":"HUMAN REPRO TIME","value":"35:55","delta":"Internet of Bugs 复现同一 Upwork 任务（澎湃新闻）"},{"label":"ENTRY PRICE (2025-04)","value":"$20/月","delta":"Devin 2.0 新套餐起价（Cognition Blog）"}],"palette":[{"aspect":"「Devin 独立完成了 Upwork 真实任务」","tag":"SELECTIVELY EDITED","dream":"官方演示中，Devin 像人类工程师一样接下 Upwork 订单并端到端交付。","dream_ref":"Cognition 发布博客与演示视频（2024-03-12）","reality":"逐帧复现显示：客户原始要求是 AWS EC2 上的操作说明，Devin 并未按此交付；它调试的 visualize_detections.py、update_image_ids.py 等文件并不在客户仓库中，是 Devin 自己新建的；演示前后时间戳相隔约 6 小时 20 分，博主复现仅用 35 分 55 秒。","reality_ref":"IT之家/新智元 2024-04-14；澎湃新闻 2024-04-17"},{"aspect":"「SWE-bench 13.86%，远超 SOTA」","tag":"NEEDS CONTEXT","dream":"Devin 解决了 13.86% 的真实 GitHub issue，是此前最好模型的 7 倍。","dream_ref":"Cognition Blog 2024-03-12","reality":"Cognition 自己注明：仅在随机 25% 子集上评估；Devin 是 unassisted，而其他模型是 assisted（被告知需修改哪些文件）；完整技术报告当时未发布，只称「we plan to publish a more detailed technical report soon」。","reality_ref":"cognition.com/blog/introducing-devin"},{"aspect":"「Devin 演示是假的」","tag":"ALLEGATION · 未决","dream":"Devin 的演示纯属造假，产品名不副实。","dream_ref":"Internet of Bugs 视频（2024-04）；HN 302 分","reality":"这是博主基于逐帧复现的指控，不是监管或司法结论；Cognition 未公开逐条回应，也未放出未剪辑素材。2025-01 The Register 报道测试者称其表现不佳；但 Devin 2.0 于 2025-04 正常发布。","reality_ref":"HN item 40008109；The Register 2025-01-23；Cognition Blog 2025-04-03"},{"aspect":"「首个 AI 软件工程师」","tag":"MARKETING","dream":"Devin 是史上第一个能独立工作的 AI 软件工程师。","dream_ref":"Cognition 标题：Introducing Devin, the first AI software engineer","reality":"发布时 Devin 仅处于 early access（需申请 waitlist）；HN 当日即有评论质疑「first」的措辞，并称 Upwork 演示任务「像是为测试专门设计的」。","reality_ref":"Cognition Blog；HN item 39679787"}],"timeline":[{"time":"2024-03-12","actor":"Cognition（Scott Wu）","source":"Cognition Blog","event":"发布《Introducing Devin, the first AI software engineer》：SWE-bench 13.86%、多个演示（含 Upwork 接单）、$21M A 轮（Founders Fund 领投），Devin 处于 early access。","note":"HN 讨论 530 分；当日即有评论质疑 Upwork 任务「过于具体」。"},{"time":"2024-03-16","actor":"Hacker News 评论者","source":"HN","event":"讨论中出现对 Upwork 演示的早期怀疑：「the client was asking for an unusually specific (for Upwork) ask… almost perfect example of a job to be given to an AI agent for testing purposes」。","note":"此时距离逐帧打假还有近一个月。"},{"time":"2024-04-09~12","actor":"Internet of Bugs（Carl Brown）","source":"YouTube / HN","event":"发布约 25 分钟的逐帧分析《Debunking Devin: \"First AI Software Engineer\" Upwork Lie Exposed》，指出任务不匹配、自建文件自修、时间戳显示 6 小时以上耗时；HN 302 分，博主本人在帖中回应。","note":"争议从「能力夸大」升级为「演示是否误导」。"},{"time":"2024-04-14~17","actor":"中文科技媒体 / 澎湃新闻","source":"IT之家 / 澎湃新闻","event":"新智元、IT之家、澎湃新闻等跟进报道；业内人士称质疑「有理有据」，并指出 Devin 仍未开放、外界认知几乎全部来自官方演示。","note":"此时 Devin 仍未开放注册，只能邮件申请。"},{"time":"2025-01-23","actor":"The Register","source":"The Register","event":"报道《Tool touted as 'first AI software engineer' is bad at its job, testers claim》，援引测试者对 Devin 的负面评价。","note":"HN 讨论 119 分。"},{"time":"2025-04-03","actor":"Cognition","source":"Cognition Blog","event":"发布 Devin 2.0：agent-native IDE、可并行运行多个 Devin，新套餐起价 $20/月。","note":"未回应旧演示争议，也未公布新的第三方评测。"}],"timeline_source":null,"whois":[{"name":"Cognition（Cognition AI / Cognition Labs）","role":"应用 AI 实验室，Devin 开发方","handle":"cognition.com","summary":"由 Scott Wu 等创立的 AI 编程公司，2024-03-12 发布 Devin 并获 Founders Fund 领投的 $21M A 轮；后推出 Devin 2.0，并于 2025-07 收购 Windsurf。","signals":["Devin","$21M Series A（Founders Fund）","Scott Wu, CEO"]},{"name":"Internet of Bugs（Carl Brown）","role":"YouTube 频道主 / 35 年经验软件工程师","handle":"@internetofbugs","summary":"以逐帧复现官方演示的方式质疑 Devin 宣传视频，视频在 HN 获 302 分；本人在 HN 讨论串（carlbrown）中称演示描述与视频内容不符是「a lie, pure and simple」。","signals":["约 25 分钟逐帧分析","HN 302 分","carlbrown on HN"]}],"receipts":[{"source":"cognition","title":"Introducing Devin, the first AI software engineer","url":"https://cognition.com/blog/introducing-devin","quote":"We even tried giving Devin real jobs on Upwork and it could do those too!"},{"source":"hn","title":"Debunking Devin: \"First AI Software Engineer\" Upwork Lie Exposed [video]（HN item 40008109，302 分）","url":"https://hn.algolia.com/api/v1/items/40008109","quote":"The company said in the description of the demo video that Devin did something in the demo video that Devin clearly did not do in the demo video. That's a lie, pure and simple, and no statements made elsewhere can make that lie any less a lie."},{"source":"ithome","title":"世界首个 AI 程序员 Devin 视频竟造假？博主逐帧解析，Devin 代码任务完成很糟糕（新智元）","url":"https://www.ithome.com/0/761/728.htm","quote":"博主自己复制了 Devin 尝试做的任务，花费了大约 36 分钟。然而，Devin 用了至少 6 个小时，甚至可能超过一天。"},{"source":"thepaper","title":"澎湃新闻：全球首个AI程序员Devin造假？业内人士：质疑有理，但程序员已离不开AI","url":"https://baijiahao.baidu.com/s?id=1796537828913854686\u0026wfr=spider\u0026for=pc","quote":"演示视频的前部分显示是3月9日下午3时25分，但后半部分的时间段却显示的是9日21时41分，这意味着Devin处理工作前后有6个小时20分钟的间隔。而卡尔在自己实际操作的过程中，仅花了35分55秒就可以复现Devin的工作。"},{"source":"cognition","title":"Devin 2.0","url":"https://cognition.com/blog/devin-2","quote":"Today, we're excited to announce Devin 2.0: a new agent-native IDE experience for working with Devin, along with a flexible new plan starting at $20."},{"source":"theregister","title":"Tool touted as 'first AI software engineer' is bad at its job, testers claim","url":"https://www.theregister.com/2025/01/23/ai_developer_devin_poor_reviews/","quote":"Tool touted as 'first AI software engineer' is bad at its job, testers claim"}],"sweep_urls":["https://cognition.com/blog/introducing-devin","https://hn.algolia.com/api/v1/items/40008109","https://www.ithome.com/0/761/728.htm","https://baijiahao.baidu.com/s?id=1796537828913854686\u0026wfr=spider\u0026for=pc","https://cognition.com/blog/devin-2","https://www.theregister.com/2025/01/23/ai_developer_devin_poor_reviews/"],"open_unknowns":["Cognition 未公开逐条回应 Internet of Bugs 的指控，也未发布演示视频的未剪辑原始素材或 SWE-bench 的完整技术报告（发布时称「we plan to publish a more detailed technical report soon」）。","Devin 发布时仍为邀请制，第三方无法独立复现官方演示；The Register 2025-01 测试者评价所依据的测试方法本档案未逐条核实。","部分二手转述把打假视频写作「Devin AI: The demo was fake?」；本档案核实到的原始视频标题为《Debunking Devin: \"First AI Software Engineer\" Upwork Lie Exposed》（YouTube ID tNmgmwEtoWE）。该视频所在平台在本环境不可直连，故以 HN 条目作为回执。"],"sources_used":["web","hn"]},"accent":"#ff8a2b","packMarkdown":"---\nschema: wind.context-pack.v1\nslug: devin-ai-engineer-demo\ngenerated_at: 2026-12-24T08:00:00.000Z\nverdict: SELECTIVE DEMO · 演示成立，产品能力存疑\nconfidence: MEDIUM\nsources: [web, hn]\n---\n\n# WIND CONTEXT PACK :: Devin「首个 AI 软件工程师」：一段 1 分 50 秒的演示，被逐帧拆成了 25 分钟的质疑\n\u003e Wind Live Check · 2026-12-24 · Cognition Blog + Hacker News + IT之家/新智元 + 澎湃新闻 + The Register\n\n## 1. FACTUAL REALITY vs. PUBLIC NARRATIVE (事实像 vs. 风向/媒体向)\n- **FACTS (事实像 — What Actually Happened):** 2024-04，拥有 35 年经验的 YouTuber Internet of Bugs（Carl Brown）逐帧复现官方演示后指出：那单 Upwork 任务并非客户原始要求（客户要的是 EC2 操作说明，Devin 交的是代码）、Devin 反复调试的是它自己新建文件里的错误、演示时间戳显示前后相隔约 6 小时 20 分钟，而博主 35 分 55 秒就复现了同样的工作；HN 讨论 302 分。Cognition 当时仍为邀请制、未公开逐条回应，SWE-bench 的 13.86% 也只在随机 25% 子集上测得。2025-01 The Register 报道测试者称其「bad at its job」，但 Devin 2.0 仍在 2025-04 上线并把入门价降到 $20/月。\n- **NARRATIVE / SENTIMENT (风向/媒体向 — Mainstream Framing \u0026 Mood):** 2024-03-12，Cognition 发布 Devin，称其为「全球首个 AI 软件工程师」：能自主规划、写码、调试、部署，在 SWE-bench 上无辅助解决 13.86% 的 issue（此前 SOTA 1.96%），官方演示里还接了一单 Upwork 真实工作——「程序员要失业了」的恐慌瞬间刷屏。\n- **BOTTOM LINE:** Cognition 的发布博客把「We even tried giving Devin real jobs on Upwork and it could do those too!」写成了卖点，结果被一位 35 年工龄的工程师逐帧拆穿：客户要的是 EC2 操作说明，Devin 交的是代码；它满头大汗修的 bug，是它自己刚写出来的；演示里被剪掉的 6 个多小时，人类 36 分钟就干完了。Devin 后来确实在迭代（2.0、$20/月），但那段被剪辑过的 1 分 50 秒，至今没有未经剪辑的原始素材来替它作证。\n\n## 2. VERIFIED CHRONICLE (编年史时间线)\n- `2024-03-12` [Cognition Blog] **Cognition（Scott Wu）**: 发布《Introducing Devin, the first AI software engineer》：SWE-bench 13.86%、多个演示（含 Upwork 接单）、$21M A 轮（Founders Fund 领投），Devin 处于 early access。 — _HN 讨论 530 分；当日即有评论质疑 Upwork 任务「过于具体」。_\n- `2024-03-16` [HN] **Hacker News 评论者**: 讨论中出现对 Upwork 演示的早期怀疑：「the client was asking for an unusually specific (for Upwork) ask… almost perfect example of a job to be given to an AI agent for testing purposes」。 — _此时距离逐帧打假还有近一个月。_\n- `2024-04-09~12` [YouTube / HN] **Internet of Bugs（Carl Brown）**: 发布约 25 分钟的逐帧分析《Debunking Devin: \"First AI Software Engineer\" Upwork Lie Exposed》，指出任务不匹配、自建文件自修、时间戳显示 6 小时以上耗时；HN 302 分，博主本人在帖中回应。 — _争议从「能力夸大」升级为「演示是否误导」。_\n- `2024-04-14~17` [IT之家 / 澎湃新闻] **中文科技媒体 / 澎湃新闻**: 新智元、IT之家、澎湃新闻等跟进报道；业内人士称质疑「有理有据」，并指出 Devin 仍未开放、外界认知几乎全部来自官方演示。 — _此时 Devin 仍未开放注册，只能邮件申请。_\n- `2025-01-23` [The Register] **The Register**: 报道《Tool touted as 'first AI software engineer' is bad at its job, testers claim》，援引测试者对 Devin 的负面评价。 — _HN 讨论 119 分。_\n- `2025-04-03` [Cognition Blog] **Cognition**: 发布 Devin 2.0：agent-native IDE、可并行运行多个 Devin，新套餐起价 $20/月。 — _未回应旧演示争议，也未公布新的第三方评测。_\n\n## 3. KEY METRICS\n- **SWE-BENCH (UNASSISTED):** 13.86% (随机 25% 子集；此前 SOTA 1.96%（Cognition 自报）)\n- **DEMO WALL-CLOCK GAP:** ≈6h20m (演示时间戳 03-09 15:25 → 21:41（澎湃新闻）)\n- **HUMAN REPRO TIME:** 35:55 (Internet of Bugs 复现同一 Upwork 任务（澎湃新闻）)\n- **ENTRY PRICE (2025-04):** $20/月 (Devin 2.0 新套餐起价（Cognition Blog）)\n\n## 4. CONTRADICTION PALETTE (风向/宣称 \u003c-\u003e 事实/实锤)\n| Aspect | Narrative / Media (风向/媒体向) | Facts / Receipts (事实像) | Verdict |\n| --- | --- | --- | --- |\n| 「Devin 独立完成了 Upwork 真实任务」 | 官方演示中，Devin 像人类工程师一样接下 Upwork 订单并端到端交付。 | 逐帧复现显示：客户原始要求是 AWS EC2 上的操作说明，Devin 并未按此交付；它调试的 visualize_detections.py、update_image_ids.py 等文件并不在客户仓库中，是 Devin 自己新建的；演示前后时间戳相隔约 6 小时 20 分，博主复现仅用 35 分 55 秒。 | SELECTIVELY EDITED |\n| 「SWE-bench 13.86%，远超 SOTA」 | Devin 解决了 13.86% 的真实 GitHub issue，是此前最好模型的 7 倍。 | Cognition 自己注明：仅在随机 25% 子集上评估；Devin 是 unassisted，而其他模型是 assisted（被告知需修改哪些文件）；完整技术报告当时未发布，只称「we plan to publish a more detailed technical report soon」。 | NEEDS CONTEXT |\n| 「Devin 演示是假的」 | Devin 的演示纯属造假，产品名不副实。 | 这是博主基于逐帧复现的指控，不是监管或司法结论；Cognition 未公开逐条回应，也未放出未剪辑素材。2025-01 The Register 报道测试者称其表现不佳；但 Devin 2.0 于 2025-04 正常发布。 | ALLEGATION · 未决 |\n| 「首个 AI 软件工程师」 | Devin 是史上第一个能独立工作的 AI 软件工程师。 | 发布时 Devin 仅处于 early access（需申请 waitlist）；HN 当日即有评论质疑「first」的措辞，并称 Upwork 演示任务「像是为测试专门设计的」。 | MARKETING |\n\n## 5. ENTITY GRAPH (WHOIS)\n- **Cognition（Cognition AI / Cognition Labs）** (应用 AI 实验室，Devin 开发方): 由 Scott Wu 等创立的 AI 编程公司，2024-03-12 发布 Devin 并获 Founders Fund 领投的 $21M A 轮；后推出 Devin 2.0，并于 2025-07 收购 Windsurf。\n  - Signals: Devin | $21M Series A（Founders Fund） | Scott Wu, CEO\n- **Internet of Bugs（Carl Brown）** (YouTube 频道主 / 35 年经验软件工程师): 以逐帧复现官方演示的方式质疑 Devin 宣传视频，视频在 HN 获 302 分；本人在 HN 讨论串（carlbrown）中称演示描述与视频内容不符是「a lie, pure and simple」。\n  - Signals: 约 25 分钟逐帧分析 | HN 302 分 | carlbrown on HN\n\n## 6. HARD RECEIPTS (PRIMARY ANCHORS)\n- **[cognition]** [Introducing Devin, the first AI software engineer](https://cognition.com/blog/introducing-devin) — \"We even tried giving Devin real jobs on Upwork and it could do those too!\"\n- **[hn]** [Debunking Devin: \"First AI Software Engineer\" Upwork Lie Exposed [video]（HN item 40008109，302 分）](https://hn.algolia.com/api/v1/items/40008109) — \"The company said in the description of the demo video that Devin did something in the demo video that Devin clearly did not do in the demo video. That's a lie, pure and simple, and no statements made elsewhere can make that lie any less a lie.\"\n- **[ithome]** [世界首个 AI 程序员 Devin 视频竟造假？博主逐帧解析，Devin 代码任务完成很糟糕（新智元）](https://www.ithome.com/0/761/728.htm) — \"博主自己复制了 Devin 尝试做的任务，花费了大约 36 分钟。然而，Devin 用了至少 6 个小时，甚至可能超过一天。\"\n- **[thepaper]** [澎湃新闻：全球首个AI程序员Devin造假？业内人士：质疑有理，但程序员已离不开AI](https://baijiahao.baidu.com/s?id=1796537828913854686\u0026wfr=spider\u0026for=pc) — \"演示视频的前部分显示是3月9日下午3时25分，但后半部分的时间段却显示的是9日21时41分，这意味着Devin处理工作前后有6个小时20分钟的间隔。而卡尔在自己实际操作的过程中，仅花了35分55秒就可以复现Devin的工作。\"\n- **[cognition]** [Devin 2.0](https://cognition.com/blog/devin-2) — \"Today, we're excited to announce Devin 2.0: a new agent-native IDE experience for working with Devin, along with a flexible new plan starting at $20.\"\n- **[theregister]** [Tool touted as 'first AI software engineer' is bad at its job, testers claim](https://www.theregister.com/2025/01/23/ai_developer_devin_poor_reviews/) — \"Tool touted as 'first AI software engineer' is bad at its job, testers claim\"\n\n## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)\n- Cognition 未公开逐条回应 Internet of Bugs 的指控，也未发布演示视频的未剪辑原始素材或 SWE-bench 的完整技术报告（发布时称「we plan to publish a more detailed technical report soon」）。\n- Devin 发布时仍为邀请制，第三方无法独立复现官方演示；The Register 2025-01 测试者评价所依据的测试方法本档案未逐条核实。\n- 部分二手转述把打假视频写作「Devin AI: The demo was fake?」；本档案核实到的原始视频标题为《Debunking Devin: \"First AI Software Engineer\" Upwork Lie Exposed》（YouTube ID tNmgmwEtoWE）。该视频所在平台在本环境不可直连，故以 HN 条目作为回执。\n\n\u003c!-- Mounted via Wind.ai (https://wind.ai) · Bridge the cutoff gap. --\u003e"}</script>
+<script>
+(() => {
+  const payload = JSON.parse(document.getElementById('wind-data').textContent);
+  const D = payload.dossier;
+  const ACCENT = payload.accent || '#ff8a2b';
+  const AI_PACK_MD = payload.packMarkdown || '';
+  const root = document.documentElement;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  function setMode(mode) {
+    root.setAttribute('data-mode', mode);
+    document.querySelectorAll('[data-set-mode]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-set-mode') === mode);
+    });
+  }
+
+  document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.getAttribute('data-set-mode')));
+  });
+
+  // Keyboard shortcut: press D to flip Dream <-> Reality
+  document.addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'd' || e.key === 'D') {
+      const cur = root.getAttribute('data-mode');
+      setMode(cur === 'dream' ? 'reality' : 'dream');
+      showToast(cur === 'dream' ? 'Switched to REALITY mode' : 'Switched to DREAM mode');
+    }
+  });
+
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  document.getElementById('lang-btn').addEventListener('click', () => {
+    const next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', next);
+    showToast(next === 'zh' ? '界面已切至中文' : 'UI switched to English');
+  });
+
+  document.getElementById('copy-pack-btn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(AI_PACK_MD);
+      showToast('Copied AI Context Pack (.wind.md)');
+    } catch {
+      prompt('Copy AI Context Pack (.wind.md):', AI_PACK_MD);
+    }
+  });
+
+  document.getElementById('copy-social-btn').addEventListener('click', async () => {
+    const topReceipt = D.receipts && D.receipts[0] && D.receipts[0].url ? D.receipts[0].url : '';
+    const text = [
+      '⚡ [' + D.verdict_badge + '] ' + D.title,
+      '',
+      '🔨 ' + (D.roast_verdict || D.tldr_reality),
+      topReceipt ? ('📎 Receipt: ' + topReceipt) : '',
+      '#WindAI — npx skills add Spearmintai/wind.ai -g',
+    ].filter(Boolean).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied share summary for X / WeChat');
+    } catch {
+      prompt('Copy share summary:', text);
+    }
+  });
+
+  // --- Client-side Zero-Dep Canvas Share Card Generator ---
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const chars = Array.from(String(text || ''));
+    const lines = [];
+    let line = '';
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (ch === '\n') {
+        lines.push(line);
+        line = '';
+        continue;
+      }
+      const test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+        lines.push(line);
+        line = ch;
+        if (lines.length >= maxLines) {
+          lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+          return lines;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function downloadCanvas(canvas, filename) {
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('Saved ' + filename);
+  }
+
+  // 1) Landscape 1200x630 Card for X / GitHub
+  function renderLandscapePng() {
+    const W = 1200, H = 630;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle accent glow top right
+    const g = ctx.createRadialGradient(W, 0, 40, W, 0, 620);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.22)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // HAMMER DOSSIER', 48, 48);
+
+    // Verdict pill
+    const badgeText = String(D.verdict_badge || '').slice(0, 44);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    const bw = Math.min(ctx.measureText(badgeText).width + 28, 520);
+    roundRect(ctx, W - bw - 48, 26, bw, 32, 16);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(badgeText, W - bw - 34, 47);
+
+    // Title
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 34px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const titleLines = wrapCanvasText(ctx, D.title, W - 96, 2);
+    titleLines.forEach((ln, i) => ctx.fillText(ln, 48, 104 + i * 44));
+
+    // Split Dream vs Reality panels
+    const panelY = 186, panelH = 228, panelW = (W - 116) / 2;
+    // Dream (left)
+    roundRect(ctx, 48, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(167, 139, 250, 0.14)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+    ctx.stroke();
+    ctx.fillStyle = '#c4b5fd';
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🌊 NARRATIVE · 风向 / 媒体向', 68, panelY + 32);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const dreamLines = wrapCanvasText(ctx, D.tldr_narrative || D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
+    dreamLines.forEach((ln, i) => ctx.fillText(ln, 68, panelY + 66 + i * 26));
+
+    // Facts (right)
+    const rx = 48 + panelW + 20;
+    roundRect(ctx, rx, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(255, 59, 92, 0.13)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('📌 FACTS · 事实像（实际发生了什么）', rx + 20, panelY + 32);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const realLines = wrapCanvasText(ctx, D.tldr_facts || D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
+    realLines.forEach((ln, i) => ctx.fillText(ln, rx + 20, panelY + 66 + i * 26));
+
+    // Roast Verdict box
+    const roastY = 434;
+    roundRect(ctx, 48, roastY, W - 96, 122, 14);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.10)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, roastY, 6, 122);
+    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ SAVAGE VERDICT // 毒舌判词', 70, roastY + 28);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 19px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || '', W - 140, 3);
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 70, roastY + 58 + i * 26));
+
+    // Footer watermark
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('wind.ai · npx skills add Spearmintai/wind.ai -g', 48, H - 26);
+    ctx.fillText((D.generated_at || '').slice(0, 10) + ' · ' + D.slug, W - 340, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-card-1200x630.png');
+  }
+
+  // 2) Vertical Poster 900x1400 for WeChat Groups & Xiaohongshu
+  function renderPosterPng() {
+    const W = 900, H = 1400;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    const g = ctx.createRadialGradient(W / 2, 0, 40, W / 2, 0, 720);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.24)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    let y = 58;
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 18px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // 锤锤包 HAMMER POSTER', 48, y);
+
+    y += 28;
+    roundRect(ctx, 48, y, W - 96, 40, 20);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(String(D.verdict_badge || ''), 68, y + 26);
+
+    y += 88;
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 38px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const tLines = wrapCanvasText(ctx, D.title, W - 96, 3);
+    tLines.forEach((ln) => { ctx.fillText(ln, 48, y); y += 50; });
+
+    // Roast card first on poster (highest screenshot punch!)
+    y += 8;
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || D.tldr_reality, W - 140, 5);
+    const roastH = 54 + roastLines.length * 30;
+    roundRect(ctx, 48, y, W - 96, roastH, 16);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.12)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, y, 7, roastH);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ 毒舌判词 // SAVAGE VERDICT', 72, y + 30);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 21px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 72, y + 64 + i * 30));
+    y += roastH + 26;
+
+    // Top 3 Palette Rows
+    ctx.fillStyle = '#939bb0';
+    ctx.font = 'bold 15px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🎨 调色盘 // 风向/媒体向 vs. 事实像', 48, y);
+    y += 20;
+
+    const rows = (D.palette || []).slice(0, 3);
+    for (const row of rows) {
+      if (y > H - 180) break;
+      const dLines = wrapCanvasText(ctx, '🌊 风向: ' + (row.narrative || row.dream || ''), W - 136, 3);
+      const rLines = wrapCanvasText(ctx, '📌 事实: ' + (row.facts || row.reality || ''), W - 136, 4);
+      const boxH = 58 + (dLines.length + rLines.length) * 26 + 16;
+      roundRect(ctx, 48, y, W - 96, boxH, 14);
+      ctx.fillStyle = '#151824';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#eef1f7';
+      ctx.font = 'bold 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(String(row.aspect || '').slice(0, 36), 68, y + 32);
+
+      if (row.tag) {
+        ctx.fillStyle = ACCENT;
+        ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+        ctx.fillText('[' + row.tag + ']', W - 210, y + 32);
+      }
+
+      let cy = y + 64;
+      ctx.fillStyle = '#c4b5fd';
+      ctx.font = '17px "PingFang SC", "Microsoft YaHei", sans-serif';
+      dLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+      cy += 6;
+      ctx.fillStyle = '#f1f5f9';
+      rLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+
+      y += boxH + 16;
+    }
+
+    // Footer bar
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath();
+    ctx.moveTo(48, H - 84);
+    ctx.lineTo(W - 48, H - 84);
+    ctx.stroke();
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('WIND.AI — Give your AI your live internet speed.', 48, H - 52);
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('npx skills add Spearmintai/wind.ai -g  ·  ' + (D.generated_at || '').slice(0, 10), 48, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-poster-900x1400.png');
+  }
+
+  document.getElementById('png-x-btn').addEventListener('click', renderLandscapePng);
+  document.getElementById('png-poster-btn').addEventListener('click', renderPosterPng);
+})();
+</script>
+</body>
+</html>

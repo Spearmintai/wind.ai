@@ -1,10 +1,10 @@
 {
   "schema": "wind.dossier.v1",
   "slug": "hypit-growth-path",
-  "title": "Hypit 爆火路径拆解：13 天 0 → 1.3 万 Star，火是谁点的？",
-  "subtitle": "Wind 原生时间线（2026-09-01 → 2026-12-24，30 个时间截断窗口）+ GitHub 发布/提交/Star 曲线采样 + 14 篇中英文报道与 30+ 社区信号",
+  "title": "Hypit 爆火路径拆解：9 天 ≈885 → 13,621 Star，火是谁点的？",
+  "subtitle": "独立分析，仅基于公开数据（GitHub、X、公众号、Web），与 Hypit 无关联——感谢 Hypit 团队公开构建。Wind 原生时间线（2026-09-01 → 2026-12-24，30 个时间截断窗口）+ GitHub 发布/提交/Star 曲线采样 + 14 篇中英文报道与 30+ 社区信号",
   "category": "GROWTH TEARDOWN",
-  "generated_at": "2026-12-23T18:55:18.975Z",
+  "generated_at": "2026-12-24T06:12:21.248Z",
   "verdict_badge": "产品自燃 · 文章只是助燃",
   "verdict_tone": "legit",
   "confidence": "MEDIUM",

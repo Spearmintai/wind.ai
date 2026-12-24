@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="reality" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';" />
+<title>WIND DOSSIER · Theranos：一滴血骗局，90 亿美元估值的崩塌 (2003→2015→2022)</title>
+<style>
+  :root {
+    --bg: #090a0f;
+    --bg-elev: #11131c;
+    --bg-card: #151824;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #eef1f7;
+    --muted: #939bb0;
+    --accent: #ff3b5c;
+    --accent-bg: rgba(255,59,92,0.14);
+    --accent-border: rgba(255,59,92,0.45);
+    --dream: #a78bfa;
+    --dream-bg: rgba(167, 139, 250, 0.13);
+    --reality: #38bdf8;
+    --reality-bg: rgba(56, 189, 248, 0.10);
+    --gold: #f5c542;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  html[data-theme="light"] {
+    --bg: #f6f7fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: rgba(15, 23, 42, 0.10);
+    --text: #0f172a;
+    --muted: #475569;
+    --dream-bg: rgba(124, 58, 237, 0.07);
+    --reality-bg: rgba(2, 132, 199, 0.07);
+  }
+  html[data-lang="zh"] .l-en { display: none; }
+  html[data-lang="en"] .l-zh { display: none; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand strong { color: var(--text); font-weight: 700; }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .mode-btn.active[data-set-mode="dream"] { background: var(--dream); color: #0b0714; }
+  .mode-btn.active[data-set-mode="reality"] { background: var(--accent); color: #0b0a0d; }
+  .mode-btn.active[data-set-mode="split"] { background: var(--text); color: var(--bg); }
+  .action-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .action-btn:hover { border-color: var(--accent); }
+  .action-btn.primary {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .kbd-hint {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+  }
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+  }
+  .hero {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 30px;
+    background: radial-gradient(120% 100% at 100% 0%, var(--accent-bg), transparent 55%), var(--bg-elev);
+    margin-bottom: 24px;
+    transition: background 0.3s ease;
+  }
+  html[data-mode="dream"] .hero {
+    background: radial-gradient(120% 100% at 0% 0%, rgba(167,139,250,0.22), transparent 60%), var(--bg-elev);
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .cat-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .subtitle { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+  .lens-box {
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  html[data-mode="dream"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="dream"] .lens-reality { display: none; }
+  html[data-mode="reality"] .lens-dream { display: none; }
+  html[data-mode="reality"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  html[data-mode="split"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="split"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  .lens-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-card {
+    border-left: 4px solid var(--gold);
+    background: linear-gradient(90deg, rgba(245,197,66,0.12), transparent 72%);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 14px;
+  }
+  html[data-mode="dream"] .roast-card { opacity: 0.3; filter: blur(3px); }
+  .roast-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-text { font-size: 16px; font-weight: 600; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 20px 0 34px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-value { font-size: 24px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+  .stat-delta { font-size: 12px; color: var(--accent); margin-top: 4px; font-family: var(--mono); }
+  section { margin-bottom: 38px; }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .sec-title h2 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+  .sec-title span { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .palette-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .palette-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .palette-aspect { font-weight: 700; font-size: 14px; }
+  .palette-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .palette-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .palette-grid { grid-template-columns: 1fr; } }
+  .palette-col { padding: 15px 18px; transition: opacity 0.2s ease, filter 0.2s ease; }
+  .dream-col { background: var(--dream-bg); border-right: 1px solid var(--border); }
+  .reality-col { background: var(--reality-bg); }
+  html[data-mode="dream"] .reality-col { opacity: 0.22; filter: blur(1.5px); }
+  html[data-mode="reality"] .dream-col { opacity: 0.6; }
+  .col-eyebrow { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+  .col-body { font-size: 14px; }
+  .col-ref { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .timeline { position: relative; padding-left: 16px; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 115px 18px 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .tl-item { grid-template-columns: 1fr; } .tl-dot { display: none; } }
+  .tl-time { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 12px; text-align: right; }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin: 16px auto 0;
+    box-shadow: 0 0 0 4px var(--accent-bg);
+  }
+  .tl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+  .tl-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+  .tl-actor { font-weight: 700; font-size: 13px; }
+  .tl-src { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-event { font-size: 14px; }
+  .tl-note { font-size: 12px; color: var(--gold); margin-top: 6px; }
+  .tl-mood { font-family: var(--mono); font-size: 10px; color: var(--gold); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-quote { font-size: 13px; color: var(--muted); margin-top: 7px; font-style: italic; border-left: 2px solid var(--border); padding-left: 9px; }
+  .tl-quote a, .tl-link a { color: var(--accent); text-decoration: none; font-style: normal; }
+  .tl-voices { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .tl-link { font-family: var(--mono); font-size: 11px; margin-top: 5px; word-break: break-all; }
+  .whois-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .whois-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .whois-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; margin-bottom: 8px; }
+  .whois-name { font-weight: 800; font-size: 16px; }
+  .whois-role { font-size: 12px; color: var(--muted); }
+  .whois-handle { font-family: var(--mono); font-size: 11px; color: var(--reality); }
+  .whois-summary { font-size: 13px; margin-bottom: 10px; }
+  .whois-signals { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sig-chip { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+  .receipt-item { display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+  .receipt-src { font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); flex-shrink: 0; }
+  .receipt-link { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .receipt-link:hover { color: var(--accent); text-decoration: underline; }
+  .receipt-quote { font-size: 13px; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .unknowns { padding-left: 20px; color: var(--muted); font-size: 14px; }
+  footer {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; }
+  @media print {
+    .topbar, .toast { display: none !important; }
+    body { background: #fff !important; color: #111 !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <strong>WIND.AI</strong>
+        <span>// theranos-elizabeth-holmes</span>
+        <span class="kbd-hint" title="Press D to flip Dream vs. Reality">D</span>
+      </div>
+      <div class="controls">
+        <div class="mode-switch" role="group" aria-label="Facts vs Narrative lens toggle">
+          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">风向/媒体向</span><span class="l-en">Narrative</span></button>
+          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">事实像</span><span class="l-en">Facts</span></button>
+          <button class="mode-btn" data-set-mode="split"><span class="l-zh">双镜对照</span><span class="l-en">Split</span></button>
+        </div>
+        <button class="action-btn primary" id="png-x-btn" title="1200×630 Landscape Share Card for X & GitHub"><span class="l-zh">存横图 PNG</span><span class="l-en">PNG 1200×630</span></button>
+        <button class="action-btn primary" id="png-poster-btn" title="900×1400 Vertical Long Poster for WeChat & Xiaohongshu"><span class="l-zh">存长图海报</span><span class="l-en">Poster PNG</span></button>
+        <button class="action-btn" id="copy-social-btn"><span class="l-zh">复制发群/X</span><span class="l-en">Copy for X</span></button>
+        <button class="action-btn" id="copy-pack-btn"><span class="l-zh">复制 AI 包</span><span class="l-en">Copy .wind.md</span></button>
+        <button class="action-btn" id="lang-btn">EN/中</button>
+        <button class="action-btn" id="theme-btn">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-eyebrow">
+        <span class="badge">CONVICTED · 一滴血的谎言，四项欺诈罪成立</span>
+        <span class="cat-pill">FRAUD CASE FILE · 硅谷最大医疗骗局</span>
+        <span class="cat-pill">CONFIDENCE: HIGH</span>
+        <span class="cat-pill">2026-12-24 08:00 UTC</span>
+      </div>
+      <h1>Theranos：一滴血骗局，90 亿美元估值的崩塌 (2003→2015→2022)</h1>
+      <p class="subtitle">Wind Live Check · 2026-12-24 · SEC 2018-41 + SEC 诉状 + SEC LR-24069 + CNBC（判决/量刑/入狱）+ CourtListener 案卷</p>
+
+      <div class="lens-box lens-dream">
+        <div class="lens-label"><span class="l-zh">🌊 风向 / 媒体向 — 主流舆论怎么看、情绪往哪走</span><span class="l-en">🌊 NARRATIVE / SENTIMENT — HOW THE CROWD &amp; MEDIA FRAME IT</span></div>
+        <div>大学二年级辍学的伊丽莎白·霍姆斯（Elizabeth Holmes）在 2003 年创立 Theranos，宣称用指尖一滴血就能在自研便携分析仪上完成全面血检，彻底革新血液检测行业。2014 年公司私募估值达 90 亿美元，霍姆斯被媒体封为「下一个乔布斯」，是硅谷最耀眼的女性创始人之一。</div>
+      </div>
+
+      <div class="lens-box lens-reality">
+        <div class="lens-label"><span class="l-zh">📌 事实像 — 纯粹发生了什么（去情绪化实锤）</span><span class="l-en">📌 FACTUAL GROUND TRUTH — WHAT ACTUALLY HAPPENED</span></div>
+        <div>SEC 2018 年 3 月 14 日通报：Theranos、霍姆斯与前总裁巴尔瓦尼在 2013–2015 年间以「便携分析仪可做全面血检」的虚假陈述，从投资者处募得超过 7 亿美元；实际上自研分析仪只能完成少数检测，绝大多数患者检测是在改装的第三方商用分析仪上完成的，公司 2014 年运营收入仅略高于 10 万美元。2015 年 10 月 WSJ 记者 John Carreyrou 的系列调查报道拆穿叙事；2018 年公司解散、霍姆斯被刑事起诉；2022 年 1 月 3 日陪审团裁定 4 项欺诈罪名成立（3 项电信欺诈 + 1 项共谋），2022 年 11 月 18 日判处 135 个月监禁，2023 年 5 月 30 日到德州布莱恩的联邦监狱报到服刑。</div>
+      </div>
+
+      
+      <div class="roast-card">
+        <div class="roast-label"><span class="l-zh">⚡ WIND 一针见血 // EVIDENCE-LOCKED VERDICT</span><span class="l-en">⚡ WIND VERDICT // EVIDENCE-LOCKED</span></div>
+        <div class="roast-text">90 亿美元估值不是被一篇报道吓崩的，而是被 SEC 的诉状写明：自研分析仪只能完成少数检测，绝大多数患者检测跑在改装的第三方商用仪器上——2015 年的 WSJ 只是把这句话登了出来。霍姆斯亲自出庭作证称自己「无意欺骗任何人」，陪审团用 4 项有罪、4 项无罪、3 项流审告诉她：故事可以动人，仪器不会陪演。2023 年 5 月 30 日她走进德州布莱恩的联邦监狱时，黑色高领衫还在，90 亿美元已经不在了。</div>
+      </div>
+      
+    </div>
+
+    <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">PEAK VALUATION</div>
+      <div class="stat-value">$9B</div>
+      <div class="stat-delta">2014 年私募估值峰值（CNBC）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">RAISED FROM INVESTORS</div>
+      <div class="stat-value">&gt;$700M</div>
+      <div class="stat-delta">SEC：2013–2015 年虚假陈述募资</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">JURY VERDICT</div>
+      <div class="stat-value">4 of 11 counts</div>
+      <div class="stat-delta">3 项电信欺诈 + 1 项共谋 · 2022-01-03</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">SENTENCE</div>
+      <div class="stat-value">135 months</div>
+      <div class="stat-delta">11 年 3 个月 · 2022-11-18</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">PRISON REPORT DATE</div>
+      <div class="stat-value">2023-05-30</div>
+      <div class="stat-delta">德州 Bryan 联邦监狱营</div>
+    </div>
+  </div>
+
+    
+    <section id="timeline">
+      <div class="sec-title">
+        <h2><span class="l-zh">编年史 · 事件时间线（核心主干）</span><span class="l-en">Chronicle · Verified Timeline</span></h2>
+        <span>6 chronological beats</span>
+      </div>
+      <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">2003</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Elizabeth Holmes</span>
+          <span class="tl-src">SEC 诉状</span>
+          
+        </div>
+        <div class="tl-event">霍姆斯大学二年级辍学后创立 Theranos（特拉华州注册），主打用少量血液完成全面检测的便携分析仪。</div>
+        <div class="tl-note">故事起点：技术尚未成型，叙事先行。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2014</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Theranos / 私募投资人</span>
+          <span class="tl-src">CNBC</span>
+          
+        </div>
+        <div class="tl-event">Theranos 私募估值达 90 亿美元；CNBC 称霍姆斯累计从高知名度投资人处募资 9.45 亿美元，被视为「下一个乔布斯」。</div>
+        <div class="tl-note">Dream 顶点。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2015-10</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">WSJ / John Carreyrou</span>
+          <span class="tl-src">CNBC</span>
+          
+        </div>
+        <div class="tl-event">《华尔街日报》记者 John Carreyrou 发表系列调查报道，质疑 Theranos 血液检测技术的实际能力。</div>
+        <div class="tl-note">第一块多米诺骨牌。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2018-03-14 → 2018-09</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">SEC / DOJ / Theranos</span>
+          <span class="tl-src">SEC + CNBC</span>
+          
+        </div>
+        <div class="tl-event">SEC 起诉 Theranos、霍姆斯与巴尔瓦尼（虚假陈述募资超 7 亿美元），霍姆斯以 50 万美元罚款、10 年高管/董事禁入、退还 1,890 万股并放弃投票控制权和解；同年霍姆斯与巴尔瓦尼被联邦刑事起诉，Theranos 随后解散。</div>
+        <div class="tl-note">监管实锤落地，公司走向终结。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2022-01-03</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">联邦陪审团（圣何塞）</span>
+          <span class="tl-src">CNBC</span>
+          
+        </div>
+        <div class="tl-event">裁定霍姆斯 4 项罪名成立：1 项共谋电信欺诈 + 3 项针对具体投资人的电信欺诈；4 项针对患者的罪名无罪，3 项未达成一致（后流审）。</div>
+        <div class="tl-note">11 项指控，4 项有罪。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2022-11-18 → 2023-05-30</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">Judge Edward Davila</span>
+          <span class="tl-src">CNBC</span>
+          
+        </div>
+        <div class="tl-event">判处 135 个月（11 年 3 个月）监禁；霍姆斯于 2023 年 5 月 30 日到德州布莱恩（Bryan, Texas）最低安全级别联邦监狱报到服刑。</div>
+        <div class="tl-note">终局。</div>
+        
+        
+        
+      </div>
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="palette">
+      <div class="sec-title">
+        <h2><span class="l-zh">调色盘 · 风向/宣称 vs. 事实像</span><span class="l-en">Palette · Narrative vs. Facts</span></h2>
+        <span>4 aligned contrasts</span>
+      </div>
+      
+    <div class="palette-row" data-idx="0">
+      <div class="palette-head">
+        <span class="palette-aspect">「一滴血做全面检测」的产品宣称</span>
+        <span class="palette-tag">FALSE</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">Theranos 的便携式血液分析仪只需指尖采血，就能完成从常规检测到罕见病筛查的全面血检，将「革新血液检测行业」。</div>
+          <div class="col-ref">Theranos 投资者材料与产品演示（SEC 诉状转述）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">SEC 诉状称，Theranos 自研分析仪实际只能完成少数检测；绝大多数患者检测是在改装的、其他厂商生产的行业标准商用分析仪上完成的。</div>
+          <div class="col-ref">SEC v. Holmes 诉状（2018-03-14）</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="1">
+      <div class="palette-head">
+        <span class="palette-aspect">「已部署阿富汗战场、2014 年收入将超 1 亿美元」</span>
+        <span class="palette-tag">FALSE</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">产品已部署在美国国防部阿富汗战场与医疗直升机上，公司 2014 年将创造超过 1 亿美元收入。</div>
+          <div class="col-ref">Theranos 对投资者的陈述（SEC 2018-41）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">SEC 通报：Theranos 技术从未被美国国防部部署，2014 年运营收入仅「略高于 10 万美元」。</div>
+          <div class="col-ref">SEC Press Release 2018-41</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="2">
+      <div class="palette-head">
+        <span class="palette-aspect">「下一个乔布斯」的硅谷宠儿叙事</span>
+        <span class="palette-tag">COLLAPSED</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">巅峰估值 90 亿美元，霍姆斯是「下一个乔布斯」、硅谷宠儿与曾经的亿万富翁，投资人包括默多克、沃尔顿家族与德沃斯家族。</div>
+          <div class="col-ref">CNBC 判决报道（2022-01-03）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">2015 年 10 月 WSJ 记者 John Carreyrou 发表系列调查报道质疑其技术；2018 年 3 月 SEC 指控欺诈并达成和解，同年公司解散、霍姆斯被刑事起诉。</div>
+          <div class="col-ref">CNBC（2022-01-03）/ SEC 2018-41</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="3">
+      <div class="palette-head">
+        <span class="palette-aspect">「我无意欺骗任何人」的庭审自辩</span>
+        <span class="palette-tag">REJECTED BY JURY</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">霍姆斯出庭作证称自己没有意图欺骗投资者与患者，并把实验室的问题归咎于员工。</div>
+          <div class="col-ref">CNBC 判决报道（2022-01-03）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">陪审团认定其 4 项针对投资者的罪名成立（3 项电信欺诈 + 1 项共谋）；4 项针对患者的罪名无罪，另 3 项未能达成一致、后被裁定流审。</div>
+          <div class="col-ref">CNBC（2022-01-03）/ CourtListener 案卷</div>
+        </div>
+      </div>
+    </div>
+  
+    </section>
+    
+
+    
+    <section id="whois">
+      <div class="sec-title">
+        <h2><span class="l-zh">实体档案 · 公开履历</span><span class="l-en">Whois · Public Track Record</span></h2>
+        <span>2 entities</span>
+      </div>
+      <div class="whois-grid">
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">Elizabeth Holmes（伊丽莎白·霍姆斯）</div>
+          <div class="whois-role">Founder &amp; CEO, Theranos (2003–2018)</div>
+        </div>
+        <span class="whois-handle">United States v. Holmes · 5:18-cr-00258 (N.D. Cal.)</span>
+      </div>
+      <div class="whois-summary">大学二年级辍学后于 2003 年创立 Theranos；2014 年公司估值 90 亿美元，她被称为「下一个乔布斯」。2018 年被 SEC 指控欺诈并和解，同年被联邦刑事起诉；2022 年 1 月 3 日被判 4 项欺诈罪成立，11 月 18 日获刑 135 个月；2023 年 5 月 30 日入狱。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">4/11 counts guilty (2022-01-03)</span><span class="sig-chip">135 months (2022-11-18)</span><span class="sig-chip">SEC: $500k penalty + 10-year officer bar</span>
+        </div>
+      
+    </div>
+  
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">Ramesh &quot;Sunny&quot; Balwani（巴尔瓦尼）</div>
+          <div class="whois-role">Former President &amp; COO, Theranos</div>
+        </div>
+        <span class="whois-handle">United States v. Balwani · 5:18-cr-00258 (N.D. Cal.)</span>
+      </div>
+      <div class="whois-summary">2009 年加入 Theranos 任总裁兼首席运营官，负责监督实验室；与霍姆斯一同被 SEC 指控并被联邦刑事起诉。2022 年 7 月 7 日，陪审团认定其 10 项电信欺诈与 2 项共谋罪名全部成立。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">SEC 同案被告（2018-03-14）</span><span class="sig-chip">12/12 counts guilty (2022-07-07)</span><span class="sig-chip">曾主管 Theranos 实验室</span>
+        </div>
+      
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="receipts">
+      <div class="sec-title">
+        <h2><span class="l-zh">一手实锤 · 原始信源</span><span class="l-en">Receipts · Primary Anchors</span></h2>
+        <span>6 anchored sources</span>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        
+    <div class="receipt-item">
+      <span class="receipt-src">sec</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.sec.gov/newsroom/press-releases/2018-41" target="_blank" rel="noopener noreferrer">SEC Press Release 2018-41: Theranos, CEO Holmes, and Former President Balwani Charged With Massive Fraud</a>
+        <div class="receipt-quote">“In truth, according to the SEC’s complaint, Theranos’ proprietary analyzer could complete only a small number of tests, and the company conducted the vast majority of patient tests on modified and industry-standard commercial analyzers manufactured by others.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">sec</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.sec.gov/files/litigation/complaints/2018/comp-pr2018-41-theranos-holmes.pdf" target="_blank" rel="noopener noreferrer">SEC v. Elizabeth Holmes and Theranos, Inc. — Complaint (N.D. Cal., filed 2018-03-14)</a>
+        <div class="receipt-quote">“Holmes, Balwani, and Theranos raised more than $700 million from late 2013 to 2015 while deceiving investors by making it appear as if Theranos had successfully developed a commercially-ready portable blood analyzer that could perform a full range of laboratory tests from a small sample of blood.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">sec</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.sec.gov/enforcement-litigation/litigation-releases/lr-24069" target="_blank" rel="noopener noreferrer">SEC Litigation Release LR-24069: Elizabeth Holmes, et al. and Ramesh &quot;Sunny&quot; Balwani</a>
+        <div class="receipt-quote">“Holmes agreed to pay a $500,000 penalty, be barred from serving as an officer or director of a public company for 10 years, return the remaining 18.9 million shares that she obtained during the fraud, and relinquish her voting control of Theranos by converting her super-majority Theranos Class B Common Shares to Class A Common Shares.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">web</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.cnbc.com/2022/01/03/jurors-in-holmes-trial-remain-deadlocked-on-three-of-11-fraud-counts.html" target="_blank" rel="noopener noreferrer">CNBC: Jury finds Elizabeth Holmes guilty on multiple charges in fraud trial (2022-01-03)</a>
+        <div class="receipt-quote">“In the end, the jurors convicted Holmes, 37, of one count of conspiracy to commit wire fraud and three counts of wire fraud against specific investors.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">web</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.cnbc.com/2022/11/18/former-theranos-ceo-elizabeth-holmes-sentenced-to-more-than-11-years-in-prison.html" target="_blank" rel="noopener noreferrer">CNBC: Theranos founder Elizabeth Holmes sentenced to over 11 years in prison (2022-11-18)</a>
+        <div class="receipt-quote">“Theranos founder Elizabeth Holmes was sentenced Friday to 135 months in prison. … Once valued at $9 billion by private investors, Theranos shut down in 2018.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">web</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.cnbc.com/2023/05/30/elizabeth-holmes-set-to-report-to-prison-on-tuesday.html" target="_blank" rel="noopener noreferrer">CNBC: Elizabeth Holmes reports to prison (2023-05-30)</a>
+        <div class="receipt-quote">“Disgraced Theranos CEO Elizabeth Holmes reported to prison Tuesday to begin her more than 11-year sentence.”</div>
+      </div>
+    </div>
+  
+      </div>
+    </section>
+    
+
+    
+    <section id="unknowns">
+      <div class="sec-title">
+        <h2><span class="l-zh">未证实边界 · Open Unknowns</span><span class="l-en">Open Unknowns · Epistemic Boundary</span></h2>
+        <span>verify everything yourself</span>
+      </div>
+      <ul class="unknowns"><li>SEC 称 2013–2015 年虚假陈述募资「超过 7 亿美元」，CNBC 判决报道称霍姆斯累计募资 9.45 亿美元——两者统计口径与时间范围不同，本次未在可核验来源中对齐。</li><li>陪审团对 3 项指控未能达成一致（后被裁定流审）；检方是否重审这 3 项、以及霍姆斯此后上诉的最终结果，本次未在可核验来源中逐一确认。</li><li>Theranos 患者检测的具体错误率与受影响人数，在本次引用的 SEC 文件与 CNBC 报道中没有统一数字。</li></ul>
+    </section>
+    
+
+    <footer>
+      <div>Compiled by <strong>Wind.ai</strong> · Your agent is 6 months behind reality. Give it your live internet speed.</div>
+      <div><code>npx skills add Spearmintai/wind.ai -g</code></div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Done</div>
+
+<script type="application/json" id="wind-data">{"dossier":{"schema":"wind.dossier.v1","slug":"theranos-elizabeth-holmes","title":"Theranos：一滴血骗局，90 亿美元估值的崩塌 (2003→2015→2022)","subtitle":"Wind Live Check · 2026-12-24 · SEC 2018-41 + SEC 诉状 + SEC LR-24069 + CNBC（判决/量刑/入狱）+ CourtListener 案卷","category":"FRAUD CASE FILE · 硅谷最大医疗骗局","generated_at":"2026-12-24T08:00:00.000Z","verdict_badge":"CONVICTED · 一滴血的谎言，四项欺诈罪成立","verdict_tone":"fraud","confidence":"HIGH","roast_verdict":"90 亿美元估值不是被一篇报道吓崩的，而是被 SEC 的诉状写明：自研分析仪只能完成少数检测，绝大多数患者检测跑在改装的第三方商用仪器上——2015 年的 WSJ 只是把这句话登了出来。霍姆斯亲自出庭作证称自己「无意欺骗任何人」，陪审团用 4 项有罪、4 项无罪、3 项流审告诉她：故事可以动人，仪器不会陪演。2023 年 5 月 30 日她走进德州布莱恩的联邦监狱时，黑色高领衫还在，90 亿美元已经不在了。","tldr_narrative":"大学二年级辍学的伊丽莎白·霍姆斯（Elizabeth Holmes）在 2003 年创立 Theranos，宣称用指尖一滴血就能在自研便携分析仪上完成全面血检，彻底革新血液检测行业。2014 年公司私募估值达 90 亿美元，霍姆斯被媒体封为「下一个乔布斯」，是硅谷最耀眼的女性创始人之一。","tldr_facts":"SEC 2018 年 3 月 14 日通报：Theranos、霍姆斯与前总裁巴尔瓦尼在 2013–2015 年间以「便携分析仪可做全面血检」的虚假陈述，从投资者处募得超过 7 亿美元；实际上自研分析仪只能完成少数检测，绝大多数患者检测是在改装的第三方商用分析仪上完成的，公司 2014 年运营收入仅略高于 10 万美元。2015 年 10 月 WSJ 记者 John Carreyrou 的系列调查报道拆穿叙事；2018 年公司解散、霍姆斯被刑事起诉；2022 年 1 月 3 日陪审团裁定 4 项欺诈罪名成立（3 项电信欺诈 + 1 项共谋），2022 年 11 月 18 日判处 135 个月监禁，2023 年 5 月 30 日到德州布莱恩的联邦监狱报到服刑。","tldr_dream":"大学二年级辍学的伊丽莎白·霍姆斯（Elizabeth Holmes）在 2003 年创立 Theranos，宣称用指尖一滴血就能在自研便携分析仪上完成全面血检，彻底革新血液检测行业。2014 年公司私募估值达 90 亿美元，霍姆斯被媒体封为「下一个乔布斯」，是硅谷最耀眼的女性创始人之一。","tldr_reality":"SEC 2018 年 3 月 14 日通报：Theranos、霍姆斯与前总裁巴尔瓦尼在 2013–2015 年间以「便携分析仪可做全面血检」的虚假陈述，从投资者处募得超过 7 亿美元；实际上自研分析仪只能完成少数检测，绝大多数患者检测是在改装的第三方商用分析仪上完成的，公司 2014 年运营收入仅略高于 10 万美元。2015 年 10 月 WSJ 记者 John Carreyrou 的系列调查报道拆穿叙事；2018 年公司解散、霍姆斯被刑事起诉；2022 年 1 月 3 日陪审团裁定 4 项欺诈罪名成立（3 项电信欺诈 + 1 项共谋），2022 年 11 月 18 日判处 135 个月监禁，2023 年 5 月 30 日到德州布莱恩的联邦监狱报到服刑。","stats":[{"label":"PEAK VALUATION","value":"$9B","delta":"2014 年私募估值峰值（CNBC）"},{"label":"RAISED FROM INVESTORS","value":"\u003e$700M","delta":"SEC：2013–2015 年虚假陈述募资"},{"label":"JURY VERDICT","value":"4 of 11 counts","delta":"3 项电信欺诈 + 1 项共谋 · 2022-01-03"},{"label":"SENTENCE","value":"135 months","delta":"11 年 3 个月 · 2022-11-18"},{"label":"PRISON REPORT DATE","value":"2023-05-30","delta":"德州 Bryan 联邦监狱营"}],"palette":[{"aspect":"「一滴血做全面检测」的产品宣称","tag":"FALSE","dream":"Theranos 的便携式血液分析仪只需指尖采血，就能完成从常规检测到罕见病筛查的全面血检，将「革新血液检测行业」。","dream_ref":"Theranos 投资者材料与产品演示（SEC 诉状转述）","reality":"SEC 诉状称，Theranos 自研分析仪实际只能完成少数检测；绝大多数患者检测是在改装的、其他厂商生产的行业标准商用分析仪上完成的。","reality_ref":"SEC v. Holmes 诉状（2018-03-14）"},{"aspect":"「已部署阿富汗战场、2014 年收入将超 1 亿美元」","tag":"FALSE","dream":"产品已部署在美国国防部阿富汗战场与医疗直升机上，公司 2014 年将创造超过 1 亿美元收入。","dream_ref":"Theranos 对投资者的陈述（SEC 2018-41）","reality":"SEC 通报：Theranos 技术从未被美国国防部部署，2014 年运营收入仅「略高于 10 万美元」。","reality_ref":"SEC Press Release 2018-41"},{"aspect":"「下一个乔布斯」的硅谷宠儿叙事","tag":"COLLAPSED","dream":"巅峰估值 90 亿美元，霍姆斯是「下一个乔布斯」、硅谷宠儿与曾经的亿万富翁，投资人包括默多克、沃尔顿家族与德沃斯家族。","dream_ref":"CNBC 判决报道（2022-01-03）","reality":"2015 年 10 月 WSJ 记者 John Carreyrou 发表系列调查报道质疑其技术；2018 年 3 月 SEC 指控欺诈并达成和解，同年公司解散、霍姆斯被刑事起诉。","reality_ref":"CNBC（2022-01-03）/ SEC 2018-41"},{"aspect":"「我无意欺骗任何人」的庭审自辩","tag":"REJECTED BY JURY","dream":"霍姆斯出庭作证称自己没有意图欺骗投资者与患者，并把实验室的问题归咎于员工。","dream_ref":"CNBC 判决报道（2022-01-03）","reality":"陪审团认定其 4 项针对投资者的罪名成立（3 项电信欺诈 + 1 项共谋）；4 项针对患者的罪名无罪，另 3 项未能达成一致、后被裁定流审。","reality_ref":"CNBC（2022-01-03）/ CourtListener 案卷"}],"timeline":[{"time":"2003","actor":"Elizabeth Holmes","source":"SEC 诉状","event":"霍姆斯大学二年级辍学后创立 Theranos（特拉华州注册），主打用少量血液完成全面检测的便携分析仪。","note":"故事起点：技术尚未成型，叙事先行。"},{"time":"2014","actor":"Theranos / 私募投资人","source":"CNBC","event":"Theranos 私募估值达 90 亿美元；CNBC 称霍姆斯累计从高知名度投资人处募资 9.45 亿美元，被视为「下一个乔布斯」。","note":"Dream 顶点。"},{"time":"2015-10","actor":"WSJ / John Carreyrou","source":"CNBC","event":"《华尔街日报》记者 John Carreyrou 发表系列调查报道，质疑 Theranos 血液检测技术的实际能力。","note":"第一块多米诺骨牌。"},{"time":"2018-03-14 → 2018-09","actor":"SEC / DOJ / Theranos","source":"SEC + CNBC","event":"SEC 起诉 Theranos、霍姆斯与巴尔瓦尼（虚假陈述募资超 7 亿美元），霍姆斯以 50 万美元罚款、10 年高管/董事禁入、退还 1,890 万股并放弃投票控制权和解；同年霍姆斯与巴尔瓦尼被联邦刑事起诉，Theranos 随后解散。","note":"监管实锤落地，公司走向终结。"},{"time":"2022-01-03","actor":"联邦陪审团（圣何塞）","source":"CNBC","event":"裁定霍姆斯 4 项罪名成立：1 项共谋电信欺诈 + 3 项针对具体投资人的电信欺诈；4 项针对患者的罪名无罪，3 项未达成一致（后流审）。","note":"11 项指控，4 项有罪。"},{"time":"2022-11-18 → 2023-05-30","actor":"Judge Edward Davila","source":"CNBC","event":"判处 135 个月（11 年 3 个月）监禁；霍姆斯于 2023 年 5 月 30 日到德州布莱恩（Bryan, Texas）最低安全级别联邦监狱报到服刑。","note":"终局。"}],"timeline_source":null,"whois":[{"name":"Elizabeth Holmes（伊丽莎白·霍姆斯）","role":"Founder \u0026 CEO, Theranos (2003–2018)","handle":"United States v. Holmes · 5:18-cr-00258 (N.D. Cal.)","summary":"大学二年级辍学后于 2003 年创立 Theranos；2014 年公司估值 90 亿美元，她被称为「下一个乔布斯」。2018 年被 SEC 指控欺诈并和解，同年被联邦刑事起诉；2022 年 1 月 3 日被判 4 项欺诈罪成立，11 月 18 日获刑 135 个月；2023 年 5 月 30 日入狱。","signals":["4/11 counts guilty (2022-01-03)","135 months (2022-11-18)","SEC: $500k penalty + 10-year officer bar"]},{"name":"Ramesh \"Sunny\" Balwani（巴尔瓦尼）","role":"Former President \u0026 COO, Theranos","handle":"United States v. Balwani · 5:18-cr-00258 (N.D. Cal.)","summary":"2009 年加入 Theranos 任总裁兼首席运营官，负责监督实验室；与霍姆斯一同被 SEC 指控并被联邦刑事起诉。2022 年 7 月 7 日，陪审团认定其 10 项电信欺诈与 2 项共谋罪名全部成立。","signals":["SEC 同案被告（2018-03-14）","12/12 counts guilty (2022-07-07)","曾主管 Theranos 实验室"]}],"receipts":[{"source":"sec","title":"SEC Press Release 2018-41: Theranos, CEO Holmes, and Former President Balwani Charged With Massive Fraud","url":"https://www.sec.gov/newsroom/press-releases/2018-41","quote":"In truth, according to the SEC’s complaint, Theranos’ proprietary analyzer could complete only a small number of tests, and the company conducted the vast majority of patient tests on modified and industry-standard commercial analyzers manufactured by others."},{"source":"sec","title":"SEC v. Elizabeth Holmes and Theranos, Inc. — Complaint (N.D. Cal., filed 2018-03-14)","url":"https://www.sec.gov/files/litigation/complaints/2018/comp-pr2018-41-theranos-holmes.pdf","quote":"Holmes, Balwani, and Theranos raised more than $700 million from late 2013 to 2015 while deceiving investors by making it appear as if Theranos had successfully developed a commercially-ready portable blood analyzer that could perform a full range of laboratory tests from a small sample of blood."},{"source":"sec","title":"SEC Litigation Release LR-24069: Elizabeth Holmes, et al. and Ramesh \"Sunny\" Balwani","url":"https://www.sec.gov/enforcement-litigation/litigation-releases/lr-24069","quote":"Holmes agreed to pay a $500,000 penalty, be barred from serving as an officer or director of a public company for 10 years, return the remaining 18.9 million shares that she obtained during the fraud, and relinquish her voting control of Theranos by converting her super-majority Theranos Class B Common Shares to Class A Common Shares."},{"source":"web","title":"CNBC: Jury finds Elizabeth Holmes guilty on multiple charges in fraud trial (2022-01-03)","url":"https://www.cnbc.com/2022/01/03/jurors-in-holmes-trial-remain-deadlocked-on-three-of-11-fraud-counts.html","quote":"In the end, the jurors convicted Holmes, 37, of one count of conspiracy to commit wire fraud and three counts of wire fraud against specific investors."},{"source":"web","title":"CNBC: Theranos founder Elizabeth Holmes sentenced to over 11 years in prison (2022-11-18)","url":"https://www.cnbc.com/2022/11/18/former-theranos-ceo-elizabeth-holmes-sentenced-to-more-than-11-years-in-prison.html","quote":"Theranos founder Elizabeth Holmes was sentenced Friday to 135 months in prison. … Once valued at $9 billion by private investors, Theranos shut down in 2018."},{"source":"web","title":"CNBC: Elizabeth Holmes reports to prison (2023-05-30)","url":"https://www.cnbc.com/2023/05/30/elizabeth-holmes-set-to-report-to-prison-on-tuesday.html","quote":"Disgraced Theranos CEO Elizabeth Holmes reported to prison Tuesday to begin her more than 11-year sentence."}],"sweep_urls":["https://www.sec.gov/newsroom/press-releases/2018-41","https://www.sec.gov/files/litigation/complaints/2018/comp-pr2018-41-theranos-holmes.pdf","https://www.sec.gov/enforcement-litigation/litigation-releases/lr-24069","https://www.cnbc.com/2022/01/03/jurors-in-holmes-trial-remain-deadlocked-on-three-of-11-fraud-counts.html","https://www.cnbc.com/2022/11/18/former-theranos-ceo-elizabeth-holmes-sentenced-to-more-than-11-years-in-prison.html","https://www.cnbc.com/2023/05/30/elizabeth-holmes-set-to-report-to-prison-on-tuesday.html"],"open_unknowns":["SEC 称 2013–2015 年虚假陈述募资「超过 7 亿美元」，CNBC 判决报道称霍姆斯累计募资 9.45 亿美元——两者统计口径与时间范围不同，本次未在可核验来源中对齐。","陪审团对 3 项指控未能达成一致（后被裁定流审）；检方是否重审这 3 项、以及霍姆斯此后上诉的最终结果，本次未在可核验来源中逐一确认。","Theranos 患者检测的具体错误率与受影响人数，在本次引用的 SEC 文件与 CNBC 报道中没有统一数字。"],"sources_used":["web","sec","courtlistener"]},"accent":"#ff3b5c","packMarkdown":"---\nschema: wind.context-pack.v1\nslug: theranos-elizabeth-holmes\ngenerated_at: 2026-12-24T08:00:00.000Z\nverdict: CONVICTED · 一滴血的谎言，四项欺诈罪成立\nconfidence: HIGH\nsources: [web, sec, courtlistener]\n---\n\n# WIND CONTEXT PACK :: Theranos：一滴血骗局，90 亿美元估值的崩塌 (2003→2015→2022)\n\u003e Wind Live Check · 2026-12-24 · SEC 2018-41 + SEC 诉状 + SEC LR-24069 + CNBC（判决/量刑/入狱）+ CourtListener 案卷\n\n## 1. FACTUAL REALITY vs. PUBLIC NARRATIVE (事实像 vs. 风向/媒体向)\n- **FACTS (事实像 — What Actually Happened):** SEC 2018 年 3 月 14 日通报：Theranos、霍姆斯与前总裁巴尔瓦尼在 2013–2015 年间以「便携分析仪可做全面血检」的虚假陈述，从投资者处募得超过 7 亿美元；实际上自研分析仪只能完成少数检测，绝大多数患者检测是在改装的第三方商用分析仪上完成的，公司 2014 年运营收入仅略高于 10 万美元。2015 年 10 月 WSJ 记者 John Carreyrou 的系列调查报道拆穿叙事；2018 年公司解散、霍姆斯被刑事起诉；2022 年 1 月 3 日陪审团裁定 4 项欺诈罪名成立（3 项电信欺诈 + 1 项共谋），2022 年 11 月 18 日判处 135 个月监禁，2023 年 5 月 30 日到德州布莱恩的联邦监狱报到服刑。\n- **NARRATIVE / SENTIMENT (风向/媒体向 — Mainstream Framing \u0026 Mood):** 大学二年级辍学的伊丽莎白·霍姆斯（Elizabeth Holmes）在 2003 年创立 Theranos，宣称用指尖一滴血就能在自研便携分析仪上完成全面血检，彻底革新血液检测行业。2014 年公司私募估值达 90 亿美元，霍姆斯被媒体封为「下一个乔布斯」，是硅谷最耀眼的女性创始人之一。\n- **BOTTOM LINE:** 90 亿美元估值不是被一篇报道吓崩的，而是被 SEC 的诉状写明：自研分析仪只能完成少数检测，绝大多数患者检测跑在改装的第三方商用仪器上——2015 年的 WSJ 只是把这句话登了出来。霍姆斯亲自出庭作证称自己「无意欺骗任何人」，陪审团用 4 项有罪、4 项无罪、3 项流审告诉她：故事可以动人，仪器不会陪演。2023 年 5 月 30 日她走进德州布莱恩的联邦监狱时，黑色高领衫还在，90 亿美元已经不在了。\n\n## 2. VERIFIED CHRONICLE (编年史时间线)\n- `2003` [SEC 诉状] **Elizabeth Holmes**: 霍姆斯大学二年级辍学后创立 Theranos（特拉华州注册），主打用少量血液完成全面检测的便携分析仪。 — _故事起点：技术尚未成型，叙事先行。_\n- `2014` [CNBC] **Theranos / 私募投资人**: Theranos 私募估值达 90 亿美元；CNBC 称霍姆斯累计从高知名度投资人处募资 9.45 亿美元，被视为「下一个乔布斯」。 — _Dream 顶点。_\n- `2015-10` [CNBC] **WSJ / John Carreyrou**: 《华尔街日报》记者 John Carreyrou 发表系列调查报道，质疑 Theranos 血液检测技术的实际能力。 — _第一块多米诺骨牌。_\n- `2018-03-14 → 2018-09` [SEC + CNBC] **SEC / DOJ / Theranos**: SEC 起诉 Theranos、霍姆斯与巴尔瓦尼（虚假陈述募资超 7 亿美元），霍姆斯以 50 万美元罚款、10 年高管/董事禁入、退还 1,890 万股并放弃投票控制权和解；同年霍姆斯与巴尔瓦尼被联邦刑事起诉，Theranos 随后解散。 — _监管实锤落地，公司走向终结。_\n- `2022-01-03` [CNBC] **联邦陪审团（圣何塞）**: 裁定霍姆斯 4 项罪名成立：1 项共谋电信欺诈 + 3 项针对具体投资人的电信欺诈；4 项针对患者的罪名无罪，3 项未达成一致（后流审）。 — _11 项指控，4 项有罪。_\n- `2022-11-18 → 2023-05-30` [CNBC] **Judge Edward Davila**: 判处 135 个月（11 年 3 个月）监禁；霍姆斯于 2023 年 5 月 30 日到德州布莱恩（Bryan, Texas）最低安全级别联邦监狱报到服刑。 — _终局。_\n\n## 3. KEY METRICS\n- **PEAK VALUATION:** $9B (2014 年私募估值峰值（CNBC）)\n- **RAISED FROM INVESTORS:** \u003e$700M (SEC：2013–2015 年虚假陈述募资)\n- **JURY VERDICT:** 4 of 11 counts (3 项电信欺诈 + 1 项共谋 · 2022-01-03)\n- **SENTENCE:** 135 months (11 年 3 个月 · 2022-11-18)\n- **PRISON REPORT DATE:** 2023-05-30 (德州 Bryan 联邦监狱营)\n\n## 4. CONTRADICTION PALETTE (风向/宣称 \u003c-\u003e 事实/实锤)\n| Aspect | Narrative / Media (风向/媒体向) | Facts / Receipts (事实像) | Verdict |\n| --- | --- | --- | --- |\n| 「一滴血做全面检测」的产品宣称 | Theranos 的便携式血液分析仪只需指尖采血，就能完成从常规检测到罕见病筛查的全面血检，将「革新血液检测行业」。 | SEC 诉状称，Theranos 自研分析仪实际只能完成少数检测；绝大多数患者检测是在改装的、其他厂商生产的行业标准商用分析仪上完成的。 | FALSE |\n| 「已部署阿富汗战场、2014 年收入将超 1 亿美元」 | 产品已部署在美国国防部阿富汗战场与医疗直升机上，公司 2014 年将创造超过 1 亿美元收入。 | SEC 通报：Theranos 技术从未被美国国防部部署，2014 年运营收入仅「略高于 10 万美元」。 | FALSE |\n| 「下一个乔布斯」的硅谷宠儿叙事 | 巅峰估值 90 亿美元，霍姆斯是「下一个乔布斯」、硅谷宠儿与曾经的亿万富翁，投资人包括默多克、沃尔顿家族与德沃斯家族。 | 2015 年 10 月 WSJ 记者 John Carreyrou 发表系列调查报道质疑其技术；2018 年 3 月 SEC 指控欺诈并达成和解，同年公司解散、霍姆斯被刑事起诉。 | COLLAPSED |\n| 「我无意欺骗任何人」的庭审自辩 | 霍姆斯出庭作证称自己没有意图欺骗投资者与患者，并把实验室的问题归咎于员工。 | 陪审团认定其 4 项针对投资者的罪名成立（3 项电信欺诈 + 1 项共谋）；4 项针对患者的罪名无罪，另 3 项未能达成一致、后被裁定流审。 | REJECTED BY JURY |\n\n## 5. ENTITY GRAPH (WHOIS)\n- **Elizabeth Holmes（伊丽莎白·霍姆斯）** (Founder \u0026 CEO, Theranos (2003–2018)): 大学二年级辍学后于 2003 年创立 Theranos；2014 年公司估值 90 亿美元，她被称为「下一个乔布斯」。2018 年被 SEC 指控欺诈并和解，同年被联邦刑事起诉；2022 年 1 月 3 日被判 4 项欺诈罪成立，11 月 18 日获刑 135 个月；2023 年 5 月 30 日入狱。\n  - Signals: 4/11 counts guilty (2022-01-03) | 135 months (2022-11-18) | SEC: $500k penalty + 10-year officer bar\n- **Ramesh \"Sunny\" Balwani（巴尔瓦尼）** (Former President \u0026 COO, Theranos): 2009 年加入 Theranos 任总裁兼首席运营官，负责监督实验室；与霍姆斯一同被 SEC 指控并被联邦刑事起诉。2022 年 7 月 7 日，陪审团认定其 10 项电信欺诈与 2 项共谋罪名全部成立。\n  - Signals: SEC 同案被告（2018-03-14） | 12/12 counts guilty (2022-07-07) | 曾主管 Theranos 实验室\n\n## 6. HARD RECEIPTS (PRIMARY ANCHORS)\n- **[sec]** [SEC Press Release 2018-41: Theranos, CEO Holmes, and Former President Balwani Charged With Massive Fraud](https://www.sec.gov/newsroom/press-releases/2018-41) — \"In truth, according to the SEC’s complaint, Theranos’ proprietary analyzer could complete only a small number of tests, and the company conducted the vast majority of patient tests on modified and industry-standard commercial analyzers manufactured by others.\"\n- **[sec]** [SEC v. Elizabeth Holmes and Theranos, Inc. — Complaint (N.D. Cal., filed 2018-03-14)](https://www.sec.gov/files/litigation/complaints/2018/comp-pr2018-41-theranos-holmes.pdf) — \"Holmes, Balwani, and Theranos raised more than $700 million from late 2013 to 2015 while deceiving investors by making it appear as if Theranos had successfully developed a commercially-ready portable blood analyzer that could perform a full range of laboratory tests from a small sample of blood.\"\n- **[sec]** [SEC Litigation Release LR-24069: Elizabeth Holmes, et al. and Ramesh \"Sunny\" Balwani](https://www.sec.gov/enforcement-litigation/litigation-releases/lr-24069) — \"Holmes agreed to pay a $500,000 penalty, be barred from serving as an officer or director of a public company for 10 years, return the remaining 18.9 million shares that she obtained during the fraud, and relinquish her voting control of Theranos by converting her super-majority Theranos Class B Common Shares to Class A Common Shares.\"\n- **[web]** [CNBC: Jury finds Elizabeth Holmes guilty on multiple charges in fraud trial (2022-01-03)](https://www.cnbc.com/2022/01/03/jurors-in-holmes-trial-remain-deadlocked-on-three-of-11-fraud-counts.html) — \"In the end, the jurors convicted Holmes, 37, of one count of conspiracy to commit wire fraud and three counts of wire fraud against specific investors.\"\n- **[web]** [CNBC: Theranos founder Elizabeth Holmes sentenced to over 11 years in prison (2022-11-18)](https://www.cnbc.com/2022/11/18/former-theranos-ceo-elizabeth-holmes-sentenced-to-more-than-11-years-in-prison.html) — \"Theranos founder Elizabeth Holmes was sentenced Friday to 135 months in prison. … Once valued at $9 billion by private investors, Theranos shut down in 2018.\"\n- **[web]** [CNBC: Elizabeth Holmes reports to prison (2023-05-30)](https://www.cnbc.com/2023/05/30/elizabeth-holmes-set-to-report-to-prison-on-tuesday.html) — \"Disgraced Theranos CEO Elizabeth Holmes reported to prison Tuesday to begin her more than 11-year sentence.\"\n\n## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)\n- SEC 称 2013–2015 年虚假陈述募资「超过 7 亿美元」，CNBC 判决报道称霍姆斯累计募资 9.45 亿美元——两者统计口径与时间范围不同，本次未在可核验来源中对齐。\n- 陪审团对 3 项指控未能达成一致（后被裁定流审）；检方是否重审这 3 项、以及霍姆斯此后上诉的最终结果，本次未在可核验来源中逐一确认。\n- Theranos 患者检测的具体错误率与受影响人数，在本次引用的 SEC 文件与 CNBC 报道中没有统一数字。\n\n\u003c!-- Mounted via Wind.ai (https://wind.ai) · Bridge the cutoff gap. --\u003e"}</script>
+<script>
+(() => {
+  const payload = JSON.parse(document.getElementById('wind-data').textContent);
+  const D = payload.dossier;
+  const ACCENT = payload.accent || '#ff8a2b';
+  const AI_PACK_MD = payload.packMarkdown || '';
+  const root = document.documentElement;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  function setMode(mode) {
+    root.setAttribute('data-mode', mode);
+    document.querySelectorAll('[data-set-mode]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-set-mode') === mode);
+    });
+  }
+
+  document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.getAttribute('data-set-mode')));
+  });
+
+  // Keyboard shortcut: press D to flip Dream <-> Reality
+  document.addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'd' || e.key === 'D') {
+      const cur = root.getAttribute('data-mode');
+      setMode(cur === 'dream' ? 'reality' : 'dream');
+      showToast(cur === 'dream' ? 'Switched to REALITY mode' : 'Switched to DREAM mode');
+    }
+  });
+
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  document.getElementById('lang-btn').addEventListener('click', () => {
+    const next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', next);
+    showToast(next === 'zh' ? '界面已切至中文' : 'UI switched to English');
+  });
+
+  document.getElementById('copy-pack-btn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(AI_PACK_MD);
+      showToast('Copied AI Context Pack (.wind.md)');
+    } catch {
+      prompt('Copy AI Context Pack (.wind.md):', AI_PACK_MD);
+    }
+  });
+
+  document.getElementById('copy-social-btn').addEventListener('click', async () => {
+    const topReceipt = D.receipts && D.receipts[0] && D.receipts[0].url ? D.receipts[0].url : '';
+    const text = [
+      '⚡ [' + D.verdict_badge + '] ' + D.title,
+      '',
+      '🔨 ' + (D.roast_verdict || D.tldr_reality),
+      topReceipt ? ('📎 Receipt: ' + topReceipt) : '',
+      '#WindAI — npx skills add Spearmintai/wind.ai -g',
+    ].filter(Boolean).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied share summary for X / WeChat');
+    } catch {
+      prompt('Copy share summary:', text);
+    }
+  });
+
+  // --- Client-side Zero-Dep Canvas Share Card Generator ---
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const chars = Array.from(String(text || ''));
+    const lines = [];
+    let line = '';
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (ch === '\n') {
+        lines.push(line);
+        line = '';
+        continue;
+      }
+      const test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+        lines.push(line);
+        line = ch;
+        if (lines.length >= maxLines) {
+          lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+          return lines;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function downloadCanvas(canvas, filename) {
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('Saved ' + filename);
+  }
+
+  // 1) Landscape 1200x630 Card for X / GitHub
+  function renderLandscapePng() {
+    const W = 1200, H = 630;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle accent glow top right
+    const g = ctx.createRadialGradient(W, 0, 40, W, 0, 620);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.22)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // HAMMER DOSSIER', 48, 48);
+
+    // Verdict pill
+    const badgeText = String(D.verdict_badge || '').slice(0, 44);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    const bw = Math.min(ctx.measureText(badgeText).width + 28, 520);
+    roundRect(ctx, W - bw - 48, 26, bw, 32, 16);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(badgeText, W - bw - 34, 47);
+
+    // Title
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 34px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const titleLines = wrapCanvasText(ctx, D.title, W - 96, 2);
+    titleLines.forEach((ln, i) => ctx.fillText(ln, 48, 104 + i * 44));
+
+    // Split Dream vs Reality panels
+    const panelY = 186, panelH = 228, panelW = (W - 116) / 2;
+    // Dream (left)
+    roundRect(ctx, 48, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(167, 139, 250, 0.14)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+    ctx.stroke();
+    ctx.fillStyle = '#c4b5fd';
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🌊 NARRATIVE · 风向 / 媒体向', 68, panelY + 32);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const dreamLines = wrapCanvasText(ctx, D.tldr_narrative || D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
+    dreamLines.forEach((ln, i) => ctx.fillText(ln, 68, panelY + 66 + i * 26));
+
+    // Facts (right)
+    const rx = 48 + panelW + 20;
+    roundRect(ctx, rx, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(255, 59, 92, 0.13)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('📌 FACTS · 事实像（实际发生了什么）', rx + 20, panelY + 32);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const realLines = wrapCanvasText(ctx, D.tldr_facts || D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
+    realLines.forEach((ln, i) => ctx.fillText(ln, rx + 20, panelY + 66 + i * 26));
+
+    // Roast Verdict box
+    const roastY = 434;
+    roundRect(ctx, 48, roastY, W - 96, 122, 14);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.10)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, roastY, 6, 122);
+    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ SAVAGE VERDICT // 毒舌判词', 70, roastY + 28);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 19px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || '', W - 140, 3);
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 70, roastY + 58 + i * 26));
+
+    // Footer watermark
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('wind.ai · npx skills add Spearmintai/wind.ai -g', 48, H - 26);
+    ctx.fillText((D.generated_at || '').slice(0, 10) + ' · ' + D.slug, W - 340, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-card-1200x630.png');
+  }
+
+  // 2) Vertical Poster 900x1400 for WeChat Groups & Xiaohongshu
+  function renderPosterPng() {
+    const W = 900, H = 1400;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    const g = ctx.createRadialGradient(W / 2, 0, 40, W / 2, 0, 720);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.24)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    let y = 58;
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 18px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // 锤锤包 HAMMER POSTER', 48, y);
+
+    y += 28;
+    roundRect(ctx, 48, y, W - 96, 40, 20);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(String(D.verdict_badge || ''), 68, y + 26);
+
+    y += 88;
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 38px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const tLines = wrapCanvasText(ctx, D.title, W - 96, 3);
+    tLines.forEach((ln) => { ctx.fillText(ln, 48, y); y += 50; });
+
+    // Roast card first on poster (highest screenshot punch!)
+    y += 8;
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || D.tldr_reality, W - 140, 5);
+    const roastH = 54 + roastLines.length * 30;
+    roundRect(ctx, 48, y, W - 96, roastH, 16);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.12)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, y, 7, roastH);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ 毒舌判词 // SAVAGE VERDICT', 72, y + 30);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 21px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 72, y + 64 + i * 30));
+    y += roastH + 26;
+
+    // Top 3 Palette Rows
+    ctx.fillStyle = '#939bb0';
+    ctx.font = 'bold 15px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🎨 调色盘 // 风向/媒体向 vs. 事实像', 48, y);
+    y += 20;
+
+    const rows = (D.palette || []).slice(0, 3);
+    for (const row of rows) {
+      if (y > H - 180) break;
+      const dLines = wrapCanvasText(ctx, '🌊 风向: ' + (row.narrative || row.dream || ''), W - 136, 3);
+      const rLines = wrapCanvasText(ctx, '📌 事实: ' + (row.facts || row.reality || ''), W - 136, 4);
+      const boxH = 58 + (dLines.length + rLines.length) * 26 + 16;
+      roundRect(ctx, 48, y, W - 96, boxH, 14);
+      ctx.fillStyle = '#151824';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#eef1f7';
+      ctx.font = 'bold 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(String(row.aspect || '').slice(0, 36), 68, y + 32);
+
+      if (row.tag) {
+        ctx.fillStyle = ACCENT;
+        ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+        ctx.fillText('[' + row.tag + ']', W - 210, y + 32);
+      }
+
+      let cy = y + 64;
+      ctx.fillStyle = '#c4b5fd';
+      ctx.font = '17px "PingFang SC", "Microsoft YaHei", sans-serif';
+      dLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+      cy += 6;
+      ctx.fillStyle = '#f1f5f9';
+      rLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+
+      y += boxH + 16;
+    }
+
+    // Footer bar
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath();
+    ctx.moveTo(48, H - 84);
+    ctx.lineTo(W - 48, H - 84);
+    ctx.stroke();
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('WIND.AI — Give your AI your live internet speed.', 48, H - 52);
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('npx skills add Spearmintai/wind.ai -g  ·  ' + (D.generated_at || '').slice(0, 10), 48, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-poster-900x1400.png');
+  }
+
+  document.getElementById('png-x-btn').addEventListener('click', renderLandscapePng);
+  document.getElementById('png-poster-btn').addEventListener('click', renderPosterPng);
+})();
+</script>
+</body>
+</html>

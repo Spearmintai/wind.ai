@@ -1,0 +1,280 @@
+{
+  "note": "Ordered manifest for examples/compiled/hall-of-fame.html. Built by scripts/build-hall-of-fame.mjs. Each entry must have a compiled dossier at examples/compiled/<slug>.dossier.json. 'cat' is one of: ai | money | cn | academic | bonus.",
+  "entries": [
+    {
+      "slug": "junhan-sun-jepa-live-check",
+      "cat": "ai",
+      "year": "2026",
+      "live": true,
+      "en": {
+        "title": "JEPA, “completely solved” — then open-sourced",
+        "blurb": "A ~12M-view “I've completely solved JEPA” post, checked against independent replication. Then the repo opened: 61 files, 17 videos, zero code, zero weights, zero paper — 247★ in 18 hours."
+      },
+      "zh": {
+        "title": "「彻底解决 JEPA」→ INTACT-Zero 开源",
+        "blurb": "一条 ~1200 万浏览的「彻底解决 JEPA」推文，对照独立复现逐条核查；12-23 仓库开源：61 个文件、17 段视频，没有代码、没有权重、没有论文。18 小时 247★。"
+      }
+    },
+    {
+      "slug": "theranos-elizabeth-holmes",
+      "cat": "money",
+      "year": "2015–2022",
+      "en": {
+        "title": "Theranos: two drops of blood, a $9B mirage",
+        "blurb": "A blood-testing startup once valued at $9B, undone by a 2015 WSJ investigation, a whistleblower, and an 11-year fraud sentence for Elizabeth Holmes."
+      },
+      "zh": {
+        "title": "Theranos：两滴血撑起的 90 亿美元神话",
+        "blurb": "曾估值 90 亿美元的验血公司，被 2015 年《华尔街日报》调查、内部吹哨人和 11 年欺诈刑期拉下神坛。"
+      }
+    },
+    {
+      "slug": "ftx-sbf-collapse",
+      "cat": "money",
+      "year": "2022",
+      "en": {
+        "title": "FTX: the $8B hole under the “white knight”",
+        "blurb": "From “white knight of crypto” to 25 years in prison: how a hole in customer funds the size of a Fortune 500 company surfaced in eleven days."
+      },
+      "zh": {
+        "title": "FTX：SBF 的 80 亿美元窟窿",
+        "blurb": "从「加密货币的白骑士」到 25 年监禁：一个相当于财富 500 强体量的客户资金窟窿，如何在十一天里现形。"
+      }
+    },
+    {
+      "slug": "openai-altman-firing-2023",
+      "cat": "ai",
+      "year": "2023",
+      "en": {
+        "title": "OpenAI: Altman fired, rehired, in five days",
+        "blurb": "A board letter citing “not consistently candid,” a 72-hour staff revolt (738 of 770 signed), three CEOs in three days, Microsoft waiting with an offer — the company at the centre of the AI boom almost dissolved over a weekend."
+      },
+      "zh": {
+        "title": "OpenAI 五日政变：Altman 被解雇又回归",
+        "blurb": "董事会一纸「不够坦诚」的免职信、72 小时内 738/770 名员工联署逼宫、三天换了三位 CEO、微软候着的 offer——身处 AI 浪潮中心的那家公司在一个周末差点解体。"
+      }
+    },
+    {
+      "slug": "devin-ai-engineer-demo",
+      "cat": "ai",
+      "year": "2024",
+      "en": {
+        "title": "Devin: is the “AI engineer” really doing the work?",
+        "blurb": "Cognition promised an autonomous software engineer. Then a 35-year veteran YouTuber rebuilt the demo by hand in about 35 minutes and found the Upwork task wasn’t quite the one the client asked for."
+      },
+      "zh": {
+        "title": "Devin：这个「AI 工程师」真的在自己干活吗？",
+        "blurb": "Cognition 号称做出了「全自主 AI 工程师」；一位 35 年经验的 YouTuber 用 35 分钟手工复现了演示，发现那单 Upwork 任务并不是客户原本要的东西。"
+      }
+    },
+    {
+      "slug": "luckin-coffee-fraud-2020",
+      "cat": "money",
+      "year": "2020",
+      "en": {
+        "title": "Luckin Coffee: ¥2.2B of sales that never happened",
+        "blurb": "Muddy Waters' 89-page short in January, a self-exposed fraud in April, a Nasdaq delisting — and then one of the strangest comebacks in Chinese business."
+      },
+      "zh": {
+        "title": "瑞幸咖啡：22 亿元「从未发生」的交易",
+        "blurb": "1 月浑水 89 页做空报告，4 月自曝 22 亿元虚假交易，从纳斯达克退市——然后是中国商业史上最反常的一次逆袭。"
+      }
+    },
+    {
+      "slug": "jiang-ping-math-contest-2024",
+      "cat": "academic",
+      "year": "2024",
+      "en": {
+        "title": "Jiang Ping: the 中专 “math genius” — and the November verdict",
+        "blurb": "A 17-year-old vocational-school student topped an Alibaba math contest. Months of doubt ended with the organizer saying her teacher had “provided help” in the preliminary round."
+      },
+      "zh": {
+        "title": "姜萍：中专「数学天才」与十一月的通报",
+        "blurb": "17 岁中专服装设计专业学生冲进阿里全球数学竞赛前列；几个月的质疑，以主办方通报「其老师王闰秋在预选赛中提供帮助」收场。"
+      }
+    },
+    {
+      "slug": "pang-mao-chongqing-2024",
+      "cat": "cn",
+      "year": "2024",
+      "en": {
+        "title": "Pang Mao: a 21-year-old, two years of transfers, 90 tons of milk tea",
+        "blurb": "The death of a 21-year-old game booster in Chongqing became a national fight over transfers, a note and a sister who bought traffic — until police published the ledger: a real relationship, no fraud."
+      },
+      "zh": {
+        "title": "胖猫：21 岁、两年转账与 90 吨奶茶",
+        "blurb": "21 岁重庆游戏代练的离世，演变成一场关于转账、「遗言」和「姐姐买流量」的全民对垒——直到警方公布完整聊天与转账记录：真实恋爱关系，不构成诈骗。"
+      }
+    },
+    {
+      "slug": "manus-ai-invite-code-hype",
+      "cat": "ai",
+      "year": "2025",
+      "en": {
+        "title": "Manus: invite codes on Xianyu and the “autonomous agent” reality check",
+        "blurb": "A “general AI agent” launch with invite codes scalped on Xianyu and a server meltdown. Within days, users mapped which tasks it did well and which it only demoed."
+      },
+      "zh": {
+        "title": "Manus：邀请码被炒卖，「自主 Agent」的实测季",
+        "blurb": "「通用 AI Agent」发布，邀请码闲鱼炒卖、服务器连夜崩；几天之内，用户测出了哪些任务它能做、哪些只是演示。"
+      }
+    },
+    {
+      "slug": "luo-yonghao-xibei-2025",
+      "cat": "cn",
+      "year": "2025",
+      "en": {
+        "title": "Luo Yonghao vs. Xibei: one Weibo post and the prepared-dish war",
+        "blurb": "One Weibo post calling Xibei's food “prepared dishes” snowballed into open-kitchen livestreams, a ¥100K bounty and a rare apology tour."
+      },
+      "zh": {
+        "title": "罗永浩 vs 西贝：一条微博点燃的预制菜之争",
+        "blurb": "一条吐槽西贝「全是预制菜」的微博，滚成了后厨直播、十万元悬赏和罕见的公开道歉。"
+      }
+    },
+    {
+      "slug": "dong-yuhui-xiaozuowen-2023",
+      "cat": "cn",
+      "year": "2023",
+      "en": {
+        "title": "Dong Yuhui: whose “little essay” was it, anyway?",
+        "blurb": "A one-line reply from the East Buy account about who wrote the livestream copy ignited a fan war, a stock drop and a CEO change inside five days."
+      },
+      "zh": {
+        "title": "董宇辉：「小作文」到底是谁写的？",
+        "blurb": "东方甄选评论区一句关于文案作者的回复，点燃粉丝混战、股价下跌和五天内的 CEO 更替。"
+      }
+    },
+    {
+      "slug": "li-jiaqi-79-eyebrow-pen-2023",
+      "cat": "cn",
+      "year": "2023",
+      "en": {
+        "title": "Li Jiaqi: the ¥79 eyebrow pencil and “have you worked hard enough?”",
+        "blurb": "A fan's complaint about a ¥79 eyebrow pencil met the livestream king's retort — a one-night follower collapse and two tearful apologies."
+      },
+      "zh": {
+        "title": "李佳琦：79 元眉笔与那句「有没有认真工作」",
+        "blurb": "一句「79 元的眉笔哪里贵了」，一句「有没有认真工作」——一夜掉粉百万和两场含泪道歉。"
+      }
+    },
+    {
+      "slug": "zhai-tianlin-zhiwang-2019",
+      "cat": "academic",
+      "year": "2019",
+      "en": {
+        "title": "Zhai Tianlin: “What is CNKI?” — the doctorate that vanished in days",
+        "blurb": "A livestream question — “What is CNKI?” — led to a thesis with 40%+ duplication; within 19 days his doctorate was revoked and thesis checks tightened for everyone."
+      },
+      "zh": {
+        "title": "翟天临：「知网是什么东西？」与几天消失的博士学位",
+        "blurb": "直播里一句「知网是什么东西」，牵出文字复制比 40% 以上的论文；19 天内博士学位被撤销，论文查重从此变严。"
+      }
+    },
+    {
+      "slug": "nongfu-vs-wahaha-2024",
+      "cat": "cn",
+      "year": "2024",
+      "en": {
+        "title": "Nongfu Spring vs. Wahaha: a memorial that turned into a boycott",
+        "blurb": "After Zong Qinghou's death, an old distribution spat, a US-citizen heir and a red-capped bottle were rolled into a nationalist pile-on — and a lesson in who actually pays for a boycott."
+      },
+      "zh": {
+        "title": "农夫山泉 vs 娃哈哈：一场悼念如何变成抵制",
+        "blurb": "宗庆后逝世后，旧日窜货之争、美籍继承人、一只红盖瓶，被卷成一场民族主义围攻——以及谁真正为抵制买单。"
+      }
+    },
+    {
+      "slug": "sanzhiyang-hk-mooncake-2024",
+      "cat": "cn",
+      "year": "2024",
+      "en": {
+        "title": "Three Sheep: the “Hong Kong mooncakes” made in Guangdong",
+        "blurb": "“Hong Kong’s high-end mooncake brand, 20-odd years of craft” on the livestream. The mooncakes were made in Guangzhou and Foshan — and Hefei’s joint task force fined the MCN ¥68.95M."
+      },
+      "zh": {
+        "title": "三只羊：「香港美诚」月饼，产地在广东",
+        "blurb": "直播间里「香港高端大品牌、做了 20 多年」的月饼，产地在广州和佛山；合肥市联合调查组对三只羊罚没 6894.91 万元，足额缴纳后整改 89 项才恢复经营。"
+      }
+    },
+    {
+      "slug": "windsurf-openai-cognition-deal",
+      "cat": "ai",
+      "year": "2025",
+      "en": {
+        "title": "Windsurf: a $3B OpenAI deal that collapsed — and a weekend acquihire",
+        "blurb": "Google's $2.4B licensing deal took the founder and top researchers, Cognition bought what was left, and roughly 250 employees were left out. The week the AI talent war got ugly."
+      },
+      "zh": {
+        "title": "Windsurf：30 亿美元收购告吹，48 小时的 acquihire",
+        "blurb": "谷歌 24 亿美元的授权协议带走创始人和核心研究员，Cognition 接手剩下的；约 250 名员工不在交易里——AI 抢人大战最难看的一周。"
+      }
+    },
+    {
+      "slug": "jiyue-auto-collapse-2024",
+      "cat": "money",
+      "year": "2024",
+      "en": {
+        "title": "Jiyue: the Baidu–Geely EV that ran out of cash overnight",
+        "blurb": "A “super car brand” backed by Baidu and Geely halted operations overnight in December, leaving staff, owners and suppliers asking who owed them money — and who would pay."
+      },
+      "zh": {
+        "title": "极越：百度 × 吉利的「超级品牌」，一夜之间就地解散",
+        "blurb": "百度与吉利站台的「超级汽车品牌」一夜停摆，员工、车主和供应商追问：钱到底该谁付。"
+      }
+    },
+    {
+      "slug": "stability-ai-emad-exit",
+      "cat": "ai",
+      "year": "2024",
+      "en": {
+        "title": "Stability AI: the resignation that ended the Emad era",
+        "blurb": "The unicorn behind Stable Diffusion: $100M+ annual losses, unpaid cloud bills, a departing founder — and the question of who gets to say “open” and mean it."
+      },
+      "zh": {
+        "title": "Stability AI：Emad 的辞职信与「开源」的账本",
+        "blurb": "Stable Diffusion 背后的独角兽：年亏 1 亿多美元、云账单拖欠、创始人出走——以及「开源」到底谁说了算。"
+      }
+    },
+    {
+      "slug": "pearai-vs-continue-palette",
+      "cat": "ai",
+      "year": "2024",
+      "en": {
+        "title": "PearAI: an “open-source” editor, a weekend rebrand, a license reversal",
+        "blurb": "A re-skinned Continue fork with the Apache-2.0 attribution swapped for a restrictive license and a YC-template launch. The community called it; PearAI apologised and restored the license within 24 hours."
+      },
+      "zh": {
+        "title": "PearAI：「开源」AI 编辑器与三天里换掉的许可证",
+        "blurb": "换了皮的 Continue、被换掉的 Apache-2.0 许可证与 YC 模板式发布；社区追着打，PearAI 24 小时内道歉并恢复了许可证。"
+      }
+    },
+    {
+      "slug": "deepseek-r1-6m-cost-check",
+      "cat": "ai",
+      "year": "2025",
+      "en": {
+        "title": "DeepSeek-R1: the “$6M frontier model” myth",
+        "blurb": "The viral “$6M to train a frontier model” headline, measured against DeepSeek's own paper footnotes: the base model, cold-start SFT and everything around that number sit outside it."
+      },
+      "zh": {
+        "title": "DeepSeek-R1：「600 万美元训出前沿模型」的标题神话",
+        "blurb": "疯传的「600 万美元训出前沿模型」，对照 DeepSeek 自己论文的脚注：预训练基座、冷启动 SFT 与 RL 并不在那笔账里。"
+      }
+    },
+    {
+      "slug": "hypit-growth-path",
+      "cat": "bonus",
+      "year": "2026",
+      "bonus": true,
+      "en": {
+        "title": "Hypit: how they went viral — ≈885 → 13,621 stars in 9 days",
+        "blurb": "Not a drama — an analysis case. A native-timeline teardown of a public growth curve, built from public data only. Thanks to the Hypit team for building in public."
+      },
+      "zh": {
+        "title": "Hypit：分析别人怎么火的——9 天 ≈885 → 13,621 Star",
+        "blurb": "不是瓜，是一份分析案例：只用公开数据，用原生时间线拆解一条公开的增长曲线。感谢 Hypit 团队公开构建。"
+      }
+    }
+  ]
+}

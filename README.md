@@ -43,8 +43,8 @@
 
 | Situation | Command |
 |---|---|
-| **How did it go viral?** — 0 → 13.6K stars in 9 days, rebuilt window by window ([teardown](./examples/compiled/hypit-growth-path.dossier.html) · [gene extraction](./examples/hypit-growth/hypit-growth-genes.md)) | `wind timeline "Hypit" --from 2026-09-01 --to 2026-12-24 --buckets 30` |
-| **Drama check / 吃瓜** — is the viral claim real? ([example](./examples/compiled/junhan-sun-jepa-live-check.dossier.html)) | `wind sweep "<claim>" --deep` → `wind compile --strict` |
+| **How did they go viral?** — an analysis case: ≈885 → 13.6K stars in 9 days, rebuilt window by window ([teardown](./examples/compiled/hypit-growth-path.dossier.html) · [gene extraction](./examples/hypit-growth/hypit-growth-genes.md)) | `wind timeline "Hypit" --from 2026-09-01 --to 2026-12-24 --buckets 30` |
+| **Drama check / 吃瓜** — is the viral claim real? ([example](./examples/compiled/junhan-sun-jepa-live-check.dossier.html)) · [**Drama Hall of Fame: 20 famous cases**](./examples/compiled/hall-of-fame.html) | `wind sweep "<claim>" --deep` → `wind compile --strict` |
 | **Catch up / 补齐网速** — your model stopped at its cutoff; pack the last 90 days into a world-delta context pack | `wind catchup "AI agents" --since 90d` |
 | **Who is this person? 风评?** — identity + public-reputation score with receipts | `wind whois "<name>"` · `wind rep "<name>"` |
 | **Clone check / 鉴抄** — fork or original? AST variable-agnostic clone detection ([example](./examples/compiled/pearai-vs-continue-palette.dossier.html)) | `wind palette <A> <B> --deep` |
@@ -154,7 +154,7 @@ wind doctor
   <img alt="Wind.ai Code Palette and DeepSeek $6M Cost Check Showcases" src="./assets/showcase-palette-pair.svg" width="100%">
 </p>
 
-> All 3 showcase dossiers live in [`examples/`](./examples/) and [`examples/compiled/`](./examples/compiled/) — run `npm run examples` or open them on the [Live Homepage](https://spearmintai.github.io/wind.ai/).
+> The showcase dossiers live in [`examples/`](./examples/) and [`examples/compiled/`](./examples/compiled/) — browse the **[Drama Hall of Fame](./examples/compiled/hall-of-fame.html)** (20 famous cases, receipt-locked) or open them on the [Live Homepage](https://spearmintai.github.io/wind.ai/).
 
 ---
 

@@ -1,0 +1,191 @@
+{
+  "schema": "wind.dossier.v1",
+  "slug": "windsurf-openai-cognition-deal",
+  "title": "Windsurf 的 72 小时：OpenAI 30 亿收购告吹，Google 24 亿「授权+挖人」，Cognition 收编残局",
+  "subtitle": "Wind Live Check · 2026-12-24 · The Verge + TechCrunch + Cognition Blog + Bloomberg (via TechCrunch) + Hacker News",
+  "category": "AI M&A DRAMA · 收购告吹与反向挖角",
+  "generated_at": "2026-12-24T08:00:00.000Z",
+  "verdict_badge": "DEAL COLLAPSED · 收购变「授权+挖人」",
+  "verdict_tone": "caution",
+  "confidence": "HIGH",
+  "tldr_dream": "2025 年 5 月，Bloomberg 报道 OpenAI 同意以约 30 亿美元收购 AI 编程明星 Windsurf（前 Codeium），补齐 IDE 版图；外界以为 AI 编程赛道大局已定。",
+  "tldr_reality": "2025-07-11 独家谈判窗口到期，交易告吹；同日 Google 宣布聘请 Windsurf CEO Varun Mohan、联创 Douglas Chen 及部分 R&D 员工加入 Google DeepMind，并取得非独家技术授权（据 Bloomberg 报道约 24 亿美元）——不持股、不控制 Windsurf。7-14 Cognition（Devin 母公司）宣布签署最终协议，收购 Windsurf 的 IP、产品、商标、品牌与剩余团队；Windsurf 自报 $82M ARR、350+ 企业客户，Cognition 称 100% 员工将参与交易、免除归属悬崖并加速归属，但 The Information 报道入职不足一年的员工在 Google 交易中未获补偿。",
+  "roast_verdict": "OpenAI 谈了两个月的 30 亿美元收购，最后连独家期都没续上；Google 用一份「非独家授权」就把 CEO 和联创请进了 DeepMind，连一股都没买，监管连申报都省了。Windsurf 剩下的品牌、产品和大约 250 名员工被打包给了 Devin 的母公司 Cognition——创始人拿走 24 亿的叙事，员工拿到的是一封承诺「100% 参与」的全员信。至于 24 亿这个数字，至今只有 Bloomberg 和 The Information 的匿名信源，Google 自己一分钱都没确认过。",
+  "stats": [
+    {
+      "label": "OPENAI OFFER (REPORTED)",
+      "value": "~$3B",
+      "delta": "2025-05 Bloomberg 报道；7-11 独家期到期告吹"
+    },
+    {
+      "label": "GOOGLE DEAL (REPORTED)",
+      "value": "$2.4B",
+      "delta": "非独家技术授权+聘请核心团队（Bloomberg，TechCrunch 转引）"
+    },
+    {
+      "label": "WINDSURF ARR (SELF-REPORTED)",
+      "value": "$82M",
+      "delta": "企业 ARR 环比翻倍；350+ 企业客户（Cognition 公告）"
+    },
+    {
+      "label": "TEAM LEFT BEHIND",
+      "value": "~250 人",
+      "delta": "多数员工未随创始人去 Google（TechCrunch）"
+    },
+    {
+      "label": "GOOGLE STAKE",
+      "value": "0%",
+      "delta": "不持股、不控制；仅非独家技术授权（The Verge）"
+    }
+  ],
+  "palette": [
+    {
+      "aspect": "「OpenAI 以 30 亿美元收购 Windsurf」",
+      "tag": "COLLAPSED",
+      "dream": "OpenAI 拿下 Windsurf，把 IDE 与 Coding Agent 一并收入囊中。",
+      "dream_ref": "Bloomberg 2025-05-06（经 TechCrunch/Verge 转述）",
+      "reality": "7-11 独家谈判窗口到期，交易未完成；TechCrunch 称收购曾是 OpenAI 与微软合同重谈的症结之一——微软可触及 OpenAI 全部 IP，而 OpenAI 不愿让 Windsurf 的技术也落入其手。",
+      "reality_ref": "TechCrunch 2025-07-11；The Verge 2025-07-11"
+    },
+    {
+      "aspect": "「Google 24 亿美元收购 Windsurf」",
+      "tag": "MISLEADING",
+      "dream": "Google 砸 24 亿美元买下了 Windsurf。",
+      "dream_ref": "部分媒体标题与二手转述",
+      "reality": "Google 不持股、不控制 Windsurf，只取得部分技术的非独家授权，并聘请 Mohan、Chen 与部分 R&D 员工加入 Google DeepMind；TechCrunch 称之为 reverse-acquihire，Spyglass 称之为「hackquisition」。",
+      "reality_ref": "The Verge 2025-07-11；TechCrunch 2025-07-11；Spyglass 2025-07-12"
+    },
+    {
+      "aspect": "「Windsurf 全员在交易中受益」",
+      "tag": "CONTESTED",
+      "dream": "24 亿美元的交易让 Windsurf 全体员工都分到了钱。",
+      "dream_ref": "社媒「创始人背刺员工」争论（2025-07）",
+      "reality": "Cognition 全员信承诺：100% Windsurf 员工将参与交易、免除归属悬崖（vesting cliffs waived）、已归属部分加速；但 The Information 报道入职不足一年的员工在 Google 交易中未获补偿，TechCrunch 称社媒因此嘲讽该交易「主要利好投资人与管理层」。",
+      "reality_ref": "cognition.com/blog/windsurf；TechCrunch 2025-07-14"
+    },
+    {
+      "aspect": "「Windsurf 被掏空，产品要完了」",
+      "tag": "PARTLY TRUE",
+      "dream": "创始人走了，Windsurf 只剩空壳。",
+      "dream_ref": "HN 讨论（2025-07-11 / 07-14）",
+      "reality": "Cognition 接手产品、品牌、IP 与未去 Google 的团队；Windsurf 自报 $82M ARR，并恢复对 Claude 模型的完整访问；临时 CEO Jeff Wang 称「The last 72 hours have been the wildest rollercoaster ride of my career」。",
+      "reality_ref": "Cognition Blog 2025-07-14；TechCrunch 2025-07-14"
+    }
+  ],
+  "timeline": [
+    {
+      "time": "2025-05-06",
+      "actor": "Bloomberg",
+      "source": "Bloomberg（经 TechCrunch/Verge 转述）",
+      "event": "报道 OpenAI 同意以约 30 亿美元收购 Windsurf；TechCrunch 称 Windsurf 4 月 ARR 一度达到约 1 亿美元。",
+      "note": "HN 讨论 667 分。"
+    },
+    {
+      "time": "2025-06",
+      "actor": "Anthropic",
+      "source": "TechCrunch",
+      "event": "Anthropic 切断 Windsurf 对 Claude 模型的直接访问；联创 Jared Kaplan 称原因是 OpenAI 即将收购 Windsurf 的传闻。",
+      "note": "部分客户因此转向 Cursor 等替代品。"
+    },
+    {
+      "time": "2025-07-11",
+      "actor": "Google / Windsurf / OpenAI",
+      "source": "The Verge / TechCrunch",
+      "event": "OpenAI 收购告吹；Google 宣布聘请 CEO Varun Mohan、联创 Douglas Chen 及部分 R&D 员工加入 Google DeepMind，并获非独家技术授权（Bloomberg 称约 24 亿美元）；Jeff Wang 出任 Windsurf 临时 CEO。",
+      "note": "HN 讨论 1,055 分；Google 发言人称欢迎「top AI coding talent」。"
+    },
+    {
+      "time": "2025-07-14",
+      "actor": "Cognition",
+      "source": "Cognition Blog / TechCrunch",
+      "event": "宣布签署最终协议收购 Windsurf 的 IP、产品、商标、品牌与团队；Scott Wu 全员信承诺 100% 员工参与交易、免除归属悬崖并加速归属；披露 Windsurf 自报 $82M ARR、350+ 企业客户。",
+      "note": "HN 讨论 502 分；收购价格未披露。"
+    },
+    {
+      "time": "2025-07-14~15",
+      "actor": "The Information / 社媒",
+      "source": "TechCrunch",
+      "event": "The Information 报道入职不足一年的 Windsurf 员工在 Google 交易中未获补偿，引发「创始人背刺员工」的舆论争议。",
+      "note": "中文媒体亦大量跟进，争议集中在 24 亿美元的分配。"
+    }
+  ],
+  "whois": [
+    {
+      "name": "Varun Mohan",
+      "role": "Windsurf（前 Codeium）联合创始人兼 CEO → Google DeepMind",
+      "handle": "@_mohansolo",
+      "summary": "Windsurf 掌门人；2025-07-11 与联创 Douglas Chen 一同随 Google 的授权交易加入 Google DeepMind，专注 agentic coding 与 Gemini；声明称「We are excited to be joining Google DeepMind along with some of the Windsurf team」。",
+      "signals": [
+        "Windsurf CEO",
+        "加入 Google DeepMind",
+        "agentic coding / Gemini"
+      ]
+    },
+    {
+      "name": "Scott Wu",
+      "role": "Cognition 联合创始人兼 CEO（Devin 母公司）",
+      "handle": "cognition.com",
+      "summary": "Cognition 掌门人；2025-07-14 宣布收购 Windsurf，并在全员信中承诺 100% 员工参与交易、免除归属悬崖、加速归属。",
+      "signals": [
+        "Devin",
+        "收购 Windsurf",
+        "100% employee participation"
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "source": "theverge",
+      "title": "OpenAI’s Windsurf deal is off — and Windsurf’s CEO is going to Google",
+      "url": "https://www.theverge.com/openai/705999/google-windsurf-ceo-openai",
+      "quote": "OpenAI’s deal to buy Windsurf is off, and Google will instead hire Windsurf CEO Varun Mohan, cofounder Douglas Chen, and some of Windsurf’s R&D employees and bring them onto the Google DeepMind team, Google and Windsurf announced Friday."
+    },
+    {
+      "source": "techcrunch",
+      "title": "Windsurf's CEO goes to Google; OpenAI's acquisition falls apart",
+      "url": "https://techcrunch.com/2025/07/11/windsurfs-ceo-goes-to-google-openais-acquisition-falls-apart/",
+      "quote": "Bloomberg reports that Google is paying $2.4 billion to license Windsurf's technology and hire its top employees."
+    },
+    {
+      "source": "techcrunch",
+      "title": "Cognition, maker of the AI coding agent Devin, acquires Windsurf",
+      "url": "https://techcrunch.com/2025/07/14/cognition-maker-of-the-ai-coding-agent-devin-acquires-windsurf/",
+      "quote": "Over the weekend, The Information reported that Windsurf employees who had joined in the last year did not receive a payout in Google's billion-dollar reverse-acquihire."
+    },
+    {
+      "source": "cognition",
+      "title": "Cognition’s acquisition of Windsurf",
+      "url": "https://cognition.com/blog/windsurf",
+      "quote": "The acquisition includes Windsurf’s IP, product, trademark and brand, and strong business. Above all, it includes Windsurf’s world-class people, some of the best talent in our industry, whom we’re privileged to welcome to our team."
+    },
+    {
+      "source": "spyglass",
+      "title": "An OpenAI Acquisition Turns Into a Google 'Hackqusition'...",
+      "url": "https://spyglass.org/openai-windsurf-google/",
+      "quote": "Google is paying $2.4 billion for an nonexclusive licensing fee that will pay for Windsurf’s technology and multiple years of compensation for Windsurf staff coming to the company, according to a person with direct knowledge."
+    },
+    {
+      "source": "hn",
+      "title": "Cognition (Devin AI) to Acquire Windsurf（HN item 44563324，502 分）",
+      "url": "https://hn.algolia.com/api/v1/items/44563324",
+      "quote": "This transaction is structured so that 100% of Windsurf employees will participate financially. They will also have all vesting cliffs waived and will receive fully accelerated vesting for their work to date."
+    }
+  ],
+  "open_unknowns": [
+    "24 亿美元金额来自 Bloomberg 与 The Information 的匿名信源报道，Google 与 Windsurf 均未官方确认具体数字；Google 也未就此发布官方博客。",
+    "Cognition 收购 Windsurf 的价格未披露；Windsurf 的 $82M ARR、350+ 企业客户为 Cognition 公告中转述的对方自报数据，未见独立审计。",
+    "Google 交易中 Windsurf 员工/前员工的股权补偿分配（The Information 称入职不足一年者未获补偿）与 Cognition 全员信说法之间的差异，未见监管文件或双方正式说明。"
+  ],
+  "sources_used": [
+    "web",
+    "hn"
+  ],
+  "sweep_urls": [
+    "https://www.theverge.com/openai/705999/google-windsurf-ceo-openai",
+    "https://techcrunch.com/2025/07/11/windsurfs-ceo-goes-to-google-openais-acquisition-falls-apart/",
+    "https://techcrunch.com/2025/07/14/cognition-maker-of-the-ai-coding-agent-devin-acquires-windsurf/",
+    "https://cognition.com/blog/windsurf",
+    "https://spyglass.org/openai-windsurf-google/",
+    "https://hn.algolia.com/api/v1/items/44563324"
+  ]
+}

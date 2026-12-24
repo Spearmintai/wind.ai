@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="reality" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';" />
+<title>WIND DOSSIER · OpenAI 的 72 小时：一句「not consistently candid」，董事会罢免 Altman 又被员工逼回</title>
+<style>
+  :root {
+    --bg: #090a0f;
+    --bg-elev: #11131c;
+    --bg-card: #151824;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #eef1f7;
+    --muted: #939bb0;
+    --accent: #f5c542;
+    --accent-bg: rgba(245,197,66,0.14);
+    --accent-border: rgba(245,197,66,0.45);
+    --dream: #a78bfa;
+    --dream-bg: rgba(167, 139, 250, 0.13);
+    --reality: #38bdf8;
+    --reality-bg: rgba(56, 189, 248, 0.10);
+    --gold: #f5c542;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  html[data-theme="light"] {
+    --bg: #f6f7fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: rgba(15, 23, 42, 0.10);
+    --text: #0f172a;
+    --muted: #475569;
+    --dream-bg: rgba(124, 58, 237, 0.07);
+    --reality-bg: rgba(2, 132, 199, 0.07);
+  }
+  html[data-lang="zh"] .l-en { display: none; }
+  html[data-lang="en"] .l-zh { display: none; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand strong { color: var(--text); font-weight: 700; }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .mode-btn.active[data-set-mode="dream"] { background: var(--dream); color: #0b0714; }
+  .mode-btn.active[data-set-mode="reality"] { background: var(--accent); color: #0b0a0d; }
+  .mode-btn.active[data-set-mode="split"] { background: var(--text); color: var(--bg); }
+  .action-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .action-btn:hover { border-color: var(--accent); }
+  .action-btn.primary {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .kbd-hint {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+  }
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+  }
+  .hero {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 30px;
+    background: radial-gradient(120% 100% at 100% 0%, var(--accent-bg), transparent 55%), var(--bg-elev);
+    margin-bottom: 24px;
+    transition: background 0.3s ease;
+  }
+  html[data-mode="dream"] .hero {
+    background: radial-gradient(120% 100% at 0% 0%, rgba(167,139,250,0.22), transparent 60%), var(--bg-elev);
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .cat-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .subtitle { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+  .lens-box {
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  html[data-mode="dream"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="dream"] .lens-reality { display: none; }
+  html[data-mode="reality"] .lens-dream { display: none; }
+  html[data-mode="reality"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  html[data-mode="split"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="split"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  .lens-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-card {
+    border-left: 4px solid var(--gold);
+    background: linear-gradient(90deg, rgba(245,197,66,0.12), transparent 72%);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 14px;
+  }
+  html[data-mode="dream"] .roast-card { opacity: 0.3; filter: blur(3px); }
+  .roast-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-text { font-size: 16px; font-weight: 600; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 20px 0 34px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-value { font-size: 24px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+  .stat-delta { font-size: 12px; color: var(--accent); margin-top: 4px; font-family: var(--mono); }
+  section { margin-bottom: 38px; }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .sec-title h2 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+  .sec-title span { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .palette-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .palette-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .palette-aspect { font-weight: 700; font-size: 14px; }
+  .palette-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .palette-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .palette-grid { grid-template-columns: 1fr; } }
+  .palette-col { padding: 15px 18px; transition: opacity 0.2s ease, filter 0.2s ease; }
+  .dream-col { background: var(--dream-bg); border-right: 1px solid var(--border); }
+  .reality-col { background: var(--reality-bg); }
+  html[data-mode="dream"] .reality-col { opacity: 0.22; filter: blur(1.5px); }
+  html[data-mode="reality"] .dream-col { opacity: 0.6; }
+  .col-eyebrow { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+  .col-body { font-size: 14px; }
+  .col-ref { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .timeline { position: relative; padding-left: 16px; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 115px 18px 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .tl-item { grid-template-columns: 1fr; } .tl-dot { display: none; } }
+  .tl-time { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 12px; text-align: right; }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin: 16px auto 0;
+    box-shadow: 0 0 0 4px var(--accent-bg);
+  }
+  .tl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+  .tl-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+  .tl-actor { font-weight: 700; font-size: 13px; }
+  .tl-src { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-event { font-size: 14px; }
+  .tl-note { font-size: 12px; color: var(--gold); margin-top: 6px; }
+  .tl-mood { font-family: var(--mono); font-size: 10px; color: var(--gold); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-quote { font-size: 13px; color: var(--muted); margin-top: 7px; font-style: italic; border-left: 2px solid var(--border); padding-left: 9px; }
+  .tl-quote a, .tl-link a { color: var(--accent); text-decoration: none; font-style: normal; }
+  .tl-voices { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .tl-link { font-family: var(--mono); font-size: 11px; margin-top: 5px; word-break: break-all; }
+  .whois-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .whois-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .whois-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; margin-bottom: 8px; }
+  .whois-name { font-weight: 800; font-size: 16px; }
+  .whois-role { font-size: 12px; color: var(--muted); }
+  .whois-handle { font-family: var(--mono); font-size: 11px; color: var(--reality); }
+  .whois-summary { font-size: 13px; margin-bottom: 10px; }
+  .whois-signals { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sig-chip { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+  .receipt-item { display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+  .receipt-src { font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); flex-shrink: 0; }
+  .receipt-link { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .receipt-link:hover { color: var(--accent); text-decoration: underline; }
+  .receipt-quote { font-size: 13px; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .unknowns { padding-left: 20px; color: var(--muted); font-size: 14px; }
+  footer {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; }
+  @media print {
+    .topbar, .toast { display: none !important; }
+    body { background: #fff !important; color: #111 !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <strong>WIND.AI</strong>
+        <span>// openai-altman-firing-2023</span>
+        <span class="kbd-hint" title="Press D to flip Dream vs. Reality">D</span>
+      </div>
+      <div class="controls">
+        <div class="mode-switch" role="group" aria-label="Facts vs Narrative lens toggle">
+          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">风向/媒体向</span><span class="l-en">Narrative</span></button>
+          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">事实像</span><span class="l-en">Facts</span></button>
+          <button class="mode-btn" data-set-mode="split"><span class="l-zh">双镜对照</span><span class="l-en">Split</span></button>
+        </div>
+        <button class="action-btn primary" id="png-x-btn" title="1200×630 Landscape Share Card for X & GitHub"><span class="l-zh">存横图 PNG</span><span class="l-en">PNG 1200×630</span></button>
+        <button class="action-btn primary" id="png-poster-btn" title="900×1400 Vertical Long Poster for WeChat & Xiaohongshu"><span class="l-zh">存长图海报</span><span class="l-en">Poster PNG</span></button>
+        <button class="action-btn" id="copy-social-btn"><span class="l-zh">复制发群/X</span><span class="l-en">Copy for X</span></button>
+        <button class="action-btn" id="copy-pack-btn"><span class="l-zh">复制 AI 包</span><span class="l-en">Copy .wind.md</span></button>
+        <button class="action-btn" id="lang-btn">EN/中</button>
+        <button class="action-btn" id="theme-btn">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-eyebrow">
+        <span class="badge">UNSUBSTANTIATED · 罢免理由至今无公开证据</span>
+        <span class="cat-pill">BOARDROOM DRAMA · 董事会宫斗 72 小时</span>
+        <span class="cat-pill">CONFIDENCE: HIGH</span>
+        <span class="cat-pill">2026-12-24 08:00 UTC</span>
+      </div>
+      <h1>OpenAI 的 72 小时：一句「not consistently candid」，董事会罢免 Altman 又被员工逼回</h1>
+      <p class="subtitle">Wind Live Check · 2026-12-24 · OpenAI Blog + The Verge + WIRED + Hacker News</p>
+
+      <div class="lens-box lens-dream">
+        <div class="lens-label"><span class="l-zh">🌊 风向 / 媒体向 — 主流舆论怎么看、情绪往哪走</span><span class="l-en">🌊 NARRATIVE / SENTIMENT — HOW THE CROWD &amp; MEDIA FRAME IT</span></div>
+        <div>2023 年 11 月 17 日，OpenAI 非营利董事会突然罢免 CEO Sam Altman，理由是他在沟通中「not consistently candid」；外界盛传这是安全派董事会对商业化路线的清算。随后近全员员工联名逼宫、微软闪电收人，11 月 22 日 Altman 回归，新初始董事会由 Bret Taylor（主席）、Larry Summers、Adam D&#39;Angelo 组成。</div>
+      </div>
+
+      <div class="lens-box lens-reality">
+        <div class="lens-label"><span class="l-zh">📌 事实像 — 纯粹发生了什么（去情绪化实锤）</span><span class="l-en">📌 FACTUAL GROUND TRUTH — WHAT ACTUALLY HAPPENED</span></div>
+        <div>官方公告只写了『not consistently candid in his communications with the board』，从未公开任何书面证据；投票的四名董事是 Ilya Sutskever、Adam D&#39;Angelo、Tasha McCauley、Helen Toner。11 月 20 日 Emmett Shear 被任命为临时 CEO（三天内第三位），同日微软宣布 Altman 与 Greg Brockman 带队加入。最终 738/770 名员工（约 95%）签署要求董事会辞职的信，连投票罢免的 Sutskever 也签了名并公开表示后悔。2024 年 3 月 WilmerHale 调查结论：罢免「did not mandate removal」，并非出于产品安全、安全或财务担忧，而是董事会与 Altman 关系破裂、程序仓促。</div>
+      </div>
+
+      
+      <div class="roast-card">
+        <div class="roast-label"><span class="l-zh">⚡ WIND 一针见血 // EVIDENCE-LOCKED VERDICT</span><span class="l-en">⚡ WIND VERDICT // EVIDENCE-LOCKED</span></div>
+        <div class="roast-text">董事会用一句「not consistently candid」开除了全世界最知名的 CEO，却从头到尾没拿出一份书面证据——连临时 CEO Emmett Shear 都要不到详细理由。结果 738/770 名员工签名要求董事会走人，五天后 Altman 带着新董事会回来了，旧董事会里三人离任、只留下 Adam D&#39;Angelo。2024 年 3 月的独立调查给这场闹剧盖了章：既不是安全问题，也没走对程序——只是一场「关系破裂」。</div>
+      </div>
+      
+    </div>
+
+    <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">BOARD&#39;S STATED REASON</div>
+      <div class="stat-value">&quot;not consistently candid&quot;</div>
+      <div class="stat-delta">OpenAI 公告 2023-11-17，未附任何书面证据</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">STAFF LETTER</div>
+      <div class="stat-value">738 / ~770</div>
+      <div class="stat-delta">约 95% 员工签名，要求董事会辞职（WIRED）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">CEOs IN 3 DAYS</div>
+      <div class="stat-value">Altman → Murati → Shear</div>
+      <div class="stat-delta">11-17 罢免，11-20 Shear 任临时 CEO（The Verge）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">BACK IN OFFICE</div>
+      <div class="stat-value">5 天</div>
+      <div class="stat-delta">11-17 罢免 → 11-22 宣布回归（OpenAI Blog）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">NEW INITIAL BOARD</div>
+      <div class="stat-value">3 席</div>
+      <div class="stat-delta">Bret Taylor（主席）、Larry Summers、Adam D&#39;Angelo</div>
+    </div>
+  </div>
+
+    
+    <section id="timeline">
+      <div class="sec-title">
+        <h2><span class="l-zh">编年史 · 事件时间线（核心主干）</span><span class="l-en">Chronicle · Verified Timeline</span></h2>
+        <span>6 chronological beats</span>
+      </div>
+      <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">2023-11-17</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">OpenAI 董事会</span>
+          <span class="tl-src">OpenAI Blog</span>
+          
+        </div>
+        <div class="tl-event">宣布 Sam Altman 卸任 CEO 并离开董事会，CTO Mira Murati 任临时 CEO；理由为「not consistently candid in his communications with the board」。</div>
+        <div class="tl-note">公告未附任何书面证据；HN 讨论 5,700+ 分。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2023-11-19~20</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">OpenAI 董事会 / 微软</span>
+          <span class="tl-src">The Verge / TechCrunch</span>
+          
+        </div>
+        <div class="tl-event">回归谈判破裂；董事会任命前 Twitch CEO Emmett Shear 为临时 CEO（三天内第三位 CEO）；同日 Satya Nadella 宣布 Altman 与 Greg Brockman 将带队加入微软新的先进 AI 研究团队。</div>
+        <div class="tl-note">据 TechCrunch，微软向全体 OpenAI 员工发出录用邀约。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2023-11-20</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">OpenAI 员工 / Ilya Sutskever</span>
+          <span class="tl-src">WIRED / HN</span>
+          
+        </div>
+        <div class="tl-event">员工公开信要求董事会辞职并请回 Altman 与 Brockman，最终 738/770 人签名；Sutskever 在信上签名并公开表示「deeply regret」。</div>
+        <div class="tl-note">联名信从不足 500 人迅速涨到约 95%。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2023-11-22</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">OpenAI</span>
+          <span class="tl-src">OpenAI Blog</span>
+          
+        </div>
+        <div class="tl-event">宣布原则上达成协议：Altman 回归 CEO，Mira Murati 回任 CTO，Greg Brockman 回任总裁；新初始董事会为 Bret Taylor（主席）、Larry Summers、Adam D&#39;Angelo。</div>
+        <div class="tl-note">Adam D&#39;Angelo 是原董事会唯一留任者（The Verge 2023-11-30）。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2023-11-29~30</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">微软 / OpenAI</span>
+          <span class="tl-src">The Verge</span>
+          
+        </div>
+        <div class="tl-event">微软获得 OpenAI 非营利董事会的一个无投票权观察员席位；The Verge 称原四人董事会中「三人已离开」。</div>
+        <div class="tl-note">微软持有营利实体 49% 股份。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-03-08</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">OpenAI 董事会 / WilmerHale</span>
+          <span class="tl-src">The Verge</span>
+          
+        </div>
+        <div class="tl-event">独立调查公布：罢免 Altman「did not mandate removal」，系董事会与 Altman 关系破裂、未提前通知关键利益方所致；Altman 重新加入董事会。</div>
+        <div class="tl-note">调查摘要仍被媒体批评「frustratingly light on details」。</div>
+        
+        
+        
+      </div>
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="palette">
+      <div class="sec-title">
+        <h2><span class="l-zh">调色盘 · 风向/宣称 vs. 事实像</span><span class="l-en">Palette · Narrative vs. Facts</span></h2>
+        <span>4 aligned contrasts</span>
+      </div>
+      
+    <div class="palette-row" data-idx="0">
+      <div class="palette-head">
+        <span class="palette-aspect">「董事会因 AI 安全理念分歧罢免 Altman」</span>
+        <span class="palette-tag">UNSUBSTANTIATED</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">安全派董事会对 Altman 的商业化速度忍无可忍，以罢免捍卫 OpenAI 的使命。</div>
+          <div class="col-ref">社媒与媒体猜测（2023-11）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">官方公告只说「not consistently candid」；临时 CEO Shear 称董事会并非因任何具体的安全分歧开除 Altman；2024-03 WilmerHale 调查称该决定「did not arise out of concerns regarding product safety or security」。</div>
+          <div class="col-ref">OpenAI Blog 2023-11-17；The Verge 2023-11-20 / 2024-03-08</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="1">
+      <div class="palette-head">
+        <span class="palette-aspect">「近全员员工联名，董事会必输」</span>
+        <span class="palette-tag">VERIFIED</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">OpenAI 员工以集体辞职相逼，要求董事会辞职并请回 Altman。</div>
+          <div class="col-ref">员工公开信（2023-11-20）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">WIRED 核实 738/770（约 95%）员工在信上签名，要求请回 Altman 与 Brockman、董事会辞职；微软向全体 OpenAI 员工发出录用邀约；最终 Altman 回归，旧董事会三人离任。</div>
+          <div class="col-ref">WIRED 2023-11-20；TechCrunch 2023-11-20；The Verge 2023-11-30</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="2">
+      <div class="palette-head">
+        <span class="palette-aspect">「Ilya Sutskever 是幕后主使，一锤定音」</span>
+        <span class="palette-tag">PARTLY TRUE</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">首席科学家 Ilya 主导了罢免，并成功把 Altman 挡在门外。</div>
+          <div class="col-ref">媒体叙事（2023-11）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">Sutskever 确是向 Altman 宣布解雇的董事，被 The Verge 描述为罢免行动的主导者；但他随即签署员工联名信，并发推「I deeply regret my participation in the board&#39;s actions」，最终站在 Altman 一边。</div>
+          <div class="col-ref">The Verge 2023-11-20；HN item 38348287</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="3">
+      <div class="palette-head">
+        <span class="palette-aspect">「Altman 回归 = 董事会认错、真相大白」</span>
+        <span class="palette-tag">UNRESOLVED</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">新董事会成立意味着罢免理由被推翻，一切水落石出。</div>
+          <div class="col-ref">回归公告（2023-11-22）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">原董事会从未公开书面理由；2024-03 调查承认罢免「without advance notice to key stakeholders」，结论是「did not mandate removal」，但对「not consistently candid」的具体所指仍语焉不详。</div>
+          <div class="col-ref">The Verge 2024-03-08</div>
+        </div>
+      </div>
+    </div>
+  
+    </section>
+    
+
+    
+    <section id="whois">
+      <div class="sec-title">
+        <h2><span class="l-zh">实体档案 · 公开履历</span><span class="l-en">Whois · Public Track Record</span></h2>
+        <span>2 entities</span>
+      </div>
+      <div class="whois-grid">
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">Sam Altman</div>
+          <div class="whois-role">OpenAI CEO（2023-11-17 被罢免，11-22 回归）</div>
+        </div>
+        <span class="whois-handle">@sama</span>
+      </div>
+      <div class="whois-summary">OpenAI 联合创始人、ChatGPT 时代的公众面孔；被董事会以「not consistently candid」罢免后，获近全员员工与微软公开支持，五天后回归并推动董事会改组。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">OpenAI CEO</span><span class="sig-chip">被罢免 5 天后回归</span><span class="sig-chip">新初始董事会 3 席</span>
+        </div>
+      
+    </div>
+  
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">Ilya Sutskever</div>
+          <div class="whois-role">OpenAI 联合创始人、首席科学家、前董事</div>
+        </div>
+        <span class="whois-handle">@ilyasut</span>
+      </div>
+      <div class="whois-summary">董事会中向 Altman 宣布解雇的成员，被 The Verge 描述为罢免行动的主导者；随后签署员工联名信，并公开表示后悔参与董事会行动。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">投票罢免 Altman</span><span class="sig-chip">员工联名信签名</span><span class="sig-chip">&quot;I deeply regret my participation in the board&#39;s actions&quot;</span>
+        </div>
+      
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="receipts">
+      <div class="sec-title">
+        <h2><span class="l-zh">一手实锤 · 原始信源</span><span class="l-en">Receipts · Primary Anchors</span></h2>
+        <span>6 anchored sources</span>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        
+    <div class="receipt-item">
+      <span class="receipt-src">openai</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://openai.com/index/openai-announces-leadership-transition/" target="_blank" rel="noopener noreferrer">OpenAI announces leadership transition</a>
+        <div class="receipt-quote">“Mr. Altman’s departure follows a deliberative review process by the board, which concluded that he was not consistently candid in his communications with the board, hindering its ability to exercise its responsibilities. The board no longer has confidence in his ability to continue leading OpenAI.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">openai</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://openai.com/index/sam-altman-returns-as-ceo-openai-has-a-new-initial-board/" target="_blank" rel="noopener noreferrer">Sam Altman returns as CEO, OpenAI has a new initial board</a>
+        <div class="receipt-quote">“I am returning to OpenAI as CEO. Mira will return to her role as CTO. The new initial board will consist of Bret Taylor (Chair), Larry Summers, and Adam D’Angelo.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">theverge</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.theverge.com/2023/11/20/23968829/microsoft-hires-sam-altman-greg-brockman-employees-openai" target="_blank" rel="noopener noreferrer">Microsoft hires former OpenAI CEO Sam Altman</a>
+        <div class="receipt-quote">“We&#39;re extremely excited to share the news that Sam Altman and Greg Brockman, together with colleagues, will be joining Microsoft to lead a new advanced AI research team.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">wired</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.wired.com/story/95-percent-of-openai-employees-threaten-to-follow-sam-altman-out-the-door/" target="_blank" rel="noopener noreferrer">95 Percent of OpenAI Employees Threaten to Follow Sam Altman Out the Door</a>
+        <div class="receipt-quote">“Some 738 out of its around 770 employees, about 95 percent of the company, are now listed on the letter released early this morning.”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">hn</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://hn.algolia.com/api/v1/items/38348287" target="_blank" rel="noopener noreferrer">Ilya Sutskever: I deeply regret my participation in the board&#39;s actions（HN item 38348287）</a>
+        <div class="receipt-quote">“Ilya Sutskever: I deeply regret my participation in the board&#39;s actions”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">theverge</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.theverge.com/2024/3/8/24094885/openai-sam-altman-investigation-board-results" target="_blank" rel="noopener noreferrer">Sam Altman rejoins OpenAI’s board after investigation into sudden firing</a>
+        <div class="receipt-quote">“An independent investigation commissioned by OpenAI&#39;s nonprofit board has found that CEO Sam Altman&#39;s conduct “did not mandate removal.””</div>
+      </div>
+    </div>
+  
+      </div>
+    </section>
+    
+
+    
+    <section id="unknowns">
+      <div class="sec-title">
+        <h2><span class="l-zh">未证实边界 · Open Unknowns</span><span class="l-en">Open Unknowns · Epistemic Boundary</span></h2>
+        <span>verify everything yourself</span>
+      </div>
+      <ul class="unknowns"><li>原董事会从未公开「not consistently candid」所指的具体事实或书面证据；2024-03 的 WilmerHale 调查摘要未披露细节，被 The Verge 称为「frustratingly light on details」。</li><li>回归谈判中各方（Altman 阵营、董事会、微软、投资方）的完整条件与时间线未公开；微软观察员席位的具体权限亦未披露。</li><li>员工联名信最初版本的全文与签名时间线（从不足 500 人到 738 人）仅有媒体转述。</li></ul>
+    </section>
+    
+
+    <footer>
+      <div>Compiled by <strong>Wind.ai</strong> · Your agent is 6 months behind reality. Give it your live internet speed.</div>
+      <div><code>npx skills add Spearmintai/wind.ai -g</code></div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Done</div>
+
+<script type="application/json" id="wind-data">{"dossier":{"schema":"wind.dossier.v1","slug":"openai-altman-firing-2023","title":"OpenAI 的 72 小时：一句「not consistently candid」，董事会罢免 Altman 又被员工逼回","subtitle":"Wind Live Check · 2026-12-24 · OpenAI Blog + The Verge + WIRED + Hacker News","category":"BOARDROOM DRAMA · 董事会宫斗 72 小时","generated_at":"2026-12-24T08:00:00.000Z","verdict_badge":"UNSUBSTANTIATED · 罢免理由至今无公开证据","verdict_tone":"caution","confidence":"HIGH","roast_verdict":"董事会用一句「not consistently candid」开除了全世界最知名的 CEO，却从头到尾没拿出一份书面证据——连临时 CEO Emmett Shear 都要不到详细理由。结果 738/770 名员工签名要求董事会走人，五天后 Altman 带着新董事会回来了，旧董事会里三人离任、只留下 Adam D'Angelo。2024 年 3 月的独立调查给这场闹剧盖了章：既不是安全问题，也没走对程序——只是一场「关系破裂」。","tldr_narrative":"2023 年 11 月 17 日，OpenAI 非营利董事会突然罢免 CEO Sam Altman，理由是他在沟通中「not consistently candid」；外界盛传这是安全派董事会对商业化路线的清算。随后近全员员工联名逼宫、微软闪电收人，11 月 22 日 Altman 回归，新初始董事会由 Bret Taylor（主席）、Larry Summers、Adam D'Angelo 组成。","tldr_facts":"官方公告只写了『not consistently candid in his communications with the board』，从未公开任何书面证据；投票的四名董事是 Ilya Sutskever、Adam D'Angelo、Tasha McCauley、Helen Toner。11 月 20 日 Emmett Shear 被任命为临时 CEO（三天内第三位），同日微软宣布 Altman 与 Greg Brockman 带队加入。最终 738/770 名员工（约 95%）签署要求董事会辞职的信，连投票罢免的 Sutskever 也签了名并公开表示后悔。2024 年 3 月 WilmerHale 调查结论：罢免「did not mandate removal」，并非出于产品安全、安全或财务担忧，而是董事会与 Altman 关系破裂、程序仓促。","tldr_dream":"2023 年 11 月 17 日，OpenAI 非营利董事会突然罢免 CEO Sam Altman，理由是他在沟通中「not consistently candid」；外界盛传这是安全派董事会对商业化路线的清算。随后近全员员工联名逼宫、微软闪电收人，11 月 22 日 Altman 回归，新初始董事会由 Bret Taylor（主席）、Larry Summers、Adam D'Angelo 组成。","tldr_reality":"官方公告只写了『not consistently candid in his communications with the board』，从未公开任何书面证据；投票的四名董事是 Ilya Sutskever、Adam D'Angelo、Tasha McCauley、Helen Toner。11 月 20 日 Emmett Shear 被任命为临时 CEO（三天内第三位），同日微软宣布 Altman 与 Greg Brockman 带队加入。最终 738/770 名员工（约 95%）签署要求董事会辞职的信，连投票罢免的 Sutskever 也签了名并公开表示后悔。2024 年 3 月 WilmerHale 调查结论：罢免「did not mandate removal」，并非出于产品安全、安全或财务担忧，而是董事会与 Altman 关系破裂、程序仓促。","stats":[{"label":"BOARD'S STATED REASON","value":"\"not consistently candid\"","delta":"OpenAI 公告 2023-11-17，未附任何书面证据"},{"label":"STAFF LETTER","value":"738 / ~770","delta":"约 95% 员工签名，要求董事会辞职（WIRED）"},{"label":"CEOs IN 3 DAYS","value":"Altman → Murati → Shear","delta":"11-17 罢免，11-20 Shear 任临时 CEO（The Verge）"},{"label":"BACK IN OFFICE","value":"5 天","delta":"11-17 罢免 → 11-22 宣布回归（OpenAI Blog）"},{"label":"NEW INITIAL BOARD","value":"3 席","delta":"Bret Taylor（主席）、Larry Summers、Adam D'Angelo"}],"palette":[{"aspect":"「董事会因 AI 安全理念分歧罢免 Altman」","tag":"UNSUBSTANTIATED","dream":"安全派董事会对 Altman 的商业化速度忍无可忍，以罢免捍卫 OpenAI 的使命。","dream_ref":"社媒与媒体猜测（2023-11）","reality":"官方公告只说「not consistently candid」；临时 CEO Shear 称董事会并非因任何具体的安全分歧开除 Altman；2024-03 WilmerHale 调查称该决定「did not arise out of concerns regarding product safety or security」。","reality_ref":"OpenAI Blog 2023-11-17；The Verge 2023-11-20 / 2024-03-08"},{"aspect":"「近全员员工联名，董事会必输」","tag":"VERIFIED","dream":"OpenAI 员工以集体辞职相逼，要求董事会辞职并请回 Altman。","dream_ref":"员工公开信（2023-11-20）","reality":"WIRED 核实 738/770（约 95%）员工在信上签名，要求请回 Altman 与 Brockman、董事会辞职；微软向全体 OpenAI 员工发出录用邀约；最终 Altman 回归，旧董事会三人离任。","reality_ref":"WIRED 2023-11-20；TechCrunch 2023-11-20；The Verge 2023-11-30"},{"aspect":"「Ilya Sutskever 是幕后主使，一锤定音」","tag":"PARTLY TRUE","dream":"首席科学家 Ilya 主导了罢免，并成功把 Altman 挡在门外。","dream_ref":"媒体叙事（2023-11）","reality":"Sutskever 确是向 Altman 宣布解雇的董事，被 The Verge 描述为罢免行动的主导者；但他随即签署员工联名信，并发推「I deeply regret my participation in the board's actions」，最终站在 Altman 一边。","reality_ref":"The Verge 2023-11-20；HN item 38348287"},{"aspect":"「Altman 回归 = 董事会认错、真相大白」","tag":"UNRESOLVED","dream":"新董事会成立意味着罢免理由被推翻，一切水落石出。","dream_ref":"回归公告（2023-11-22）","reality":"原董事会从未公开书面理由；2024-03 调查承认罢免「without advance notice to key stakeholders」，结论是「did not mandate removal」，但对「not consistently candid」的具体所指仍语焉不详。","reality_ref":"The Verge 2024-03-08"}],"timeline":[{"time":"2023-11-17","actor":"OpenAI 董事会","source":"OpenAI Blog","event":"宣布 Sam Altman 卸任 CEO 并离开董事会，CTO Mira Murati 任临时 CEO；理由为「not consistently candid in his communications with the board」。","note":"公告未附任何书面证据；HN 讨论 5,700+ 分。"},{"time":"2023-11-19~20","actor":"OpenAI 董事会 / 微软","source":"The Verge / TechCrunch","event":"回归谈判破裂；董事会任命前 Twitch CEO Emmett Shear 为临时 CEO（三天内第三位 CEO）；同日 Satya Nadella 宣布 Altman 与 Greg Brockman 将带队加入微软新的先进 AI 研究团队。","note":"据 TechCrunch，微软向全体 OpenAI 员工发出录用邀约。"},{"time":"2023-11-20","actor":"OpenAI 员工 / Ilya Sutskever","source":"WIRED / HN","event":"员工公开信要求董事会辞职并请回 Altman 与 Brockman，最终 738/770 人签名；Sutskever 在信上签名并公开表示「deeply regret」。","note":"联名信从不足 500 人迅速涨到约 95%。"},{"time":"2023-11-22","actor":"OpenAI","source":"OpenAI Blog","event":"宣布原则上达成协议：Altman 回归 CEO，Mira Murati 回任 CTO，Greg Brockman 回任总裁；新初始董事会为 Bret Taylor（主席）、Larry Summers、Adam D'Angelo。","note":"Adam D'Angelo 是原董事会唯一留任者（The Verge 2023-11-30）。"},{"time":"2023-11-29~30","actor":"微软 / OpenAI","source":"The Verge","event":"微软获得 OpenAI 非营利董事会的一个无投票权观察员席位；The Verge 称原四人董事会中「三人已离开」。","note":"微软持有营利实体 49% 股份。"},{"time":"2024-03-08","actor":"OpenAI 董事会 / WilmerHale","source":"The Verge","event":"独立调查公布：罢免 Altman「did not mandate removal」，系董事会与 Altman 关系破裂、未提前通知关键利益方所致；Altman 重新加入董事会。","note":"调查摘要仍被媒体批评「frustratingly light on details」。"}],"timeline_source":null,"whois":[{"name":"Sam Altman","role":"OpenAI CEO（2023-11-17 被罢免，11-22 回归）","handle":"@sama","summary":"OpenAI 联合创始人、ChatGPT 时代的公众面孔；被董事会以「not consistently candid」罢免后，获近全员员工与微软公开支持，五天后回归并推动董事会改组。","signals":["OpenAI CEO","被罢免 5 天后回归","新初始董事会 3 席"]},{"name":"Ilya Sutskever","role":"OpenAI 联合创始人、首席科学家、前董事","handle":"@ilyasut","summary":"董事会中向 Altman 宣布解雇的成员，被 The Verge 描述为罢免行动的主导者；随后签署员工联名信，并公开表示后悔参与董事会行动。","signals":["投票罢免 Altman","员工联名信签名","\"I deeply regret my participation in the board's actions\""]}],"receipts":[{"source":"openai","title":"OpenAI announces leadership transition","url":"https://openai.com/index/openai-announces-leadership-transition/","quote":"Mr. Altman’s departure follows a deliberative review process by the board, which concluded that he was not consistently candid in his communications with the board, hindering its ability to exercise its responsibilities. The board no longer has confidence in his ability to continue leading OpenAI."},{"source":"openai","title":"Sam Altman returns as CEO, OpenAI has a new initial board","url":"https://openai.com/index/sam-altman-returns-as-ceo-openai-has-a-new-initial-board/","quote":"I am returning to OpenAI as CEO. Mira will return to her role as CTO. The new initial board will consist of Bret Taylor (Chair), Larry Summers, and Adam D’Angelo."},{"source":"theverge","title":"Microsoft hires former OpenAI CEO Sam Altman","url":"https://www.theverge.com/2023/11/20/23968829/microsoft-hires-sam-altman-greg-brockman-employees-openai","quote":"We're extremely excited to share the news that Sam Altman and Greg Brockman, together with colleagues, will be joining Microsoft to lead a new advanced AI research team."},{"source":"wired","title":"95 Percent of OpenAI Employees Threaten to Follow Sam Altman Out the Door","url":"https://www.wired.com/story/95-percent-of-openai-employees-threaten-to-follow-sam-altman-out-the-door/","quote":"Some 738 out of its around 770 employees, about 95 percent of the company, are now listed on the letter released early this morning."},{"source":"hn","title":"Ilya Sutskever: I deeply regret my participation in the board's actions（HN item 38348287）","url":"https://hn.algolia.com/api/v1/items/38348287","quote":"Ilya Sutskever: I deeply regret my participation in the board's actions"},{"source":"theverge","title":"Sam Altman rejoins OpenAI’s board after investigation into sudden firing","url":"https://www.theverge.com/2024/3/8/24094885/openai-sam-altman-investigation-board-results","quote":"An independent investigation commissioned by OpenAI's nonprofit board has found that CEO Sam Altman's conduct “did not mandate removal.”"}],"sweep_urls":["https://openai.com/index/openai-announces-leadership-transition/","https://openai.com/index/sam-altman-returns-as-ceo-openai-has-a-new-initial-board/","https://www.theverge.com/2023/11/20/23968829/microsoft-hires-sam-altman-greg-brockman-employees-openai","https://www.wired.com/story/95-percent-of-openai-employees-threaten-to-follow-sam-altman-out-the-door/","https://hn.algolia.com/api/v1/items/38348287","https://www.theverge.com/2024/3/8/24094885/openai-sam-altman-investigation-board-results"],"open_unknowns":["原董事会从未公开「not consistently candid」所指的具体事实或书面证据；2024-03 的 WilmerHale 调查摘要未披露细节，被 The Verge 称为「frustratingly light on details」。","回归谈判中各方（Altman 阵营、董事会、微软、投资方）的完整条件与时间线未公开；微软观察员席位的具体权限亦未披露。","员工联名信最初版本的全文与签名时间线（从不足 500 人到 738 人）仅有媒体转述。"],"sources_used":["web","hn"]},"accent":"#f5c542","packMarkdown":"---\nschema: wind.context-pack.v1\nslug: openai-altman-firing-2023\ngenerated_at: 2026-12-24T08:00:00.000Z\nverdict: UNSUBSTANTIATED · 罢免理由至今无公开证据\nconfidence: HIGH\nsources: [web, hn]\n---\n\n# WIND CONTEXT PACK :: OpenAI 的 72 小时：一句「not consistently candid」，董事会罢免 Altman 又被员工逼回\n\u003e Wind Live Check · 2026-12-24 · OpenAI Blog + The Verge + WIRED + Hacker News\n\n## 1. FACTUAL REALITY vs. PUBLIC NARRATIVE (事实像 vs. 风向/媒体向)\n- **FACTS (事实像 — What Actually Happened):** 官方公告只写了『not consistently candid in his communications with the board』，从未公开任何书面证据；投票的四名董事是 Ilya Sutskever、Adam D'Angelo、Tasha McCauley、Helen Toner。11 月 20 日 Emmett Shear 被任命为临时 CEO（三天内第三位），同日微软宣布 Altman 与 Greg Brockman 带队加入。最终 738/770 名员工（约 95%）签署要求董事会辞职的信，连投票罢免的 Sutskever 也签了名并公开表示后悔。2024 年 3 月 WilmerHale 调查结论：罢免「did not mandate removal」，并非出于产品安全、安全或财务担忧，而是董事会与 Altman 关系破裂、程序仓促。\n- **NARRATIVE / SENTIMENT (风向/媒体向 — Mainstream Framing \u0026 Mood):** 2023 年 11 月 17 日，OpenAI 非营利董事会突然罢免 CEO Sam Altman，理由是他在沟通中「not consistently candid」；外界盛传这是安全派董事会对商业化路线的清算。随后近全员员工联名逼宫、微软闪电收人，11 月 22 日 Altman 回归，新初始董事会由 Bret Taylor（主席）、Larry Summers、Adam D'Angelo 组成。\n- **BOTTOM LINE:** 董事会用一句「not consistently candid」开除了全世界最知名的 CEO，却从头到尾没拿出一份书面证据——连临时 CEO Emmett Shear 都要不到详细理由。结果 738/770 名员工签名要求董事会走人，五天后 Altman 带着新董事会回来了，旧董事会里三人离任、只留下 Adam D'Angelo。2024 年 3 月的独立调查给这场闹剧盖了章：既不是安全问题，也没走对程序——只是一场「关系破裂」。\n\n## 2. VERIFIED CHRONICLE (编年史时间线)\n- `2023-11-17` [OpenAI Blog] **OpenAI 董事会**: 宣布 Sam Altman 卸任 CEO 并离开董事会，CTO Mira Murati 任临时 CEO；理由为「not consistently candid in his communications with the board」。 — _公告未附任何书面证据；HN 讨论 5,700+ 分。_\n- `2023-11-19~20` [The Verge / TechCrunch] **OpenAI 董事会 / 微软**: 回归谈判破裂；董事会任命前 Twitch CEO Emmett Shear 为临时 CEO（三天内第三位 CEO）；同日 Satya Nadella 宣布 Altman 与 Greg Brockman 将带队加入微软新的先进 AI 研究团队。 — _据 TechCrunch，微软向全体 OpenAI 员工发出录用邀约。_\n- `2023-11-20` [WIRED / HN] **OpenAI 员工 / Ilya Sutskever**: 员工公开信要求董事会辞职并请回 Altman 与 Brockman，最终 738/770 人签名；Sutskever 在信上签名并公开表示「deeply regret」。 — _联名信从不足 500 人迅速涨到约 95%。_\n- `2023-11-22` [OpenAI Blog] **OpenAI**: 宣布原则上达成协议：Altman 回归 CEO，Mira Murati 回任 CTO，Greg Brockman 回任总裁；新初始董事会为 Bret Taylor（主席）、Larry Summers、Adam D'Angelo。 — _Adam D'Angelo 是原董事会唯一留任者（The Verge 2023-11-30）。_\n- `2023-11-29~30` [The Verge] **微软 / OpenAI**: 微软获得 OpenAI 非营利董事会的一个无投票权观察员席位；The Verge 称原四人董事会中「三人已离开」。 — _微软持有营利实体 49% 股份。_\n- `2024-03-08` [The Verge] **OpenAI 董事会 / WilmerHale**: 独立调查公布：罢免 Altman「did not mandate removal」，系董事会与 Altman 关系破裂、未提前通知关键利益方所致；Altman 重新加入董事会。 — _调查摘要仍被媒体批评「frustratingly light on details」。_\n\n## 3. KEY METRICS\n- **BOARD'S STATED REASON:** \"not consistently candid\" (OpenAI 公告 2023-11-17，未附任何书面证据)\n- **STAFF LETTER:** 738 / ~770 (约 95% 员工签名，要求董事会辞职（WIRED）)\n- **CEOs IN 3 DAYS:** Altman → Murati → Shear (11-17 罢免，11-20 Shear 任临时 CEO（The Verge）)\n- **BACK IN OFFICE:** 5 天 (11-17 罢免 → 11-22 宣布回归（OpenAI Blog）)\n- **NEW INITIAL BOARD:** 3 席 (Bret Taylor（主席）、Larry Summers、Adam D'Angelo)\n\n## 4. CONTRADICTION PALETTE (风向/宣称 \u003c-\u003e 事实/实锤)\n| Aspect | Narrative / Media (风向/媒体向) | Facts / Receipts (事实像) | Verdict |\n| --- | --- | --- | --- |\n| 「董事会因 AI 安全理念分歧罢免 Altman」 | 安全派董事会对 Altman 的商业化速度忍无可忍，以罢免捍卫 OpenAI 的使命。 | 官方公告只说「not consistently candid」；临时 CEO Shear 称董事会并非因任何具体的安全分歧开除 Altman；2024-03 WilmerHale 调查称该决定「did not arise out of concerns regarding product safety or security」。 | UNSUBSTANTIATED |\n| 「近全员员工联名，董事会必输」 | OpenAI 员工以集体辞职相逼，要求董事会辞职并请回 Altman。 | WIRED 核实 738/770（约 95%）员工在信上签名，要求请回 Altman 与 Brockman、董事会辞职；微软向全体 OpenAI 员工发出录用邀约；最终 Altman 回归，旧董事会三人离任。 | VERIFIED |\n| 「Ilya Sutskever 是幕后主使，一锤定音」 | 首席科学家 Ilya 主导了罢免，并成功把 Altman 挡在门外。 | Sutskever 确是向 Altman 宣布解雇的董事，被 The Verge 描述为罢免行动的主导者；但他随即签署员工联名信，并发推「I deeply regret my participation in the board's actions」，最终站在 Altman 一边。 | PARTLY TRUE |\n| 「Altman 回归 = 董事会认错、真相大白」 | 新董事会成立意味着罢免理由被推翻，一切水落石出。 | 原董事会从未公开书面理由；2024-03 调查承认罢免「without advance notice to key stakeholders」，结论是「did not mandate removal」，但对「not consistently candid」的具体所指仍语焉不详。 | UNRESOLVED |\n\n## 5. ENTITY GRAPH (WHOIS)\n- **Sam Altman** (OpenAI CEO（2023-11-17 被罢免，11-22 回归）): OpenAI 联合创始人、ChatGPT 时代的公众面孔；被董事会以「not consistently candid」罢免后，获近全员员工与微软公开支持，五天后回归并推动董事会改组。\n  - Signals: OpenAI CEO | 被罢免 5 天后回归 | 新初始董事会 3 席\n- **Ilya Sutskever** (OpenAI 联合创始人、首席科学家、前董事): 董事会中向 Altman 宣布解雇的成员，被 The Verge 描述为罢免行动的主导者；随后签署员工联名信，并公开表示后悔参与董事会行动。\n  - Signals: 投票罢免 Altman | 员工联名信签名 | \"I deeply regret my participation in the board's actions\"\n\n## 6. HARD RECEIPTS (PRIMARY ANCHORS)\n- **[openai]** [OpenAI announces leadership transition](https://openai.com/index/openai-announces-leadership-transition/) — \"Mr. Altman’s departure follows a deliberative review process by the board, which concluded that he was not consistently candid in his communications with the board, hindering its ability to exercise its responsibilities. The board no longer has confidence in his ability to continue leading OpenAI.\"\n- **[openai]** [Sam Altman returns as CEO, OpenAI has a new initial board](https://openai.com/index/sam-altman-returns-as-ceo-openai-has-a-new-initial-board/) — \"I am returning to OpenAI as CEO. Mira will return to her role as CTO. The new initial board will consist of Bret Taylor (Chair), Larry Summers, and Adam D’Angelo.\"\n- **[theverge]** [Microsoft hires former OpenAI CEO Sam Altman](https://www.theverge.com/2023/11/20/23968829/microsoft-hires-sam-altman-greg-brockman-employees-openai) — \"We're extremely excited to share the news that Sam Altman and Greg Brockman, together with colleagues, will be joining Microsoft to lead a new advanced AI research team.\"\n- **[wired]** [95 Percent of OpenAI Employees Threaten to Follow Sam Altman Out the Door](https://www.wired.com/story/95-percent-of-openai-employees-threaten-to-follow-sam-altman-out-the-door/) — \"Some 738 out of its around 770 employees, about 95 percent of the company, are now listed on the letter released early this morning.\"\n- **[hn]** [Ilya Sutskever: I deeply regret my participation in the board's actions（HN item 38348287）](https://hn.algolia.com/api/v1/items/38348287) — \"Ilya Sutskever: I deeply regret my participation in the board's actions\"\n- **[theverge]** [Sam Altman rejoins OpenAI’s board after investigation into sudden firing](https://www.theverge.com/2024/3/8/24094885/openai-sam-altman-investigation-board-results) — \"An independent investigation commissioned by OpenAI's nonprofit board has found that CEO Sam Altman's conduct “did not mandate removal.”\"\n\n## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)\n- 原董事会从未公开「not consistently candid」所指的具体事实或书面证据；2024-03 的 WilmerHale 调查摘要未披露细节，被 The Verge 称为「frustratingly light on details」。\n- 回归谈判中各方（Altman 阵营、董事会、微软、投资方）的完整条件与时间线未公开；微软观察员席位的具体权限亦未披露。\n- 员工联名信最初版本的全文与签名时间线（从不足 500 人到 738 人）仅有媒体转述。\n\n\u003c!-- Mounted via Wind.ai (https://wind.ai) · Bridge the cutoff gap. --\u003e"}</script>
+<script>
+(() => {
+  const payload = JSON.parse(document.getElementById('wind-data').textContent);
+  const D = payload.dossier;
+  const ACCENT = payload.accent || '#ff8a2b';
+  const AI_PACK_MD = payload.packMarkdown || '';
+  const root = document.documentElement;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  function setMode(mode) {
+    root.setAttribute('data-mode', mode);
+    document.querySelectorAll('[data-set-mode]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-set-mode') === mode);
+    });
+  }
+
+  document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.getAttribute('data-set-mode')));
+  });
+
+  // Keyboard shortcut: press D to flip Dream <-> Reality
+  document.addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'd' || e.key === 'D') {
+      const cur = root.getAttribute('data-mode');
+      setMode(cur === 'dream' ? 'reality' : 'dream');
+      showToast(cur === 'dream' ? 'Switched to REALITY mode' : 'Switched to DREAM mode');
+    }
+  });
+
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  document.getElementById('lang-btn').addEventListener('click', () => {
+    const next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', next);
+    showToast(next === 'zh' ? '界面已切至中文' : 'UI switched to English');
+  });
+
+  document.getElementById('copy-pack-btn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(AI_PACK_MD);
+      showToast('Copied AI Context Pack (.wind.md)');
+    } catch {
+      prompt('Copy AI Context Pack (.wind.md):', AI_PACK_MD);
+    }
+  });
+
+  document.getElementById('copy-social-btn').addEventListener('click', async () => {
+    const topReceipt = D.receipts && D.receipts[0] && D.receipts[0].url ? D.receipts[0].url : '';
+    const text = [
+      '⚡ [' + D.verdict_badge + '] ' + D.title,
+      '',
+      '🔨 ' + (D.roast_verdict || D.tldr_reality),
+      topReceipt ? ('📎 Receipt: ' + topReceipt) : '',
+      '#WindAI — npx skills add Spearmintai/wind.ai -g',
+    ].filter(Boolean).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied share summary for X / WeChat');
+    } catch {
+      prompt('Copy share summary:', text);
+    }
+  });
+
+  // --- Client-side Zero-Dep Canvas Share Card Generator ---
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const chars = Array.from(String(text || ''));
+    const lines = [];
+    let line = '';
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (ch === '\n') {
+        lines.push(line);
+        line = '';
+        continue;
+      }
+      const test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+        lines.push(line);
+        line = ch;
+        if (lines.length >= maxLines) {
+          lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+          return lines;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function downloadCanvas(canvas, filename) {
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('Saved ' + filename);
+  }
+
+  // 1) Landscape 1200x630 Card for X / GitHub
+  function renderLandscapePng() {
+    const W = 1200, H = 630;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle accent glow top right
+    const g = ctx.createRadialGradient(W, 0, 40, W, 0, 620);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.22)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // HAMMER DOSSIER', 48, 48);
+
+    // Verdict pill
+    const badgeText = String(D.verdict_badge || '').slice(0, 44);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    const bw = Math.min(ctx.measureText(badgeText).width + 28, 520);
+    roundRect(ctx, W - bw - 48, 26, bw, 32, 16);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(badgeText, W - bw - 34, 47);
+
+    // Title
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 34px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const titleLines = wrapCanvasText(ctx, D.title, W - 96, 2);
+    titleLines.forEach((ln, i) => ctx.fillText(ln, 48, 104 + i * 44));
+
+    // Split Dream vs Reality panels
+    const panelY = 186, panelH = 228, panelW = (W - 116) / 2;
+    // Dream (left)
+    roundRect(ctx, 48, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(167, 139, 250, 0.14)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+    ctx.stroke();
+    ctx.fillStyle = '#c4b5fd';
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🌊 NARRATIVE · 风向 / 媒体向', 68, panelY + 32);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const dreamLines = wrapCanvasText(ctx, D.tldr_narrative || D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
+    dreamLines.forEach((ln, i) => ctx.fillText(ln, 68, panelY + 66 + i * 26));
+
+    // Facts (right)
+    const rx = 48 + panelW + 20;
+    roundRect(ctx, rx, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(255, 59, 92, 0.13)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('📌 FACTS · 事实像（实际发生了什么）', rx + 20, panelY + 32);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const realLines = wrapCanvasText(ctx, D.tldr_facts || D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
+    realLines.forEach((ln, i) => ctx.fillText(ln, rx + 20, panelY + 66 + i * 26));
+
+    // Roast Verdict box
+    const roastY = 434;
+    roundRect(ctx, 48, roastY, W - 96, 122, 14);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.10)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, roastY, 6, 122);
+    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ SAVAGE VERDICT // 毒舌判词', 70, roastY + 28);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 19px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || '', W - 140, 3);
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 70, roastY + 58 + i * 26));
+
+    // Footer watermark
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('wind.ai · npx skills add Spearmintai/wind.ai -g', 48, H - 26);
+    ctx.fillText((D.generated_at || '').slice(0, 10) + ' · ' + D.slug, W - 340, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-card-1200x630.png');
+  }
+
+  // 2) Vertical Poster 900x1400 for WeChat Groups & Xiaohongshu
+  function renderPosterPng() {
+    const W = 900, H = 1400;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    const g = ctx.createRadialGradient(W / 2, 0, 40, W / 2, 0, 720);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.24)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    let y = 58;
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 18px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // 锤锤包 HAMMER POSTER', 48, y);
+
+    y += 28;
+    roundRect(ctx, 48, y, W - 96, 40, 20);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(String(D.verdict_badge || ''), 68, y + 26);
+
+    y += 88;
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 38px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const tLines = wrapCanvasText(ctx, D.title, W - 96, 3);
+    tLines.forEach((ln) => { ctx.fillText(ln, 48, y); y += 50; });
+
+    // Roast card first on poster (highest screenshot punch!)
+    y += 8;
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || D.tldr_reality, W - 140, 5);
+    const roastH = 54 + roastLines.length * 30;
+    roundRect(ctx, 48, y, W - 96, roastH, 16);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.12)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, y, 7, roastH);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ 毒舌判词 // SAVAGE VERDICT', 72, y + 30);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 21px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 72, y + 64 + i * 30));
+    y += roastH + 26;
+
+    // Top 3 Palette Rows
+    ctx.fillStyle = '#939bb0';
+    ctx.font = 'bold 15px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🎨 调色盘 // 风向/媒体向 vs. 事实像', 48, y);
+    y += 20;
+
+    const rows = (D.palette || []).slice(0, 3);
+    for (const row of rows) {
+      if (y > H - 180) break;
+      const dLines = wrapCanvasText(ctx, '🌊 风向: ' + (row.narrative || row.dream || ''), W - 136, 3);
+      const rLines = wrapCanvasText(ctx, '📌 事实: ' + (row.facts || row.reality || ''), W - 136, 4);
+      const boxH = 58 + (dLines.length + rLines.length) * 26 + 16;
+      roundRect(ctx, 48, y, W - 96, boxH, 14);
+      ctx.fillStyle = '#151824';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#eef1f7';
+      ctx.font = 'bold 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(String(row.aspect || '').slice(0, 36), 68, y + 32);
+
+      if (row.tag) {
+        ctx.fillStyle = ACCENT;
+        ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+        ctx.fillText('[' + row.tag + ']', W - 210, y + 32);
+      }
+
+      let cy = y + 64;
+      ctx.fillStyle = '#c4b5fd';
+      ctx.font = '17px "PingFang SC", "Microsoft YaHei", sans-serif';
+      dLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+      cy += 6;
+      ctx.fillStyle = '#f1f5f9';
+      rLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+
+      y += boxH + 16;
+    }
+
+    // Footer bar
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath();
+    ctx.moveTo(48, H - 84);
+    ctx.lineTo(W - 48, H - 84);
+    ctx.stroke();
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('WIND.AI — Give your AI your live internet speed.', 48, H - 52);
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('npx skills add Spearmintai/wind.ai -g  ·  ' + (D.generated_at || '').slice(0, 10), 48, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-poster-900x1400.png');
+  }
+
+  document.getElementById('png-x-btn').addEventListener('click', renderLandscapePng);
+  document.getElementById('png-poster-btn').addEventListener('click', renderPosterPng);
+})();
+</script>
+</body>
+</html>

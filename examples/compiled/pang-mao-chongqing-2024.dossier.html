@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="reality" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';" />
+<title>WIND DOSSIER · 胖猫事件：21 岁游戏代练跳江与「捞女」指控的反转</title>
+<style>
+  :root {
+    --bg: #090a0f;
+    --bg-elev: #11131c;
+    --bg-card: #151824;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #eef1f7;
+    --muted: #939bb0;
+    --accent: #f5c542;
+    --accent-bg: rgba(245,197,66,0.14);
+    --accent-border: rgba(245,197,66,0.45);
+    --dream: #a78bfa;
+    --dream-bg: rgba(167, 139, 250, 0.13);
+    --reality: #38bdf8;
+    --reality-bg: rgba(56, 189, 248, 0.10);
+    --gold: #f5c542;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  html[data-theme="light"] {
+    --bg: #f6f7fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: rgba(15, 23, 42, 0.10);
+    --text: #0f172a;
+    --muted: #475569;
+    --dream-bg: rgba(124, 58, 237, 0.07);
+    --reality-bg: rgba(2, 132, 199, 0.07);
+  }
+  html[data-lang="zh"] .l-en { display: none; }
+  html[data-lang="en"] .l-zh { display: none; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand strong { color: var(--text); font-weight: 700; }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .mode-btn.active[data-set-mode="dream"] { background: var(--dream); color: #0b0714; }
+  .mode-btn.active[data-set-mode="reality"] { background: var(--accent); color: #0b0a0d; }
+  .mode-btn.active[data-set-mode="split"] { background: var(--text); color: var(--bg); }
+  .action-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .action-btn:hover { border-color: var(--accent); }
+  .action-btn.primary {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .kbd-hint {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+  }
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+  }
+  .hero {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 30px;
+    background: radial-gradient(120% 100% at 100% 0%, var(--accent-bg), transparent 55%), var(--bg-elev);
+    margin-bottom: 24px;
+    transition: background 0.3s ease;
+  }
+  html[data-mode="dream"] .hero {
+    background: radial-gradient(120% 100% at 0% 0%, rgba(167,139,250,0.22), transparent 60%), var(--bg-elev);
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .cat-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .subtitle { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+  .lens-box {
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  html[data-mode="dream"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="dream"] .lens-reality { display: none; }
+  html[data-mode="reality"] .lens-dream { display: none; }
+  html[data-mode="reality"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  html[data-mode="split"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="split"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  .lens-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-card {
+    border-left: 4px solid var(--gold);
+    background: linear-gradient(90deg, rgba(245,197,66,0.12), transparent 72%);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 14px;
+  }
+  html[data-mode="dream"] .roast-card { opacity: 0.3; filter: blur(3px); }
+  .roast-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-text { font-size: 16px; font-weight: 600; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 20px 0 34px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-value { font-size: 24px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+  .stat-delta { font-size: 12px; color: var(--accent); margin-top: 4px; font-family: var(--mono); }
+  section { margin-bottom: 38px; }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .sec-title h2 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+  .sec-title span { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .palette-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .palette-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .palette-aspect { font-weight: 700; font-size: 14px; }
+  .palette-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .palette-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .palette-grid { grid-template-columns: 1fr; } }
+  .palette-col { padding: 15px 18px; transition: opacity 0.2s ease, filter 0.2s ease; }
+  .dream-col { background: var(--dream-bg); border-right: 1px solid var(--border); }
+  .reality-col { background: var(--reality-bg); }
+  html[data-mode="dream"] .reality-col { opacity: 0.22; filter: blur(1.5px); }
+  html[data-mode="reality"] .dream-col { opacity: 0.6; }
+  .col-eyebrow { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+  .col-body { font-size: 14px; }
+  .col-ref { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .timeline { position: relative; padding-left: 16px; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 115px 18px 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .tl-item { grid-template-columns: 1fr; } .tl-dot { display: none; } }
+  .tl-time { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 12px; text-align: right; }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin: 16px auto 0;
+    box-shadow: 0 0 0 4px var(--accent-bg);
+  }
+  .tl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+  .tl-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+  .tl-actor { font-weight: 700; font-size: 13px; }
+  .tl-src { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-event { font-size: 14px; }
+  .tl-note { font-size: 12px; color: var(--gold); margin-top: 6px; }
+  .tl-mood { font-family: var(--mono); font-size: 10px; color: var(--gold); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-quote { font-size: 13px; color: var(--muted); margin-top: 7px; font-style: italic; border-left: 2px solid var(--border); padding-left: 9px; }
+  .tl-quote a, .tl-link a { color: var(--accent); text-decoration: none; font-style: normal; }
+  .tl-voices { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .tl-link { font-family: var(--mono); font-size: 11px; margin-top: 5px; word-break: break-all; }
+  .whois-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .whois-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .whois-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; margin-bottom: 8px; }
+  .whois-name { font-weight: 800; font-size: 16px; }
+  .whois-role { font-size: 12px; color: var(--muted); }
+  .whois-handle { font-family: var(--mono); font-size: 11px; color: var(--reality); }
+  .whois-summary { font-size: 13px; margin-bottom: 10px; }
+  .whois-signals { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sig-chip { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+  .receipt-item { display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+  .receipt-src { font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); flex-shrink: 0; }
+  .receipt-link { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .receipt-link:hover { color: var(--accent); text-decoration: underline; }
+  .receipt-quote { font-size: 13px; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .unknowns { padding-left: 20px; color: var(--muted); font-size: 14px; }
+  footer {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; }
+  @media print {
+    .topbar, .toast { display: none !important; }
+    body { background: #fff !important; color: #111 !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <strong>WIND.AI</strong>
+        <span>// pang-mao-chongqing-2024</span>
+        <span class="kbd-hint" title="Press D to flip Dream vs. Reality">D</span>
+      </div>
+      <div class="controls">
+        <div class="mode-switch" role="group" aria-label="Facts vs Narrative lens toggle">
+          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">风向/媒体向</span><span class="l-en">Narrative</span></button>
+          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">事实像</span><span class="l-en">Facts</span></button>
+          <button class="mode-btn" data-set-mode="split"><span class="l-zh">双镜对照</span><span class="l-en">Split</span></button>
+        </div>
+        <button class="action-btn primary" id="png-x-btn" title="1200×630 Landscape Share Card for X & GitHub"><span class="l-zh">存横图 PNG</span><span class="l-en">PNG 1200×630</span></button>
+        <button class="action-btn primary" id="png-poster-btn" title="900×1400 Vertical Long Poster for WeChat & Xiaohongshu"><span class="l-zh">存长图海报</span><span class="l-en">Poster PNG</span></button>
+        <button class="action-btn" id="copy-social-btn"><span class="l-zh">复制发群/X</span><span class="l-en">Copy for X</span></button>
+        <button class="action-btn" id="copy-pack-btn"><span class="l-zh">复制 AI 包</span><span class="l-en">Copy .wind.md</span></button>
+        <button class="action-btn" id="lang-btn">EN/中</button>
+        <button class="action-btn" id="theme-btn">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-eyebrow">
+        <span class="badge">CAUTION · 警方通报：真实恋爱关系，不构成诈骗</span>
+        <span class="cat-pill">REALITY CHECK · 舆论反转与网暴</span>
+        <span class="cat-pill">CONFIDENCE: HIGH</span>
+        <span class="cat-pill">2026-12-24 08:00 UTC</span>
+      </div>
+      <h1>胖猫事件：21 岁游戏代练跳江与「捞女」指控的反转</h1>
+      <p class="subtitle">Wind Live Check · 2026-12-24 · 澎湃新闻 + 央视新闻 + 光明网 + 新京报 + 环球网</p>
+
+      <div class="lens-box lens-dream">
+        <div class="lens-label"><span class="l-zh">🌊 风向 / 媒体向 — 主流舆论怎么看、情绪往哪走</span><span class="l-en">🌊 NARRATIVE / SENTIMENT — HOW THE CROWD &amp; MEDIA FRAME IT</span></div>
+        <div>2024年4月，21岁的游戏代练「胖猫」在重庆长江大桥跳江身亡；其姐姐发布聊天记录与转账截图，指其女友谭某「利用感情骗钱」，「捞女」标签刷屏，网友自发往大桥送鲜花、点外卖祭奠，谭某遭人肉、辱骂与威胁。</div>
+      </div>
+
+      <div class="lens-box lens-reality">
+        <div class="lens-label"><span class="l-zh">📌 事实像 — 纯粹发生了什么（去情绪化实锤）</span><span class="l-en">📌 FACTUAL GROUND TRUTH — WHAT ACTUALLY HAPPENED</span></div>
+        <div>2024年5月19日，重庆市公安局南岸区分局通报：二人以真实身份交往两年多、互见亲友、经济上互有往来，存在真实恋爱关系，谭某未实施虚构事实或隐瞒真相、以恋爱为名骗取财物的行为，不构成诈骗犯罪；5月11日已作出不予立案决定，刘某表示认可；经调解谭某全额退还恋爱期间经济往来差额。通报同时披露，「胖猫」姐姐刘某翻阅手机后选择性发布隐私信息、找人代写文案并购买流量，其账号粉丝从263个涨至最高290多万个。</div>
+      </div>
+
+      
+      <div class="roast-card">
+        <div class="roast-label"><span class="l-zh">⚡ WIND 一针见血 // EVIDENCE-LOCKED VERDICT</span><span class="l-en">⚡ WIND VERDICT // EVIDENCE-LOCKED</span></div>
+        <div class="roast-text">警方用「317笔、79.9万余元」和「179笔、46.3万余元」两行数字，把「捞女」故事拆成了一本普通的恋爱账本——真正被精心剪辑的，是姐姐镜头里的聊天记录。网友送到长江大桥的外卖最后成了「空包」，而把一个27岁女生挂上「骗子捞女PUA大师」的流量，是有人花钱买的。愿逝者安息；也愿下一次热搜，先等一等通报。</div>
+      </div>
+      
+    </div>
+
+    <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">「胖猫」→ 谭某 转账</div>
+      <div class="stat-value">79.9万余元</div>
+      <div class="stat-delta">317次（2021-11 至 2024-04-11）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">谭某 →「胖猫」及其亲属 转账</div>
+      <div class="stat-value">46.3万余元</div>
+      <div class="stat-delta">179次（含向「胖猫」父亲、姐姐转账）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">警方结论</div>
+      <div class="stat-value">不构成诈骗犯罪</div>
+      <div class="stat-delta">5月11日作出不予立案决定，刘某表示认可</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">和解与退还</div>
+      <div class="stat-value">全额退还差额</div>
+      <div class="stat-delta">经调解，刘某父母与谭某达成和解</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">姐姐账号粉丝</div>
+      <div class="stat-value">263 → 290余万</div>
+      <div class="stat-delta">获点赞1455.6万个；多平台账号已被封禁</div>
+    </div>
+  </div>
+
+    
+    <section id="timeline">
+      <div class="sec-title">
+        <h2><span class="l-zh">编年史 · 事件时间线（核心主干）</span><span class="l-en">Chronicle · Verified Timeline</span></h2>
+        <span>6 chronological beats</span>
+      </div>
+      <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">2024-04-11</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">「胖猫」（刘甲）</span>
+          <span class="tl-src">央视新闻 / 新京报</span>
+          
+        </div>
+        <div class="tl-event">21岁的游戏代练「胖猫」（刘甲，湖南临武人）凌晨在重庆长江大桥跳江身亡；警方通报排除刑事案件。</div>
+        <div class="tl-note">新京报 5月19日报道：通报称「胖猫」在重庆长江大桥跳江身亡，排除刑案。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-04-25 之后</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">「胖猫」姐姐刘某及妹妹</span>
+          <span class="tl-src">央视新闻</span>
+          
+        </div>
+        <div class="tl-event">多次在社交平台发布视频，称谭某利用感情操控并骗取「胖猫」大量钱财；截取聊天记录、转账记录发到网上，迅速形成热点。</div>
+        <div class="tl-note">谭某随后被部分网民称为「骗子捞女PUA大师」。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-05-03</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">网友 / 刘某 / 谭某</span>
+          <span class="tl-src">新京报 / 新民晚报 / 央视新闻</span>
+          
+        </div>
+        <div class="tl-event">网友自发点外卖、送鲜花到长江大桥祭奠，部分外卖出现「空包」；当晚刘某直播呼吁「不要再往大桥送外卖，怕影响交通」；同日谭某报案称被刘某侵犯隐私。</div>
+        <div class="tl-note">「胖猫已火化」「胖猫跳江事发地摆满鲜花汉堡」等词条登上热搜。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-05-05</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">刘某</span>
+          <span class="tl-src">央视新闻</span>
+          
+        </div>
+        <div class="tl-event">刘某向重庆市公安局南岸区分局报案，称谭某涉嫌诈骗「胖猫」钱财。</div>
+        <div class="tl-note">此前5月3日谭某已报案称被侵犯隐私，警方分别受理。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-05-19</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">重庆市公安局南岸区分局</span>
+          <span class="tl-src">澎湃新闻（新华社、@平安南岸）/ 光明网</span>
+          
+        </div>
+        <div class="tl-event">发布警情通报：二人存在真实恋爱关系，谭某不构成诈骗犯罪；5月11日已作出不予立案决定，刘某表示认可；经调解双方家长和解，谭某全额退还差额；通报同时披露刘某发布隐私、误导舆论的行为。</div>
+        <div class="tl-note">通报数据：「胖猫」向谭某转账317次共79.9万余元；谭某向「胖猫」及其亲属转账179次共46.3万余元。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-05-24 ~ 05-27</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">央视新闻 / 各地警方</span>
+          <span class="tl-src">央视新闻 / 澎湃新闻</span>
+          
+        </div>
+        <div class="tl-event">央视披露调查细节：刘某账号粉丝从263个涨至最高290多万个，多平台账号已被封禁；江西、四川、广东、重庆、江苏扬州等地警方相继查处蹭流量、造谣、网暴网民。</div>
+        <div class="tl-note">澎湃汇总：石柱熊某、邱某被行政拘留5日，荣昌杨某被行政拘留9日，泸州许某、扬州潘某等被行政处罚。</div>
+        
+        
+        
+      </div>
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="palette">
+      <div class="sec-title">
+        <h2><span class="l-zh">调色盘 · 风向/宣称 vs. 事实像</span><span class="l-en">Palette · Narrative vs. Facts</span></h2>
+        <span>4 aligned contrasts</span>
+      </div>
+      
+    <div class="palette-row" data-idx="0">
+      <div class="palette-head">
+        <span class="palette-aspect">「捞女骗钱」指控</span>
+        <span class="palette-tag">ALLEGATION → 官方否定</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">女友谭某利用感情操控「胖猫」、以恋爱为名骗取大量钱财，是「骗子捞女」。</div>
+          <div class="col-ref">2024-04下旬起 网传（「胖猫」姐姐视频及部分网民言论）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">警方通报：二人以真实身份交往两年多、互见亲友、经济上互有往来，存在真实恋爱关系；谭某未实施虚构事实或隐瞒真相、以恋爱为名骗取「胖猫」财物的行为，不构成诈骗犯罪；5月11日作出不予立案决定。</div>
+          <div class="col-ref">重庆市公安局南岸区分局警情通报（澎湃新闻/新华社 2024-05-19）</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="1">
+      <div class="palette-head">
+        <span class="palette-aspect">「钱都花到谭某身上了」</span>
+        <span class="palette-tag">OFFICIAL FIGURES</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">「胖猫」收入「钱都花到谭某身上了」，谭某只收不还。</div>
+          <div class="col-ref">网传 / 刘某说法</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">通报：2021年11月至2024年4月11日，「胖猫」向谭某转账317次共79.9万余元；谭某向「胖猫」及其亲属转账179次共46.3万余元；经调解谭某已全额退还恋爱期间经济往来差额。</div>
+          <div class="col-ref">警方通报（光明网评论 2024-05-20）</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="2">
+      <div class="palette-head">
+        <span class="palette-aspect">「姐姐维权」与舆论操控</span>
+        <span class="palette-tag">OFFICIAL FINDING</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">姐姐为弟「讨公道」，网友为「纯爱」发声。</div>
+          <div class="col-ref">2024-04-25 起 短视频与热搜</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">央视新闻披露：刘某翻阅「胖猫」手机后选择性截取聊天记录，找人代写文案、购买流量；账号粉丝从263个涨至最高290多万个；目前刘某在多个平台的账号已被封禁。</div>
+          <div class="col-ref">央视新闻（环球网 2024-05-24）</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="3">
+      <div class="palette-head">
+        <span class="palette-aspect">「点外卖祭奠」与空包</span>
+        <span class="palette-tag">BACKLASH</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">网友点外卖送到长江大桥寄托哀思，被赞「有情有义」。</div>
+          <div class="col-ref">2024-05-01~03 社交平台</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">5月3日晚姐姐直播呼吁「不要再往大桥送外卖，怕影响交通」；茶百道、华莱士、牛约堡、朱小小螺蛳粉、蜜雪冰城因「空包」致歉并10倍补偿；各地警方随后查处多起蹭流量、造谣、网暴案件。</div>
+          <div class="col-ref">新民晚报（环球网 2024-05-04）；澎湃新闻 2024-05-27</div>
+        </div>
+      </div>
+    </div>
+  
+    </section>
+    
+
+    
+    <section id="whois">
+      <div class="sec-title">
+        <h2><span class="l-zh">实体档案 · 公开履历</span><span class="l-en">Whois · Public Track Record</span></h2>
+        <span>2 entities</span>
+      </div>
+      <div class="whois-grid">
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">「胖猫」（刘甲）</div>
+          <div class="whois-role">21岁，湖南临武人，游戏代练；事件当事人（已故）</div>
+        </div>
+        <span class="whois-handle">网名「胖猫」</span>
+      </div>
+      <div class="whois-summary">2024年4月11日凌晨在重庆长江大桥跳江身亡；警方通报排除刑事案件，并认定其与谭某以真实身份交往两年多、存在真实恋爱关系。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">21岁</span><span class="sig-chip">2024-04-11 跳江</span><span class="sig-chip">排除刑事案件（新京报 5-19）</span>
+        </div>
+      
+    </div>
+  
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">谭某</div>
+          <div class="whois-role">27岁，重庆石柱人；「胖猫」女友（通报口径）</div>
+        </div>
+        <span class="whois-handle">—</span>
+      </div>
+      <div class="whois-summary">警方通报：与「胖猫」以真实身份交往两年多，互见亲友，经济上互有往来；未实施虚构事实或隐瞒真相、以恋爱为名骗取财物的行为，不构成诈骗犯罪；已全额退还恋爱期间经济往来差额，与刘某父母达成和解。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">不构成诈骗犯罪</span><span class="sig-chip">不予立案（5月11日）</span><span class="sig-chip">已退还差额并和解</span>
+        </div>
+      
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="receipts">
+      <div class="sec-title">
+        <h2><span class="l-zh">一手实锤 · 原始信源</span><span class="l-en">Receipts · Primary Anchors</span></h2>
+        <span>6 anchored sources</span>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        
+    <div class="receipt-item">
+      <span class="receipt-src">thepaper</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.thepaper.cn/newsDetail_forward_27435869" target="_blank" rel="noopener noreferrer">重庆警方通报「胖猫」事件详情：女方不构成诈骗犯罪（来源：新华社、@平安南岸）</a>
+        <div class="receipt-quote">“双方存在真实恋爱关系，谭某未实施虚构事实或隐瞒真相、以恋爱为名骗取“胖猫”财物的行为，不构成诈骗犯罪。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">gmw</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://m.gmw.cn/toutiao/2024-05/20/content_1303741144.htm" target="_blank" rel="noopener noreferrer">「胖猫」事件反转：真相至上不是流量至上（光明网）</a>
+        <div class="receipt-quote">““胖猫”向谭某转账317次共计79.9万余元，谭某向“胖猫”及其亲属转账179次共计46.3万余元。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">cctv</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://3w.huanqiu.com/a/24d596/4HvR7BEiUqs" target="_blank" rel="noopener noreferrer">「胖猫」姐姐涉嫌误导舆论被多平台封禁 重庆警方公布调查细节（央视新闻客户端，环球网转载）</a>
+        <div class="receipt-quote">“在此期间，刘某在网络平台账号的粉丝数从263个增加到最高的290多万个，获点赞1455.6万个。目前刘某在多个平台的账号已被封禁。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">thepaper</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.thepaper.cn/newsDetail_forward_27521604" target="_blank" rel="noopener noreferrer">又一蹭「胖猫」事件虚构事实网民被查：谎称被诈骗，吸粉后赚佣金</a>
+        <div class="receipt-quote">““胖猫”事件中，各地警方相继查处公布了多起网民蹭流量博眼球的相关案件。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">bjnews</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://m.bjnews.com.cn/detail/1714810463168946.html" target="_blank" rel="noopener noreferrer">祭奠「胖猫」反映世道人心，但外卖真的可以不送了｜新京报快评</a>
+        <div class="receipt-quote">“近日，21岁男子“胖猫”在重庆坠江身亡事件引发关注，自发祭奠的网友点送了大量外卖到事发大桥上。5月3日晚，“胖猫”的姐姐通过直播间，呼吁网友不要再往大桥送外卖，“怕影响交通”。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">huanqiu</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://3w.huanqiu.com/a/1a7201/4HeVmqzc53m" target="_blank" rel="noopener noreferrer">「胖猫」姐姐发声：别再点了！多家知名品牌紧急道歉（新民晚报，环球网转载）</a>
+        <div class="receipt-quote">“当天，茶百道、华莱士、牛约堡、朱小小螺蛳粉、蜜雪冰城均已经通过官方渠道发布声明表达歉意，并公布涉事门店闭店、订单金额10倍退还等处罚措施。”</div>
+      </div>
+    </div>
+  
+      </div>
+    </section>
+    
+
+    
+    <section id="unknowns">
+      <div class="sec-title">
+        <h2><span class="l-zh">未证实边界 · Open Unknowns</span><span class="l-en">Open Unknowns · Epistemic Boundary</span></h2>
+        <span>verify everything yourself</span>
+      </div>
+      <ul class="unknowns"><li>警方通报称将对刘某「根据进一步的调查情况依法作出处理」，截至本档案核查时未见对其处理结果的权威公开通报。</li><li>通报未披露和解协议的具体内容，仅称经调解刘某父母与谭某达成和解、谭某全额退还了恋爱期间经济往来的差额。</li><li>各地警方查处的蹭流量、造谣网民为媒体汇总报道，并非全部案件的完整清单；相关行政处罚决定书未逐一公开。</li></ul>
+    </section>
+    
+
+    <footer>
+      <div>Compiled by <strong>Wind.ai</strong> · Your agent is 6 months behind reality. Give it your live internet speed.</div>
+      <div><code>npx skills add Spearmintai/wind.ai -g</code></div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Done</div>
+
+<script type="application/json" id="wind-data">{"dossier":{"schema":"wind.dossier.v1","slug":"pang-mao-chongqing-2024","title":"胖猫事件：21 岁游戏代练跳江与「捞女」指控的反转","subtitle":"Wind Live Check · 2026-12-24 · 澎湃新闻 + 央视新闻 + 光明网 + 新京报 + 环球网","category":"REALITY CHECK · 舆论反转与网暴","generated_at":"2026-12-24T08:00:00.000Z","verdict_badge":"CAUTION · 警方通报：真实恋爱关系，不构成诈骗","verdict_tone":"caution","confidence":"HIGH","roast_verdict":"警方用「317笔、79.9万余元」和「179笔、46.3万余元」两行数字，把「捞女」故事拆成了一本普通的恋爱账本——真正被精心剪辑的，是姐姐镜头里的聊天记录。网友送到长江大桥的外卖最后成了「空包」，而把一个27岁女生挂上「骗子捞女PUA大师」的流量，是有人花钱买的。愿逝者安息；也愿下一次热搜，先等一等通报。","tldr_narrative":"2024年4月，21岁的游戏代练「胖猫」在重庆长江大桥跳江身亡；其姐姐发布聊天记录与转账截图，指其女友谭某「利用感情骗钱」，「捞女」标签刷屏，网友自发往大桥送鲜花、点外卖祭奠，谭某遭人肉、辱骂与威胁。","tldr_facts":"2024年5月19日，重庆市公安局南岸区分局通报：二人以真实身份交往两年多、互见亲友、经济上互有往来，存在真实恋爱关系，谭某未实施虚构事实或隐瞒真相、以恋爱为名骗取财物的行为，不构成诈骗犯罪；5月11日已作出不予立案决定，刘某表示认可；经调解谭某全额退还恋爱期间经济往来差额。通报同时披露，「胖猫」姐姐刘某翻阅手机后选择性发布隐私信息、找人代写文案并购买流量，其账号粉丝从263个涨至最高290多万个。","tldr_dream":"2024年4月，21岁的游戏代练「胖猫」在重庆长江大桥跳江身亡；其姐姐发布聊天记录与转账截图，指其女友谭某「利用感情骗钱」，「捞女」标签刷屏，网友自发往大桥送鲜花、点外卖祭奠，谭某遭人肉、辱骂与威胁。","tldr_reality":"2024年5月19日，重庆市公安局南岸区分局通报：二人以真实身份交往两年多、互见亲友、经济上互有往来，存在真实恋爱关系，谭某未实施虚构事实或隐瞒真相、以恋爱为名骗取财物的行为，不构成诈骗犯罪；5月11日已作出不予立案决定，刘某表示认可；经调解谭某全额退还恋爱期间经济往来差额。通报同时披露，「胖猫」姐姐刘某翻阅手机后选择性发布隐私信息、找人代写文案并购买流量，其账号粉丝从263个涨至最高290多万个。","stats":[{"label":"「胖猫」→ 谭某 转账","value":"79.9万余元","delta":"317次（2021-11 至 2024-04-11）"},{"label":"谭某 →「胖猫」及其亲属 转账","value":"46.3万余元","delta":"179次（含向「胖猫」父亲、姐姐转账）"},{"label":"警方结论","value":"不构成诈骗犯罪","delta":"5月11日作出不予立案决定，刘某表示认可"},{"label":"和解与退还","value":"全额退还差额","delta":"经调解，刘某父母与谭某达成和解"},{"label":"姐姐账号粉丝","value":"263 → 290余万","delta":"获点赞1455.6万个；多平台账号已被封禁"}],"palette":[{"aspect":"「捞女骗钱」指控","tag":"ALLEGATION → 官方否定","dream":"女友谭某利用感情操控「胖猫」、以恋爱为名骗取大量钱财，是「骗子捞女」。","dream_ref":"2024-04下旬起 网传（「胖猫」姐姐视频及部分网民言论）","reality":"警方通报：二人以真实身份交往两年多、互见亲友、经济上互有往来，存在真实恋爱关系；谭某未实施虚构事实或隐瞒真相、以恋爱为名骗取「胖猫」财物的行为，不构成诈骗犯罪；5月11日作出不予立案决定。","reality_ref":"重庆市公安局南岸区分局警情通报（澎湃新闻/新华社 2024-05-19）"},{"aspect":"「钱都花到谭某身上了」","tag":"OFFICIAL FIGURES","dream":"「胖猫」收入「钱都花到谭某身上了」，谭某只收不还。","dream_ref":"网传 / 刘某说法","reality":"通报：2021年11月至2024年4月11日，「胖猫」向谭某转账317次共79.9万余元；谭某向「胖猫」及其亲属转账179次共46.3万余元；经调解谭某已全额退还恋爱期间经济往来差额。","reality_ref":"警方通报（光明网评论 2024-05-20）"},{"aspect":"「姐姐维权」与舆论操控","tag":"OFFICIAL FINDING","dream":"姐姐为弟「讨公道」，网友为「纯爱」发声。","dream_ref":"2024-04-25 起 短视频与热搜","reality":"央视新闻披露：刘某翻阅「胖猫」手机后选择性截取聊天记录，找人代写文案、购买流量；账号粉丝从263个涨至最高290多万个；目前刘某在多个平台的账号已被封禁。","reality_ref":"央视新闻（环球网 2024-05-24）"},{"aspect":"「点外卖祭奠」与空包","tag":"BACKLASH","dream":"网友点外卖送到长江大桥寄托哀思，被赞「有情有义」。","dream_ref":"2024-05-01~03 社交平台","reality":"5月3日晚姐姐直播呼吁「不要再往大桥送外卖，怕影响交通」；茶百道、华莱士、牛约堡、朱小小螺蛳粉、蜜雪冰城因「空包」致歉并10倍补偿；各地警方随后查处多起蹭流量、造谣、网暴案件。","reality_ref":"新民晚报（环球网 2024-05-04）；澎湃新闻 2024-05-27"}],"timeline":[{"time":"2024-04-11","actor":"「胖猫」（刘甲）","source":"央视新闻 / 新京报","event":"21岁的游戏代练「胖猫」（刘甲，湖南临武人）凌晨在重庆长江大桥跳江身亡；警方通报排除刑事案件。","note":"新京报 5月19日报道：通报称「胖猫」在重庆长江大桥跳江身亡，排除刑案。"},{"time":"2024-04-25 之后","actor":"「胖猫」姐姐刘某及妹妹","source":"央视新闻","event":"多次在社交平台发布视频，称谭某利用感情操控并骗取「胖猫」大量钱财；截取聊天记录、转账记录发到网上，迅速形成热点。","note":"谭某随后被部分网民称为「骗子捞女PUA大师」。"},{"time":"2024-05-03","actor":"网友 / 刘某 / 谭某","source":"新京报 / 新民晚报 / 央视新闻","event":"网友自发点外卖、送鲜花到长江大桥祭奠，部分外卖出现「空包」；当晚刘某直播呼吁「不要再往大桥送外卖，怕影响交通」；同日谭某报案称被刘某侵犯隐私。","note":"「胖猫已火化」「胖猫跳江事发地摆满鲜花汉堡」等词条登上热搜。"},{"time":"2024-05-05","actor":"刘某","source":"央视新闻","event":"刘某向重庆市公安局南岸区分局报案，称谭某涉嫌诈骗「胖猫」钱财。","note":"此前5月3日谭某已报案称被侵犯隐私，警方分别受理。"},{"time":"2024-05-19","actor":"重庆市公安局南岸区分局","source":"澎湃新闻（新华社、@平安南岸）/ 光明网","event":"发布警情通报：二人存在真实恋爱关系，谭某不构成诈骗犯罪；5月11日已作出不予立案决定，刘某表示认可；经调解双方家长和解，谭某全额退还差额；通报同时披露刘某发布隐私、误导舆论的行为。","note":"通报数据：「胖猫」向谭某转账317次共79.9万余元；谭某向「胖猫」及其亲属转账179次共46.3万余元。"},{"time":"2024-05-24 ~ 05-27","actor":"央视新闻 / 各地警方","source":"央视新闻 / 澎湃新闻","event":"央视披露调查细节：刘某账号粉丝从263个涨至最高290多万个，多平台账号已被封禁；江西、四川、广东、重庆、江苏扬州等地警方相继查处蹭流量、造谣、网暴网民。","note":"澎湃汇总：石柱熊某、邱某被行政拘留5日，荣昌杨某被行政拘留9日，泸州许某、扬州潘某等被行政处罚。"}],"timeline_source":null,"whois":[{"name":"「胖猫」（刘甲）","role":"21岁，湖南临武人，游戏代练；事件当事人（已故）","handle":"网名「胖猫」","summary":"2024年4月11日凌晨在重庆长江大桥跳江身亡；警方通报排除刑事案件，并认定其与谭某以真实身份交往两年多、存在真实恋爱关系。","signals":["21岁","2024-04-11 跳江","排除刑事案件（新京报 5-19）"]},{"name":"谭某","role":"27岁，重庆石柱人；「胖猫」女友（通报口径）","handle":"—","summary":"警方通报：与「胖猫」以真实身份交往两年多，互见亲友，经济上互有往来；未实施虚构事实或隐瞒真相、以恋爱为名骗取财物的行为，不构成诈骗犯罪；已全额退还恋爱期间经济往来差额，与刘某父母达成和解。","signals":["不构成诈骗犯罪","不予立案（5月11日）","已退还差额并和解"]}],"receipts":[{"source":"thepaper","title":"重庆警方通报「胖猫」事件详情：女方不构成诈骗犯罪（来源：新华社、@平安南岸）","url":"https://www.thepaper.cn/newsDetail_forward_27435869","quote":"双方存在真实恋爱关系，谭某未实施虚构事实或隐瞒真相、以恋爱为名骗取“胖猫”财物的行为，不构成诈骗犯罪。"},{"source":"gmw","title":"「胖猫」事件反转：真相至上不是流量至上（光明网）","url":"https://m.gmw.cn/toutiao/2024-05/20/content_1303741144.htm","quote":"“胖猫”向谭某转账317次共计79.9万余元，谭某向“胖猫”及其亲属转账179次共计46.3万余元。"},{"source":"cctv","title":"「胖猫」姐姐涉嫌误导舆论被多平台封禁 重庆警方公布调查细节（央视新闻客户端，环球网转载）","url":"https://3w.huanqiu.com/a/24d596/4HvR7BEiUqs","quote":"在此期间，刘某在网络平台账号的粉丝数从263个增加到最高的290多万个，获点赞1455.6万个。目前刘某在多个平台的账号已被封禁。"},{"source":"thepaper","title":"又一蹭「胖猫」事件虚构事实网民被查：谎称被诈骗，吸粉后赚佣金","url":"https://www.thepaper.cn/newsDetail_forward_27521604","quote":"“胖猫”事件中，各地警方相继查处公布了多起网民蹭流量博眼球的相关案件。"},{"source":"bjnews","title":"祭奠「胖猫」反映世道人心，但外卖真的可以不送了｜新京报快评","url":"https://m.bjnews.com.cn/detail/1714810463168946.html","quote":"近日，21岁男子“胖猫”在重庆坠江身亡事件引发关注，自发祭奠的网友点送了大量外卖到事发大桥上。5月3日晚，“胖猫”的姐姐通过直播间，呼吁网友不要再往大桥送外卖，“怕影响交通”。"},{"source":"huanqiu","title":"「胖猫」姐姐发声：别再点了！多家知名品牌紧急道歉（新民晚报，环球网转载）","url":"https://3w.huanqiu.com/a/1a7201/4HeVmqzc53m","quote":"当天，茶百道、华莱士、牛约堡、朱小小螺蛳粉、蜜雪冰城均已经通过官方渠道发布声明表达歉意，并公布涉事门店闭店、订单金额10倍退还等处罚措施。"}],"sweep_urls":["https://www.thepaper.cn/newsDetail_forward_27435869","https://m.gmw.cn/toutiao/2024-05/20/content_1303741144.htm","https://3w.huanqiu.com/a/24d596/4HvR7BEiUqs","https://www.thepaper.cn/newsDetail_forward_27521604","https://m.bjnews.com.cn/detail/1714810463168946.html","https://3w.huanqiu.com/a/1a7201/4HeVmqzc53m"],"open_unknowns":["警方通报称将对刘某「根据进一步的调查情况依法作出处理」，截至本档案核查时未见对其处理结果的权威公开通报。","通报未披露和解协议的具体内容，仅称经调解刘某父母与谭某达成和解、谭某全额退还了恋爱期间经济往来的差额。","各地警方查处的蹭流量、造谣网民为媒体汇总报道，并非全部案件的完整清单；相关行政处罚决定书未逐一公开。"],"sources_used":["web"]},"accent":"#f5c542","packMarkdown":"---\nschema: wind.context-pack.v1\nslug: pang-mao-chongqing-2024\ngenerated_at: 2026-12-24T08:00:00.000Z\nverdict: CAUTION · 警方通报：真实恋爱关系，不构成诈骗\nconfidence: HIGH\nsources: [web]\n---\n\n# WIND CONTEXT PACK :: 胖猫事件：21 岁游戏代练跳江与「捞女」指控的反转\n\u003e Wind Live Check · 2026-12-24 · 澎湃新闻 + 央视新闻 + 光明网 + 新京报 + 环球网\n\n## 1. FACTUAL REALITY vs. PUBLIC NARRATIVE (事实像 vs. 风向/媒体向)\n- **FACTS (事实像 — What Actually Happened):** 2024年5月19日，重庆市公安局南岸区分局通报：二人以真实身份交往两年多、互见亲友、经济上互有往来，存在真实恋爱关系，谭某未实施虚构事实或隐瞒真相、以恋爱为名骗取财物的行为，不构成诈骗犯罪；5月11日已作出不予立案决定，刘某表示认可；经调解谭某全额退还恋爱期间经济往来差额。通报同时披露，「胖猫」姐姐刘某翻阅手机后选择性发布隐私信息、找人代写文案并购买流量，其账号粉丝从263个涨至最高290多万个。\n- **NARRATIVE / SENTIMENT (风向/媒体向 — Mainstream Framing \u0026 Mood):** 2024年4月，21岁的游戏代练「胖猫」在重庆长江大桥跳江身亡；其姐姐发布聊天记录与转账截图，指其女友谭某「利用感情骗钱」，「捞女」标签刷屏，网友自发往大桥送鲜花、点外卖祭奠，谭某遭人肉、辱骂与威胁。\n- **BOTTOM LINE:** 警方用「317笔、79.9万余元」和「179笔、46.3万余元」两行数字，把「捞女」故事拆成了一本普通的恋爱账本——真正被精心剪辑的，是姐姐镜头里的聊天记录。网友送到长江大桥的外卖最后成了「空包」，而把一个27岁女生挂上「骗子捞女PUA大师」的流量，是有人花钱买的。愿逝者安息；也愿下一次热搜，先等一等通报。\n\n## 2. VERIFIED CHRONICLE (编年史时间线)\n- `2024-04-11` [央视新闻 / 新京报] **「胖猫」（刘甲）**: 21岁的游戏代练「胖猫」（刘甲，湖南临武人）凌晨在重庆长江大桥跳江身亡；警方通报排除刑事案件。 — _新京报 5月19日报道：通报称「胖猫」在重庆长江大桥跳江身亡，排除刑案。_\n- `2024-04-25 之后` [央视新闻] **「胖猫」姐姐刘某及妹妹**: 多次在社交平台发布视频，称谭某利用感情操控并骗取「胖猫」大量钱财；截取聊天记录、转账记录发到网上，迅速形成热点。 — _谭某随后被部分网民称为「骗子捞女PUA大师」。_\n- `2024-05-03` [新京报 / 新民晚报 / 央视新闻] **网友 / 刘某 / 谭某**: 网友自发点外卖、送鲜花到长江大桥祭奠，部分外卖出现「空包」；当晚刘某直播呼吁「不要再往大桥送外卖，怕影响交通」；同日谭某报案称被刘某侵犯隐私。 — _「胖猫已火化」「胖猫跳江事发地摆满鲜花汉堡」等词条登上热搜。_\n- `2024-05-05` [央视新闻] **刘某**: 刘某向重庆市公安局南岸区分局报案，称谭某涉嫌诈骗「胖猫」钱财。 — _此前5月3日谭某已报案称被侵犯隐私，警方分别受理。_\n- `2024-05-19` [澎湃新闻（新华社、@平安南岸）/ 光明网] **重庆市公安局南岸区分局**: 发布警情通报：二人存在真实恋爱关系，谭某不构成诈骗犯罪；5月11日已作出不予立案决定，刘某表示认可；经调解双方家长和解，谭某全额退还差额；通报同时披露刘某发布隐私、误导舆论的行为。 — _通报数据：「胖猫」向谭某转账317次共79.9万余元；谭某向「胖猫」及其亲属转账179次共46.3万余元。_\n- `2024-05-24 ~ 05-27` [央视新闻 / 澎湃新闻] **央视新闻 / 各地警方**: 央视披露调查细节：刘某账号粉丝从263个涨至最高290多万个，多平台账号已被封禁；江西、四川、广东、重庆、江苏扬州等地警方相继查处蹭流量、造谣、网暴网民。 — _澎湃汇总：石柱熊某、邱某被行政拘留5日，荣昌杨某被行政拘留9日，泸州许某、扬州潘某等被行政处罚。_\n\n## 3. KEY METRICS\n- **「胖猫」→ 谭某 转账:** 79.9万余元 (317次（2021-11 至 2024-04-11）)\n- **谭某 →「胖猫」及其亲属 转账:** 46.3万余元 (179次（含向「胖猫」父亲、姐姐转账）)\n- **警方结论:** 不构成诈骗犯罪 (5月11日作出不予立案决定，刘某表示认可)\n- **和解与退还:** 全额退还差额 (经调解，刘某父母与谭某达成和解)\n- **姐姐账号粉丝:** 263 → 290余万 (获点赞1455.6万个；多平台账号已被封禁)\n\n## 4. CONTRADICTION PALETTE (风向/宣称 \u003c-\u003e 事实/实锤)\n| Aspect | Narrative / Media (风向/媒体向) | Facts / Receipts (事实像) | Verdict |\n| --- | --- | --- | --- |\n| 「捞女骗钱」指控 | 女友谭某利用感情操控「胖猫」、以恋爱为名骗取大量钱财，是「骗子捞女」。 | 警方通报：二人以真实身份交往两年多、互见亲友、经济上互有往来，存在真实恋爱关系；谭某未实施虚构事实或隐瞒真相、以恋爱为名骗取「胖猫」财物的行为，不构成诈骗犯罪；5月11日作出不予立案决定。 | ALLEGATION → 官方否定 |\n| 「钱都花到谭某身上了」 | 「胖猫」收入「钱都花到谭某身上了」，谭某只收不还。 | 通报：2021年11月至2024年4月11日，「胖猫」向谭某转账317次共79.9万余元；谭某向「胖猫」及其亲属转账179次共46.3万余元；经调解谭某已全额退还恋爱期间经济往来差额。 | OFFICIAL FIGURES |\n| 「姐姐维权」与舆论操控 | 姐姐为弟「讨公道」，网友为「纯爱」发声。 | 央视新闻披露：刘某翻阅「胖猫」手机后选择性截取聊天记录，找人代写文案、购买流量；账号粉丝从263个涨至最高290多万个；目前刘某在多个平台的账号已被封禁。 | OFFICIAL FINDING |\n| 「点外卖祭奠」与空包 | 网友点外卖送到长江大桥寄托哀思，被赞「有情有义」。 | 5月3日晚姐姐直播呼吁「不要再往大桥送外卖，怕影响交通」；茶百道、华莱士、牛约堡、朱小小螺蛳粉、蜜雪冰城因「空包」致歉并10倍补偿；各地警方随后查处多起蹭流量、造谣、网暴案件。 | BACKLASH |\n\n## 5. ENTITY GRAPH (WHOIS)\n- **「胖猫」（刘甲）** (21岁，湖南临武人，游戏代练；事件当事人（已故）): 2024年4月11日凌晨在重庆长江大桥跳江身亡；警方通报排除刑事案件，并认定其与谭某以真实身份交往两年多、存在真实恋爱关系。\n  - Signals: 21岁 | 2024-04-11 跳江 | 排除刑事案件（新京报 5-19）\n- **谭某** (27岁，重庆石柱人；「胖猫」女友（通报口径）): 警方通报：与「胖猫」以真实身份交往两年多，互见亲友，经济上互有往来；未实施虚构事实或隐瞒真相、以恋爱为名骗取财物的行为，不构成诈骗犯罪；已全额退还恋爱期间经济往来差额，与刘某父母达成和解。\n  - Signals: 不构成诈骗犯罪 | 不予立案（5月11日） | 已退还差额并和解\n\n## 6. HARD RECEIPTS (PRIMARY ANCHORS)\n- **[thepaper]** [重庆警方通报「胖猫」事件详情：女方不构成诈骗犯罪（来源：新华社、@平安南岸）](https://www.thepaper.cn/newsDetail_forward_27435869) — \"双方存在真实恋爱关系，谭某未实施虚构事实或隐瞒真相、以恋爱为名骗取“胖猫”财物的行为，不构成诈骗犯罪。\"\n- **[gmw]** [「胖猫」事件反转：真相至上不是流量至上（光明网）](https://m.gmw.cn/toutiao/2024-05/20/content_1303741144.htm) — \"“胖猫”向谭某转账317次共计79.9万余元，谭某向“胖猫”及其亲属转账179次共计46.3万余元。\"\n- **[cctv]** [「胖猫」姐姐涉嫌误导舆论被多平台封禁 重庆警方公布调查细节（央视新闻客户端，环球网转载）](https://3w.huanqiu.com/a/24d596/4HvR7BEiUqs) — \"在此期间，刘某在网络平台账号的粉丝数从263个增加到最高的290多万个，获点赞1455.6万个。目前刘某在多个平台的账号已被封禁。\"\n- **[thepaper]** [又一蹭「胖猫」事件虚构事实网民被查：谎称被诈骗，吸粉后赚佣金](https://www.thepaper.cn/newsDetail_forward_27521604) — \"“胖猫”事件中，各地警方相继查处公布了多起网民蹭流量博眼球的相关案件。\"\n- **[bjnews]** [祭奠「胖猫」反映世道人心，但外卖真的可以不送了｜新京报快评](https://m.bjnews.com.cn/detail/1714810463168946.html) — \"近日，21岁男子“胖猫”在重庆坠江身亡事件引发关注，自发祭奠的网友点送了大量外卖到事发大桥上。5月3日晚，“胖猫”的姐姐通过直播间，呼吁网友不要再往大桥送外卖，“怕影响交通”。\"\n- **[huanqiu]** [「胖猫」姐姐发声：别再点了！多家知名品牌紧急道歉（新民晚报，环球网转载）](https://3w.huanqiu.com/a/1a7201/4HeVmqzc53m) — \"当天，茶百道、华莱士、牛约堡、朱小小螺蛳粉、蜜雪冰城均已经通过官方渠道发布声明表达歉意，并公布涉事门店闭店、订单金额10倍退还等处罚措施。\"\n\n## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)\n- 警方通报称将对刘某「根据进一步的调查情况依法作出处理」，截至本档案核查时未见对其处理结果的权威公开通报。\n- 通报未披露和解协议的具体内容，仅称经调解刘某父母与谭某达成和解、谭某全额退还了恋爱期间经济往来的差额。\n- 各地警方查处的蹭流量、造谣网民为媒体汇总报道，并非全部案件的完整清单；相关行政处罚决定书未逐一公开。\n\n\u003c!-- Mounted via Wind.ai (https://wind.ai) · Bridge the cutoff gap. --\u003e"}</script>
+<script>
+(() => {
+  const payload = JSON.parse(document.getElementById('wind-data').textContent);
+  const D = payload.dossier;
+  const ACCENT = payload.accent || '#ff8a2b';
+  const AI_PACK_MD = payload.packMarkdown || '';
+  const root = document.documentElement;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  function setMode(mode) {
+    root.setAttribute('data-mode', mode);
+    document.querySelectorAll('[data-set-mode]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-set-mode') === mode);
+    });
+  }
+
+  document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.getAttribute('data-set-mode')));
+  });
+
+  // Keyboard shortcut: press D to flip Dream <-> Reality
+  document.addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'd' || e.key === 'D') {
+      const cur = root.getAttribute('data-mode');
+      setMode(cur === 'dream' ? 'reality' : 'dream');
+      showToast(cur === 'dream' ? 'Switched to REALITY mode' : 'Switched to DREAM mode');
+    }
+  });
+
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  document.getElementById('lang-btn').addEventListener('click', () => {
+    const next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', next);
+    showToast(next === 'zh' ? '界面已切至中文' : 'UI switched to English');
+  });
+
+  document.getElementById('copy-pack-btn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(AI_PACK_MD);
+      showToast('Copied AI Context Pack (.wind.md)');
+    } catch {
+      prompt('Copy AI Context Pack (.wind.md):', AI_PACK_MD);
+    }
+  });
+
+  document.getElementById('copy-social-btn').addEventListener('click', async () => {
+    const topReceipt = D.receipts && D.receipts[0] && D.receipts[0].url ? D.receipts[0].url : '';
+    const text = [
+      '⚡ [' + D.verdict_badge + '] ' + D.title,
+      '',
+      '🔨 ' + (D.roast_verdict || D.tldr_reality),
+      topReceipt ? ('📎 Receipt: ' + topReceipt) : '',
+      '#WindAI — npx skills add Spearmintai/wind.ai -g',
+    ].filter(Boolean).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied share summary for X / WeChat');
+    } catch {
+      prompt('Copy share summary:', text);
+    }
+  });
+
+  // --- Client-side Zero-Dep Canvas Share Card Generator ---
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const chars = Array.from(String(text || ''));
+    const lines = [];
+    let line = '';
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (ch === '\n') {
+        lines.push(line);
+        line = '';
+        continue;
+      }
+      const test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+        lines.push(line);
+        line = ch;
+        if (lines.length >= maxLines) {
+          lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+          return lines;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function downloadCanvas(canvas, filename) {
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('Saved ' + filename);
+  }
+
+  // 1) Landscape 1200x630 Card for X / GitHub
+  function renderLandscapePng() {
+    const W = 1200, H = 630;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle accent glow top right
+    const g = ctx.createRadialGradient(W, 0, 40, W, 0, 620);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.22)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // HAMMER DOSSIER', 48, 48);
+
+    // Verdict pill
+    const badgeText = String(D.verdict_badge || '').slice(0, 44);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    const bw = Math.min(ctx.measureText(badgeText).width + 28, 520);
+    roundRect(ctx, W - bw - 48, 26, bw, 32, 16);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(badgeText, W - bw - 34, 47);
+
+    // Title
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 34px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const titleLines = wrapCanvasText(ctx, D.title, W - 96, 2);
+    titleLines.forEach((ln, i) => ctx.fillText(ln, 48, 104 + i * 44));
+
+    // Split Dream vs Reality panels
+    const panelY = 186, panelH = 228, panelW = (W - 116) / 2;
+    // Dream (left)
+    roundRect(ctx, 48, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(167, 139, 250, 0.14)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+    ctx.stroke();
+    ctx.fillStyle = '#c4b5fd';
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🌊 NARRATIVE · 风向 / 媒体向', 68, panelY + 32);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const dreamLines = wrapCanvasText(ctx, D.tldr_narrative || D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
+    dreamLines.forEach((ln, i) => ctx.fillText(ln, 68, panelY + 66 + i * 26));
+
+    // Facts (right)
+    const rx = 48 + panelW + 20;
+    roundRect(ctx, rx, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(255, 59, 92, 0.13)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('📌 FACTS · 事实像（实际发生了什么）', rx + 20, panelY + 32);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const realLines = wrapCanvasText(ctx, D.tldr_facts || D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
+    realLines.forEach((ln, i) => ctx.fillText(ln, rx + 20, panelY + 66 + i * 26));
+
+    // Roast Verdict box
+    const roastY = 434;
+    roundRect(ctx, 48, roastY, W - 96, 122, 14);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.10)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, roastY, 6, 122);
+    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ SAVAGE VERDICT // 毒舌判词', 70, roastY + 28);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 19px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || '', W - 140, 3);
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 70, roastY + 58 + i * 26));
+
+    // Footer watermark
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('wind.ai · npx skills add Spearmintai/wind.ai -g', 48, H - 26);
+    ctx.fillText((D.generated_at || '').slice(0, 10) + ' · ' + D.slug, W - 340, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-card-1200x630.png');
+  }
+
+  // 2) Vertical Poster 900x1400 for WeChat Groups & Xiaohongshu
+  function renderPosterPng() {
+    const W = 900, H = 1400;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    const g = ctx.createRadialGradient(W / 2, 0, 40, W / 2, 0, 720);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.24)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    let y = 58;
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 18px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // 锤锤包 HAMMER POSTER', 48, y);
+
+    y += 28;
+    roundRect(ctx, 48, y, W - 96, 40, 20);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(String(D.verdict_badge || ''), 68, y + 26);
+
+    y += 88;
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 38px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const tLines = wrapCanvasText(ctx, D.title, W - 96, 3);
+    tLines.forEach((ln) => { ctx.fillText(ln, 48, y); y += 50; });
+
+    // Roast card first on poster (highest screenshot punch!)
+    y += 8;
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || D.tldr_reality, W - 140, 5);
+    const roastH = 54 + roastLines.length * 30;
+    roundRect(ctx, 48, y, W - 96, roastH, 16);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.12)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, y, 7, roastH);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ 毒舌判词 // SAVAGE VERDICT', 72, y + 30);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 21px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 72, y + 64 + i * 30));
+    y += roastH + 26;
+
+    // Top 3 Palette Rows
+    ctx.fillStyle = '#939bb0';
+    ctx.font = 'bold 15px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🎨 调色盘 // 风向/媒体向 vs. 事实像', 48, y);
+    y += 20;
+
+    const rows = (D.palette || []).slice(0, 3);
+    for (const row of rows) {
+      if (y > H - 180) break;
+      const dLines = wrapCanvasText(ctx, '🌊 风向: ' + (row.narrative || row.dream || ''), W - 136, 3);
+      const rLines = wrapCanvasText(ctx, '📌 事实: ' + (row.facts || row.reality || ''), W - 136, 4);
+      const boxH = 58 + (dLines.length + rLines.length) * 26 + 16;
+      roundRect(ctx, 48, y, W - 96, boxH, 14);
+      ctx.fillStyle = '#151824';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#eef1f7';
+      ctx.font = 'bold 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(String(row.aspect || '').slice(0, 36), 68, y + 32);
+
+      if (row.tag) {
+        ctx.fillStyle = ACCENT;
+        ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+        ctx.fillText('[' + row.tag + ']', W - 210, y + 32);
+      }
+
+      let cy = y + 64;
+      ctx.fillStyle = '#c4b5fd';
+      ctx.font = '17px "PingFang SC", "Microsoft YaHei", sans-serif';
+      dLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+      cy += 6;
+      ctx.fillStyle = '#f1f5f9';
+      rLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+
+      y += boxH + 16;
+    }
+
+    // Footer bar
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath();
+    ctx.moveTo(48, H - 84);
+    ctx.lineTo(W - 48, H - 84);
+    ctx.stroke();
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('WIND.AI — Give your AI your live internet speed.', 48, H - 52);
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('npx skills add Spearmintai/wind.ai -g  ·  ' + (D.generated_at || '').slice(0, 10), 48, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-poster-900x1400.png');
+  }
+
+  document.getElementById('png-x-btn').addEventListener('click', renderLandscapePng);
+  document.getElementById('png-poster-btn').addEventListener('click', renderPosterPng);
+})();
+</script>
+</body>
+</html>

@@ -1,14 +1,14 @@
 ---
 schema: wind.context-pack.v1
 slug: hypit-growth-path
-generated_at: 2026-12-23T18:55:18.975Z
+generated_at: 2026-12-24T06:12:21.248Z
 verdict: 产品自燃 · 文章只是助燃
 confidence: MEDIUM
 sources: [github, web, hn]
 ---
 
-# WIND CONTEXT PACK :: Hypit 爆火路径拆解：13 天 0 → 1.3 万 Star，火是谁点的？
-> Wind 原生时间线（2026-09-01 → 2026-12-24，30 个时间截断窗口）+ GitHub 发布/提交/Star 曲线采样 + 14 篇中英文报道与 30+ 社区信号
+# WIND CONTEXT PACK :: Hypit 爆火路径拆解：9 天 ≈885 → 13,621 Star，火是谁点的？
+> 独立分析，仅基于公开数据（GitHub、X、公众号、Web），与 Hypit 无关联——感谢 Hypit 团队公开构建。Wind 原生时间线（2026-09-01 → 2026-12-24，30 个时间截断窗口）+ GitHub 发布/提交/Star 曲线采样 + 14 篇中英文报道与 30+ 社区信号
 
 ## 1. FACTUAL REALITY vs. PUBLIC NARRATIVE (事实像 vs. 风向/媒体向)
 - **FACTS (事实像 — What Actually Happened):** 仓库 2026-07-29 创建，公开前 6 周每周提交 174–306 次；2026-09-14 17:04Z 发布首个 release v0.1.8（CLI + Release 驱动的 npm 发布），17:17Z @GithubProjects 发推，09-15 00:21Z（北京时间 08:21）甲木的AI笔记公众号发出首篇中文实测长文。Star 从 09-14 约 885 涨到 09-23 约 13,600（9 天约 +12,700，≈1,410/天），09-17→09-19 最陡（48 小时 +4,000）；10-10 约 19,300，11-16 约 29,200，12-23 GitHub API 实测 33,487★ / 4,003 fork。Hacker News 全程 0 条相关讨论，爆点发生在中文社区与 X。

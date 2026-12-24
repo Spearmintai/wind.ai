@@ -42,7 +42,8 @@
     "studio": "node ./bin/wind.mjs studio --open",
     "gateway": "node ./gateway/server.mjs",
     "sync-skill": "node ./scripts/sync-skill-runtime.mjs",
-    "examples": "node ./bin/wind.mjs compile examples/junhan-sun-jepa-live-check.json --strict --out-dir examples/compiled && node ./bin/wind.mjs compile examples/deepseek-r1-6m-cost-check.json --strict --out-dir examples/compiled && node ./bin/wind.mjs compile examples/pearai-vs-continue-palette.json --strict --out-dir examples/compiled"
+    "examples": "node ./bin/wind.mjs compile examples/junhan-sun-jepa-live-check.json --strict --out-dir examples/compiled && node ./bin/wind.mjs compile examples/deepseek-r1-6m-cost-check.json --strict --out-dir examples/compiled && node ./bin/wind.mjs compile examples/pearai-vs-continue-palette.json --strict --out-dir examples/compiled",
+    "hall": "node ./scripts/build-hall-of-fame.mjs --strict"
   },
   "engines": {
     "node": ">=20.0.0"

@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="reality" data-theme="dark" data-lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none';" />
+<title>WIND DOSSIER · 三只羊「香港美诚月饼」：6894.91 万元罚单是怎么来的</title>
+<style>
+  :root {
+    --bg: #090a0f;
+    --bg-elev: #11131c;
+    --bg-card: #151824;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #eef1f7;
+    --muted: #939bb0;
+    --accent: #ff3b5c;
+    --accent-bg: rgba(255,59,92,0.14);
+    --accent-border: rgba(255,59,92,0.45);
+    --dream: #a78bfa;
+    --dream-bg: rgba(167, 139, 250, 0.13);
+    --reality: #38bdf8;
+    --reality-bg: rgba(56, 189, 248, 0.10);
+    --gold: #f5c542;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  html[data-theme="light"] {
+    --bg: #f6f7fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: rgba(15, 23, 42, 0.10);
+    --text: #0f172a;
+    --muted: #475569;
+    --dream-bg: rgba(124, 58, 237, 0.07);
+    --reality-bg: rgba(2, 132, 199, 0.07);
+  }
+  html[data-lang="zh"] .l-en { display: none; }
+  html[data-lang="en"] .l-zh { display: none; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand strong { color: var(--text); font-weight: 700; }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .mode-btn.active[data-set-mode="dream"] { background: var(--dream); color: #0b0714; }
+  .mode-btn.active[data-set-mode="reality"] { background: var(--accent); color: #0b0a0d; }
+  .mode-btn.active[data-set-mode="split"] { background: var(--text); color: var(--bg); }
+  .action-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .action-btn:hover { border-color: var(--accent); }
+  .action-btn.primary {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .kbd-hint {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+  }
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+  }
+  .hero {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 30px;
+    background: radial-gradient(120% 100% at 100% 0%, var(--accent-bg), transparent 55%), var(--bg-elev);
+    margin-bottom: 24px;
+    transition: background 0.3s ease;
+  }
+  html[data-mode="dream"] .hero {
+    background: radial-gradient(120% 100% at 0% 0%, rgba(167,139,250,0.22), transparent 60%), var(--bg-elev);
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .cat-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .subtitle { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+  .lens-box {
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  html[data-mode="dream"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="dream"] .lens-reality { display: none; }
+  html[data-mode="reality"] .lens-dream { display: none; }
+  html[data-mode="reality"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  html[data-mode="split"] .lens-dream { display: block; background: var(--dream-bg); border-color: rgba(167,139,250,0.45); }
+  html[data-mode="split"] .lens-reality { display: block; background: var(--accent-bg); border-color: var(--accent-border); }
+  .lens-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-card {
+    border-left: 4px solid var(--gold);
+    background: linear-gradient(90deg, rgba(245,197,66,0.12), transparent 72%);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 14px;
+  }
+  html[data-mode="dream"] .roast-card { opacity: 0.3; filter: blur(3px); }
+  .roast-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .roast-text { font-size: 16px; font-weight: 600; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 20px 0 34px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-value { font-size: 24px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+  .stat-delta { font-size: 12px; color: var(--accent); margin-top: 4px; font-family: var(--mono); }
+  section { margin-bottom: 38px; }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .sec-title h2 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+  .sec-title span { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .palette-row {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .palette-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .palette-aspect { font-weight: 700; font-size: 14px; }
+  .palette-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .palette-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .palette-grid { grid-template-columns: 1fr; } }
+  .palette-col { padding: 15px 18px; transition: opacity 0.2s ease, filter 0.2s ease; }
+  .dream-col { background: var(--dream-bg); border-right: 1px solid var(--border); }
+  .reality-col { background: var(--reality-bg); }
+  html[data-mode="dream"] .reality-col { opacity: 0.22; filter: blur(1.5px); }
+  html[data-mode="reality"] .dream-col { opacity: 0.6; }
+  .col-eyebrow { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+  .col-body { font-size: 14px; }
+  .col-ref { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .timeline { position: relative; padding-left: 16px; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 115px 18px 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .tl-item { grid-template-columns: 1fr; } .tl-dot { display: none; } }
+  .tl-time { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 12px; text-align: right; }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin: 16px auto 0;
+    box-shadow: 0 0 0 4px var(--accent-bg);
+  }
+  .tl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+  .tl-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+  .tl-actor { font-weight: 700; font-size: 13px; }
+  .tl-src { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-event { font-size: 14px; }
+  .tl-note { font-size: 12px; color: var(--gold); margin-top: 6px; }
+  .tl-mood { font-family: var(--mono); font-size: 10px; color: var(--gold); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; }
+  .tl-quote { font-size: 13px; color: var(--muted); margin-top: 7px; font-style: italic; border-left: 2px solid var(--border); padding-left: 9px; }
+  .tl-quote a, .tl-link a { color: var(--accent); text-decoration: none; font-style: normal; }
+  .tl-voices { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .tl-link { font-family: var(--mono); font-size: 11px; margin-top: 5px; word-break: break-all; }
+  .whois-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .whois-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .whois-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; margin-bottom: 8px; }
+  .whois-name { font-weight: 800; font-size: 16px; }
+  .whois-role { font-size: 12px; color: var(--muted); }
+  .whois-handle { font-family: var(--mono); font-size: 11px; color: var(--reality); }
+  .whois-summary { font-size: 13px; margin-bottom: 10px; }
+  .whois-signals { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sig-chip { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+  .receipt-item { display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+  .receipt-src { font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); flex-shrink: 0; }
+  .receipt-link { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .receipt-link:hover { color: var(--accent); text-decoration: underline; }
+  .receipt-quote { font-size: 13px; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .unknowns { padding-left: 20px; color: var(--muted); font-size: 14px; }
+  footer {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; }
+  @media print {
+    .topbar, .toast { display: none !important; }
+    body { background: #fff !important; color: #111 !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <strong>WIND.AI</strong>
+        <span>// sanzhiyang-hk-mooncake-2024</span>
+        <span class="kbd-hint" title="Press D to flip Dream vs. Reality">D</span>
+      </div>
+      <div class="controls">
+        <div class="mode-switch" role="group" aria-label="Facts vs Narrative lens toggle">
+          <button class="mode-btn" data-set-mode="dream"><span class="l-zh">风向/媒体向</span><span class="l-en">Narrative</span></button>
+          <button class="mode-btn active" data-set-mode="reality"><span class="l-zh">事实像</span><span class="l-en">Facts</span></button>
+          <button class="mode-btn" data-set-mode="split"><span class="l-zh">双镜对照</span><span class="l-en">Split</span></button>
+        </div>
+        <button class="action-btn primary" id="png-x-btn" title="1200×630 Landscape Share Card for X & GitHub"><span class="l-zh">存横图 PNG</span><span class="l-en">PNG 1200×630</span></button>
+        <button class="action-btn primary" id="png-poster-btn" title="900×1400 Vertical Long Poster for WeChat & Xiaohongshu"><span class="l-zh">存长图海报</span><span class="l-en">Poster PNG</span></button>
+        <button class="action-btn" id="copy-social-btn"><span class="l-zh">复制发群/X</span><span class="l-en">Copy for X</span></button>
+        <button class="action-btn" id="copy-pack-btn"><span class="l-zh">复制 AI 包</span><span class="l-en">Copy .wind.md</span></button>
+        <button class="action-btn" id="lang-btn">EN/中</button>
+        <button class="action-btn" id="theme-btn">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-eyebrow">
+        <span class="badge">FALSE ADVERTISING, ON THE RECORD · 官方定性：虚假、引人误解的商业宣传</span>
+        <span class="cat-pill">REGULATOR VERDICT · 直播带货虚假宣传</span>
+        <span class="cat-pill">CONFIDENCE: HIGH</span>
+        <span class="cat-pill">2026-12-24 08:30 UTC</span>
+      </div>
+      <h1>三只羊「香港美诚月饼」：6894.91 万元罚单是怎么来的</h1>
+      <p class="subtitle">Wind Live Check · 2026-12-24 · 央广网（合肥市联合调查组通报全文）+ 中国妇女网（中国青年报）+ 光明网（中国新闻周刊）+ 北京市市场监督管理局</p>
+
+      <div class="lens-box lens-dream">
+        <div class="lens-label"><span class="l-zh">🌊 风向 / 媒体向 — 主流舆论怎么看、情绪往哪走</span><span class="l-en">🌊 NARRATIVE / SENTIMENT — HOW THE CROWD &amp; MEDIA FRAME IT</span></div>
+        <div>2024 年中秋前，疯狂小杨哥和三只羊旗下主播把「香港美诚月饼」说成「香港高端品牌、专门做高端月饼的大品牌、做了将近 20 多年」，配料是「黑松露」「米其林大师调制」，直播间单场话术是「我们已经卖了 100 多万单」。消费者买回家才发现：香港没有门店，产地是广州和佛山。</div>
+      </div>
+
+      <div class="lens-box lens-reality">
+        <div class="lens-label"><span class="l-zh">📌 事实像 — 纯粹发生了什么（去情绪化实锤）</span><span class="l-en">📌 FACTUAL GROUND TRUTH — WHAT ACTUALLY HAPPENED</span></div>
+        <div>合肥市联合调查组 2024-09-26 通报给出了定性：三只羊受广州市美诚食品有限公司委托推介月饼时强调「美诚的、香港的、高端的月饼」等卖点，构成虚假、引人误解的商业宣传；「澳洲谷饲牛肉卷」在未获取原切肉检测报告的情况下按原切肉推介，实际发货为调制肉，构成虚假的商业宣传。处理意见：没收违法所得、罚款共计 6894.91 万元，责令暂停经营限期整改。2024-10-11 三只羊足额缴纳 6894.95 万元，截至 2025-03-23 累计赔付 2777.85 万元，整改 89 项后「具备恢复经营条件」。同一份通报也写明了：「御徽缘梅菜扣肉」经查原料为五花肉；「兔年生肖茅台酒」的线索已移送发货方所在地核查。</div>
+      </div>
+
+      
+      <div class="roast-card">
+        <div class="roast-label"><span class="l-zh">⚡ WIND 一针见血 // EVIDENCE-LOCKED VERDICT</span><span class="l-en">⚡ WIND VERDICT // EVIDENCE-LOCKED</span></div>
+        <div class="roast-text">6894.91 万元的罚单不是网友判的，是合肥市联合调查组在通报里一个字一个字写的：「构成虚假、引人误解的商业宣传行为」。一只在佛山做好、在广州卖的月饼，被直播间说成「香港的、高端的、做了 20 多年」；一份调制肉，被按原切肉卖。罚金交了，2777.85 万元赔了，89 项整改做完了，2025 年 3 月恢复经营——唯一不能重来的是那句「我们已经卖了 100 多万单」。</div>
+      </div>
+      
+    </div>
+
+    <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">拟罚没</div>
+      <div class="stat-value">6894.91 万元</div>
+      <div class="stat-delta">没收违法所得 + 罚款，2024-09-26 通报</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">实缴</div>
+      <div class="stat-value">6894.95 万元</div>
+      <div class="stat-delta">2024-10-11 足额缴纳（2025-03-23 通报）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">累计赔付</div>
+      <div class="stat-value">2777.85 万元</div>
+      <div class="stat-delta">「香港美诚月饼」「澳洲谷饲牛肉卷」等，退一赔三</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">近 30 天销售额</div>
+      <div class="stat-value">超 5000 万元</div>
+      <div class="stat-delta">短视频平台「美诚月饼」（央广网 2024-09-18）</div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-label">整改</div>
+      <div class="stat-value">89 项；2025-03-23 恢复经营</div>
+      <div class="stat-delta">联合调查组综合评估：整改符合要求</div>
+    </div>
+  </div>
+
+    
+    <section id="timeline">
+      <div class="sec-title">
+        <h2><span class="l-zh">编年史 · 事件时间线（核心主干）</span><span class="l-en">Chronicle · Verified Timeline</span></h2>
+        <span>8 chronological beats</span>
+      </div>
+      <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">2024-09-13</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">广州市花都区市场监管局</span>
+          <span class="tl-src">中国妇女网（中国青年报）</span>
+          
+        </div>
+        <div class="tl-event">关注到公众质疑后，花都区市场监管局对广州市美诚食品有限公司进行核查；企业提供了香港美诚食品集团有限公司的注册资料、商标证明及商标使用授权文件。</div>
+        <div class="tl-note">美诚的实际运营方在广州，生产商为广州市美诚食品科技有限公司和佛山市美诚食品有限公司。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-09-14~17</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">三只羊直播间 / 消费者</span>
+          <span class="tl-src">央广网</span>
+          
+        </div>
+        <div class="tl-event">「香港美诚月饼」争议爆发：主播在直播间称「我们已经卖了100多万单」「香港美诚高端月饼」；多名代理商和网友表示该品牌在香港没有门店，产地是广州和佛山；有消费者申请退货遭拒。9 月 17 日晚各平台美诚官方店铺已下架。</div>
+        <div class="tl-note">短视频平台「美诚月饼」近 30 天销售额超过 5000 万元。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-09-17 中午</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">合肥高新区市场监督管理局</span>
+          <span class="tl-src">中国青年报 / 北京市市场监督管理局</span>
+          
+        </div>
+        <div class="tl-event">发布通报：对三只羊网络科技有限公司在直播中涉嫌「误导消费者」等行为立案调查，将根据调查结果依法依规处理。</div>
+        <div class="tl-note">三只羊 2021 年由张庆杨（疯狂小杨哥）及其合伙人成立。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-09-19</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">合肥市</span>
+          <span class="tl-src">央广网</span>
+          
+        </div>
+        <div class="tl-event">合肥市成立联合调查组，针对三只羊公司直播带货中存在的有关问题开展调查。</div>
+        
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-09-26 晚</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">合肥市联合调查组</span>
+          <span class="tl-src">央广网</span>
+          
+        </div>
+        <div class="tl-event">发布通报：月饼推介构成虚假、引人误解的商业宣传；牛肉卷按原切肉推介、实际发货为调制肉，构成虚假的商业宣传。拟对三只羊公司没收违法所得、罚款共计 6894.91 万元，责令暂停经营限期整改；对失察失职的单位和人员立案调查。</div>
+        <div class="tl-note">同一通报称梅菜扣肉原料为五花肉；兔年生肖茅台酒的线索移送发货方所在地核查。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-09-27</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">三只羊客服</span>
+          <span class="tl-src">光明网（中国新闻周刊）</span>
+          
+        </div>
+        <div class="tl-event">三只羊官方客服回应：提供鲜多裕牛肉卷或 2024 年中秋期间美诚月饼订单截图，核实无误后「退一赔三」。</div>
+        <div class="tl-note">退赔范围限于涉案的月饼和牛肉卷。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2024-10-11</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">三只羊公司</span>
+          <span class="tl-src">光明网（中国新闻周刊，转合肥市联合调查组通报）</span>
+          
+        </div>
+        <div class="tl-event">足额缴纳罚没款 6894.95 万元。</div>
+        <div class="tl-note">实缴金额比「拟罚没」的 6894.91 万元多出 0.04 万元。</div>
+        
+        
+        
+      </div>
+    </div>
+  
+    <div class="tl-item">
+      <div class="tl-time">2025-03-23</div>
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-meta">
+          <span class="tl-actor">合肥市联合调查组</span>
+          <span class="tl-src">光明网（中国新闻周刊）</span>
+          
+        </div>
+        <div class="tl-event">发布整改情况通报：已累计赔付 2777.85 万元；指导制定整改措施 89 项；经综合评估认为三只羊公司整改符合要求，具备恢复经营条件。</div>
+        <div class="tl-note">距离停播整改约半年。</div>
+        
+        
+        
+      </div>
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="palette">
+      <div class="sec-title">
+        <h2><span class="l-zh">调色盘 · 风向/宣称 vs. 事实像</span><span class="l-en">Palette · Narrative vs. Facts</span></h2>
+        <span>4 aligned contrasts</span>
+      </div>
+      
+    <div class="palette-row" data-idx="0">
+      <div class="palette-head">
+        <span class="palette-aspect">「香港美诚，做了 20 多年的高端月饼大品牌」</span>
+        <span class="palette-tag">FALSE ADVERTISING</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">「香港美诚是一家专门做高端月饼的大品牌，已经做了将近 20 多年」——黑松露、米其林大师调制、香港高端品牌。</div>
+          <div class="col-ref">三只羊直播间话术（央广网 2024-09-18、2024-09-26）</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">合肥市联合调查组：强调「美诚的、香港的、高端的月饼」等卖点，构成虚假、引人误解的商业宣传行为。此前央广网报道：多名代理商和网友表示美诚月饼在香港没有门店，商标是去年在香港注册，已购月饼产地基本是广州和佛山。</div>
+          <div class="col-ref">央广网 2024-09-26（合肥市联合调查组通报）；央广网 2024-09-18</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="1">
+      <div class="palette-head">
+        <span class="palette-aspect">「澳洲谷饲牛肉卷」是原切肉</span>
+        <span class="palette-tag">FAKE CUT</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">鲜多裕公司提供的推介信息宣称该产品为原切肉。</div>
+          <div class="col-ref">合肥市联合调查组通报 2024-09-26</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">三只羊公司在未获取原切肉检测报告的情况下仍按原切肉推介，鲜多裕公司实际发货的肉品为调制肉，构成虚假的商业宣传。</div>
+          <div class="col-ref">央广网 2024-09-26（合肥市联合调查组通报）</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="2">
+      <div class="palette-head">
+        <span class="palette-aspect">「御徽缘梅菜扣肉用的是槽头肉」</span>
+        <span class="palette-tag">NOT SUPPORTED</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">网友与媒体质疑：三只羊带货的梅菜扣肉原料是「槽头肉」。</div>
+          <div class="col-ref">舆论质疑，2024 年 3 月被集中讨论</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">联合调查组查阅合同、财务账目并询问东辉公司、小橙优选相关人员，被询问人均确认原料为五花肉；结合证人证言、视频资料、账目清单等，证实原料为五花肉。通报未对该产品作出虚假宣传的认定。</div>
+          <div class="col-ref">央广网 2024-09-26（合肥市联合调查组通报）</div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="palette-row" data-idx="3">
+      <div class="palette-head">
+        <span class="palette-aspect">「罚 6894.91 万只是『拟罚』，后来不了了之」</span>
+        <span class="palette-tag">PAID IN FULL</span>
+      </div>
+      <div class="palette-grid">
+        <div class="palette-col dream-col">
+          <div class="col-eyebrow"><span class="l-zh">风向 · 媒体与舆论怎么说</span><span class="l-en">NARRATIVE · MEDIA &amp; SENTIMENT</span></div>
+          <div class="col-body">通报写的是「拟决定」，网上很快出现「只是拟罚、未必真交」的说法。</div>
+          <div class="col-ref">2024-09-26 通报措辞「拟决定」</div>
+        </div>
+        <div class="palette-col reality-col">
+          <div class="col-eyebrow"><span class="l-zh">事实像 · 实际发生了什么</span><span class="l-en">FACTS · VERIFIED RECEIPTS</span></div>
+          <div class="col-body">2025-03-23 合肥市联合调查组通报：2024-10-11 三只羊公司足额缴纳了罚没款 6894.95 万元；涉案产品已累计赔付 2777.85 万元，并继续按照应赔尽赔原则执行退一赔三标准；经综合评估整改符合要求，具备恢复经营条件。</div>
+          <div class="col-ref">光明网（中国新闻周刊）2025-03-23</div>
+        </div>
+      </div>
+    </div>
+  
+    </section>
+    
+
+    
+    <section id="whois">
+      <div class="sec-title">
+        <h2><span class="l-zh">实体档案 · 公开履历</span><span class="l-en">Whois · Public Track Record</span></h2>
+        <span>3 entities</span>
+      </div>
+      <div class="whois-grid">
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">三只羊（合肥三只羊网络科技有限公司）</div>
+          <div class="whois-role">MCN 机构 / 直播带货公司</div>
+        </div>
+        <span class="whois-handle">抖音 @疯狂小杨哥</span>
+      </div>
+      <div class="whois-summary">2021 年由张庆杨（疯狂小杨哥）及其合伙人成立。2024 年 9 月因「香港美诚月饼」「澳洲谷饲牛肉卷」虚假宣传被合肥市联合调查组拟罚没 6894.91 万元并责令停业整改，2025 年 3 月恢复经营。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">罚没 6894.95 万元（已缴）</span><span class="sig-chip">赔付 2777.85 万元</span><span class="sig-chip">整改 89 项后恢复经营</span>
+        </div>
+      
+    </div>
+  
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">广州市美诚食品有限公司 / 香港美诚食品集团有限公司</div>
+          <div class="whois-role">「香港美诚月饼」品牌运营方与生产商</div>
+        </div>
+        <span class="whois-handle">MEISUN · 美诚 · 香港美诚月饼</span>
+      </div>
+      <div class="whois-summary">品牌方在香港注册公司并持有商标，官方核查时提供了注册资料与商标授权文件；媒体与监管披露其在香港没有门店，产品实际由广州市美诚食品科技有限公司和佛山市美诚食品有限公司生产。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">香港注册、广州/佛山生产</span><span class="sig-chip">香港无门店（媒体）</span><span class="sig-chip">「美诚月饼」商标 2023 年注册</span>
+        </div>
+      
+    </div>
+  
+    <div class="whois-card">
+      <div class="whois-top">
+        <div>
+          <div class="whois-name">合肥市联合调查组</div>
+          <div class="whois-role">由合肥市市场监管局牵头成立的联合调查组</div>
+        </div>
+        <span class="whois-handle">合肥市联合调查组通报</span>
+      </div>
+      <div class="whois-summary">2024-09-19 成立，2024-09-26 通报调查结论与拟处罚，2025-03-23 通报整改评估结果。</div>
+      
+        <div class="whois-signals">
+          <span class="sig-chip">定性虚假、引人误解的商业宣传</span><span class="sig-chip">拟罚没 6894.91 万元</span><span class="sig-chip">整改符合要求，具备恢复经营条件</span>
+        </div>
+      
+    </div>
+  </div>
+    </section>
+    
+
+    
+    <section id="receipts">
+      <div class="sec-title">
+        <h2><span class="l-zh">一手实锤 · 原始信源</span><span class="l-en">Receipts · Primary Anchors</span></h2>
+        <span>6 anchored sources</span>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        
+    <div class="receipt-item">
+      <span class="receipt-src">cnr</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.cnr.cn/newscenter/local/dftj/20240926/t20240926_526919423.shtml" target="_blank" rel="noopener noreferrer">合肥：拟对三只羊公司没收、罚款共6894.91万元，暂停经营限期整改（央广网）</a>
+        <div class="receipt-quote">“三只羊公司受广州市美诚食品有限公司委托，直播推介“香港美诚月饼”时称“香港美诚是一家专门做高端月饼的大品牌，已经做了将近20多年”，强调“美诚的、香港的、高端的月饼”等卖点，构成虚假、引人误解的商业宣传行为。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">cnr</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.cnr.cn/china/yaowen/20240918/t20240918_526907538.shtml" target="_blank" rel="noopener noreferrer">“三只羊”涉嫌“误导消费者”被立案调查 消费者表示申请退货遭拒绝（央广网）</a>
+        <div class="receipt-quote">“多名代理商和网友表示，直播间宣传销售该品牌月饼时打“香港品牌”，实际上，美诚月饼在香港没有门店，其商标是去年在香港注册。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">cnwomen</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://www.cnwomen.com.cn/2024/09/18/99698725.html" target="_blank" rel="noopener noreferrer">被立案调查！“三只羊”涉嫌误导消费者，各方最新回应（中国青年报，中国妇女网转载）</a>
+        <div class="receipt-quote">“9月17日中午，合肥高新区市场监督管理局发布通报称，对三只羊网络科技有限公司在直播中涉嫌“误导消费者”等行为，现已立案调查，将根据调查结果依法依规处理。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">gmw</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://m.gmw.cn/2024-09/27/content_1303857781.htm" target="_blank" rel="noopener noreferrer">三只羊美诚月饼开始退一赔三（中国新闻周刊，光明网转载）</a>
+        <div class="receipt-quote">“鲜多裕牛肉卷或美诚月饼的订单这边看到会为您登记，核实无误后会为您退一赔三。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">gmw</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://m.gmw.cn/2025-03/23/content_1303998657.htm" target="_blank" rel="noopener noreferrer">官方：三只羊公司整改符合要求，具备恢复经营条件（中国新闻周刊，光明网转载）</a>
+        <div class="receipt-quote">“2024年10月11日，三只羊公司足额缴纳了罚没款6894.95万元。对“香港美诚月饼”“澳洲谷饲牛肉卷”等涉案产品，已累计赔付2777.85万元……认为三只羊公司整改符合要求，具备恢复经营条件。”</div>
+      </div>
+    </div>
+  
+    <div class="receipt-item">
+      <span class="receipt-src">scjgj-beijing</span>
+      <div class="receipt-body">
+        <a class="receipt-link" href="https://scjgj.beijing.gov.cn/zwxx/scjgdt/202409/t20240926_3907693.html" target="_blank" rel="noopener noreferrer">“三只羊”被立案调查，网络直播需注意——（北京市市场监督管理局）</a>
+        <div class="receipt-quote">“小杨哥以及三只羊旗下主播力推的“香港美诚月饼”不仅自称香港品牌，而且酷似香港知名品牌美心月饼，销量巨大。但经多方查证，其在香港无门店，实际运营方为广州的公司。”</div>
+      </div>
+    </div>
+  
+      </div>
+    </section>
+    
+
+    
+    <section id="unknowns">
+      <div class="sec-title">
+        <h2><span class="l-zh">未证实边界 · Open Unknowns</span><span class="l-en">Open Unknowns · Epistemic Boundary</span></h2>
+        <span>verify everything yourself</span>
+      </div>
+      <ul class="unknowns"><li>「美诚月饼」在香港注册了公司与商标、但实际产地在广州/佛山——商标授权与「香港品牌」宣传之间的法律边界，通报只对三只羊的直播话术作出定性，未对品牌方公开处罚结果。</li><li>「兔年生肖茅台酒」的线索已移送发货方所在地相关部门，公开渠道未见后续核查结论。</li><li>6894.91 万元中「没收违法所得」与「罚款」各占多少、2777.85 万元赔付覆盖了多少订单，通报未拆分披露。</li></ul>
+    </section>
+    
+
+    <footer>
+      <div>Compiled by <strong>Wind.ai</strong> · Your agent is 6 months behind reality. Give it your live internet speed.</div>
+      <div><code>npx skills add Spearmintai/wind.ai -g</code></div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Done</div>
+
+<script type="application/json" id="wind-data">{"dossier":{"schema":"wind.dossier.v1","slug":"sanzhiyang-hk-mooncake-2024","title":"三只羊「香港美诚月饼」：6894.91 万元罚单是怎么来的","subtitle":"Wind Live Check · 2026-12-24 · 央广网（合肥市联合调查组通报全文）+ 中国妇女网（中国青年报）+ 光明网（中国新闻周刊）+ 北京市市场监督管理局","category":"REGULATOR VERDICT · 直播带货虚假宣传","generated_at":"2026-12-24T08:30:00.000Z","verdict_badge":"FALSE ADVERTISING, ON THE RECORD · 官方定性：虚假、引人误解的商业宣传","verdict_tone":"fraud","confidence":"HIGH","roast_verdict":"6894.91 万元的罚单不是网友判的，是合肥市联合调查组在通报里一个字一个字写的：「构成虚假、引人误解的商业宣传行为」。一只在佛山做好、在广州卖的月饼，被直播间说成「香港的、高端的、做了 20 多年」；一份调制肉，被按原切肉卖。罚金交了，2777.85 万元赔了，89 项整改做完了，2025 年 3 月恢复经营——唯一不能重来的是那句「我们已经卖了 100 多万单」。","tldr_narrative":"2024 年中秋前，疯狂小杨哥和三只羊旗下主播把「香港美诚月饼」说成「香港高端品牌、专门做高端月饼的大品牌、做了将近 20 多年」，配料是「黑松露」「米其林大师调制」，直播间单场话术是「我们已经卖了 100 多万单」。消费者买回家才发现：香港没有门店，产地是广州和佛山。","tldr_facts":"合肥市联合调查组 2024-09-26 通报给出了定性：三只羊受广州市美诚食品有限公司委托推介月饼时强调「美诚的、香港的、高端的月饼」等卖点，构成虚假、引人误解的商业宣传；「澳洲谷饲牛肉卷」在未获取原切肉检测报告的情况下按原切肉推介，实际发货为调制肉，构成虚假的商业宣传。处理意见：没收违法所得、罚款共计 6894.91 万元，责令暂停经营限期整改。2024-10-11 三只羊足额缴纳 6894.95 万元，截至 2025-03-23 累计赔付 2777.85 万元，整改 89 项后「具备恢复经营条件」。同一份通报也写明了：「御徽缘梅菜扣肉」经查原料为五花肉；「兔年生肖茅台酒」的线索已移送发货方所在地核查。","tldr_dream":"2024 年中秋前，疯狂小杨哥和三只羊旗下主播把「香港美诚月饼」说成「香港高端品牌、专门做高端月饼的大品牌、做了将近 20 多年」，配料是「黑松露」「米其林大师调制」，直播间单场话术是「我们已经卖了 100 多万单」。消费者买回家才发现：香港没有门店，产地是广州和佛山。","tldr_reality":"合肥市联合调查组 2024-09-26 通报给出了定性：三只羊受广州市美诚食品有限公司委托推介月饼时强调「美诚的、香港的、高端的月饼」等卖点，构成虚假、引人误解的商业宣传；「澳洲谷饲牛肉卷」在未获取原切肉检测报告的情况下按原切肉推介，实际发货为调制肉，构成虚假的商业宣传。处理意见：没收违法所得、罚款共计 6894.91 万元，责令暂停经营限期整改。2024-10-11 三只羊足额缴纳 6894.95 万元，截至 2025-03-23 累计赔付 2777.85 万元，整改 89 项后「具备恢复经营条件」。同一份通报也写明了：「御徽缘梅菜扣肉」经查原料为五花肉；「兔年生肖茅台酒」的线索已移送发货方所在地核查。","stats":[{"label":"拟罚没","value":"6894.91 万元","delta":"没收违法所得 + 罚款，2024-09-26 通报"},{"label":"实缴","value":"6894.95 万元","delta":"2024-10-11 足额缴纳（2025-03-23 通报）"},{"label":"累计赔付","value":"2777.85 万元","delta":"「香港美诚月饼」「澳洲谷饲牛肉卷」等，退一赔三"},{"label":"近 30 天销售额","value":"超 5000 万元","delta":"短视频平台「美诚月饼」（央广网 2024-09-18）"},{"label":"整改","value":"89 项；2025-03-23 恢复经营","delta":"联合调查组综合评估：整改符合要求"}],"palette":[{"aspect":"「香港美诚，做了 20 多年的高端月饼大品牌」","tag":"FALSE ADVERTISING","dream":"「香港美诚是一家专门做高端月饼的大品牌，已经做了将近 20 多年」——黑松露、米其林大师调制、香港高端品牌。","dream_ref":"三只羊直播间话术（央广网 2024-09-18、2024-09-26）","reality":"合肥市联合调查组：强调「美诚的、香港的、高端的月饼」等卖点，构成虚假、引人误解的商业宣传行为。此前央广网报道：多名代理商和网友表示美诚月饼在香港没有门店，商标是去年在香港注册，已购月饼产地基本是广州和佛山。","reality_ref":"央广网 2024-09-26（合肥市联合调查组通报）；央广网 2024-09-18"},{"aspect":"「澳洲谷饲牛肉卷」是原切肉","tag":"FAKE CUT","dream":"鲜多裕公司提供的推介信息宣称该产品为原切肉。","dream_ref":"合肥市联合调查组通报 2024-09-26","reality":"三只羊公司在未获取原切肉检测报告的情况下仍按原切肉推介，鲜多裕公司实际发货的肉品为调制肉，构成虚假的商业宣传。","reality_ref":"央广网 2024-09-26（合肥市联合调查组通报）"},{"aspect":"「御徽缘梅菜扣肉用的是槽头肉」","tag":"NOT SUPPORTED","dream":"网友与媒体质疑：三只羊带货的梅菜扣肉原料是「槽头肉」。","dream_ref":"舆论质疑，2024 年 3 月被集中讨论","reality":"联合调查组查阅合同、财务账目并询问东辉公司、小橙优选相关人员，被询问人均确认原料为五花肉；结合证人证言、视频资料、账目清单等，证实原料为五花肉。通报未对该产品作出虚假宣传的认定。","reality_ref":"央广网 2024-09-26（合肥市联合调查组通报）"},{"aspect":"「罚 6894.91 万只是『拟罚』，后来不了了之」","tag":"PAID IN FULL","dream":"通报写的是「拟决定」，网上很快出现「只是拟罚、未必真交」的说法。","dream_ref":"2024-09-26 通报措辞「拟决定」","reality":"2025-03-23 合肥市联合调查组通报：2024-10-11 三只羊公司足额缴纳了罚没款 6894.95 万元；涉案产品已累计赔付 2777.85 万元，并继续按照应赔尽赔原则执行退一赔三标准；经综合评估整改符合要求，具备恢复经营条件。","reality_ref":"光明网（中国新闻周刊）2025-03-23"}],"timeline":[{"time":"2024-09-13","actor":"广州市花都区市场监管局","source":"中国妇女网（中国青年报）","event":"关注到公众质疑后，花都区市场监管局对广州市美诚食品有限公司进行核查；企业提供了香港美诚食品集团有限公司的注册资料、商标证明及商标使用授权文件。","note":"美诚的实际运营方在广州，生产商为广州市美诚食品科技有限公司和佛山市美诚食品有限公司。"},{"time":"2024-09-14~17","actor":"三只羊直播间 / 消费者","source":"央广网","event":"「香港美诚月饼」争议爆发：主播在直播间称「我们已经卖了100多万单」「香港美诚高端月饼」；多名代理商和网友表示该品牌在香港没有门店，产地是广州和佛山；有消费者申请退货遭拒。9 月 17 日晚各平台美诚官方店铺已下架。","note":"短视频平台「美诚月饼」近 30 天销售额超过 5000 万元。"},{"time":"2024-09-17 中午","actor":"合肥高新区市场监督管理局","source":"中国青年报 / 北京市市场监督管理局","event":"发布通报：对三只羊网络科技有限公司在直播中涉嫌「误导消费者」等行为立案调查，将根据调查结果依法依规处理。","note":"三只羊 2021 年由张庆杨（疯狂小杨哥）及其合伙人成立。"},{"time":"2024-09-19","actor":"合肥市","source":"央广网","event":"合肥市成立联合调查组，针对三只羊公司直播带货中存在的有关问题开展调查。","note":""},{"time":"2024-09-26 晚","actor":"合肥市联合调查组","source":"央广网","event":"发布通报：月饼推介构成虚假、引人误解的商业宣传；牛肉卷按原切肉推介、实际发货为调制肉，构成虚假的商业宣传。拟对三只羊公司没收违法所得、罚款共计 6894.91 万元，责令暂停经营限期整改；对失察失职的单位和人员立案调查。","note":"同一通报称梅菜扣肉原料为五花肉；兔年生肖茅台酒的线索移送发货方所在地核查。"},{"time":"2024-09-27","actor":"三只羊客服","source":"光明网（中国新闻周刊）","event":"三只羊官方客服回应：提供鲜多裕牛肉卷或 2024 年中秋期间美诚月饼订单截图，核实无误后「退一赔三」。","note":"退赔范围限于涉案的月饼和牛肉卷。"},{"time":"2024-10-11","actor":"三只羊公司","source":"光明网（中国新闻周刊，转合肥市联合调查组通报）","event":"足额缴纳罚没款 6894.95 万元。","note":"实缴金额比「拟罚没」的 6894.91 万元多出 0.04 万元。"},{"time":"2025-03-23","actor":"合肥市联合调查组","source":"光明网（中国新闻周刊）","event":"发布整改情况通报：已累计赔付 2777.85 万元；指导制定整改措施 89 项；经综合评估认为三只羊公司整改符合要求，具备恢复经营条件。","note":"距离停播整改约半年。"}],"timeline_source":null,"whois":[{"name":"三只羊（合肥三只羊网络科技有限公司）","role":"MCN 机构 / 直播带货公司","handle":"抖音 @疯狂小杨哥","summary":"2021 年由张庆杨（疯狂小杨哥）及其合伙人成立。2024 年 9 月因「香港美诚月饼」「澳洲谷饲牛肉卷」虚假宣传被合肥市联合调查组拟罚没 6894.91 万元并责令停业整改，2025 年 3 月恢复经营。","signals":["罚没 6894.95 万元（已缴）","赔付 2777.85 万元","整改 89 项后恢复经营"]},{"name":"广州市美诚食品有限公司 / 香港美诚食品集团有限公司","role":"「香港美诚月饼」品牌运营方与生产商","handle":"MEISUN · 美诚 · 香港美诚月饼","summary":"品牌方在香港注册公司并持有商标，官方核查时提供了注册资料与商标授权文件；媒体与监管披露其在香港没有门店，产品实际由广州市美诚食品科技有限公司和佛山市美诚食品有限公司生产。","signals":["香港注册、广州/佛山生产","香港无门店（媒体）","「美诚月饼」商标 2023 年注册"]},{"name":"合肥市联合调查组","role":"由合肥市市场监管局牵头成立的联合调查组","handle":"合肥市联合调查组通报","summary":"2024-09-19 成立，2024-09-26 通报调查结论与拟处罚，2025-03-23 通报整改评估结果。","signals":["定性虚假、引人误解的商业宣传","拟罚没 6894.91 万元","整改符合要求，具备恢复经营条件"]}],"receipts":[{"source":"cnr","title":"合肥：拟对三只羊公司没收、罚款共6894.91万元，暂停经营限期整改（央广网）","url":"https://www.cnr.cn/newscenter/local/dftj/20240926/t20240926_526919423.shtml","quote":"三只羊公司受广州市美诚食品有限公司委托，直播推介“香港美诚月饼”时称“香港美诚是一家专门做高端月饼的大品牌，已经做了将近20多年”，强调“美诚的、香港的、高端的月饼”等卖点，构成虚假、引人误解的商业宣传行为。"},{"source":"cnr","title":"“三只羊”涉嫌“误导消费者”被立案调查 消费者表示申请退货遭拒绝（央广网）","url":"https://www.cnr.cn/china/yaowen/20240918/t20240918_526907538.shtml","quote":"多名代理商和网友表示，直播间宣传销售该品牌月饼时打“香港品牌”，实际上，美诚月饼在香港没有门店，其商标是去年在香港注册。"},{"source":"cnwomen","title":"被立案调查！“三只羊”涉嫌误导消费者，各方最新回应（中国青年报，中国妇女网转载）","url":"https://www.cnwomen.com.cn/2024/09/18/99698725.html","quote":"9月17日中午，合肥高新区市场监督管理局发布通报称，对三只羊网络科技有限公司在直播中涉嫌“误导消费者”等行为，现已立案调查，将根据调查结果依法依规处理。"},{"source":"gmw","title":"三只羊美诚月饼开始退一赔三（中国新闻周刊，光明网转载）","url":"https://m.gmw.cn/2024-09/27/content_1303857781.htm","quote":"鲜多裕牛肉卷或美诚月饼的订单这边看到会为您登记，核实无误后会为您退一赔三。"},{"source":"gmw","title":"官方：三只羊公司整改符合要求，具备恢复经营条件（中国新闻周刊，光明网转载）","url":"https://m.gmw.cn/2025-03/23/content_1303998657.htm","quote":"2024年10月11日，三只羊公司足额缴纳了罚没款6894.95万元。对“香港美诚月饼”“澳洲谷饲牛肉卷”等涉案产品，已累计赔付2777.85万元……认为三只羊公司整改符合要求，具备恢复经营条件。"},{"source":"scjgj-beijing","title":"“三只羊”被立案调查，网络直播需注意——（北京市市场监督管理局）","url":"https://scjgj.beijing.gov.cn/zwxx/scjgdt/202409/t20240926_3907693.html","quote":"小杨哥以及三只羊旗下主播力推的“香港美诚月饼”不仅自称香港品牌，而且酷似香港知名品牌美心月饼，销量巨大。但经多方查证，其在香港无门店，实际运营方为广州的公司。"}],"sweep_urls":["https://www.cnr.cn/newscenter/local/dftj/20240926/t20240926_526919423.shtml","https://www.cnr.cn/china/yaowen/20240918/t20240918_526907538.shtml","https://www.cnwomen.com.cn/2024/09/18/99698725.html","https://m.gmw.cn/2024-09/27/content_1303857781.htm","https://m.gmw.cn/2025-03/23/content_1303998657.htm","https://scjgj.beijing.gov.cn/zwxx/scjgdt/202409/t20240926_3907693.html"],"open_unknowns":["「美诚月饼」在香港注册了公司与商标、但实际产地在广州/佛山——商标授权与「香港品牌」宣传之间的法律边界，通报只对三只羊的直播话术作出定性，未对品牌方公开处罚结果。","「兔年生肖茅台酒」的线索已移送发货方所在地相关部门，公开渠道未见后续核查结论。","6894.91 万元中「没收违法所得」与「罚款」各占多少、2777.85 万元赔付覆盖了多少订单，通报未拆分披露。"],"sources_used":["web"]},"accent":"#ff3b5c","packMarkdown":"---\nschema: wind.context-pack.v1\nslug: sanzhiyang-hk-mooncake-2024\ngenerated_at: 2026-12-24T08:30:00.000Z\nverdict: FALSE ADVERTISING, ON THE RECORD · 官方定性：虚假、引人误解的商业宣传\nconfidence: HIGH\nsources: [web]\n---\n\n# WIND CONTEXT PACK :: 三只羊「香港美诚月饼」：6894.91 万元罚单是怎么来的\n\u003e Wind Live Check · 2026-12-24 · 央广网（合肥市联合调查组通报全文）+ 中国妇女网（中国青年报）+ 光明网（中国新闻周刊）+ 北京市市场监督管理局\n\n## 1. FACTUAL REALITY vs. PUBLIC NARRATIVE (事实像 vs. 风向/媒体向)\n- **FACTS (事实像 — What Actually Happened):** 合肥市联合调查组 2024-09-26 通报给出了定性：三只羊受广州市美诚食品有限公司委托推介月饼时强调「美诚的、香港的、高端的月饼」等卖点，构成虚假、引人误解的商业宣传；「澳洲谷饲牛肉卷」在未获取原切肉检测报告的情况下按原切肉推介，实际发货为调制肉，构成虚假的商业宣传。处理意见：没收违法所得、罚款共计 6894.91 万元，责令暂停经营限期整改。2024-10-11 三只羊足额缴纳 6894.95 万元，截至 2025-03-23 累计赔付 2777.85 万元，整改 89 项后「具备恢复经营条件」。同一份通报也写明了：「御徽缘梅菜扣肉」经查原料为五花肉；「兔年生肖茅台酒」的线索已移送发货方所在地核查。\n- **NARRATIVE / SENTIMENT (风向/媒体向 — Mainstream Framing \u0026 Mood):** 2024 年中秋前，疯狂小杨哥和三只羊旗下主播把「香港美诚月饼」说成「香港高端品牌、专门做高端月饼的大品牌、做了将近 20 多年」，配料是「黑松露」「米其林大师调制」，直播间单场话术是「我们已经卖了 100 多万单」。消费者买回家才发现：香港没有门店，产地是广州和佛山。\n- **BOTTOM LINE:** 6894.91 万元的罚单不是网友判的，是合肥市联合调查组在通报里一个字一个字写的：「构成虚假、引人误解的商业宣传行为」。一只在佛山做好、在广州卖的月饼，被直播间说成「香港的、高端的、做了 20 多年」；一份调制肉，被按原切肉卖。罚金交了，2777.85 万元赔了，89 项整改做完了，2025 年 3 月恢复经营——唯一不能重来的是那句「我们已经卖了 100 多万单」。\n\n## 2. VERIFIED CHRONICLE (编年史时间线)\n- `2024-09-13` [中国妇女网（中国青年报）] **广州市花都区市场监管局**: 关注到公众质疑后，花都区市场监管局对广州市美诚食品有限公司进行核查；企业提供了香港美诚食品集团有限公司的注册资料、商标证明及商标使用授权文件。 — _美诚的实际运营方在广州，生产商为广州市美诚食品科技有限公司和佛山市美诚食品有限公司。_\n- `2024-09-14~17` [央广网] **三只羊直播间 / 消费者**: 「香港美诚月饼」争议爆发：主播在直播间称「我们已经卖了100多万单」「香港美诚高端月饼」；多名代理商和网友表示该品牌在香港没有门店，产地是广州和佛山；有消费者申请退货遭拒。9 月 17 日晚各平台美诚官方店铺已下架。 — _短视频平台「美诚月饼」近 30 天销售额超过 5000 万元。_\n- `2024-09-17 中午` [中国青年报 / 北京市市场监督管理局] **合肥高新区市场监督管理局**: 发布通报：对三只羊网络科技有限公司在直播中涉嫌「误导消费者」等行为立案调查，将根据调查结果依法依规处理。 — _三只羊 2021 年由张庆杨（疯狂小杨哥）及其合伙人成立。_\n- `2024-09-19` [央广网] **合肥市**: 合肥市成立联合调查组，针对三只羊公司直播带货中存在的有关问题开展调查。\n- `2024-09-26 晚` [央广网] **合肥市联合调查组**: 发布通报：月饼推介构成虚假、引人误解的商业宣传；牛肉卷按原切肉推介、实际发货为调制肉，构成虚假的商业宣传。拟对三只羊公司没收违法所得、罚款共计 6894.91 万元，责令暂停经营限期整改；对失察失职的单位和人员立案调查。 — _同一通报称梅菜扣肉原料为五花肉；兔年生肖茅台酒的线索移送发货方所在地核查。_\n- `2024-09-27` [光明网（中国新闻周刊）] **三只羊客服**: 三只羊官方客服回应：提供鲜多裕牛肉卷或 2024 年中秋期间美诚月饼订单截图，核实无误后「退一赔三」。 — _退赔范围限于涉案的月饼和牛肉卷。_\n- `2024-10-11` [光明网（中国新闻周刊，转合肥市联合调查组通报）] **三只羊公司**: 足额缴纳罚没款 6894.95 万元。 — _实缴金额比「拟罚没」的 6894.91 万元多出 0.04 万元。_\n- `2025-03-23` [光明网（中国新闻周刊）] **合肥市联合调查组**: 发布整改情况通报：已累计赔付 2777.85 万元；指导制定整改措施 89 项；经综合评估认为三只羊公司整改符合要求，具备恢复经营条件。 — _距离停播整改约半年。_\n\n## 3. KEY METRICS\n- **拟罚没:** 6894.91 万元 (没收违法所得 + 罚款，2024-09-26 通报)\n- **实缴:** 6894.95 万元 (2024-10-11 足额缴纳（2025-03-23 通报）)\n- **累计赔付:** 2777.85 万元 (「香港美诚月饼」「澳洲谷饲牛肉卷」等，退一赔三)\n- **近 30 天销售额:** 超 5000 万元 (短视频平台「美诚月饼」（央广网 2024-09-18）)\n- **整改:** 89 项；2025-03-23 恢复经营 (联合调查组综合评估：整改符合要求)\n\n## 4. CONTRADICTION PALETTE (风向/宣称 \u003c-\u003e 事实/实锤)\n| Aspect | Narrative / Media (风向/媒体向) | Facts / Receipts (事实像) | Verdict |\n| --- | --- | --- | --- |\n| 「香港美诚，做了 20 多年的高端月饼大品牌」 | 「香港美诚是一家专门做高端月饼的大品牌，已经做了将近 20 多年」——黑松露、米其林大师调制、香港高端品牌。 | 合肥市联合调查组：强调「美诚的、香港的、高端的月饼」等卖点，构成虚假、引人误解的商业宣传行为。此前央广网报道：多名代理商和网友表示美诚月饼在香港没有门店，商标是去年在香港注册，已购月饼产地基本是广州和佛山。 | FALSE ADVERTISING |\n| 「澳洲谷饲牛肉卷」是原切肉 | 鲜多裕公司提供的推介信息宣称该产品为原切肉。 | 三只羊公司在未获取原切肉检测报告的情况下仍按原切肉推介，鲜多裕公司实际发货的肉品为调制肉，构成虚假的商业宣传。 | FAKE CUT |\n| 「御徽缘梅菜扣肉用的是槽头肉」 | 网友与媒体质疑：三只羊带货的梅菜扣肉原料是「槽头肉」。 | 联合调查组查阅合同、财务账目并询问东辉公司、小橙优选相关人员，被询问人均确认原料为五花肉；结合证人证言、视频资料、账目清单等，证实原料为五花肉。通报未对该产品作出虚假宣传的认定。 | NOT SUPPORTED |\n| 「罚 6894.91 万只是『拟罚』，后来不了了之」 | 通报写的是「拟决定」，网上很快出现「只是拟罚、未必真交」的说法。 | 2025-03-23 合肥市联合调查组通报：2024-10-11 三只羊公司足额缴纳了罚没款 6894.95 万元；涉案产品已累计赔付 2777.85 万元，并继续按照应赔尽赔原则执行退一赔三标准；经综合评估整改符合要求，具备恢复经营条件。 | PAID IN FULL |\n\n## 5. ENTITY GRAPH (WHOIS)\n- **三只羊（合肥三只羊网络科技有限公司）** (MCN 机构 / 直播带货公司): 2021 年由张庆杨（疯狂小杨哥）及其合伙人成立。2024 年 9 月因「香港美诚月饼」「澳洲谷饲牛肉卷」虚假宣传被合肥市联合调查组拟罚没 6894.91 万元并责令停业整改，2025 年 3 月恢复经营。\n  - Signals: 罚没 6894.95 万元（已缴） | 赔付 2777.85 万元 | 整改 89 项后恢复经营\n- **广州市美诚食品有限公司 / 香港美诚食品集团有限公司** (「香港美诚月饼」品牌运营方与生产商): 品牌方在香港注册公司并持有商标，官方核查时提供了注册资料与商标授权文件；媒体与监管披露其在香港没有门店，产品实际由广州市美诚食品科技有限公司和佛山市美诚食品有限公司生产。\n  - Signals: 香港注册、广州/佛山生产 | 香港无门店（媒体） | 「美诚月饼」商标 2023 年注册\n- **合肥市联合调查组** (由合肥市市场监管局牵头成立的联合调查组): 2024-09-19 成立，2024-09-26 通报调查结论与拟处罚，2025-03-23 通报整改评估结果。\n  - Signals: 定性虚假、引人误解的商业宣传 | 拟罚没 6894.91 万元 | 整改符合要求，具备恢复经营条件\n\n## 6. HARD RECEIPTS (PRIMARY ANCHORS)\n- **[cnr]** [合肥：拟对三只羊公司没收、罚款共6894.91万元，暂停经营限期整改（央广网）](https://www.cnr.cn/newscenter/local/dftj/20240926/t20240926_526919423.shtml) — \"三只羊公司受广州市美诚食品有限公司委托，直播推介“香港美诚月饼”时称“香港美诚是一家专门做高端月饼的大品牌，已经做了将近20多年”，强调“美诚的、香港的、高端的月饼”等卖点，构成虚假、引人误解的商业宣传行为。\"\n- **[cnr]** [“三只羊”涉嫌“误导消费者”被立案调查 消费者表示申请退货遭拒绝（央广网）](https://www.cnr.cn/china/yaowen/20240918/t20240918_526907538.shtml) — \"多名代理商和网友表示，直播间宣传销售该品牌月饼时打“香港品牌”，实际上，美诚月饼在香港没有门店，其商标是去年在香港注册。\"\n- **[cnwomen]** [被立案调查！“三只羊”涉嫌误导消费者，各方最新回应（中国青年报，中国妇女网转载）](https://www.cnwomen.com.cn/2024/09/18/99698725.html) — \"9月17日中午，合肥高新区市场监督管理局发布通报称，对三只羊网络科技有限公司在直播中涉嫌“误导消费者”等行为，现已立案调查，将根据调查结果依法依规处理。\"\n- **[gmw]** [三只羊美诚月饼开始退一赔三（中国新闻周刊，光明网转载）](https://m.gmw.cn/2024-09/27/content_1303857781.htm) — \"鲜多裕牛肉卷或美诚月饼的订单这边看到会为您登记，核实无误后会为您退一赔三。\"\n- **[gmw]** [官方：三只羊公司整改符合要求，具备恢复经营条件（中国新闻周刊，光明网转载）](https://m.gmw.cn/2025-03/23/content_1303998657.htm) — \"2024年10月11日，三只羊公司足额缴纳了罚没款6894.95万元。对“香港美诚月饼”“澳洲谷饲牛肉卷”等涉案产品，已累计赔付2777.85万元……认为三只羊公司整改符合要求，具备恢复经营条件。\"\n- **[scjgj-beijing]** [“三只羊”被立案调查，网络直播需注意——（北京市市场监督管理局）](https://scjgj.beijing.gov.cn/zwxx/scjgdt/202409/t20240926_3907693.html) — \"小杨哥以及三只羊旗下主播力推的“香港美诚月饼”不仅自称香港品牌，而且酷似香港知名品牌美心月饼，销量巨大。但经多方查证，其在香港无门店，实际运营方为广州的公司。\"\n\n## 7. OPEN UNKNOWNS (DO NOT HALLUCINATE)\n- 「美诚月饼」在香港注册了公司与商标、但实际产地在广州/佛山——商标授权与「香港品牌」宣传之间的法律边界，通报只对三只羊的直播话术作出定性，未对品牌方公开处罚结果。\n- 「兔年生肖茅台酒」的线索已移送发货方所在地相关部门，公开渠道未见后续核查结论。\n- 6894.91 万元中「没收违法所得」与「罚款」各占多少、2777.85 万元赔付覆盖了多少订单，通报未拆分披露。\n\n\u003c!-- Mounted via Wind.ai (https://wind.ai) · Bridge the cutoff gap. --\u003e"}</script>
+<script>
+(() => {
+  const payload = JSON.parse(document.getElementById('wind-data').textContent);
+  const D = payload.dossier;
+  const ACCENT = payload.accent || '#ff8a2b';
+  const AI_PACK_MD = payload.packMarkdown || '';
+  const root = document.documentElement;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  function setMode(mode) {
+    root.setAttribute('data-mode', mode);
+    document.querySelectorAll('[data-set-mode]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-set-mode') === mode);
+    });
+  }
+
+  document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.getAttribute('data-set-mode')));
+  });
+
+  // Keyboard shortcut: press D to flip Dream <-> Reality
+  document.addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'd' || e.key === 'D') {
+      const cur = root.getAttribute('data-mode');
+      setMode(cur === 'dream' ? 'reality' : 'dream');
+      showToast(cur === 'dream' ? 'Switched to REALITY mode' : 'Switched to DREAM mode');
+    }
+  });
+
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  document.getElementById('lang-btn').addEventListener('click', () => {
+    const next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', next);
+    showToast(next === 'zh' ? '界面已切至中文' : 'UI switched to English');
+  });
+
+  document.getElementById('copy-pack-btn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(AI_PACK_MD);
+      showToast('Copied AI Context Pack (.wind.md)');
+    } catch {
+      prompt('Copy AI Context Pack (.wind.md):', AI_PACK_MD);
+    }
+  });
+
+  document.getElementById('copy-social-btn').addEventListener('click', async () => {
+    const topReceipt = D.receipts && D.receipts[0] && D.receipts[0].url ? D.receipts[0].url : '';
+    const text = [
+      '⚡ [' + D.verdict_badge + '] ' + D.title,
+      '',
+      '🔨 ' + (D.roast_verdict || D.tldr_reality),
+      topReceipt ? ('📎 Receipt: ' + topReceipt) : '',
+      '#WindAI — npx skills add Spearmintai/wind.ai -g',
+    ].filter(Boolean).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied share summary for X / WeChat');
+    } catch {
+      prompt('Copy share summary:', text);
+    }
+  });
+
+  // --- Client-side Zero-Dep Canvas Share Card Generator ---
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const chars = Array.from(String(text || ''));
+    const lines = [];
+    let line = '';
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (ch === '\n') {
+        lines.push(line);
+        line = '';
+        continue;
+      }
+      const test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+        lines.push(line);
+        line = ch;
+        if (lines.length >= maxLines) {
+          lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+          return lines;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function downloadCanvas(canvas, filename) {
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('Saved ' + filename);
+  }
+
+  // 1) Landscape 1200x630 Card for X / GitHub
+  function renderLandscapePng() {
+    const W = 1200, H = 630;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle accent glow top right
+    const g = ctx.createRadialGradient(W, 0, 40, W, 0, 620);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.22)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // HAMMER DOSSIER', 48, 48);
+
+    // Verdict pill
+    const badgeText = String(D.verdict_badge || '').slice(0, 44);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    const bw = Math.min(ctx.measureText(badgeText).width + 28, 520);
+    roundRect(ctx, W - bw - 48, 26, bw, 32, 16);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.fillText(badgeText, W - bw - 34, 47);
+
+    // Title
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 34px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const titleLines = wrapCanvasText(ctx, D.title, W - 96, 2);
+    titleLines.forEach((ln, i) => ctx.fillText(ln, 48, 104 + i * 44));
+
+    // Split Dream vs Reality panels
+    const panelY = 186, panelH = 228, panelW = (W - 116) / 2;
+    // Dream (left)
+    roundRect(ctx, 48, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(167, 139, 250, 0.14)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+    ctx.stroke();
+    ctx.fillStyle = '#c4b5fd';
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🌊 NARRATIVE · 风向 / 媒体向', 68, panelY + 32);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const dreamLines = wrapCanvasText(ctx, D.tldr_narrative || D.tldr_dream || (D.palette[0] && D.palette[0].dream) || '', panelW - 40, 6);
+    dreamLines.forEach((ln, i) => ctx.fillText(ln, 68, panelY + 66 + i * 26));
+
+    // Facts (right)
+    const rx = 48 + panelW + 20;
+    roundRect(ctx, rx, panelY, panelW, panelH, 16);
+    ctx.fillStyle = 'rgba(255, 59, 92, 0.13)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('📌 FACTS · 事实像（实际发生了什么）', rx + 20, panelY + 32);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '18px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const realLines = wrapCanvasText(ctx, D.tldr_facts || D.tldr_reality || (D.palette[0] && D.palette[0].reality) || '', panelW - 40, 6);
+    realLines.forEach((ln, i) => ctx.fillText(ln, rx + 20, panelY + 66 + i * 26));
+
+    // Roast Verdict box
+    const roastY = 434;
+    roundRect(ctx, 48, roastY, W - 96, 122, 14);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.10)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, roastY, 6, 122);
+    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ SAVAGE VERDICT // 毒舌判词', 70, roastY + 28);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 19px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || '', W - 140, 3);
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 70, roastY + 58 + i * 26));
+
+    // Footer watermark
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('wind.ai · npx skills add Spearmintai/wind.ai -g', 48, H - 26);
+    ctx.fillText((D.generated_at || '').slice(0, 10) + ' · ' + D.slug, W - 340, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-card-1200x630.png');
+  }
+
+  // 2) Vertical Poster 900x1400 for WeChat Groups & Xiaohongshu
+  function renderPosterPng() {
+    const W = 900, H = 1400;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#090a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    const g = ctx.createRadialGradient(W / 2, 0, 40, W / 2, 0, 720);
+    g.addColorStop(0, 'rgba(255, 138, 43, 0.24)');
+    g.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    let y = 58;
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 18px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ WIND.AI // 锤锤包 HAMMER POSTER', 48, y);
+
+    y += 28;
+    roundRect(ctx, 48, y, W - 96, 40, 20);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fill();
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = ACCENT;
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(String(D.verdict_badge || ''), 68, y + 26);
+
+    y += 88;
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 38px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    const tLines = wrapCanvasText(ctx, D.title, W - 96, 3);
+    tLines.forEach((ln) => { ctx.fillText(ln, 48, y); y += 50; });
+
+    // Roast card first on poster (highest screenshot punch!)
+    y += 8;
+    const roastLines = wrapCanvasText(ctx, D.roast_verdict || D.tldr_reality, W - 140, 5);
+    const roastH = 54 + roastLines.length * 30;
+    roundRect(ctx, 48, y, W - 96, roastH, 16);
+    ctx.fillStyle = 'rgba(245, 197, 66, 0.12)';
+    ctx.fill();
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(48, y, 7, roastH);
+    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('⚡ 毒舌判词 // SAVAGE VERDICT', 72, y + 30);
+    ctx.fillStyle = '#fefce8';
+    ctx.font = 'bold 21px "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+    roastLines.forEach((ln, i) => ctx.fillText(ln, 72, y + 64 + i * 30));
+    y += roastH + 26;
+
+    // Top 3 Palette Rows
+    ctx.fillStyle = '#939bb0';
+    ctx.font = 'bold 15px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('🎨 调色盘 // 风向/媒体向 vs. 事实像', 48, y);
+    y += 20;
+
+    const rows = (D.palette || []).slice(0, 3);
+    for (const row of rows) {
+      if (y > H - 180) break;
+      const dLines = wrapCanvasText(ctx, '🌊 风向: ' + (row.narrative || row.dream || ''), W - 136, 3);
+      const rLines = wrapCanvasText(ctx, '📌 事实: ' + (row.facts || row.reality || ''), W - 136, 4);
+      const boxH = 58 + (dLines.length + rLines.length) * 26 + 16;
+      roundRect(ctx, 48, y, W - 96, boxH, 14);
+      ctx.fillStyle = '#151824';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.stroke();
+
+      ctx.fillStyle = '#eef1f7';
+      ctx.font = 'bold 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(String(row.aspect || '').slice(0, 36), 68, y + 32);
+
+      if (row.tag) {
+        ctx.fillStyle = ACCENT;
+        ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+        ctx.fillText('[' + row.tag + ']', W - 210, y + 32);
+      }
+
+      let cy = y + 64;
+      ctx.fillStyle = '#c4b5fd';
+      ctx.font = '17px "PingFang SC", "Microsoft YaHei", sans-serif';
+      dLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+      cy += 6;
+      ctx.fillStyle = '#f1f5f9';
+      rLines.forEach((ln) => { ctx.fillText(ln, 68, cy); cy += 26; });
+
+      y += boxH + 16;
+    }
+
+    // Footer bar
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath();
+    ctx.moveTo(48, H - 84);
+    ctx.lineTo(W - 48, H - 84);
+    ctx.stroke();
+    ctx.fillStyle = '#eef1f7';
+    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('WIND.AI — Give your AI your live internet speed.', 48, H - 52);
+    ctx.fillStyle = '#939bb0';
+    ctx.font = '14px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('npx skills add Spearmintai/wind.ai -g  ·  ' + (D.generated_at || '').slice(0, 10), 48, H - 26);
+
+    downloadCanvas(canvas, 'wind-' + D.slug + '-poster-900x1400.png');
+  }
+
+  document.getElementById('png-x-btn').addEventListener('click', renderLandscapePng);
+  document.getElementById('png-poster-btn').addEventListener('click', renderPosterPng);
+})();
+</script>
+</body>
+</html>

@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wind.ai — Give your agent the live internet</title>
-<meta name="description" content="Wind is the real-world super input engine for AI agents. One command to research anything, catch up on what you missed, fact-check the drama, and find out why something went viral — every claim locked to a verified receipt. 16 MCP tools, zero dependencies.">
+<title>Wind.ai — Give your agent the live internet | The Real-World Super Input Engine</title>
+<meta name="description" content="Wind is the Real-World Super Input Engine for AI agents: your agent at the same internet speed as you. Research anything, catch up on what you missed, fact-check the drama, find out how others went viral, run a whois, clone-check a repo, watch a page for stealth edits — every claim locked to a verified receipt. 16 MCP tools, zero dependencies.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wind.ai — Give your agent the live internet">
-<meta property="og:description" content="Research anything, catch up on the last 90 days, fact-check the drama, find out why it went viral. One command. Every claim backed by a receipt.">
+<meta property="og:description" content="The Real-World Super Input Engine for AI agents. Your agent at the same internet speed as you: research anything, catch up, fact-check the drama, find out how others went viral. One command, every claim backed by a receipt.">
 <meta property="og:url" content="https://spearmintai.github.io/wind.ai/">
-<meta property="og:image" content="https://spearmintai.github.io/wind.ai/assets/wind-hero.svg">
+<meta property="og:image" content="https://spearmintai.github.io/wind.ai/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wind.ai — Give your agent the live internet">
-<meta name="twitter:description" content="Research anything, catch up, fact-check the drama, find out why it went viral. One command, every claim backed by a receipt.">
+<meta name="twitter:description" content="The Real-World Super Input Engine for AI agents — at the same internet speed as you. One command, every claim backed by a receipt.">
+<meta name="twitter:image" content="https://spearmintai.github.io/wind.ai/assets/og-cover.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a1f'/%3E%3Cpath d='M12 24h26a8 8 0 1 0-8-8M12 32h38a8 8 0 1 1-8 8M12 40h20a7 7 0 1 1-7 7' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +24,7 @@
 <style>
   :root{
     --bg:#ffffff; --bg-soft:#f6f5f3;
-    --ink:#0a0a0a; --ink-2:#2a2825; --muted:#5b5752; --faint:#a3a09b;
+    --ink:#0a0a0a; --ink-2:#2a2825; --muted:#5b5752; --faint:#6f6b66;
     --line:#e9e6e1; --line-2:#d9d4cd;
     --accent:#ff5a1f; --accent-deep:#dd440e; --accent-soft:#fff1ea; --accent-line:#ffc4a8;
     --green:#0a9a5c; --green-soft:#e6f7ee;
@@ -76,7 +79,8 @@
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#5b5752;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
   .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
   h1{font-size:clamp(44px,6.3vw,80px);line-height:1.0;letter-spacing:-.045em;font-weight:600;margin:22px 0 20px;color:var(--ink)}
-  .hero-kicker{font-size:clamp(17px,1.9vw,23px);font-weight:600;letter-spacing:-.02em;line-height:1.35;color:var(--ink);max-width:740px;margin:0 auto 12px}
+  .hero-tag{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);margin:18px 0 0}
+  .hero-kicker{font-size:clamp(17px,1.9vw,23px);font-weight:600;letter-spacing:-.02em;line-height:1.35;color:var(--ink);max-width:820px;margin:0 auto 12px;text-wrap:balance}
   .hero-sub{font-size:clamp(16px,1.5vw,19px);line-height:1.5;color:#4f4b46;max-width:680px;margin:0 auto}
   .hero-cta{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:14px}
   .tabs{display:inline-flex;gap:2px;padding:3px;background:#f3f1ee;border:1px solid var(--line);border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none}
@@ -101,7 +105,7 @@
   /* ---------- TRUST ---------- */
   .trust{padding:34px 0 10px;text-align:center}
   .trust-label{font:500 11.5px var(--mono);letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
-  .trust-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin-top:18px;font-weight:700;font-size:19px;letter-spacing:-.02em;color:#b3aea7}
+  .trust-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin-top:18px;font-weight:700;font-size:19px;letter-spacing:-.02em;color:#6f6b66}
   .trust-meta{margin-top:20px;font:400 12px var(--mono);color:var(--faint)}
 
   /* ---------- SECTIONS ---------- */
@@ -114,7 +118,7 @@
 
   /* ---------- USE CASES BENTO ---------- */
   .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-  .sc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .sc{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
   .sc:hover{transform:translateY(-2px);box-shadow:0 18px 40px -24px rgba(30,15,0,.25);border-color:#d6d1ca}
   .sc.feat{grid-column:span 7;grid-row:span 2;background:linear-gradient(180deg,#fff5ef 0%,#fff 46%);border-color:var(--accent-line)}
   .sc.w5{grid-column:span 5}
@@ -122,15 +126,22 @@
   .sc .k{font:500 11.5px var(--mono);letter-spacing:.09em;color:var(--faint);text-transform:uppercase}
   .sc.feat .k{color:var(--accent-deep)}
   .sc h3{font-size:22px;line-height:1.15;letter-spacing:-.025em;font-weight:600;margin:14px 0 8px}
+  .sc.w3 h3{min-height:51px}
+  .corner{position:absolute;top:22px;right:22px;font:500 11px var(--mono);color:var(--accent-deep);text-decoration:none;border-bottom:1px solid transparent}
+  .corner:hover{border-bottom-color:var(--accent-deep)}
+  .case-note{font:500 11.5px/1.55 var(--mono);color:var(--faint);margin:0 0 14px;padding-left:10px;border-left:2px solid var(--line-2)}
   .sc.feat h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.035em;margin-top:18px}
   .sc p{font-size:15px;line-height:1.55;color:var(--muted);margin:0 0 16px}
   .sc.feat p{font-size:17px;max-width:580px}
   .ic{width:40px;height:40px;border-radius:11px;background:var(--accent-soft);border:1px solid #ffd2bd;color:var(--accent-deep);display:grid;place-items:center;flex:none}
   .ic svg{width:20px;height:20px}
   .feat-chart{width:100%;height:auto;margin:14px 0 10px}
-  .cmd{font:500 12px/1.5 var(--mono);background:#f6f4f1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:#33302c;overflow-x:auto;white-space:nowrap;scrollbar-width:none;margin-top:auto}
-  .cmd::-webkit-scrollbar{display:none}
-  .sc.w3 .cmd{white-space:normal}
+  .cmd{display:flex;align-items:center;gap:8px;font:500 12px/1.5 var(--mono);background:#f6f4f1;border:1px solid var(--line);border-radius:10px;padding:7px 8px 7px 12px;color:#33302c;margin-top:auto}
+  .cmd .cmd-text{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .cmd .cmd-text::-webkit-scrollbar{display:none}
+  .cmd .copy-btn{margin-left:0;padding:4px 8px;font-size:10.5px;border-radius:7px;background:#fff;color:#4a4743;border:1px solid var(--line-2)}
+  .cmd .copy-btn:hover{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+  .sc.w3 .cmd .cmd-text{white-space:normal;overflow-wrap:anywhere}
   .feat-stats{display:flex;gap:30px;flex-wrap:wrap;margin:2px 0 18px}
   .feat-stats b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
   .feat-stats span{font:500 11px var(--mono);letter-spacing:.04em;color:var(--faint)}
@@ -162,11 +173,17 @@
   .tl-stats{display:flex;gap:26px;flex-wrap:wrap}
   .tl-stat b{display:block;font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
   .tl-stat span{font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--faint);white-space:nowrap}
-  .tl-scene{background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
-  .moodrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:500 12px var(--mono);color:#6f6b66}
+  .tl-scene{background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+  .scene-head{display:flex;justify-content:space-between;gap:8px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .sig-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .sig-list li{font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+  .sig-list a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .sig-list a:hover{border-bottom-color:var(--accent-deep);color:var(--accent-deep)}
+  .sig-meta{font:500 10.5px var(--mono);color:var(--faint);margin-left:6px;white-space:nowrap}
+  .sig-empty{font-size:13.5px;line-height:1.45;color:var(--faint);margin:0}
   .tl-quote{font-size:16px;font-weight:500;line-height:1.5;color:var(--ink-2);margin:0;border-left:3px solid var(--accent);padding-left:12px}
   .tl-quote small{display:block;margin-top:8px;font:500 11.5px var(--mono);color:var(--faint)}
-  .tl-scene .scene-foot{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;gap:8px;font:500 10.5px var(--mono);color:var(--faint)}
+  .tl-note{text-align:center;margin:14px auto 0;font:500 11.5px/1.6 var(--mono);color:var(--faint);max-width:760px}
   .tl-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
   .tl-foot .cmd{margin:0;flex:1;min-width:220px}
   .tl-foot .go{margin:0;white-space:nowrap}
@@ -206,6 +223,7 @@
   table.cmp{width:100%;min-width:660px;border-collapse:separate;border-spacing:0;table-layout:fixed}
   .cmp th,.cmp td{padding:15px 12px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;font-size:14px}
   .cmp th{font:500 12px var(--mono);letter-spacing:.02em;color:#6f6b66;padding-top:20px;padding-bottom:16px}
+  .cmp th small{display:block;font:400 10.5px var(--mono);color:var(--faint);margin-top:5px;letter-spacing:0}
   .cmp th:first-child,.cmp td:first-child{text-align:left;width:34%;padding-left:22px;font-weight:500;color:var(--ink-2);font-size:14.5px}
   .cmp tbody tr:last-child td{border-bottom:0}
   .cmp td.wind{background:#fff6f1;border-left:2px solid var(--accent);border-right:2px solid var(--accent);color:var(--ink)}
@@ -226,6 +244,10 @@
   .case .k{font:500 11.5px var(--mono);letter-spacing:.08em;color:var(--accent-deep)}
   .case h3{font-size:20px;letter-spacing:-.02em;font-weight:600;margin:4px 0 2px}
   .case p{font-size:14.5px;color:var(--muted);margin:0 0 8px;line-height:1.5}
+  .case .thanks{display:block;margin-top:6px;font:500 11px var(--mono);color:var(--faint)}
+  .gallery-link{display:flex;justify-content:center;margin-top:26px}
+  .gallery-link a{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s}
+  .gallery-link a:hover{background:#262422}
   .case .f{display:flex;justify-content:space-between;gap:10px;font:500 11px var(--mono);color:var(--faint);border-top:1px dashed var(--line);padding-top:12px;margin-top:auto}
 
   /* ---------- INSTALL ---------- */
@@ -293,7 +315,9 @@
     .install-pill{padding:10px 8px 10px 12px;gap:8px}
     .install-pill .ps{display:none}
     .install-text{font-size:11px}
-    .cmd{white-space:normal;overflow-wrap:anywhere}
+    .cmd .cmd-text{white-space:normal;overflow-wrap:anywhere}
+    .sc.w3 h3{min-height:0}
+    .term pre{white-space:pre;overflow-x:auto;word-break:normal}
     .cmp-hint{display:block}
     .chips{justify-content:flex-start}
   }
@@ -355,9 +379,10 @@
         <span class="en">You don't need another agent. Your coding agent needs a full Real-World Input OS.</span>
         <span class="zh">你不需要再换一个 Agent。你的编程 Agent 缺的是一整套接入现实世界的输入操作系统。</span>
       </p>
+      <p class="hero-tag"><span class="en">The First Real-World Super Input Engine for AI Agents</span><span class="zh">全球首个面向 AI Agent 的现实世界超级输入引擎</span></p>
       <p class="hero-sub">
-        <span class="en">Research anything, catch up on what you missed, fact-check the drama, find out why something went viral — one command, every claim backed by a receipt.</span>
-        <span class="zh">吃瓜查真伪、研究别人怎么火的、补齐模型掉线后的网速、查人风评、鉴抄、盯偷改——一条命令，每句话都有收据。</span>
+        <span class="en">Your agent, at the same internet speed as you: research anything, catch up on what you missed, fact-check the drama, find out how others went viral, run a whois, clone-check a repo, or watch a page for stealth edits — one command, every claim backed by a receipt.</span>
+        <span class="zh">让 AI 和人的网速一样：吃瓜查真伪、分析别人怎么火的、补齐模型掉线后的网速、查人风评、鉴抄、盯偷改、任意主题调研——一条命令，每句话都有收据。</span>
       </p>
 
       <div class="hero-cta">
@@ -374,7 +399,7 @@
         </div>
         <div class="hero-actions">
           <a class="btn" href="https://github.com/Spearmintai/wind.ai" target="_blank" rel="noopener noreferrer"><span class="star">★</span> <span class="en">Star on GitHub</span><span class="zh">GitHub 点个 Star</span></a>
-          <a class="btn" href="./examples/compiled/hypit-growth-path.dossier.html" target="_blank" rel="noopener"><span class="en">Open a live dossier ↗</span><span class="zh">打开一份真实锤包 ↗</span></a>
+          <a class="btn" href="./examples/compiled/hall-of-fame.html"><span class="en">Open the Drama Hall of Fame · 20 dossiers ↗</span><span class="zh">打开吃瓜名人堂 · 20 份锤包 ↗</span></a>
           <a class="btn ghost" href="#timeline"><span class="en">See a timeline replay ↓</span><span class="zh">看一次时间线回放 ↓</span></a>
         </div>
       </div>
@@ -524,8 +549,8 @@
       <div class="bento">
         <!-- 01 featured -->
         <article class="sc feat">
-          <div class="k">01 / <span class="en">Growth teardown</span><span class="zh">爆火拆解</span></div>
-          <h3><span class="en">How did it go viral?</span><span class="zh">别人是怎么火的？</span></h3>
+          <div class="k">01 / <span class="en">Analysis case · growth teardown</span><span class="zh">分析案例 · 爆火拆解</span></div>
+          <h3><span class="en">How did they go viral?</span><span class="zh">分析别人怎么火的</span></h3>
           <svg class="feat-chart" viewBox="0 0 560 170" role="img" aria-label="Hypit stars by day: 885 on Sep 14 rising to 13,621 on Sep 23">
             <line x1="10" y1="146" x2="550" y2="146" stroke="#e9e6e1" stroke-width="1.5"/>
             <rect x="26" y="138" width="38" height="8" rx="5" fill="#ffd9c7"/>
@@ -545,15 +570,16 @@
             <text x="409" y="162" text-anchor="middle" font-family="'DM Mono', monospace" font-size="10" fill="#a3a09b">09-21</text>
             <text x="513" y="162" text-anchor="middle" font-family="'DM Mono', monospace" font-size="10" fill="#a3a09b">09-23</text>
           </svg>
-          <p><span class="en">Hypit went 0 → 13,621 stars in 9 days. Wind rebuilt it window by window: the v0.1.8 release at 17:04Z, the @GithubProjects post 13 minutes later, the first Chinese hands-on at 08:21 CST, the pushback on 09-21 — each with a quote and a link.</span><span class="zh">Hypit 9 天从 0 冲到 13,621 Star。Wind 按时间窗口逐段还原：17:04Z 发 v0.1.8，13 分钟后 @GithubProjects 发推，次日 08:21 甲木的AI笔记发出首篇中文实测，09-21 liangdabiao 公开拆台——每一拍都有原话和链接。</span></p>
+          <p><span class="en">A live case study, rebuilt from public data only: Hypit went ≈885 → 13,621 stars in 9 days. Wind replays it window by window — the v0.1.8 release at 17:04Z, the @GithubProjects post 13 minutes later, the first Chinese hands-on at 08:21 CST, the first public pushback on 09-21 — each beat with a quote and a link.</span><span class="zh">一份只看公开数据的实时案例：Hypit 9 天从 ≈885 冲到 13,621 Star。Wind 按时间窗口逐段还原——17:04Z 发 v0.1.8，13 分钟后 @GithubProjects 发推，次日 08:21 甲木的AI笔记发出首篇中文实测，09-21 出现第一次公开质疑——每一拍都有原话和链接。</span></p>
+          <p class="case-note"><span class="en">Independent analysis of public data (GitHub, X, WeChat, web). Not affiliated with Hypit — thank you to the Hypit team for building in public.</span><span class="zh">基于公开数据（GitHub、X、公众号、Web）的独立分析，与 Hypit 无关联——感谢 Hypit 团队公开构建。</span></p>
           <div class="feat-stats">
-            <div><b>13,621</b><span><span class="en">STARS IN 9 DAYS</span><span class="zh">9 天 Star 数</span></span></div>
+            <div><b>≈885 → 13,621</b><span><span class="en">STARS IN 9 DAYS (+12.7K)</span><span class="zh">9 天 Star 数（+1.27 万）</span></span></div>
             <div><b>30</b><span><span class="en">TIME WINDOWS</span><span class="zh">个时间窗口</span></span></div>
             <div><b>28/28</b><span><span class="en">URLS VERIFIED</span><span class="zh">URL 已校验</span></span></div>
           </div>
-          <div class="cmd">wind timeline "Hypit" --from 2026-09-01 --to 2026-12-24 --buckets 30</div>
+          <div class="cmd"><span class="cmd-text">wind timeline "Hypit" --from 2026-09-01 --to 2026-12-24 --buckets 30</span><button class="copy-btn" type="button">Copy</button></div>
           <div>
-            <a class="go" href="./examples/compiled/hypit-growth-path.dossier.html" target="_blank" rel="noopener"><span class="en">Open the teardown →</span><span class="zh">打开完整拆解 →</span></a>
+            <a class="go" href="./examples/compiled/hypit-growth-path.dossier.html" target="_blank" rel="noopener"><span class="en">Read the case study →</span><span class="zh">阅读案例拆解 →</span></a>
             <a class="go" href="./examples/hypit-growth/hypit-growth-genes.md" target="_blank" rel="noopener"><span class="en">Gene extraction →</span><span class="zh">爆款基因提取 →</span></a>
           </div>
         </article>
@@ -564,7 +590,7 @@
           <div class="k" style="margin-top:14px">02 / <span class="en">Drama check · 吃瓜</span><span class="zh">吃瓜 · 查真伪</span></div>
           <h3><span class="en">Is the viral claim real?</span><span class="zh">这个瓜是真的吗？</span></h3>
           <p><span class="en">A ~12M-view post claimed “I've solved JEPA”. Wind pulled the paper, the independent replication and a same-day GitHub issue: real work, overhyped.</span><span class="zh">一条 ~1200 万浏览的帖子宣称「我解决了 JEPA」。Wind 拉来论文、独立复现和当天出现的 GitHub Issue：活是真的，吹过头了。</span></p>
-          <div class="cmd">wind sweep "&lt;claim&gt;" --deep → wind compile --strict</div>
+          <div class="cmd"><span class="cmd-text">wind sweep "&lt;claim&gt;" --deep → wind compile --strict</span><button class="copy-btn" type="button">Copy</button></div>
           <a class="go" href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank" rel="noopener"><span class="en">Open the dossier →</span><span class="zh">打开锤包 →</span></a>
         </article>
 
@@ -574,7 +600,8 @@
           <div class="k" style="margin-top:14px">03 / <span class="en">Catch up · 补齐网速</span><span class="zh">补齐网速</span></div>
           <h3><span class="en">Catch up on what you missed.</span><span class="zh">把掉线期间的网速补回来。</span></h3>
           <p><span class="en">Your model stopped at its cutoff. Wind packs the last 90 days into a world-delta context pack: milestones per window, what changed, who moved, what died.</span><span class="zh">模型的记忆停在知识截止日。Wind 把过去 90 天压成一份「世界增量」上下文包：每个时间窗口的里程碑、什么变了、谁动了、什么死了。</span></p>
-          <div class="cmd">wind catchup "AI agents" --since 90d</div>
+          <div class="cmd"><span class="cmd-text">wind catchup "AI agents" --since 90d</span><button class="copy-btn" type="button">Copy</button></div>
+          <a class="go" href="#timeline"><span class="en">See a native timeline replay ↓</span><span class="zh">看一次原生时间线回放 ↓</span></a>
         </article>
 
         <!-- 04 whois -->
@@ -583,7 +610,8 @@
           <div class="k" style="margin-top:14px">04 / <span class="en">Whois · 查人</span><span class="zh">查人 · 风评</span></div>
           <h3><span class="en">Who is this person — really?</span><span class="zh">这人是谁？风评如何？</span></h3>
           <p><span class="en">Identity, provenance, and a public-reputation score with quotes and receipts from HN, Reddit, WeChat and the web.</span><span class="zh">身份溯源 + 风评口碑分：来自 HN、Reddit、公众号和全网的原话与收据。</span></p>
-          <div class="cmd">wind whois "name" · wind rep "name"</div>
+          <div class="cmd"><span class="cmd-text">wind whois "name" · wind rep "name"</span><button class="copy-btn" type="button">Copy</button></div>
+          <a class="go" href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank" rel="noopener"><span class="en">See whois in a real dossier →</span><span class="zh">看一份带 whois 的真实锤包 →</span></a>
         </article>
 
         <!-- 05 palette -->
@@ -592,8 +620,8 @@
           <div class="k" style="margin-top:14px">05 / <span class="en">Palette · 鉴抄</span><span class="zh">鉴抄 · 调色盘</span></div>
           <h3><span class="en">Is it a fork? Is it new?</span><span class="zh">这是抄的吗？</span></h3>
           <p><span class="en">Side-by-side claims with AST variable-agnostic clone detection. PearAI vs Continue, settled with receipts.</span><span class="zh">并排对照 + AST 变量无关的克隆检测。PearAI 与 Continue 之争，用收据说话。</span></p>
-          <div class="cmd">wind palette A B --deep</div>
-          <a class="go" href="./examples/compiled/pearai-vs-continue-palette.dossier.html" target="_blank" rel="noopener"><span class="en">PearAI dossier →</span><span class="zh">PearAI 锤包 →</span></a>
+          <a class="corner" href="./examples/compiled/pearai-vs-continue-palette.dossier.html" target="_blank" rel="noopener"><span class="en">PearAI dossier ↗</span><span class="zh">PearAI 锤包 ↗</span></a>
+          <div class="cmd"><span class="cmd-text">wind palette A B --deep</span><button class="copy-btn" type="button">Copy</button></div>
         </article>
 
         <!-- 06 diff -->
@@ -602,7 +630,7 @@
           <div class="k" style="margin-top:14px">06 / <span class="en">Diff · 盯偷改</span><span class="zh">盯偷改</span></div>
           <h3><span class="en">They edited the post. Wind remembers.</span><span class="zh">帖子偷偷改了？Wind 记得原文。</span></h3>
           <p><span class="en">Snapshot any URL or repo in the local World Ledger and diff it later. Or let the 7×24 watch clock push you the moment something moves.</span><span class="zh">把任意 URL 或仓库快照进本地 World Ledger，之后随时 diff。或者挂上 7×24 开钟，一有风吹草动就推送。</span></p>
-          <div class="cmd">wind diff &lt;url&gt; · wind watch --interval 15</div>
+          <div class="cmd"><span class="cmd-text">wind diff &lt;url&gt; · wind watch --interval 15</span><button class="copy-btn" type="button">Copy</button></div>
         </article>
 
         <!-- 07 research -->
@@ -611,7 +639,8 @@
           <div class="k" style="margin-top:14px">07 / <span class="en">Research · 任意调研</span><span class="zh">任意调研</span></div>
           <h3><span class="en">Anything that needs search.</span><span class="zh">任何需要搜一下的事。</span></h3>
           <p><span class="en">One shot: federated sweep, sentiment pulse, 风评, identity probe and a native timeline — the default route for any investigation.</span><span class="zh">一次跑完：联邦扫描、情绪脉搏、风评、身份探测和原生时间线——任何调研的默认入口。</span></p>
-          <div class="cmd">wind research "query"</div>
+          <div class="cmd"><span class="cmd-text">wind research "query"</span><button class="copy-btn" type="button">Copy</button></div>
+          <a class="go" href="./examples/compiled/hall-of-fame.html"><span class="en">20 worked examples →</span><span class="zh">看 20 个真实案例 →</span></a>
         </article>
       </div>
     </div>
@@ -628,7 +657,7 @@
 
       <div class="tl-shell" id="tl-shell">
         <div class="tl-top">
-          <span>wind timeline "Hypit" · 2026-09-14 → 2026-09-23 · 30 windows · 31 signals</span>
+          <span>wind timeline "Hypit" · 2026-09-01 → 12-24 · 30 windows · 31 signals — <span class="en">zoom 09-14 → 09-23</span><span class="zh">放大 09-14 → 09-23</span></span>
           <span class="live"><i></i>REPLAY</span>
         </div>
         <div class="tl-bars" id="tl-bars" role="tablist" aria-label="Hypit daily star curve"></div>
@@ -637,23 +666,23 @@
             <div class="tl-meta"><span class="date" id="tl-date">2026-09-14</span><span class="tag hot" id="tl-tag">IGNITION</span><span id="tl-src">GitHub · X</span></div>
             <p id="tl-text"></p>
             <div class="tl-stats">
-              <div class="tl-stat"><b id="tl-stars">≈885</b><span>STARS THAT DAY</span></div>
-              <div class="tl-stat"><b id="tl-delta">+217</b><span>DAY-OVER-DAY</span></div>
-              <div class="tl-stat"><b>9d +12.7K</b><span>WINDOW TOTAL</span></div>
+              <div class="tl-stat"><b id="tl-stars">≈885</b><span><span class="en">STARS THAT DAY</span><span class="zh">当日 Star 数</span></span></div>
+              <div class="tl-stat"><b id="tl-delta">+217</b><span><span class="en">DAY-OVER-DAY</span><span class="zh">较前一日</span></span></div>
+              <div class="tl-stat"><b>9d +12.7K</b><span><span class="en">9-DAY TOTAL</span><span class="zh">9 天合计</span></span></div>
             </div>
           </div>
           <div class="tl-scene">
-            <div class="moodrow"><span id="tl-mood">中性信息流主导</span><span id="tl-controv">争议 0/100</span></div>
+            <div class="scene-head"><span><span class="en">Public signals captured in this slice</span><span class="zh">本窗口抓到的公开信号</span></span><span>wind.timeline.v1</span></div>
+            <div id="tl-sigs"></div>
             <p class="tl-quote" id="tl-quote"></p>
-            <div class="scene-foot"><span>scene · mood · quote · voices</span><span>wind.timeline.v1</span></div>
           </div>
         </div>
         <div class="tl-foot">
-          <div class="cmd" id="tl-cmd">wind timeline "Hypit" --from 2026-09-01 --to 2026-12-24 --buckets 30</div>
-          <button class="copy-btn" type="button" data-copy="#tl-cmd">Copy</button>
-          <a class="go" href="./examples/compiled/hypit-growth-path.dossier.html" target="_blank" rel="noopener"><span class="en">Open the full teardown →</span><span class="zh">打开完整拆解 →</span></a>
+          <div class="cmd" id="tl-cmd"><span class="cmd-text">wind timeline "Hypit" --from 2026-09-01 --to 2026-12-24 --buckets 30</span><button class="copy-btn" type="button">Copy</button></div>
+          <a class="go" href="./examples/compiled/hypit-growth-path.dossier.html" target="_blank" rel="noopener"><span class="en">Read the case study →</span><span class="zh">阅读案例拆解 →</span></a>
         </div>
       </div>
+      <p class="tl-note"><span class="en">Independent analysis drawn from public data only · 31 public signals across 30 windows · not affiliated with Hypit — thanks to the Hypit team for building in public.</span><span class="zh">仅基于公开数据的独立分析 · 30 个窗口共 31 条公开信号 · 与 Hypit 无关联——感谢 Hypit 团队公开构建。</span></p>
     </div>
   </section>
 
@@ -673,9 +702,9 @@
 <span class="d">◆</span> sweep      10 sources · 38 signals
 <span class="d">◆</span> timeline   30 windows · 31 signals · 2026-09-01 → 12-24
 <span class="d">◆</span> rep        口碑 82 · 产品自燃 · 文章只是助燃
-<span class="ok">✓</span> receipts   15 / 15 verified <span class="d">(allowed 280)</span>
-<span class="ok">✓</span> timeline   28 / 28 URLs verified <span class="d">(allowed 31)</span>
-<span class="ok">✓</span> slop       0 banned phrases
+<span class="ok">✓</span> receipts   15 / 15 verified
+<span class="ok">✓</span> timeline   28 / 28 URLs verified
+<span class="ok">✓</span> anti-slop  0 banned phrases
 <span class="d">→</span> examples/compiled/hypit-growth-path.dossier.html</pre>
         </div>
 
@@ -690,7 +719,7 @@
           <div class="lens-body">
             <div class="lens-dream">
               <p class="dream-k"><span class="en">NARRATIVE · 风向</span><span class="zh">风向 · NARRATIVE</span></p>
-              <p class="dream-t"><span class="en">“13 days, 0 → 13K stars: the product lit the fire, the articles were just gasoline.”</span><span class="zh">「13 天 0 → 1.3 万 Star：产品自燃，文章只是助燃。」</span></p>
+              <p class="dream-t"><span class="en">“9 days, ≈885 → 13,621★: the product lit the fire, the articles were just gasoline.”</span><span class="zh">「9 天，≈885 → 13,621★：产品自燃，文章只是助燃。」</span></p>
               <p class="dream-s"><span class="en">What the timeline actually shows, in one sentence. Press <code>D</code> or flip the toggle to see the receipts behind it.</span><span class="zh">时间线真正说明的事，一句话。按 <code>D</code> 或切换开关，看这句话背后的收据。</span></p>
             </div>
             <div class="lens-reality">
@@ -699,13 +728,13 @@
                 <li><b>17:17Z</b> <span class="en">@GithubProjects posts it — 13 minutes later.</span><span class="zh">@GithubProjects 发推——13 分钟后。</span></li>
                 <li><b>09-15 08:21 CST</b> <span class="en">first Chinese hands-on (甲木的AI笔记).</span><span class="zh">首篇中文实测（甲木的AI笔记）。</span></li>
                 <li><b>09-19</b> <span class="en">+2,509 stars — the steepest day.</span><span class="zh">单日 +2,509——全程最陡的一天。</span></li>
-                <li><b>09-21</b> <span class="en">first public pushback (liangdabiao, 267★).</span><span class="zh">首次公开拆台（liangdabiao，267★）。</span></li>
+                <li><b>09-21</b> <span class="en">first public pushback (liangdabiao, 267★).</span><span class="zh">首次公开质疑（liangdabiao，267★）。</span></li>
                 <li><b>10-10 → 11-16</b> <span class="en">the big media pieces arrive after the steepest part.</span><span class="zh">媒体大稿到场时，最陡的一段已经过去。</span></li>
               </ul>
             </div>
           </div>
           <div class="dos-foot">
-            <span><span class="en">15/15 receipts · 28/28 timeline URLs verified</span><span class="zh">15/15 收据 · 28/28 时间线 URL 已校验</span></span>
+            <span><span class="en">15/15 receipts · 28/28 timeline URLs verified · thanks to Hypit for building in public</span><span class="zh">15/15 收据 · 28/28 时间线 URL 已校验 · 感谢 Hypit 团队公开构建</span></span>
             <a href="./examples/compiled/hypit-growth-path.dossier.html" target="_blank" rel="noopener"><span class="en">Open the dossier ↗</span><span class="zh">打开锤包 ↗</span></a>
           </div>
         </div>
@@ -735,9 +764,9 @@
             <tr>
               <th></th>
               <th class="wind">Wind</th>
-              <th><span class="en">Search API</span><span class="zh">搜索 API</span></th>
-              <th><span class="en">Chat + web search</span><span class="zh">带联网的聊天</span></th>
-              <th><span class="en">Agent, no live tools</span><span class="zh">没有实时工具的 Agent</span></th>
+              <th><span class="en">Search API</span><small><span class="en">e.g. Exa, Tavily, Brave</span><span class="zh">如 Exa、Tavily、Brave</span></small><span class="zh">搜索 API</span></th>
+              <th><span class="en">Chat + web search</span><small><span class="en">e.g. Perplexity, ChatGPT search</span><span class="zh">如 Perplexity、ChatGPT 搜索</span></small><span class="zh">带联网的聊天</span></th>
+              <th><span class="en">Agent, no live tools</span><small><span class="en">e.g. a coding agent before MCP</span><span class="zh">如未接实时工具的编程 Agent</span></small><span class="zh">没有实时工具的 Agent</span></th>
             </tr>
           </thead>
           <tbody>
@@ -784,11 +813,11 @@
               <td><span class="no">✗</span></td>
             </tr>
             <tr>
-              <td><span class="en">One command · zero deps · any MCP agent</span><span class="zh">一条命令 · 零依赖 · 任意 MCP Agent</span></td>
-              <td class="wind"><span class="ok">✓</span></td>
-              <td><span class="na">—</span></td>
-              <td><span class="na">—</span></td>
-              <td><span class="na">—</span></td>
+              <td><span class="en">X · 小红书 · 微博 direct streams</span><span class="zh">X · 小红书 · 微博 直连数据流</span></td>
+              <td class="wind"><span class="part">with keys</span></td>
+              <td><span class="no">✗</span></td>
+              <td><span class="no">✗</span></td>
+              <td><span class="no">✗</span></td>
             </tr>
             <tr>
               <td><span class="en">Open source · local ledger · self-hostable</span><span class="zh">开源 · 本地账本 · 可自托管</span></td>
@@ -801,7 +830,7 @@
         </table>
       </div>
       <div class="cmp-hint"><span class="en">Swipe →</span><span class="zh">左右滑动 →</span></div>
-      <div class="cmp-note"><span class="en">✓ built in · partial = possible with extra work · ✗ not the default</span><span class="zh">✓ 内置 · partial = 需要额外搭建 · ✗ 默认不具备</span></div>
+      <div class="cmp-note"><span class="en">✓ built in · partial / with keys = possible with extra work or credentials · ✗ not the default · examples are categories, not endorsements; features change.</span><span class="zh">✓ 内置 · partial / with keys = 需要额外搭建或自带凭证 · ✗ 默认不具备 · 举例只指品类，不构成推荐；各家功能以当前为准。</span></div>
     </div>
   </section>
 
@@ -816,9 +845,10 @@
 
       <div class="show-grid">
         <a class="case" href="./examples/compiled/hypit-growth-path.dossier.html" target="_blank" rel="noopener">
-          <span class="k">GROWTH TEARDOWN · NATIVE TIMELINE</span>
-          <h3>Hypit: 0 → 13.6K Stars in 9 Days</h3>
+          <span class="k">ANALYSIS CASE · GROWTH TEARDOWN</span>
+          <h3>Hypit: ≈885 → 13.6K Stars in 9 Days</h3>
           <p><span class="en">30 time-truncated windows, release cadence and star-curve sampling: what lit the fuse, who translated it, where it bent. Strict: 15/15 receipts, 28/28 timeline URLs.</span><span class="zh">30 个时间窗口、发布节奏与 Star 曲线采样：谁点的火、谁翻译的、在哪里拐弯。严格校验：15/15 收据，28/28 时间线 URL。</span></p>
+          <span class="thanks"><span class="en">Independent analysis of public data — thanks to the Hypit team for building in public.</span><span class="zh">基于公开数据的独立分析——感谢 Hypit 团队公开构建。</span></span>
           <span class="f"><span>PRODUCT SELF-IGNITED · 09-14 → 09-23</span><span>Open Dossier →</span></span>
         </a>
         <a class="case" href="./examples/compiled/deepseek-r1-6m-cost-check.dossier.html" target="_blank" rel="noopener">
@@ -834,11 +864,14 @@
           <span class="f"><span>FORK &amp; LICENSE PALETTE</span><span>Open Dossier →</span></span>
         </a>
         <a class="case" href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank" rel="noopener">
-          <span class="k">ACADEMIC CHECK · 5-SECOND AUDIT</span>
-          <h3>“I've Solved JEPA” — checked</h3>
-          <p><span class="en">Audits a ~12M-view claim against independent replication (296/300 vs 292/300), unseen-object numbers (50% vs 80%) and a same-day GitHub Issue.</span><span class="zh">对照独立复现（296/300 vs 292/300）、未见物体指标（50% vs 80%）和当天出现的 GitHub Issue，核查一条 ~1200 万浏览的宣称。</span></p>
-          <span class="f"><span>REAL WORK, OVERHYPED</span><span>Open Dossier →</span></span>
+          <span class="k">LIVE CHECK · UPDATED 2026-12-24 · 今日更新：INTACT-Zero 开源</span>
+          <h3>“I've Solved JEPA” → INTACT-Zero open-sourced</h3>
+          <p><span class="en">A ~12M-view claim, checked against independent replication, unseen-object numbers and same-day GitHub issues. Then on 12-23 the repo opened: 61 files, 247★ in 18h, zero .py, zero weights, zero paper link.</span><span class="zh">一条 ~1200 万浏览的宣称，对照独立复现、未见物体指标和当天出现的 GitHub Issue。12-23 仓库开源：61 个文件、18 小时 247★，0 个 .py、0 个权重、0 篇论文链接。</span></p>
+          <span class="f"><span>OPEN-SOURCED, STILL ON TRIAL</span><span>Open Dossier →</span></span>
         </a>
+      </div>
+      <div class="gallery-link">
+        <a href="./examples/compiled/hall-of-fame.html"><span class="en">Browse all 20 dossiers in the Drama Hall of Fame →</span><span class="zh">打开吃瓜名人堂 · 全部 20 份 →</span></a>
       </div>
     </div>
   </section>
@@ -866,15 +899,12 @@
         </div>
         <div class="inst-cols">
           <div class="code-card">
-            <span class="cl">MCP server · any MCP client</span>
+            <span class="cl">MCP server · any MCP client <span style="opacity:.7"><span class="en">(needs the wind CLI on PATH: npm link)</span><span class="zh">（需 wind CLI 在 PATH 中：npm link）</span></span></span>
 <pre>{
   <span class="c">"mcpServers"</span>: {
     <span class="c">"wind"</span>: {
-      <span class="c">"command"</span>: "node",
-      <span class="c">"args"</span>: [
-        "/path/to/wind-ai/bin/wind.mjs",
-        "mcp"
-      ]
+      <span class="c">"command"</span>: "wind",
+      <span class="c">"args"</span>: ["mcp"]
     }
   }
 }</pre>
@@ -906,7 +936,7 @@
         </div>
         <div class="hero-actions">
           <a class="btn" href="https://github.com/Spearmintai/wind.ai" target="_blank" rel="noopener noreferrer"><span class="star">★</span> <span class="en">Star on GitHub</span><span class="zh">GitHub 点个 Star</span></a>
-          <a class="btn ghost" href="./examples/compiled/hypit-growth-path.dossier.html" target="_blank" rel="noopener"><span class="en">Open a live dossier ↗</span><span class="zh">打开一份真实锤包 ↗</span></a>
+          <a class="btn ghost" href="./examples/compiled/hall-of-fame.html"><span class="en">Open the Drama Hall of Fame · 20 dossiers ↗</span><span class="zh">打开吃瓜名人堂 · 20 份锤包 ↗</span></a>
         </div>
       </div>
     </div>
@@ -922,7 +952,7 @@
           <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 24h26a8 8 0 1 0-8-8M12 32h38a8 8 0 1 1-8 8M12 40h20a7 7 0 1 1-7 7" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
           <span>wind</span>
         </a>
-        <p><span class="en">The real-world super input engine for AI agents. Give your agent the live internet.</span><span class="zh">给 AI Agent 用的真实世界超级输入引擎。给你的 Agent 接上实时互联网。</span></p>
+        <p><span class="en">The First Real-World Super Input Engine for AI Agents — your agent, at the same internet speed as you.</span><span class="zh">面向 AI Agent 的现实世界超级输入引擎——让 AI 和人的网速一样。</span></p>
       </div>
       <div class="foot-col">
         <h5><span class="en">Product</span><span class="zh">产品</span></h5>
@@ -934,7 +964,8 @@
       </div>
       <div class="foot-col">
         <h5><span class="en">Scenarios</span><span class="zh">场景直达</span></h5>
-        <a href="./examples/compiled/hypit-growth-path.dossier.html" target="_blank" rel="noopener"><span class="en">Growth teardown</span><span class="zh">爆火拆解</span></a>
+        <a href="./examples/compiled/hall-of-fame.html"><span class="en">Hall of Fame · 20 dossiers</span><span class="zh">吃瓜名人堂 · 20 份</span></a>
+        <a href="./examples/compiled/hypit-growth-path.dossier.html" target="_blank" rel="noopener"><span class="en">Growth case study</span><span class="zh">爆火拆解</span></a>
         <a href="./examples/compiled/junhan-sun-jepa-live-check.dossier.html" target="_blank" rel="noopener"><span class="en">Drama check</span><span class="zh">吃瓜查真伪</span></a>
         <a href="./examples/compiled/deepseek-r1-6m-cost-check.dossier.html" target="_blank" rel="noopener"><span class="en">Hype vs. receipts</span><span class="zh">标题 vs 收据</span></a>
         <a href="./examples/compiled/pearai-vs-continue-palette.dossier.html" target="_blank" rel="noopener"><span class="en">Palette · clone check</span><span class="zh">鉴抄 · 调色盘</span></a>
@@ -978,18 +1009,25 @@
   // Install tabs (hero + install section share one command state)
   document.querySelectorAll('.agent-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
-      const group = tab.closest('.tabs');
-      if (group) group.querySelectorAll('.agent-tab').forEach((t) => t.classList.toggle('active', t === tab));
-      const cmd = commands[tab.dataset.agent] || commands.skills;
+      const agent = tab.dataset.agent;
+      document.querySelectorAll('.agent-tab').forEach((t) => t.classList.toggle('active', t.dataset.agent === agent));
+      const cmd = commands[agent] || commands.skills;
       document.querySelectorAll('.install-text').forEach((el) => { el.textContent = cmd; el.scrollLeft = 0; });
     });
   });
 
-  // Copy buttons
+  // Copy buttons: data-copy="#id" or the nearest .cmd box
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const target = document.querySelector(btn.dataset.copy);
-      const text = target ? target.textContent.trim() : '';
+      let text = '';
+      if (btn.dataset.copy) {
+        const target = document.querySelector(btn.dataset.copy);
+        text = target ? target.textContent.trim() : '';
+      } else {
+        const box = btn.closest('.cmd');
+        const t = box ? box.querySelector('.cmd-text') : null;
+        text = t ? t.textContent.trim() : '';
+      }
       try {
         await navigator.clipboard.writeText(text);
       } catch {
@@ -1091,6 +1129,20 @@
       zh: '<strong>v0.2.13 发布。</strong>首个 release 后 9 天：≈885 → ≈13,621★（+1.27 万，约 1,410/天）。媒体大稿（10-10、11-16）到场时，最陡的一段已经过去了。',
       mood: '中性信息流主导', c: 0, qEn: 'Window total: 9 days, +12.7K stars.', qZh: '窗口合计：9 天 +1.27 万 Star。', who: 'hypit-ai/hypit' },
   ];
+  // Public signals actually captured in each 09-14 → 09-23 slice (from the native timeline run)
+  const SIGS = {
+    '09-14': [],
+    '09-15': [{ t: '10:23Z', name: 'okletrinidindgren-rgb/hypit', url: 'https://github.com/okletrinidindgren-rgb/hypit', src: 'GitHub' }],
+    '09-16': [],
+    '09-17': [{ t: '03:31Z', name: 'hypit-ai/hypit (first web index)', url: 'https://github.com/hypit-ai/hypit', src: 'Web' }],
+    '09-18': [],
+    '09-19': [{ t: '15:57Z', name: 'feezzz/ai-short-drama-hypit', url: 'https://github.com/feezzz/ai-short-drama-hypit', src: 'GitHub' }],
+    '09-20': [],
+    '09-21': [{ t: '13:40Z', name: 'liangdabiao/video-clone-lite', url: 'https://github.com/liangdabiao/video-clone-lite', src: 'GitHub' }],
+    '09-22': [{ t: '10:36Z', name: 'Yeadon8888/jev-hypit-commerce', url: 'https://github.com/Yeadon8888/jev-hypit-commerce', src: 'GitHub' }],
+    '09-23': [],
+  };
+  TL.forEach((it) => { it.sigs = SIGS[it.d] || []; });
   const barsEl = document.getElementById('tl-bars');
   const tlDate = document.getElementById('tl-date');
   const tlTag = document.getElementById('tl-tag');
@@ -1098,8 +1150,7 @@
   const tlText = document.getElementById('tl-text');
   const tlStars = document.getElementById('tl-stars');
   const tlDelta = document.getElementById('tl-delta');
-  const tlMood = document.getElementById('tl-mood');
-  const tlControv = document.getElementById('tl-controv');
+  const tlSigs = document.getElementById('tl-sigs');
   const tlQuote = document.getElementById('tl-quote');
   const maxStars = Math.max(...TL.map((x) => x.stars));
   let tlActive = 0;
@@ -1130,8 +1181,15 @@
     tlText.innerHTML = '<span class="en">' + it.en + '</span><span class="zh">' + it.zh + '</span>';
     tlStars.textContent = '≈' + it.stars.toLocaleString('en-US');
     tlDelta.textContent = '+' + it.delta.toLocaleString('en-US');
-    tlMood.textContent = it.mood;
-    tlControv.textContent = '争议 ' + it.c + '/100';
+    if (tlSigs) {
+      if (it.sigs.length) {
+        tlSigs.innerHTML = '<ul class="sig-list">' + it.sigs.map((s) =>
+          '<li><a href="' + s.url + '" target="_blank" rel="noopener noreferrer">' + s.name + '</a><span class="sig-meta">' + s.src + ' · ' + s.t + '</span></li>'
+        ).join('') + '</ul>';
+      } else {
+        tlSigs.innerHTML = '<p class="sig-empty"><span class="en">No new public repo or page captured in this slice — the star curve kept moving anyway.</span><span class="zh">本窗口未抓到新的公开仓库或页面信号——Star 曲线仍在走。</span></p>';
+      }
+    }
     tlQuote.innerHTML = '<span class="en">' + it.qEn + '</span><span class="zh">' + it.qZh + '</span><small>' + it.who + '</small>';
   }
   setTl(0);

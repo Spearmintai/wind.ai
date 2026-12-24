@@ -35,8 +35,8 @@
 
 | 场景 | 命令 |
 |---|---|
-| **别人怎么火的** — 9 天 0 → 1.36 万 Star，按时间窗口逐段还原（[拆解锤包](./examples/compiled/hypit-growth-path.dossier.html) · [爆款基因](./examples/hypit-growth/hypit-growth-genes.md)） | `wind timeline "Hypit" --from 2026-09-01 --to 2026-12-24 --buckets 30` |
-| **吃瓜查真伪** — 这条爆款宣称是真的吗？（[示例](./examples/compiled/junhan-sun-jepa-live-check.dossier.html)） | `wind sweep "<claim>" --deep` → `wind compile --strict` |
+| **分析别人怎么火的** — 一份分析案例：9 天 ≈885 → 1.36 万 Star，按时间窗口逐段还原（[拆解锤包](./examples/compiled/hypit-growth-path.dossier.html) · [爆款基因](./examples/hypit-growth/hypit-growth-genes.md)） | `wind timeline "Hypit" --from 2026-09-01 --to 2026-12-24 --buckets 30` |
+| **吃瓜查真伪** — 这条爆款宣称是真的吗？（[示例](./examples/compiled/junhan-sun-jepa-live-check.dossier.html)）· [**吃瓜名人堂：20 个历史名瓜**](./examples/compiled/hall-of-fame.html) | `wind sweep "<claim>" --deep` → `wind compile --strict` |
 | **补齐网速** — 模型停在知识截止日？把过去 90 天压成一份「世界增量」上下文包 | `wind catchup "AI agents" --since 90d` |
 | **查人 / 风评** — 身份溯源 + 公开风评口碑分，句句带收据 | `wind whois "<name>"` · `wind rep "<name>"` |
 | **鉴抄** — 是 fork 还是原创？AST 变量无关的克隆检测（[示例](./examples/compiled/pearai-vs-continue-palette.dossier.html)） | `wind palette <A> <B> --deep` |
