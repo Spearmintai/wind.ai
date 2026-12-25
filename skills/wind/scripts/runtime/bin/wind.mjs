@@ -1027,7 +1027,7 @@ async function main() {
         reddit: 'best-effort (public JSON)',
         web: getSetting('TAVILY_API_KEY', 'tavilyApiKey') ? 'ready (Tavily + Bing + Baidu + Direct HTML)' : 'ready (Bing RSS + Baidu + Direct HTML + Jina)',
         wechat_mp: `ready (0-key direct mp.weixin parser + ${loadFeeds().feeds.length} RSS feeds subscribed)`,
-        x: PROVIDERS.x.isConfigured() ? 'ready (TwitterAPI.io / SocialData)' : 'unconfigured (set TWITTERAPI_IO_KEY or SOCIALDATA_API_KEY)',
+        x: PROVIDERS.x.isConfigured() ? 'ready' : 'unconfigured (set WIND_SORSA_API_KEY, TWITTERAPI_IO_KEY or SOCIALDATA_API_KEY)',
         xhs_weibo: PROVIDERS.xhs.isConfigured() ? 'ready (TikHub · XHS notes+comments + Weibo)' : 'unconfigured (set TIKHUB_API_KEY)',
         we2api: getSetting('WE2API_URL', 'we2apiUrl') ? 'ready' : 'unconfigured (optional: set WE2API_URL)',
         cloud_gateway: getSetting('WIND_API_URL', 'windApiUrl') || 'local-only (zero-config)',
