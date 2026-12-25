@@ -146,6 +146,7 @@ export async function runResearch(query, opts = {}) {
   next_steps.push('Native timeline: use timeline.windows[] as your Chronicle beats (each window carries the mood, top voices, quotes and receipts of that time slice — never hand-sort dates). Deeper slices: wind timeline <q> --since 90d --buckets 12 --pretty');
   next_steps.push('Drill deeper: wind thread <top-url> · wind read <url> · wind diff <url> · wind palette <A> <B> --deep');
   next_steps.push('Default follow-up — “这玩意到底啥水平 / 圈内人怎么评价”: wind level "<query>" --pretty (insider threads + stance mix + 风评 → graded verdict + what would settle it)');
+  next_steps.push('Macro / industry / market-data questions: wind\'s web source is Bing RSS + Baidu (strong on CN sources, weak on English industry news) — pair this pack with your host WebSearch, then wind read <best-url> for clean text + receipts and wind compile --strict for the deliverable.');
   if (pulse && (pulse.dominant_mood === 'fear_despair' || pulse.dominant_mood === 'polarized' || pulse.dominant_mood === 'anger_backlash')) {
     next_steps.push('Lead your Narrative lens with the sentiment_pulse mood above (the room is not neutral).');
   }

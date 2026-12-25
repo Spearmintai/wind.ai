@@ -17,7 +17,8 @@ Pick the matching playbook before running commands:
 
 | User Intent | Mode | Commands | Playbook to Read |
 |---|---|---|---|
-| **ANYTHING that needs search or investigation** ("how did X go viral?", "is this tool worth it?", "who's winning in <market>?", "research this person/company", any question a bare Google/Exa/RAG lookup would botch) | **General High-End Investigation (default)** | `wind research "<q>" --pretty` (sweep + pulse + 风评 + identity + native timeline), then `wind timeline "<q>" --since 90d`, `wind thread`, `wind read`, `wind compile --strict` | `playbooks/general-investigation.md` |
+| **ANYTHING that needs live investigation or verification** ("how did X go viral?", "is this tool/paper legit?", "who is this person?", "what do insiders say?", "catch me up on X", any question a bare Google/Exa/RAG lookup would botch) | **General High-End Investigation (default)** | `wind research "<q>" --pretty` (sweep + pulse + 风评 + identity + native timeline), then `wind timeline "<q>" --since 90d`, `wind thread`, `wind read`, `wind compile --strict` | `playbooks/general-investigation.md` |
+| **Industry / market / macro landscape** ("industry status + benchmark landscape", funding rounds, market share, earnings, "who's winning in <market>?") | **Hybrid: host WebSearch + Wind** | Lead with your host agent's own WebSearch for the news/data layer, then use Wind for what search engines can't do: `wind sweep "<q>" --sources hn,github,arxiv,openreview,web --deep`, `wind read <best-url>` (clean text + receipts), `wind thread <hn-or-gh-url>`, `wind whois <company>`, `wind compile --strict`. Wind's own web source is Bing RSS + Baidu (strong on CN sources, weak on English industry news) — never rely on `wind sweep --sources web` alone for macro data. | `playbooks/general-investigation.md` |
 | "What cool/big news happened today?", "Push daily alpha", `/wind feed` | **For You Feed + Watch Clock** | `wind feed --pretty`, `wind watch --interval 15 --daily "09:00,21:00"` | `playbooks/daily-alpha-radar.md` |
 | "What's blowing up right now?", `/wind hot` | **Live Controversy Radar** | `wind hot --hours 24 --top 5` | `playbooks/daily-alpha-radar.md` |
 | "New model / product just dropped — what's real?", `/wind check <model>` | **Breaking Tech Launch** | `wind sweep "<q>" --deep`, `wind thread <url>`, `wind diff <url>` | `playbooks/breaking-tech-launch.md` |
@@ -31,6 +32,11 @@ Pick the matching playbook before running commands:
 | "I was offline for 3 months / catch me up on X", `/wind catchup` | **Offline Catch-Up (掉线补课)** | `wind catchup "<topic>" --since 90d --pretty` | `playbooks/deep-editorial-catchup.md` |
 
 > **Locating the CLI:** Prefer mounted MCP tools (`wind_feed`, `wind_sweep`, `wind_catchup`, etc.) if available. Otherwise run `wind`, `npx -y wind-ai`, or `node <skill-dir>/scripts/wind.mjs` (locate `<skill-dir>` via the directory containing this `SKILL.md`). Full flags: `references/cli-reference.md`.
+
+> **Scope — where Wind wins, and where it should not go alone (be honest with the user):**
+> - **Wind wins:** primary-source verification (GitHub API live stars / commits / `.patch` author emails, ArXiv + OpenReview, HN comment trees), pushback & insider sentiment from real comment sections, native per-window timeline, identity/风评/level checks, local browsing memory (`wind recent`), stealth-edit diff, and evidence-locked compiled output (`.wind.md` + `dossier.html`, every URL verified in `--strict`).
+> - **Not Wind's job alone:** general English news / market data / earnings / rankings. Wind's `web` provider is Bing RSS + Baidu — good for Chinese sources, weak for English industry news (Bing RSS tends to return brand homepages, and search engines in general bury comment-section pushback). For macro research, let the host WebSearch lead and use Wind to verify, drill into comments, pull receipts and compile.
+> - **Coverage depends on keys:** X / 小红书 / 微博 return 0 items until `wind config set twitterApiIoKey <key>` / `tikhubApiKey <key>` (or `WIND_API_URL` gateway) is set; say so instead of pretending coverage is complete. Reddit is keyless but rate-limited by Reddit itself.
 
 ---
 
